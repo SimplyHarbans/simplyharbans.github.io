@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two records, one wrong price · Timbre</title>
+<meta name="description" content="Watch a studio coordinator turn a Norwegian message into a booking, recover a lost reply and catch a NOK 210 error. A working Spring AI demonstration by Harbans Grewal.">
+<meta name="theme-color" content="#103e34">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../desk.css">
+<style>
+.head{justify-content:space-between;gap:10px}.head>a:last-child{font-weight:600}
+main.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);gap:4%;padding:clamp(30px,5vw,70px) 0;align-items:start}
+h1{font:400 clamp(2.6rem,4.3vw,4.1rem)/1.03 var(--serif);letter-spacing:-.05em;margin:12px 0 20px}h1 em{color:var(--warm)}
+.intro{font-size:1.1rem;line-height:1.6;margin:0 0 24px}
+figure{margin:0;background:var(--pine);border-radius:16px;padding:clamp(9px,1.3vw,18px);color:white}
+video{display:block;width:100%;height:auto;background:white;aspect-ratio:1280/1000;border-radius:7px}
+figcaption{padding:14px 6px 0;font-size:.91rem;color:#edf6ed}
+details{border-top:1px solid var(--line);margin-top:26px;padding-top:12px}
+summary{font-weight:600;cursor:pointer}
+ol{padding-left:1.4em}li{margin-bottom:12px}li::marker{color:var(--warm)}
+@media(max-width:850px){main.wrap{grid-template-columns:1fr;gap:20px}.story{display:contents}figure{grid-row:2}.intro{margin:0}h1 br{display:none}details{margin-top:0}}
+@media(max-width:450px){.head{min-height:66px;font-size:.9rem}.head .brand{font-size:1.55rem}.actions a{flex:1 1 auto}.intro{font-size:1rem}figcaption{font-size:.85rem}}
+.moments{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap;margin-top:14px}
+.moments button{color:var(--pine);min-height:42px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.moments button:hover{color:var(--warm)}.moments time{font: .9rem var(--mono);padding-right:6px}
+@media(max-width:850px){.moments{justify-content:center;gap:0 1rem}figure{grid-row:auto}.heading{grid-row:2}}
+</style>
+</head>
+<body>
+<header><div class="wrap head"><a class="brand" href="../"><img src="../mark.svg" width="34" height="34" alt="">Timbre</a><a href="../../">Harbans Grewal</a></div></header>
+<main class="wrap">
+<div class="story">
+<section>
+<p class="eyebrow">Staff walkthrough · Oslo</p>
+<h1>Two records.<br> <em>One wrong price.</em></h1>
+<p class="intro">The register and the invoice both say NOK 330. The band approved NOK 540. Follow a coordinator from a Norwegian request to the decision that catches the difference.</p>
+</section>
+<div class="actions"><a class="btn" href="../">Try the case</a><a class="btn lite" href="../#ai">Inspect AI results</a></div>
+<details><summary>Read the walkthrough</summary>
+<ol>
+<li>Sign in to the local staff app. Ask a local Qwen2.5 model to read a Norwegian request for four musicians at 10:00 with step-free access.</li>
+<li>Check the proposed details against the message before sending them to the desk. The model cannot reserve a room.</li>
+<li>The band accepts Birch at NOK 330. Another group takes it. Cedar costs NOK 210 more, so the desk asks for a new decision.</li>
+<li>Book Cedar and simulate a lost reply. Reload, recover the confirmation and retry. The booking ID stays the same.</li>
+<li>Both billing records still show Birch’s price. The desk holds the invoice against Cedar’s approved price. Correct the records to NOK 540, sign off and export the case.</li>
+<li>Review the trial log and sign out. No payment or external reservation takes place.</li>
+</ol>
+</details>
+</div>
+<div class="heading">
+<figure>
+<video controls playsinline preload="metadata" aria-label="Silent, captioned demonstration of the authenticated Spring application" src="../Timbre.webm"><a href="../Timbre.webm">Open the WebM recording</a></video>
+<figcaption>Recorded locally with Spring Security, Spring AI and Ollama. The staff app runs real inference. The band, calendar and billing records are simulated.</figcaption>
+</figure>
+<div class="moments" aria-label="Video chapters" role="group" hidden>
+<button data-time="0"><time datetime="PT0S">0:00</time>Sign in</button>
+<button data-time="6"><time datetime="PT6S">0:06</time>AI draft</button>
+<button data-time="21"><time datetime="PT21S">0:21</time>Requote</button>
+<button data-time="26"><time datetime="PT26S">0:26</time>Recover</button>
+<button data-time="34"><time datetime="PT34S">0:34</time>Invoice hold</button>
+</div>
+</div>
+<script>
+const video = document.querySelector('video')
+const chapters = document.querySelector('.moments')
+chapters.addEventListener('click', event => {
+  const button = event.target.closest('button')
+  if (!button) return
+  video.currentTime = Number(button.dataset.time)
+  video.play().catch(() => video.focus())
+})
+chapters.hidden = false
+</script>
+</main>
+<footer class="wrap"><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake">Run the Spring app</a><a href="../#field">Read the field brief</a><a href="../Timbre.webm" download>Download video (WebM)</a></footer>
+</body>
+</html>

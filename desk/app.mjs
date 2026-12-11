@@ -37,7 +37,7 @@ function welcome(){
     <p class="eyebrow">Rehearsal desk · Oslo</p>
     <h1>One booking.<br><i>Which price?</i></h1>
     <p class="lede">A band agrees to pay NOK 330. The room goes to someone else. Can you book a replacement and catch a billing error before the invoice goes out?</p>
-    <div class="actions">${signIn()}${btn('guest','Try as guest',signIn()?'lite':'')}</div>
+    <div class="actions">${signIn()}${btn('guest','Try as guest',signIn()?'lite':'')}<a class="btn lite" href="./staff/">Watch staff sign-in &amp; booking</a></div>
     <small>${signIn()?'Sign in to save trials across devices. ':''}Guest trials stay in this tab. No real charges or reservations.</small>
     </div>
     <article class="slip">

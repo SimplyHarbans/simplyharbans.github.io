@@ -1,6 +1,6 @@
 # Timbre · Rehearsal desk
 
-[Try the desk](https://simplyharbans.github.io/desk/) · [Read the field brief](https://simplyharbans.github.io/desk/#field) · [Inspect 11 paired requests](https://simplyharbans.github.io/desk/#ai)
+[Try the desk](https://simplyharbans.github.io/desk/) · [Watch the signed-in Spring AI workflow](https://simplyharbans.github.io/desk/staff/) · [Read the field brief](https://simplyharbans.github.io/desk/#field) · [Inspect 11 paired requests](https://simplyharbans.github.io/desk/#ai)
 
 ## What should the coordinator trust?
 
