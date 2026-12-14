@@ -2,7 +2,7 @@ import {makeAdapter,WorkspaceError,catalog} from './adapter.mjs';
 const mode=document.querySelector('meta[name=runtime]')?.content==='guest'?'guest':'server';
 const {demoCue,demoDate,demoRequest}=mode==='guest'?await import('./demo.mjs'):{};
 const brandMark=mode==='guest'
-  ? '<img class="brand-mark" src="../assets/branding/harbans-mandala-3d.png" width="1254" height="1254" alt="">'
+  ? '<img class="brand-mark" src="../assets/branding/mandala.png" width="128" height="128" alt="">'
   : '<img src="./mark.svg" width="36" height="36" alt="">';
 const api=makeAdapter(mode),app=document.getElementById('app');
 const root='https://simplyharbans.github.io/';

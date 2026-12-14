@@ -1,0 +1,159 @@
+/* The introduction and the instrument share a single transport. */
+.intro {
+  overflow: clip;
+  background: radial-gradient(ellipse 45% 80% at 76% 45%, #1b2a3c80, transparent),
+    radial-gradient(ellipse 28% 45% at 76% 45%, #b88c4720, transparent);
+}
+.stage {
+  display: grid;
+  grid-template-columns: 1.14fr 1fr;
+  column-gap: 5%;
+  align-items: center;
+  padding-block: clamp(48px, 5vw, 78px) 50px;
+}
+.stage > * { min-width: 0 }
+.discipline, .listen-caption {
+  font: 500 .76rem/1.5 var(--mono);
+  letter-spacing: .105em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.discipline span { color: var(--muted); white-space: nowrap }
+.discipline span::before { content: ' / '; margin-inline: .6em }
+.stage h1 {
+  margin: 24px 0 18px;
+  font: 550 clamp(3.5rem, 6.65vw, 5.7rem)/1.01 var(--sans);
+  letter-spacing: -.075em;
+  text-wrap: initial;
+}
+.stage h1 br { display: block }
+.stage h1 span { color: var(--gold) }
+.position { font-size: clamp(1rem, 1.6vw, 1.32rem); color: var(--gold); letter-spacing: -.025em; font-weight: 500 }
+.stage .hero-lead, .mission { max-width: 54ch; font: 400 1.045rem/1.68 var(--sans); color: #dbe1e9; margin-top: 18px }
+.mission { margin-top: 8px; color: var(--muted) }
+.stage .actions { gap: 12px; margin-top: 26px }
+.stage .actions .button { min-height: 50px; padding: 12px 19px; font-size: .93rem; text-align: center }
+.demo-note { margin-top: 11px; color: var(--muted); font-size: .805rem }
+.selected-case { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 19px }
+.selected-case a { display: inline-flex; align-items: center; gap: 12px; text-decoration: none }
+.selected-case a span { color: var(--gold); font-size: 1.35rem; line-height: 1 }
+.selected-case h2 { font: 540 clamp(1.1rem, 1.62vw, 1.38rem)/1.25 var(--sans); letter-spacing: -.035em }
+.selected-case p { font-size: .88rem; margin-top: 5px; color: var(--muted) }
+.signature { grid-area: 1/2/3/3; align-self: center; text-align: center; width: 100%; position: relative }
+#listen {
+  display: flex; flex-direction: column; align-items: center; position: relative; width: 100%;
+  border: 0; background: transparent; padding: 0; color: var(--gold); touch-action: manipulation;
+}
+.orbit { display: grid; place-items: center; position: relative; aspect-ratio: 1; width: min(100%, 536px); border-radius: 50%; border: 1px solid #eac58b24 }
+.orbit::before, .orbit::after { content: ''; border-radius: inherit; position: absolute; pointer-events: none }
+.orbit::before {
+  inset: 2%; background: repeating-conic-gradient(from -.15deg,#eac58b82 0 .28deg,transparent .32deg 3deg);
+  mask: radial-gradient(closest-side, transparent 97%, black 97.5%);
+}
+.orbit::after { inset: 7%; border: 1px solid #eac58b36; box-shadow: 0 0 85px #d4a86715 }
+.orbit img { position: absolute; width: 79%; height: auto; filter: drop-shadow(0 10px 14px #0008); transition: transform .55s ease }
+.transport {
+  position: absolute; inset: 41%; display: grid; place-items: center; border-radius: 50%;
+  background: #101925; border: 1px solid #eac58b88; box-shadow: 0 0 20px #eac58b15;
+  transition: background-color .25s, color .25s;
+}
+.transport svg { width: 44%; fill: currentColor }
+.transport rect, [aria-pressed=true] .transport path { display: none }
+[aria-pressed=true] .transport rect { display: block }
+#listen:is(:focus-visible,:hover,[aria-pressed=true]) .transport { background: var(--gold); color: var(--paper) }
+@media (hover:hover) {
+  #listen:hover .orbit img { transform: rotate(4deg) }
+}
+.listen-caption { margin-top: 19px; display: inline-flex; align-items: center; gap: 12px }
+.wave { display: flex; gap: 3px; align-items: center; height: 22px }
+.wave i { height: 5px; width: 2px; background: currentColor; border-radius: 2px }
+.wave i:nth-child(even) { height: 11px; animation-delay: -.26s }
+.wave i:nth-child(3n) { height: 17px; animation-delay: -.42s }
+.wave i:nth-child(4) { height: 22px; animation-delay: -.1s }
+.studio-link { display: inline-block; margin-top: 5px; color: var(--muted); text-decoration: none; font-size: .84rem; padding: 4px }
+#audio-error:not(:empty) { display: block; font-size: .9rem }
+@media (prefers-reduced-motion:no-preference) {
+  #listen[aria-pressed=true] .wave i { animation-name: pulse; animation-duration: .58s; animation-iteration-count: infinite; animation-direction: alternate }
+  @keyframes pulse { from { transform: scaleY(.35) } to { transform: scaleY(1.1) } }
+  #listen[aria-pressed=true] .orbit::before { animation: cycle 56s linear infinite }
+  @keyframes cycle { to { transform: rotate(1turn) } }
+}
+@media (prefers-reduced-motion:reduce) { .orbit img,.transport { transition: none; transform: none !important } }
+.proof-band { background: #101a26; border-block: 1px solid var(--line); padding: clamp(54px, 7vw, 104px) 0 }
+.story { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 9% }
+.story > * { min-width: 0 }
+.story h2, .portfolio-home .section-heading h2, .portfolio-home .contact h2 {
+  margin-top: 18px; font: 525 clamp(2.45rem, 4vw, 3.8rem)/1.08 var(--sans); letter-spacing: -.058em;
+}
+.story p:not(.eyebrow),.portfolio-home .contact p:not(.eyebrow) { margin-top: 20px; color: var(--muted); max-width: 54ch }
+.story .text-link { color: var(--gold); text-underline-offset: 6px }
+.results table { border-collapse: collapse; width: 100%; text-align: left; margin-top: 18px; table-layout: fixed }
+.results th,.results td { border-block: 1px solid #3a495b; padding: 15px 5px 15px 0; font-weight: 500; font-size: .97rem }
+.results thead th { font-size: .825rem; color: var(--muted); line-height: 1.45 }
+.results th:first-child { width: 36% }
+.results td { color: var(--gold); font-size: 1.6rem; letter-spacing: -.04em; font-variant-numeric: tabular-nums }
+.results caption { caption-side: bottom; text-align: left; margin-top: 16px; font-size: .88rem; color: var(--muted) }
+.receipt { background: #141e2b; border: 1px solid #394457; border-radius: 12px; padding: clamp(18px,3.25vw,42px) }
+.receipt figcaption,.receipt dl div,.story .receipt p { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap }
+.receipt figcaption { font-size: 1.17rem; letter-spacing: -.02em; font-weight: 550 }
+.receipt dl { margin: 18px 0 0; border-block: 1px solid #435166; padding-block: 14px }
+.receipt dl div { padding: 7px 0 }
+.receipt dt { color: var(--muted) }
+.receipt dd { margin: 0; font-variant-numeric: tabular-nums }
+.receipt strong { color: var(--gold); font-weight: 550 }
+.tunings { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px }
+.tunings button, .portfolio-home #toggle { font: 550 .9rem var(--sans); padding: 10px 15px; background: transparent; color: var(--ink); border: 1px solid #667487; border-radius: 40px; min-height: 46px }
+.tunings button:is(:hover,[aria-pressed=true]),.portfolio-home #toggle { background: var(--gold); color: #0a1018; border-color: var(--gold) }
+.portfolio-home #toggle:hover { background: var(--ink) }
+.story #phrase { color: var(--gold); font-weight: 500; font-size: .92rem; margin-top: 15px }
+.story .synthesis { font-size: .85rem; margin-top: 6px }
+#tone { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums }
+.portfolio-home .contact h2 { max-width: 22ch }
+@media (max-width: 1050px) {
+  .discipline { font-size: .69rem }
+  .stage .actions .button { padding: 11px; font-size: .86rem }
+  .stage .hero-lead,.mission { font-size: .975rem }
+  .stage h1 { font-size: 6.5vw }
+  .story { gap: 6% }
+}
+@media (max-width: 800px) {
+  .stage { display: flex; flex-direction: column; align-items: stretch; padding: 34px 0 32px }
+  .stage h1 { font-size: clamp(2.5rem, 9.3vw, 4.2rem); margin: 18px 0 15px }
+  .stage .hero-lead, .mission { max-width: none; margin-top: 12px; line-height: 1.55 }
+  .signature { position: absolute; top: 68px; right: 0; width: 27% }
+  .stage { position: relative }
+  .listen-caption { margin: 0; position: absolute; font-size: .64rem; top: 100%; line-height: 1.2; letter-spacing: 0; white-space: nowrap; text-transform: none }
+  .wave, .studio-link { display: none }
+  .transport { inset: 36%; box-shadow: 0 0 0 2px #0a1018 }
+  .transport svg { width: 60% }
+  .position { margin-top: max(18px, 6vw); font-size: clamp(.96rem, 3.6vw, 1.15rem) }
+  .selected-case { margin-top: 19px; padding-top: 16px }
+  .stage .actions { margin-top: 17px; gap: 10px }
+  .story { grid-template-columns: 1fr; gap: 32px }
+  .story h2, .portfolio-home .section-heading h2, .portfolio-home .contact h2 { font-size: clamp(2.15rem, 8.5vw, 3rem) }
+  .story p:not(.eyebrow) { margin-top: 14px }
+  .results thead th { font-size: .77rem }
+  .results th { font-size: .85rem }
+  .results td { font-size: 1.3rem }
+  .receipt { font-size: .9rem }
+  .tunings button { font-size: .84rem; padding: 8px 11px }
+}
+@media (min-width: 520px) and (max-width: 800px) {
+  .signature { width: min(23%, 155px); top: 56px }
+}
+@media (max-width: 519px) {
+  .stage { padding: 23px 0 26px }
+  .discipline { font-size: .675rem; letter-spacing: .07em }
+  .discipline span { display: block; margin-top: 2px }
+  .discipline span::before { content: none }
+  .signature { top: 63px; width: 28% }
+  .stage h1 { margin-top: 16px; font-size: 9.15vw }
+  .stage .actions .button { flex: 1 0 100%; min-height: 49px; font-size: .92rem; padding: 10px 6px }
+  .stage .hero-lead,.mission { font-size: .95rem; line-height: 1.5 }
+  .stage .mission { display: none }
+  .stage .position { margin-top: 8vw; line-height: 1.35 }
+  .selected-case h2 { font-size: clamp(1rem,4.65vw,1.24rem) }
+  .selected-case a { gap: 6px }
+  .selected-case p { font-size: .8rem }
+  .demo-note { font-size: .75rem }
+}

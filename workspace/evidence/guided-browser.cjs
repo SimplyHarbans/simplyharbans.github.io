@@ -60,7 +60,7 @@ async function firstScreen(locator, viewport, minimumHeight = 0) {
   return bounds;
 }
 
-async function guidedJourney(page, site, result, errors) {
+async function guidedJourney(page, site, result, errors, evidence) {
   const { viewport, resolution } = result;
   const { width } = viewport;
   const root = site.origin + '/';
@@ -83,6 +83,28 @@ async function guidedJourney(page, site, result, errors) {
     cv: await firstScreen(cv, viewport, 48),
     sdiHeading: await firstScreen(page.getByRole('heading', {name:'Software Delivery Intelligence.'}), viewport),
   };
+  result.phase = 'musical identity';
+  const emblem=page.locator('#listen');
+  const player=page.locator('#toggle');
+  assert.equal(await emblem.getAttribute('aria-pressed'),'false');
+  assert.equal(await page.locator('#listen img').evaluate(img=>img.naturalWidth),840);
+  await page.screenshot({path:join(evidence,'portfolio-'+width+'.jpg'),quality:88});
+  await press(page,'button','Play D Kurd');
+  await page.locator('#toggle[aria-pressed=true]').waitFor();
+  for (const [name,root] of [['B Celtic minor','B2'],['D major','D3'],['D Kurd','D3']]){
+    await page.getByRole('button',{name,exact:true}).click();
+    assert.equal(await emblem.getAttribute('aria-label'),'Stop '+name);
+    assert.equal(await page.locator('#pan button').count(),9);
+    await page.getByRole('button',{name:'Play '+root,exact:true}).click();
+    assert.equal(await player.getAttribute('aria-pressed'),'true');
+  }
+  await player.click();
+  assert.equal(await emblem.getAttribute('aria-pressed'),'false');
+  await noOverflow(page,width);
+  await page.goto(root+'ai-engineering/');
+  await noOverflow(page,width);
+  await page.goto(root);
+  await page.evaluate(()=>document.fonts.ready);
   result.phase = 'request and approval';
   // Seed an unrelated request through the same adapter. Restart must preserve it.
   const unrelated=await page.evaluate(async()=>{
@@ -250,7 +272,7 @@ async function checkViewport(browser, site, result, evidence, signal) {
     tracing = true;
     context.on('weberror', error => pageErrors.push(error.error().message));
     page = await context.newPage();
-    await guidedJourney(page, site, result, pageErrors);
+    await guidedJourney(page, site, result, pageErrors, evidence);
     signal.throwIfAborted();
     assert.deepEqual(externalRequests, [], 'The demo attempted a non-local request');
     await limitCleanup('Stop viewport trace', () => context.tracing.stop());

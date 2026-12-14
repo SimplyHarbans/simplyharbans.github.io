@@ -1,5 +1,12 @@
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/Inter.woff2') format('woff2');
+}
 .brand-mark {
-  width: 32px;
+  width: 40px;
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;

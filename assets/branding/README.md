@@ -1,6 +1,10 @@
 # Harbans Grewal’s mark
 
-`harbans-mandala-3d.png` is the user-supplied generated 3D derivative of Harbans’s purple mandala. The portfolio headers and favicon serve this local PNG. The CV uses the same source image. [Supplied source commit](https://github.com/SimplyHarbans/simplyharbans.github.io/blob/c1552204b7e88c20494af550c7c49e84e9f3ce0d/brand/harbans-mandala-3d.png)
+The current champagne mandala is a generated reinterpretation of Harbans’s interwoven purple mark. The metallic finish connects the header to the steel instrument, and the open centre houses a playback control on the home page. The small PNG (128 px) is shared by the site, favicon and printable CV. The enlarged WebP (840 px) loads only on the homepage. Inter Variable is self-hosted under the [SIL Open Font License](../fonts/OFL.txt).
+
+## Earlier versions
+
+`harbans-mandala-3d.png` is the user-supplied generated 3D derivative of Harbans’s purple mandala. This earlier version is retained for provenance. [Supplied source commit](https://github.com/SimplyHarbans/simplyharbans.github.io/blob/c1552204b7e88c20494af550c7c49e84e9f3ce0d/brand/harbans-mandala-3d.png)
 
 - 1254 × 1254 pixels with transparency
 - 1,865,067 bytes

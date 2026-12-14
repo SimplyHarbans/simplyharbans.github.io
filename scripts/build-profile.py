@@ -8,7 +8,7 @@ BASE = "https://simplyharbans.github.io/"
 LINKEDIN = "https://www.linkedin.com/in/harbans-singh-grewal-19081991/"
 GITHUB = "https://github.com/SimplyHarbans"
 BRAND_DIR = "assets/branding/"
-CV_PDF = "Harbans-Grewal-CV.pdf?v=20261214-sdi"
+CV_PDF = "Harbans-Grewal-CV.pdf?v=20261214-studio"
 def write(path, text):
     p = ROOT / path
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -44,14 +44,14 @@ def shell(title, description, body, *, depth=0, path="", script="", cls=""):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} · Harbans Singh Grewal</title>
-<meta name="description" content="{e(description)}"><meta name="theme-color" content="#173d34">
+<meta name="description" content="{e(description)}"><meta name="theme-color" content="#0a1018">
 <link rel="canonical" href="{BASE+path}"><meta property="og:title" content="{e(title)} · Harbans Singh Grewal">
 <meta property="og:description" content="{e(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+path}">
-<link rel="icon" href="{rel}{BRAND_DIR}harbans-mandala-3d.png" type="image/png"><link rel="stylesheet" href="{rel}profile.css?v=4"><link rel="stylesheet" href="{rel}{BRAND_DIR}brand.css">
+<link rel="icon" href="{rel}{BRAND_DIR}mandala.png" type="image/png"><link rel="stylesheet" href="{rel}profile.css?v=7"><link rel="stylesheet" href="{rel}{BRAND_DIR}brand.css?v=7">
 <script type="module" src="{rel}profile.mjs?v=3"></script>{script}
 </head><body class="{cls}"><a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><div class="wrap bar"><a class="brand" href="{rel or './'}"><img class="brand-mark" src="{rel}{BRAND_DIR}harbans-mandala-3d.png" width="1254" height="1254" alt=""><span>Harbans Grewal</span></a>
-<nav aria-label="Main"><a href="{rel}ai-engineering/">AI engineering</a><a href="{rel}#work">Experience</a><a href="{rel}timbre/">Timbre</a><a href="{rel}cv/">CV</a></nav><a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
+<header class="site-head"><div class="wrap bar"><a class="brand" href="{rel or './'}"><img class="brand-mark" src="{rel}{BRAND_DIR}mandala.png" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
+<nav aria-label="Main"><a href="{rel}ai-engineering/">AI engineering</a><a href="{rel}#work">Experience</a><a href="{rel}timbre/">Timbre</a><a href="{rel}#sound">Sound</a><a href="{rel}cv/">CV</a></nav><a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
 <main id="main">{body}</main>
 <footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Available for international delivery</span></div>
 <div class="footer-links"><a href="{rel}{CV_PDF}">CV PDF</a><a href="{GITHUB}">GitHub</a><a href="{LINKEDIN}">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
@@ -95,19 +95,19 @@ catalog = [
 rows="".join(f'<li data-technologies="{e(tech)}"><a href="{GITHUB}/{url}"><span class="repo-type">{category}</span><h3>{e(name)}</h3><p>{e(desc)}</p><small>{e(tech)}</small></a></li>' for name,url,tech,desc,category in catalog)
 
 teasers={
-"wallenius-wilhelmsen":("From customer rules to production decisions","I lead EMS discovery, solution design and delivery. I built Software Delivery Intelligence to preserve context across sessions, scope agent work and tie release decisions to reviewed evidence."),
-"wideroe-norwegian":("Modernising the airline platform","Java 8 to 21, Spring Boot 2 to 3, AWS and identity migration. I led the changes across booking, middleware, profile and payment systems."),
-"storebrand-spp":("Connecting enterprise platforms","IBM MQ, Azure Service Bus and Key Vault. I owned integration services, certificate automation and Python tooling for Maven migration."),
-"jpmorgan-chase":("Architecture with measurable outcomes","New-product onboarding: 3 months to 2 weeks. Processing 10,000 records: 8 hours to 2. Deployments: 45 minutes to 10 through a six-team infrastructure migration."),
-"products-and-earlier-work":("Full-stack products across industries","React and Spring products for education and commerce, plus logistics workflows for SAS Cargo and booking services for TUI UK.")
+"wallenius-wilhelmsen":("From customer rules to production decisions","I worked with planners to decide when equipment counts as available. I lead the engineering of those rules and built the AI system my delivery work runs on."),
+"wideroe-norwegian":("Modernising the airline platform","I led the Java 8 to 21 and Spring Boot 2 to 3 migrations across airline services, from booking and payments to customer profiles, alongside AWS and identity changes."),
+"storebrand-spp":("Connecting enterprise platforms","I owned messaging between IBM MQ and Azure Service Bus, automated certificate management and built Python tools for a Maven migration."),
+"jpmorgan-chase":("Architecture with measurable outcomes","I coordinated an infrastructure migration across six teams. Deployments went from 45 minutes to 10. Processing 10,000 records fell from eight hours to two."),
+"products-and-earlier-work":("Full-stack products across industries","I built React and Spring products for education and commerce, worked on cargo logistics and developed travel booking services.")
 }
 case_rows=[]
 for r in eng:
     title,desc=teasers.get(r["slug"],(r["role"],r["lead"]))
-    case_rows.append(f'''<article class="work-row"><div><p class="eyebrow">{e(contexts[r["slug"]])}</p><h3><a href="work/{r["slug"]}/">{e(r["client"])}</a></h3><p class="work-role">{e(r["role"])}</p></div><div><p>{e(desc)}</p><a class="text-link" href="work/{r["slug"]}/">Read the case</a></div></article>''')
-sound='''<figure class="art" aria-label="Playable handpan in D Kurd"><div class="instrument"><div class="plate" aria-hidden="true"></div><div id="pan" role="group" aria-label="Choose a handpan note"><canvas id="steel" aria-hidden="true"></canvas></div></div><figcaption><button type="button" id="toggle" aria-pressed="false"><span id="playtext">Play study</span></button><span id="tone" aria-live="polite">D Kurd · 12 sec</span></figcaption></figure>'''
+    case_rows.append(f'''<article class="work-row"><div><p class="eyebrow">{e(contexts[r["slug"]])}</p><h3><a href="work/{r["slug"]}/">{e(r["client"])}</a></h3><p class="work-role">{e(r["role"])}</p></div><div><p>{e(desc)}</p><a class="text-link" href="work/{r["slug"]}/" aria-label="Read about {e(r['client'])}">Read the case <span aria-hidden="true">↗</span></a></div></article>''')
+sound='''<figure class="art" aria-label="Interactive steel instrument"><div class="instrument"><div class="plate" aria-hidden="true"></div><div id="pan" role="group" aria-label="Choose a note"><canvas id="steel" aria-hidden="true"></canvas></div></div><figcaption><button type="button" id="toggle" aria-pressed="false"><span id="playtext">Play piece</span></button><span id="tone" aria-live="polite">D Kurd</span></figcaption></figure>'''
 body=(ROOT/"templates/home.html").read_text().replace("{{CAREER_ROWS}}","".join(case_rows)).replace("{{CATALOG_ROWS}}",rows).replace("{{SOUND}}",sound).replace("{{CV_PDF}}",CV_PDF)
-write("index.html",shell("AI systems & enterprise delivery","Harbans Singh Grewal, Technical Lead and Solutions Architect. AI delivery architecture, model evaluation and customer ownership across Wallenius Wilhelmsen, Widerøe, Storebrand/SPP and JPMorgan Chase.",body,script='<script type="module" src="music.mjs"></script>',cls="portfolio-home"))
+write("index.html",shell("Forward deployed engineering & applied AI","Harbans Singh Grewal, Technical Lead and Solutions Architect. AI delivery architecture, model evaluation and customer ownership across Wallenius Wilhelmsen, Widerøe, Storebrand/SPP and JPMorgan Chase.",body,script='<link rel="stylesheet" href="home.css?v=7"><script type="module" src="music.mjs?v=7"></script>',cls="portfolio-home"))
 
 cv=(ROOT/"content/cv.md").read_text()
 body=f'''<section class="wrap case-top cv-top"><p class="eyebrow">Applied AI systems · Forward deployed engineering</p><h1>Harbans Singh Grewal</h1><p class="case-role">Technical Lead &amp; Solutions Architect</p><div class="actions"><a class="button" href="../{CV_PDF}">Download the two-page CV</a><a class="text-link" href="../ai-engineering/">Inspect the AI engineering</a></div></section>

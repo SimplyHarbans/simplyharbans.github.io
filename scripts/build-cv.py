@@ -21,16 +21,16 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
-BRAND = ROOT/'assets/branding/harbans-mandala-3d.png'
+BRAND = ROOT/'assets/branding/mandala.png'
 rl_config.useA85 = False
 FONT = Path(os.environ.get('CV_FONT_DIR', '/usr/share/fonts/truetype/artifacts/inter'))
 pdfmetrics.registerFont(TTFont('Inter', str(FONT/'Inter_400Regular.ttf')))
 pdfmetrics.registerFont(TTFont('Inter-Bold', str(FONT/'Inter_700Bold.ttf')))
 pdfmetrics.registerFontFamily('Inter', normal='Inter', bold='Inter-Bold', italic='Inter', boldItalic='Inter-Bold')
-INK = HexColor('#203831')
-TEXT = HexColor('#25312d')
-MUTED = HexColor('#51645b')
-LINE = HexColor('#c9d2cd')
+INK = HexColor('#101d2d')
+TEXT = HexColor('#1d2936')
+MUTED = HexColor('#48596d')
+LINE = HexColor('#ba9860')
 styles = {
     'title': ParagraphStyle('title',fontName='Inter-Bold',fontSize=25,leading=30,textColor=INK,spaceAfter=6),
     'body': ParagraphStyle('body',fontName='Inter',fontSize=10,leading=12.4,textColor=TEXT,spaceAfter=3),
@@ -45,7 +45,7 @@ styles = {
 def rich(text):
     text=text.replace('\u2013', '-').replace('\u2014', '-').replace('\u2011', '-')
     text=escape(text)
-    text=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',r'<a href="\2" color="#204f41">\1</a>',text)
+    text=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',r'<a href="\2" color="#715023">\1</a>',text)
     text=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',text)
     return text
 
@@ -63,6 +63,9 @@ class CVCanvas(canvas.Canvas):
             self.__dict__.update(state)
             if self._pageNumber == 1:
                 self.draw_mark()
+            self.setStrokeColor(LINE)
+            self.setLineWidth(1.5)
+            self.line(41,A4[1]-24,A4[0]-41,A4[1]-24)
             self.setStrokeColor(LINE)
             self.setLineWidth(.45)
             self.line(41,37,A4[0]-41,37)
