@@ -3,7 +3,8 @@
 body { font-family: Inter,system-ui,sans-serif; background:#f8faf8; color:#132f40 }
 header,footer { border-color:#cbdad9 }
 body > header a:hover,footer a:hover,.hero a:hover { color:#086863 }
-.hero .over,.enterprise .over,.night .over,.case .small,.enterprise em,.case strong,.enterprise .tools,#tone { color:#086863 }
+.hero .over,#tone { color:#086863 }
+.enterprise .over,.night .over,.enterprise .small,.enterprise em,.enterprise .case strong,.enterprise .tools,.enterprise a { color:#abdfd6 }
 .hero .intro, .hero #phrase { color:#475e69 }
 .hero h1 { font-size:clamp(2.5rem,6.2vw,5rem); font-weight:520; line-height:1.04; letter-spacing:-.055em; overflow-wrap:anywhere }
 .hero .primary,.hero .primary:hover { background:#086863; color:white }

@@ -1,6 +1,6 @@
 # Harbans Grewal’s mark
 
-The current champagne mandala is a generated reinterpretation of Harbans’s interwoven purple mark. The metallic finish connects the header to the steel instrument, and the open centre houses a playback control on the home page. The small PNG (128 px) is shared by the site, favicon and printable CV. The enlarged WebP (840 px) loads only on the homepage. Inter Variable is self-hosted under the [SIL Open Font License](../fonts/OFL.txt).
+The champagne mandala is a generated three-dimensional interpretation of Harbans’s interwoven purple mark. It appears in the masthead and favicon. The portrait introduces the author. Playback controls sit with the instrument. Inter Variable is self-hosted under the [SIL Open Font License](../fonts/OFL.txt).
 
 ## Earlier versions
 
