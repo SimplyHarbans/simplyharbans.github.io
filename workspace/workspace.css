@@ -46,7 +46,7 @@ p{max-width:68ch}
 .sidebar{position:sticky;top:0;height:100svh;background:var(--white);border-right:1px solid var(--line);color:var(--ink);display:flex;flex-direction:column;padding:27px 19px 22px;gap:34px}
 .brand{display:flex;gap:10px;align-items:center;text-decoration:none;font:550 1.85rem var(--sans);letter-spacing:-.06em;color:var(--ink)}
 .brand:hover{color:var(--gold)}
-.brand img{width:40px;height:40px}
+.sidebar .brand img{width:40px;height:40px}
 .studio-label{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 9px 0}
 .nav{display:grid;gap:7px}
 .nav a{border-radius:7px;padding:12px 10px;text-decoration:none;display:flex;align-items:center;gap:9px;color:var(--copy);font-size:.9rem;line-height:1.35}
