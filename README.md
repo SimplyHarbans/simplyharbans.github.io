@@ -6,6 +6,8 @@ Technical Lead & Solutions Architect · Oslo, Norway · AI systems and enterpris
 
 ## Start with a failure
 
+[Reproduce a passing case and an invoice hold](workspace/evidence/acceptance/) from a real browser run with synthetic data. No account, model download or browser installation is needed for this check.
+
 | Question | Run it | Inspect the implementation |
 | --- | --- | --- |
 | Can a draft become a booking without staff review? | [Compare Studio drafts](https://simplyharbans.github.io/workspace/#/demo) | [Recorded model adapter](workspace/intake-replay.mjs) · [Authenticated Java service](https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake) |
@@ -50,7 +52,7 @@ The queue carries several rehearsals from a reviewed request through room offer,
 | Surface | Responsibility and state |
 | --- | --- |
 | Public workspace here | Explicit guest demonstration. Fictional cases persist in browser storage on this device. |
-| Spring workspace | Same UI with a session-authenticated API. Server-derived prices and identities, revision checks, audit events and a durable H2 database. Each staff identity has a separate synthetic studio. |
+| Spring workspace | Separate staff interface with a session-authenticated API. Server-derived prices and identities, revision checks, audit events and a durable H2 database. Each staff identity has a separate synthetic studio. |
 | Spring AI intake | Optional English/Norwegian interpretation with supporting source phrases and mandatory staff review. It cannot approve, price or reserve. |
 | React and Angular | Independently built, read-only snapshots of compatible reservations and finance records. They do not mutate the Spring database. |
 

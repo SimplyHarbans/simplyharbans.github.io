@@ -13,7 +13,7 @@ A coordinator-facing workflow for a fictional rehearsal studio: a request queue,
 | Initial requests | An empty workspace for each staff account | A new fictional request in the guide, or a blank desk or two samples through Requests |
 | Room and price decisions | Server supplied and checked | Local demonstration rules, using integer øre |
 | Booking recovery | Stable operation UUID retained before POST, server replay and recovery | Same visible journey, with local persisted records |
-| AI suggestion | Optional configured Spring AI provider; human review required | Unavailable; no pretend model output |
+| AI suggestion | Optional configured Spring AI provider; human review required | Recorded Spring AI replay with explicit draft acceptance and provenance. No live inference |
 | Approval | Coordinator records the named musician’s acceptance | Same explicit meaning |
 | Payments and external bookings | Synthetic records; no charge or external calendar write | Synthetic records; no charge or external calendar write |
 
@@ -79,7 +79,7 @@ From the repository root with Node 24 and standard Chromium system libraries:
 npm ci --ignore-scripts && npm exec --offline -- playwright install chromium --only-shell && npm run test:guided
 ```
 
-The check starts its own loopback server on an available port. Chromium uses a fresh browser context for each viewport, blocks non-local requests, and closes along with the server after the run. It uses Tab and Enter with reduced motion at 320 × 740, 390 × 844 and 1440 × 1000. The first screen must contain the enterprise AI statement, full SDI heading and both CTAs, with no horizontal overflow and buttons at least 48 px high.
+The check starts its own loopback server on an available port. Chromium uses a fresh browser context for each viewport, blocks non-local requests, and closes along with the server after the run. It uses Tab and Enter with reduced motion at 320 × 740, 390 × 844 and 1440 × 1000. The first screen must contain the enterprise AI statement, full SDI heading, Studio, Port Call and CV links, with no horizontal overflow and buttons at least 48 px high.
 
 The suite checks the fictional request and NOK 540 Cedar offer, the pending case across reload, history, schedule and search, then recovery or same-attempt retry. It compares the full booking, approval, revision and events before and after recovery. It exercises the NOK 330 billing hold, correction, closure, Back, a stale edit from another tab, and restart without changing the prior closed case or an unrelated request.
 
