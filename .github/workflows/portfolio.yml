@@ -18,3 +18,28 @@ jobs:
           git diff --exit-code -- index.html cv/index.html timbre/index.html work/
       - name: Check workflow invariants and portfolio contracts
         run: node --test *.test.mjs workspace/*.test.mjs studio-workspace/source/shared/*.test.mjs
+
+  guided-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked browser tools
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install Playwright Chromium
+        run: npm exec --offline -- playwright install chromium --only-shell
+      - name: Exercise the guided guest journey
+        run: npm run test:guided
+      - name: Upload guided demo evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: guided-demo-evidence
+          path: test-results/guided-demo/
+          retention-days: 7
+          if-no-files-found: ignore

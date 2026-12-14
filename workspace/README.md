@@ -71,13 +71,18 @@ Pass `guest-closed-normal.json` and `guest-closed-interrupted.json` from that di
 
 Open `workspace/#/demo` from the portfolio. The guide starts a fictional seven-person request and follows its saved case through the existing offer, approval, booking, recovery and billing actions. Progress comes from the case and its pending booking reference. Reloading the case URL keeps that reference. While confirmation is pending, the desk shows only decisions through approval and withholds the booking from the calendar. Recovery or a successful retry makes the original booking and full saved history visible. From the guided request, **Skip guidance, keep this case** opens the same record in the normal desk. **Restart demo** offers a new case and leaves previous requests in the queue. The guest guide uses manual review and stores fictional data on this browser.
 
-From the repository root, serve a local checkout with `python3 -m http.server 8897 --bind 127.0.0.1` and open `http://127.0.0.1:8897/workspace/#/demo`. For the browser check, use Playwright 1.62.1 and Chromium. They can be installed outside the checkout:
+### Automated browser acceptance
+
+From the repository root with Node 24 and standard Chromium system libraries:
 
 ```sh
-browser_tools=$(mktemp -d)
-npm install --prefix "$browser_tools" playwright@1.62.1
-"$browser_tools/node_modules/.bin/playwright" install chromium
-NODE_PATH="$browser_tools/node_modules" node workspace/evidence/guided-browser.cjs
+npm ci --ignore-scripts && npm exec --offline -- playwright install chromium --only-shell && npm run test:guided
 ```
 
-Set `TIMBRE_CHROMIUM` to use an existing Chromium binary, or `TIMBRE_SCREENSHOTS` to save captures to an existing directory. The browser check passed at 1440, 390 and 320 CSS pixels with reduced motion. It exercised keyboard controls and checked the full page for premature success or a leaked ID before recovery and after reload. It checked the normal case view, schedule and search while confirmation was pending. Recovery and same-attempt retry exposed the original ID and unchanged history. The walkthrough also exercised the billing hold and correction, Back, restart isolation and a stale edit from a second tab. Captures show the [320 px homepage](evidence/home-phone.webp), [pending confirmation](evidence/pending-phone.webp), [resolved confirmation](evidence/recovered-phone.webp), [billing hold](evidence/billing-hold-phone.webp) and [desktop sign-off](evidence/completed-desktop.webp).
+The check starts its own loopback server on an available port. Chromium uses a fresh browser context for each viewport, blocks non-local requests, and closes along with the server after the run. It uses Tab and Enter with reduced motion at 320 × 740, 390 × 844 and 1440 × 1000. The first screen must contain the enterprise AI statement, full SDI heading and both CTAs, with no horizontal overflow and buttons at least 48 px high.
+
+The suite checks the fictional request and NOK 540 Cedar offer, the pending case across reload, history, schedule and search, then recovery or same-attempt retry. It compares the full booking, approval, revision and events before and after recovery. It exercises the NOK 330 billing hold, correction, closure, Back, a stale edit from another tab, and restart without changing the prior closed case or an unrelated request.
+
+Portfolio CI runs this check on pushes and pull requests. The ignored `test-results/guided-demo/` directory holds the revision, browser configuration and results as JSON, with a screenshot and trace when a viewport check fails and the browser can capture them. CI retains the evidence for seven days. The check covers the static guest workflow in Chromium with emulated viewports. It does not exercise the deployed site, staff authentication, server persistence, live inference or physical devices.
+
+The [320 px homepage](evidence/home-phone.webp), [pending confirmation](evidence/pending-phone.webp), [resolved confirmation](evidence/recovered-phone.webp), [billing hold](evidence/billing-hold-phone.webp) and [desktop sign-off](evidence/completed-desktop.webp) are prior review captures.

@@ -1,10 +1,20 @@
-const assert=require('node:assert/strict');
-const {chromium}=require('playwright');
-const path=require('node:path');
-const root=new URL(process.env.TIMBRE_TEST_URL||'http://127.0.0.1:8897/').href;
-const screenshots=process.env.TIMBRE_SCREENSHOTS;
-const capture=(page,filename)=>screenshots&&page.screenshot({path:path.join(screenshots,filename)});
-const guided=root+'workspace/#/demo';
+const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
+const { mkdir, mkdtemp, writeFile } = require('node:fs/promises');
+const { join, relative, resolve } = require('node:path');
+const test = require('node:test');
+const { chromium } = require('playwright');
+const { startLocalSite } = require('./local-site.cjs');
+
+const repoRoot = resolve(__dirname, '../..');
+const configurations = [
+  { width: 320, height: 740, resolution: 'Recover confirmation' },
+  { width: 390, height: 844, resolution: 'Retry the same booking' },
+  { width: 1440, height: 1000, resolution: 'Recover confirmation' },
+];
+const actionTimeoutMs = 8000;
+const navigationTimeoutMs = 15000;
+
 const state=page=>page.evaluate(async()=> (await import('/workspace/adapter.mjs')).makeAdapter('guest').workspace());
 async function press(page,role,name,key='Enter'){
  const control=page.getByRole(role,{name,exact:true});
@@ -34,14 +44,27 @@ async function noPrematureConfirmation(page,booking){
   assert.doesNotMatch(content,/reserved at the approved price|reservation is saved|booking was saved|reply lost after commit|room is confirmed|booking confirmed|original booking is saved/i,page.url());
  }
 }
-(async()=>{
-const browser=await chromium.launch({executablePath:process.env.TIMBRE_CHROMIUM,args:['--no-sandbox']});
-try{
- for(const width of [1440,390,320]){
-  const context=await browser.newContext({viewport:{width,height:width===1440?1000:844},reducedMotion:'reduce',acceptDownloads:true});
-  const page=await context.newPage(),errors=[];
-  page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(root);
+
+function confirmationRecord({ booking, approval, revision, events }) {
+  return { booking, approval, revision, events };
+}
+
+async function firstScreen(locator, viewport, minimumHeight = 0) {
+  assert.ok(await locator.isVisible(), 'First-screen element is hidden: ' + locator);
+  const bounds = await locator.boundingBox();
+  assert.ok(bounds && bounds.x >= 0 && bounds.y >= 0 && bounds.width > 0 && bounds.height > 0 &&
+    bounds.x + bounds.width <= viewport.width && bounds.y + bounds.height <= viewport.height,
+  'First-screen element is clipped: ' + locator + ' ' + JSON.stringify(bounds));
+  assert.ok(bounds.height >= minimumHeight, 'Touch target is too short: ' + locator);
+  return bounds;
+}
+
+async function guidedJourney(page, site, result, errors) {
+  const { viewport, resolution } = result;
+  const { width } = viewport;
+  const root = site.origin + '/';
+  const guided = root + 'workspace/#/demo';
+  await page.goto(site.origin);
   await noOverflow(page,width);
   const demoLink=page.getByRole('link',{name:'Try the two-minute Timbre demo',exact:true});
   assert.equal(await demoLink.count(),1);
@@ -50,15 +73,16 @@ try{
   assert.match(ownership,/I built Software Delivery Intelligence/);
   assert.match(ownership,/AI orchestration/);
   assert.match(ownership,/Wallenius Wilhelmsen/);
-  const geometry=await page.evaluate(()=>{
-    const bottom=selector=>Math.round(document.querySelector(selector).getBoundingClientRect().bottom);
-    return {viewport:innerHeight,lead:bottom('.hero-copy .hero-lead'),
-      demo:bottom('.hero-copy .actions .button'),sdiHeading:bottom('#system-title')};
-  });
-  assert.ok([geometry.lead,geometry.demo,geometry.sdiHeading].every(bottom=>bottom<=geometry.viewport),JSON.stringify(geometry));
   const cv=page.getByRole('link',{name:'Read my CV',exact:true});
   assert.equal(await cv.getAttribute('href'),'cv/');
-  if(width===1440||width===320)await capture(page,width===1440?'home-desktop.png':'home-phone.png');
+  await page.evaluate(() => document.fonts.ready);
+  result.homeBounds = {
+    ownership: await firstScreen(lead, viewport),
+    demo: await firstScreen(demoLink, viewport, 48),
+    cv: await firstScreen(cv, viewport, 48),
+    sdiHeading: await firstScreen(page.getByRole('heading', {name:'Software Delivery Intelligence.'}), viewport),
+  };
+  result.phase = 'request and approval';
   // Seed an unrelated request through the same adapter. Restart must preserve it.
   const unrelated=await page.evaluate(async()=>{
     const api=(await import('/workspace/adapter.mjs')).makeAdapter('guest');
@@ -73,13 +97,17 @@ try{
   await noOverflow(page,width);
   const url=page.url(), id=url.split('/').at(-1);
   assert.notEqual(id,unrelated.id);
-  assert.equal((await state(page)).cases.find(c=>c.id===id).people,7);
+  const request = (await state(page)).cases.find(c => c.id === id);
+  assert.deepEqual([request.people, request.stepFree, request.start, request.durationMinutes], [7, true, '10:00', 120]);
   await press(page,'button','Offer Cedar');
   await heading(page,'Record the exact agreement');
+  assert.match(await page.locator('.quote-card').innerText(), /Cedar[\s\S]*NOK\s+540\b/);
   await press(page,'button','Record approval');
   assert.equal((await state(page)).cases.find(c=>c.id===id).status,'QUOTED');
-  await press(page,'checkbox','I confirm the musician accepted this room, time and total price.','Space'); await press(page,'button','Record approval');
+  await press(page,'checkbox','I confirm the musician accepted this room, time and total price.','Space');
+  await press(page,'button','Record approval');
   await heading(page,'Book and interrupt the reply');
+  result.phase = 'lost reply and pending UI';
   await press(page,'button','Book & interrupt the reply');
   await heading(page,'Check the booking attempt');
   assert.equal(page.url(),url);
@@ -91,7 +119,6 @@ try{
   await noOverflow(page,width);
   await noPrematureConfirmation(page,interrupted.booking);
   await page.getByText('Booking events will appear once the outcome is confirmed.').waitFor();
-  if(width===390)await capture(page,'pending-phone.png');
   await press(page,'link','Skip guidance, keep this case');
   await page.getByRole('heading',{name:'Did the booking go through?'}).waitFor();
   await noPrematureConfirmation(page,interrupted.booking);
@@ -99,23 +126,28 @@ try{
   await press(page,'link','Schedule');
   await page.getByRole('heading',{name:'The rehearsal schedule'}).waitFor();
   assert.equal(await page.locator('.calendar-entry').count(),0);
+  await noPrematureConfirmation(page,interrupted.booking);
   await press(page,'link',/^Requests/);
   const search=page.getByRole('searchbox');
   await search.fill(interrupted.booking.id);
   await page.getByRole('heading',{name:'No matching requests'}).waitFor();
+  await noPrematureConfirmation(page,interrupted.booking);
   await page.goto(url); await heading(page,'Check the booking attempt');
   await noPrematureConfirmation(page,interrupted.booking);
-  await press(page,'button',width===390?'Retry the same booking':'Recover confirmation');
+  result.phase = resolution;
+  await press(page,'button',resolution);
   await heading(page,'Compare both billing records');
   const recovered=(await state(page)).cases.find(c=>c.id===id);
-  assert.equal(recovered.booking.id,interrupted.booking.id);
-  assert.deepEqual(recovered.events,interrupted.events);
+  assert.deepEqual(confirmationRecord(recovered), confirmationRecord(interrupted));
+  result.recoveredBookingId = recovered.booking.id;
   const history=await page.locator('.events-panel').innerText();
   assert.ok(history.includes(interrupted.booking.id));
   assert.match(history,/reservation is saved/);
-  if(width===390)await capture(page,'recovered-phone.png');
   await page.reload(); await heading(page,'Compare both billing records');
+  const reloaded = (await state(page)).cases.find(c => c.id === id);
+  assert.deepEqual(confirmationRecord(reloaded), confirmationRecord(interrupted));
   assert.ok((await page.locator('.events-panel').innerText()).includes(interrupted.booking.id));
+  result.phase = 'billing hold, correction and closure';
   await press(page,'button','Compare two matching but wrong amounts');
   await heading(page,'Correct the billing amounts');
   await noOverflow(page,width);
@@ -123,7 +155,7 @@ try{
   assert.equal(held.status,'BILLING_HOLD');
   assert.deepEqual([held.billing.registerOre,held.billing.invoiceOre,held.billing.approvedOre],[33000,33000,54000]);
   assert.equal(await page.getByRole('button',{name:'Sign off & close'}).count(),0);
-  if(width===390)await capture(page,'billing-hold-phone.png');
+  result.heldAmountsOre = [held.billing.registerOre, held.billing.invoiceOre, held.billing.approvedOre];
   await press(page,'button','Correct both to NOK 540');
   await heading(page,'Sign off and close');
   await press(page,'button','Sign off & close');
@@ -135,7 +167,7 @@ try{
   assert.equal(completed.events.filter(e=>e.type==='booking_committed').length,1);
   assert.equal(completed.events.filter(e=>e.type==='reply_interrupted').length,1);
   assert.deepEqual([completed.billing.invoiceOre,completed.billing.registerOre],[54000,54000]);
-  if(width===1440)await capture(page,'completed-desktop.png');
+  result.phase = 'Back, restart isolation and stale edit';
   await press(page,'link','Skip guidance, keep this case');
   await page.waitForURL(root+'workspace/#/case/'+id);
   await page.goBack();await heading(page,'Demonstration complete');
@@ -145,9 +177,10 @@ try{
   const next=page.url().split('/').at(-1);
   const cases=(await state(page)).cases;
   assert.deepEqual(cases.find(c=>c.id===unrelated.id),unrelated);
-  assert.equal(cases.find(c=>c.id===id).status,'CLOSED');
+  assert.deepEqual(cases.find(c => c.id === id), completed);
+  assert.equal(cases.find(c => c.id === next).status, 'REQUESTED');
   // Simulate another tab making an offer before the current page submits.
-  const other=await context.newPage();
+  const other=await page.context().newPage();
   await other.goto(root+'workspace/#/requests');
   await other.evaluate(async next=>{
     const api=(await import('/workspace/adapter.mjs')).makeAdapter('guest');
@@ -160,8 +193,120 @@ try{
   await page.getByRole('alert').getByText('This request changed in another tab.',{exact:false}).waitFor();
   assert.equal((await state(page)).cases.find(c=>c.id===next).events.filter(e=>e.type==='quote_created').length,1);
   assert.deepEqual(errors,[]);
-  await context.close();
-  console.log(width+'px PASS: hero and CTA within viewport '+JSON.stringify(geometry)+', pending hides outcome across reload and routes, '+(width===390?'same-operation retry':'recovery')+' restores unchanged history, hold/correct/close, restart isolation, stale state, keyboard');
- }
-}finally{await browser.close();}
-})().catch(e=>{console.error(e);process.exitCode=1});
+}
+
+async function retainDiagnostic(result, action) {
+  try {
+    await action();
+  } catch (error) {
+    (result.diagnosticErrors ??= []).push(String(error));
+  }
+}
+
+async function checkViewport(browser, site, result, evidence) {
+  const externalRequests = [];
+  const pageErrors = [];
+  const context = await browser.newContext({
+    viewport: result.viewport,
+    reducedMotion: 'reduce',
+    serviceWorkers: 'block',
+  });
+  let page;
+  let tracing = false;
+  try {
+    context.setDefaultTimeout(actionTimeoutMs);
+    context.setDefaultNavigationTimeout(navigationTimeoutMs);
+    await context.route('**/*', route => {
+      const url = route.request().url();
+      if (new URL(url).origin === site.origin) return route.continue();
+      externalRequests.push(url);
+      return route.abort();
+    });
+    await context.routeWebSocket('**/*', socket => {
+      externalRequests.push(socket.url());
+      return socket.close();
+    });
+    await context.tracing.start({ screenshots: true, snapshots: true });
+    tracing = true;
+    context.on('weberror', error => pageErrors.push(error.error().message));
+    page = await context.newPage();
+    await guidedJourney(page, site, result, pageErrors);
+    assert.deepEqual(externalRequests, [], 'The demo attempted a non-local request');
+    await context.tracing.stop();
+  } catch (error) {
+    const label = result.viewport.width + 'x' + result.viewport.height;
+    result.pageUrl = page?.url();
+    result.pageErrors = pageErrors;
+    result.blockedRequests = externalRequests;
+    if (page) await retainDiagnostic(result, () => page.screenshot({
+      path: join(evidence, label + '-failure.png'),
+      fullPage: true,
+      animations: 'disabled',
+      timeout: 5000,
+    }));
+    if (tracing) await retainDiagnostic(result, () =>
+      context.tracing.stop({ path: join(evidence, label + '-trace.zip') }));
+    throw error;
+  } finally {
+    await context.close();
+  }
+}
+
+function git(...args) {
+  return execFileSync('git', args, { cwd: repoRoot, encoding: 'utf8' }).trim();
+}
+
+test('Timbre guided guest demonstration', async t => {
+  const artifacts = join(repoRoot, 'test-results', 'guided-demo');
+  await mkdir(artifacts, { recursive: true });
+  const evidence = await mkdtemp(join(artifacts, 'run-'));
+  const summary = {
+    revision: git('rev-parse', 'HEAD'),
+    workingTreeDirty: Boolean(git('status', '--porcelain')),
+    node: process.version,
+    platform: process.platform + '-' + process.arch,
+    playwright: require('playwright/package.json').version,
+    browser: { engine: 'chromium', headless: true },
+    configuration: {
+      reducedMotion: 'reduce', serviceWorkers: 'block', network: 'loopback only',
+      actionTimeoutMs, navigationTimeoutMs,
+    },
+    results: [],
+  };
+
+  try {
+    const site = await startLocalSite(repoRoot);
+    try {
+      const browser = await chromium.launch({ headless: true, timeout: navigationTimeoutMs });
+      try {
+        summary.browser.version = browser.version();
+        for (const { width, height, resolution } of configurations) {
+          const result = { viewport: { width, height }, resolution, phase: 'homepage', status: 'running' };
+          summary.results.push(result);
+          await t.test(width + 'x' + height, async () => {
+            try {
+              await checkViewport(browser, site, result, evidence);
+              result.status = 'passed';
+            } catch (error) {
+              result.status = 'failed';
+              result.error = String(error.stack ?? error);
+              throw error;
+            }
+          });
+        }
+      } finally {
+        await browser.close();
+      }
+    } finally {
+      await site.close();
+    }
+  } catch (error) {
+    summary.error = String(error.stack ?? error);
+    throw error;
+  } finally {
+    summary.status = !summary.error && summary.results.length === configurations.length &&
+      summary.results.every(result => result.status === 'passed') ? 'passed' : 'failed';
+    await writeFile(join(evidence, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
+    t.diagnostic('Guided demo evidence: ' + relative(repoRoot, evidence));
+  }
+});

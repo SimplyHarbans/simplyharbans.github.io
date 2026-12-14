@@ -64,6 +64,8 @@ python3 scripts/build-profile.py
 node --test *.test.mjs workspace/*.test.mjs
 ```
 
+For the guided Timbre browser check, see the [local command and evidence](workspace/README.md#automated-browser-acceptance).
+
 `content/career.json` supplies the detailed engagements. `templates/home.html` and `templates/timbre.html` define the main visitor journey. `content/cv.md` supplies both the web CV and PDF. `scripts/build-cv.py` builds the PDF with ReportLab and Inter fonts. Use Inter 4.1 from the [official release](https://github.com/rsms/inter/releases/tag/v4.1) and ReportLab 4.4.9 to reproduce the reviewed PDF. Extract `extras/ttf/Inter-Regular.ttf` and `extras/ttf/Inter-Bold.ttf` into a scratch directory as `Inter_400Regular.ttf` and `Inter_700Bold.ttf`, then run `CV_FONT_DIR=/path/to/fonts python3 scripts/build-cv.py`. Inspect both rendered pages after a substantive CV edit. The [brand asset record](assets/branding/README.md) documents the local 3D PNG shared by the site and PDF and its original JPEG source. The AI case page reuses the checked-in `desk/inference.mjs` observations; its controls explain and replay evidence without making model calls.
 
 The legacy invoice checker is generated from [reconcile.ts](https://github.com/SimplyHarbans/timbre-invoice-review/blob/bbfaf6371ae6f5a90f348952c841be46e2863776/reconcile.ts). With Node24, run `node sync-check.mjs ../timbre-invoice-review/reconcile.ts --check` to compare it. Report tests use the recorded pilot export.
