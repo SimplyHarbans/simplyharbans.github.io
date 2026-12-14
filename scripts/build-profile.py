@@ -44,10 +44,10 @@ def shell(title, description, body, *, depth=0, path="", script="", cls=""):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} · Harbans Singh Grewal</title>
-<meta name="description" content="{e(description)}"><meta name="theme-color" content="#0a1018">
+<meta name="description" content="{e(description)}"><meta name="theme-color" content="#f8faf8">
 <link rel="canonical" href="{BASE+path}"><meta property="og:title" content="{e(title)} · Harbans Singh Grewal">
 <meta property="og:description" content="{e(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+path}">
-<link rel="icon" href="{rel}{BRAND_DIR}mandala.png" type="image/png"><link rel="stylesheet" href="{rel}profile.css?v=10"><link rel="stylesheet" href="{rel}{BRAND_DIR}brand.css?v=7">
+<link rel="icon" href="{rel}{BRAND_DIR}mandala.png" type="image/png"><link rel="stylesheet" href="{rel}profile.css?v=11"><link rel="stylesheet" href="{rel}{BRAND_DIR}brand.css?v=7">
 <script type="module" src="{rel}profile.mjs?v=3"></script>{script}
 </head><body class="{cls}"><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap bar"><a class="brand" href="{rel or './'}"><img class="brand-mark" src="{rel}{BRAND_DIR}mandala.png" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
@@ -109,7 +109,7 @@ sound='''<figure class="art" aria-label="Interactive steel instrument"><div clas
 from build_blog import build_blog
 articles=build_blog(ROOT,shell,write,markdown)
 body=(ROOT/"templates/home.html").read_text().replace("{{ARTICLES}}",articles).replace("{{CAREER_ROWS}}","".join(case_rows)).replace("{{CATALOG_ROWS}}",rows).replace("{{SOUND}}",sound).replace("{{CV_PDF}}",CV_PDF)
-write("index.html",shell("Forward deployed engineering & agentic AI","Harbans Singh Grewal, Technical Lead and Solutions Architect. End-to-end Software Delivery Intelligence at Wallenius Wilhelmsen, airline modernisation at Widerøe, Studio and Port Call.",body,script='<link rel="stylesheet" href="home.css?v=10"><script type="module" src="music.mjs?v=10"></script>',cls="portfolio-home"))
+write("index.html",shell("Forward deployed engineering & agentic AI","Harbans Singh Grewal, Technical Lead and Solutions Architect. End-to-end Software Delivery Intelligence at Wallenius Wilhelmsen, airline modernisation at Widerøe, Studio and Port Call.",body,script='<link rel="stylesheet" href="home.css?v=11"><script type="module" src="music.mjs?v=11"></script>',cls="portfolio-home"))
 
 cv=(ROOT/"content/cv.md").read_text()
 body=f'''<section class="wrap case-top cv-top"><img width="397" height="397" class="cv-portrait" src="../assets/branding/harbans-grewal.jpg" alt="Harbans Singh Grewal"><p class="eyebrow">Applied AI systems · Forward deployed engineering</p><h1>Harbans Singh Grewal</h1><p class="case-role">Technical Lead &amp; Solutions Architect</p><p class="case-lead">Forward deployed engineering · Agentic AI · Product &amp; delivery</p><div class="actions"><a class="button" href="../{CV_PDF}">Download the two-page CV</a><a class="text-link" href="../ai-engineering/">Explore Software Delivery Intelligence</a></div></section>
@@ -130,4 +130,4 @@ for slug,title,desc in [
         script='<link rel="stylesheet" href="../learning.css"><script type="module" src="./app.mjs"></script>'))
 
 from build_studio import studio
-write("studio-ai/index.html",shell("Timbre · Inference traces","Inspect a Spring AI booking decision, compare English and Norwegian model traces and run a private authenticated studio.",studio(ROOT),depth=1,path="studio-ai/",script='<link rel="stylesheet" href="style.css"><script type="module" src="traces.mjs"></script>'))
+write("studio-ai/index.html",shell("Timbre · Inference traces","Inspect a Spring AI booking decision, compare English and Norwegian model traces and run a private authenticated studio.",studio(ROOT),depth=1,path="studio-ai/",script='<link rel="stylesheet" href="style.css?v=11"><script type="module" src="traces.mjs"></script>'))

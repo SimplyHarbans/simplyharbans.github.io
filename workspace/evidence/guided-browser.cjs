@@ -120,12 +120,14 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await noOverflow(page,width);
   await page.screenshot({path:join(evidence,'archive-'+width+'.jpg'),quality:80});
   await page.goto(root+'cv/');
+  await page.screenshot({path:join(evidence,'cv-'+width+'.jpg'),quality:87});
   const download=await page.getByRole('link',{name:'Download the two-page CV'}).getAttribute('href');
   const pdf=await page.request.get(new URL(download,page.url()).href);
   assert.equal(pdf.status(),200);
   assert.equal(require('node:crypto').createHash('sha256').update(await pdf.body()).digest('hex'),'057eb18ed99d07c993214081fa1237c0aba6a7269790765a13dce1f7ff20a24d');
   await noOverflow(page,width);
   await page.goto(root+'ai-engineering/');
+  await page.screenshot({path:join(evidence,'sdi-'+width+'.jpg'),quality:87});
   assert.equal(await page.locator('#lifecycle li').count(),6);
   await page.locator('#gate-status li').first().waitFor();
   for(const [value,outcome] of [['patch','Hold release'],['recovery','Hold release'],['runtime','Deployment unverified'],['ready','Release verified']]){

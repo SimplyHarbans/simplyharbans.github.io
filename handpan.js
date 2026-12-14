@@ -8,4 +8,4 @@ function placeInstrument(){
 }
 placeInstrument();
 phone.addEventListener('change',placeInstrument);
-import('./music.mjs?v=7');
+import('./music.mjs?v=11');

@@ -24,12 +24,12 @@ const pads=scale.map((pitch,index)=>{
 });
 function showState(){
   player.setAttribute('aria-pressed',String(playing));
-  journey.setAttribute('aria-pressed',String(continuous));
-  journey.textContent=continuous?'Stop the arc':'Play the full arc · '+Math.floor(totalSeconds/60)+':'+String(totalSeconds%60).padStart(2,'0');
+  journey?.setAttribute('aria-pressed',String(continuous));
+  if(journey) journey.textContent=continuous?'Stop the arc':'Play the full arc · '+Math.floor(totalSeconds/60)+':'+String(totalSeconds%60).padStart(2,'0');
   byId('playtext').textContent=playing?'Stop':'Play movement';
   byId('tone').textContent=piece.name+' · '+Math.round(score(piece).duration)+' sec';
   byId('phrase').textContent=piece.title+' · '+piece.feel;
-  byId('movement').textContent=continuous?'Now playing · '+piece.title:'Choose a single movement or listen to all three.';
+  if(byId('movement')) byId('movement').textContent=continuous?'Now playing · '+piece.title:'Choose a single movement or listen to all three.';
   pads.forEach((key,i)=>{
     key.setAttribute('aria-label','Play '+piece.notes[i]);
     key.firstChild.textContent=piece.notes[i];
@@ -157,7 +157,7 @@ async function play(single){
   }
 }
 player.addEventListener('click',()=>play());
-journey.addEventListener('click',()=>{
+journey?.addEventListener('click',()=>{
   if(continuous){stop();return;}
   stop();
   piece=pieces.kurd;
