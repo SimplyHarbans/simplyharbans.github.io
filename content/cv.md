@@ -1,94 +1,89 @@
 # Harbans Singh Grewal
 
-**Technical Lead | Solutions Architect | Applied AI Systems**
+**Technical Lead | Solutions Architect | Applied AI**
 
-Forward Deployed Engineering · Agent orchestration · Enterprise delivery
+Target role · Senior Forward Deployed Engineer · Enterprise AI and integration
 
-Oslo, Norway · Open to international travel  
-[harbans_grewal@hotmail.com](mailto:harbans_grewal@hotmail.com) · [LinkedIn](https://www.linkedin.com/in/harbans-singh-grewal-19081991/) · [Portfolio](https://simplyharbans.github.io/) · [AI engineering](https://simplyharbans.github.io/ai-engineering/)
+Oslo, Norway · Open to on-site work and international travel
+[harbans_grewal@hotmail.com](mailto:harbans_grewal@hotmail.com) · [LinkedIn](https://www.linkedin.com/in/harbans-singh-grewal-19081991/) · [Portfolio](https://simplyharbans.github.io/) · [AI case study](https://simplyharbans.github.io/ai-engineering/) · [Interactive demo](https://simplyharbans.github.io/port-call/)
 
 ## Profile
 
-Technical lead and solutions architect with 12+ years in logistics, aviation, insurance and banking. Lead customer discovery, system design and production decisions for Wallenius Wilhelmsen’s Equipment Management System (EMS). Architected and built Software Delivery Intelligence (SDI), the enterprise AI engineering system I use to keep work moving across sessions and verify candidates before release.
+I bring **12+ years** of customer-facing engineering across logistics, aviation, insurance and banking. At JPMorgan Chase, I coordinated a six-team upgrade that **cut deployment time from 45 to 10 minutes**. Today I lead equipment management delivery at Wallenius Wilhelmsen and build AI tools to investigate defects and verify changes.
 
-**AI engineering** · Multi-agent orchestration, MCP, code-graph retrieval, durable context and task state, structured outputs, source grounding, model evaluation and independent verification.
-
-**Application engineering** · Java, Python, JavaScript/TypeScript, SQL, Spring Boot / AI / Security, React, Angular and enterprise APIs.
-
-**Platforms & delivery** · AWS, Azure, Docker, Kubernetes, Terraform, Kafka, messaging, CI/CD, observability, product ownership and stakeholder alignment.
+**Applied AI** · Multi-agent orchestration, Model Context Protocol (MCP), code retrieval, evaluation and runtime verification.
+**Engineering** · Java, Spring Boot, Python, TypeScript, Angular, React, SQL, enterprise APIs and messaging.
+**Platforms** · Azure, AWS, Docker, Kubernetes, Terraform, Kafka, CI/CD and OpenTelemetry.
 
 ### Cognizant Norge | 2021–Present
 
-Senior Software Engineer. Perform Technical Lead, Solutions Architect, Product Owner and Scrum Master responsibilities on EMS; contribute to RFPs and technical interviewing.
+Senior Software Engineer. Lead client delivery, design solutions and contribute to proposals and technical hiring.
 
 ## Highlighted Projects
 
-### Wallenius Wilhelmsen — Equipment Management System
+### Wallenius Wilhelmsen — Equipment Management System (EMS)
 
-**Technical Lead · Solution architecture, product ownership and delivery**
+**Technical Lead · Solution architecture, Product Owner and Scrum Master responsibilities**
 
-Lead client-facing engineering across equipment planning, availability, maintenance, bookings and voyage schedules, coordinating business owners, engineering and QA through production release.
+Work directly with planners, product owners, engineering and QA on equipment availability, maintenance, bookings and voyage schedules. Own solution design, sprint delivery and production release decisions.
 
 Java 17 · Spring Boot 3 · Angular 17 · Azure Container Apps · Azure SQL · Key Vault · Azure DevOps
 
-#### Software Delivery Intelligence · AI architecture and engineering ownership
+#### Software Delivery Intelligence | From investigation to a verified change
 
-SDI brings scattered enterprise context into a workflow that can resume after an interrupted session. It gives agents bounded authority and provides evidence for accepting a specific change.
+- **Designed and built the AI system I use to deliver EMS.** Separated persistent project knowledge from task state so agents can resume work across sessions. Defined what the coordinator, builder and independent reviewer can change and what each must prove.
+- **Connected engineering tools.** Integrated code-graph retrieval, Git, Azure DevOps, pipelines, SQL and browser checks through MCP and structured tools. Tied review evidence to the exact change awaiting human approval.
+- **Resolved a delayed voyage update.** Directed agents to reproduce a stale arrival time and correct the order of database writes. The regression test failed on the original code and passed on the fix. Reviewed the SQL Server comparison and raised the pull request that was merged.
 
-- **Architecture and ownership** · Architected and built the multi-agent engineering system I use to deliver EMS. Direct AI-assisted implementation of project knowledge, orchestration, enterprise tool integration and release controls.
-- **Knowledge and coordination** · Separate persistent project knowledge from task state. Combine code-graph retrieval, coordinator, builder and independent reviewer roles, and resumable checkpoints. Typed handoffs specify allowed reads and writes, constraints, stop conditions and required evidence.
-- **Tool execution and authority** · Connect Git, Azure DevOps, CI/CD, SQL and browser evidence through MCP and structured tools. Designed deterministic, fail-closed policy checks for supported agent operations and human authorization for protected changes.
-- **Verification and release** · Design independent review around the exact candidate. Replay staged patches in a clean workspace against recorded source versions and verify output hashes. Bind human release to the reviewed candidate and check the result in the receiving system or runtime.
+#### Customer discovery, product leadership and production decisions
 
-#### Customer, architecture and production ownership
-
-- **Discovery and product decisions** · Translate forecasting and availability rules into a shared data contract, features and acceptance criteria. Use Excel analysis, workbooks and demonstrations to resolve decisions with business owners; manage Azure DevOps priorities and dependencies.
-- **Architecture and technical leadership** · Lead Java, Angular and Azure solution design, enterprise integration and security analysis. Run refinement, planning, reviews and retrospectives; use solution decks to align business, engineering and QA.
-- **Production judgment** · Own hotfix releases and recovery decisions, including forward-only recovery after a schema change. Defined and adopted protected-review, build-validation and artifact-promotion standards; identified a reload risk to a new voyage feed and its required cutover condition.
+- **Forecasting.** Led planners and engineers through a shared Excel data contract. Spotted a rule that could count equipment too early and took it back to business owners before implementation.
+- **Booking policy.** A partner wanted bookings wherever a ship stopped. Recommended capturing interest separately from permission to load, protecting discharge-only calls.
+- **Product delivery.** Turn decisions into stories and acceptance criteria. Manage backlog priorities and dependencies in Azure DevOps. Lead planning, refinement, demonstrations and retrospectives.
+- **Architecture and recovery.** Lead Java, Angular and Azure design and security analysis. Identified a scheduled reload that could overwrite a new feed and defined the cutover condition. Chose a forward fix when a schema change made rollback unsafe.
 
 ### Widerøe / Norwegian
 
-**Lead Java Architect · Airline platforms and modernization**
+**Lead Java Architect · Airline platforms and modernisation**
 
-Led modernization of booking, middleware, profile and payment platforms, aligning AWS infrastructure, identity and delivery practices with Norwegian group standards.
+Led modernisation of booking, middleware, profile and payment services, aligning AWS architecture, identity and release practices with Norwegian group standards.
 
-- **Platform architecture** · Led Java 8–21 and Spring Boot 2–3.x upgrades, multi-module refactoring and Jakarta EE migration. Built a Kotlin tool during the engagement.
-- **Cloud and security** · Led Aurora Serverless migration, introduced Terraform and replaced static AWS credentials with IAM roles.
-- **Delivery and observability** · Designed reusable Jenkins pipelines with CodeDeploy, SonarQube and Flyway. Modernized ELK 7 to Elastic 8 with OpenTelemetry/MDC; tuned HikariCP, Aurora, builds and service startup.
-- **Identity and team capability** · Delivered SAP CDC migration with the Norwegian group. Established deployment runbooks, code-review standards and mentoring across developers, QA and DevOps.
+- **Platform architecture.** Led the Java 8 to 21 and Spring Boot 2 to 3 upgrades, multi-module refactoring and Jakarta EE migration. Developed tooling in Kotlin.
+- **Cloud and security.** Led the move to Aurora Serverless, introduced Terraform and replaced static AWS credentials with IAM roles.
+- **Release engineering.** Designed reusable Jenkins pipelines with CodeDeploy, SonarQube and Flyway for application and database releases across environments.
+- **Observability.** Migrated ELK 7 to Elastic 8. Connected tests to traces using OpenTelemetry and log correlation. Tuned database connection pools, build times and service startup.
+- **Team leadership.** Delivered SAP CDC identity migration with the Norwegian group. Established runbooks and review standards and mentored developers, QA and DevOps colleagues.
 
 ### Storebrand / SPP Technology
 
 **Backend Java Lead · Azure integration and platform engineering**
 
-- **Integration ownership** · Designed and led IBM Integration Bus/MQ migration to Azure Data Factory. Built the Java MQ–Azure Service Bus relay, its deployment pipeline and Key Vault integration.
-- **Platform automation** · Built Java Key Vault and SSL/TLS certificate utilities, reusable GitHub Actions pipelines and Python Maven-migration tooling with dependency ordering, parallel uploads and retries.
+- **Cloud migration.** Led the move from IBM Integration Bus and MQ to Azure Data Factory, including data ingestion, transformation and production testing.
+- **Integration ownership.** Built the Java relay between IBM MQ and Azure Service Bus, its GitHub Actions pipeline and Key Vault integration. Automated certificate management with Java libraries.
+- **Developer tools.** Built Python tooling to migrate Maven artefacts in dependency order with retries and parallel uploads. Created shared workflows for migration and deployment.
 
 ### JPMorgan Chase, India
 
 **Senior Full-Stack Engineer · Account management and reference data**
 
-- **New-product onboarding: 3 months → 2 weeks.** Rebuilt reference-data services around reusable components and configurable parameters.
-- **10,000-record processing: 8 hours → 2 hours.** Restructured the workload with parallel processing; separately extracted collateral workflows from a monolith into microservices.
-- **Deployment: 45 minutes → 10 minutes.** Built the infrastructure-upgrade business case, secured architecture/operations/finance approval and coordinated migration across six teams.
-- Shaped requirements with end users and product owners; acted as Scrum Master, mentored engineers and supported releases and severity-one fixes.
+- **Deployment time fell from 45 to 10 minutes.** Secured architecture, operations and finance approval for an infrastructure upgrade and coordinated migration across six teams.
+- **Product onboarding fell from three months to two weeks.** Rebuilt reference-data services around reusable components and configurable parameters.
+- **Processing time for 10,000 records fell from eight hours to two.** Parallelised the workload. Also extracted collateral workflows from a monolith into microservices.
+- **Delivery leadership.** Shaped requirements with end users and product owners, served as Scrum Master, mentored engineers and supported production releases and critical incidents.
 
-### Timbre · Independent applied-AI engineering
+### Independent engineering
 
-- **Model evaluation and rollout judgment** · Compared Qwen2.5 0.5B/1.5B with application checks through Spring AI on 11 authored English/Norwegian enquiries. The larger configuration drafted 5/6 clear requests; both withheld 5/5 unsuitable ones. Recorded the missed Norwegian case and retained rules and staff review.
-- **Reliable workflow design** · Built authenticated, durable Spring operations around reviewed AI drafts, quote-bound approval, transactional booking, retry recovery and invoice reconciliation. Connected React/Angular views and an independent Python checker; verified state after process restart. Public guest demo and runnable service are linked from the portfolio.
+- **[Port call](https://simplyharbans.github.io/port-call/) and [AI experiments](https://simplyharbans.github.io/lab/).** Built a synthetic planner workflow to demonstrate permission checks and retry safety. Tested answer reuse, retrieval controls and model judgments against explicit rules.
+- **Model evaluation.** Compared two Qwen configurations through Spring AI on 11 English and Norwegian requests. Both missed a clear Norwegian enquiry. Kept staff review and a rules-based default.
 
-### Freelance Products — React and Spring Boot
+### Freelance and earlier projects
 
-- **Characterdaily, USA** · Educator/admin scheduling, notifications and personalization: React/Redux, Spring Boot/Security, MongoDB, Redis and AWS EKS.
-- **Vowels Technology & Services, India** · Inventory, orders, customers and payments: React, Spring Boot, PostgreSQL, Elastic Beanstalk and PayPal.
-
-**Earlier projects** · SAS Cargo — client requirements, detailed design and Angular/Spring logistics workflows. TUI UK — Java/Spring services for a shared holiday-booking platform.
+**Characterdaily, USA** · Educator scheduling and notifications with React, Redux, Spring Boot, MongoDB, Redis and AWS EKS.
+**Vowels Technology & Services, India** · Inventory, orders and payments with React, Spring Boot, PostgreSQL, Elastic Beanstalk and PayPal.
+**SAS Cargo** · Angular and Spring logistics workflows. **TUI UK** · Java services for holiday bookings.
 
 ## Certification and Education
 
 **ChatGPT Solutions Practitioner** · OpenAI · October 2026–October 2027
-
-**B.E., Computer Science and Engineering** · Visvesvaraya Technological University, India · 2013.
-
+**B.E., Computer Science and Engineering** · Visvesvaraya Technological University, India · 2013
 **Languages** · Professional English · Norwegian A2, improving

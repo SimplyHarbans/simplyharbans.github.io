@@ -20,3 +20,6 @@ em { font-style:normal }
 #phrase { font-size:.9rem }
 #sound #tone { color:var(--accent) }
 @media(max-width:720px){.hero h1 { font-size:clamp(2.4rem,10vw,4rem) }}
+
+.hero .archive-tunings button[aria-pressed=false]{color:#f6f3eb}
+.hero .art figcaption{color:#b4bfcb}

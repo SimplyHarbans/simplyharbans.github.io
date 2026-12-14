@@ -67,7 +67,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
   const guided = root + 'workspace/#/demo';
   await page.goto(site.origin);
   await noOverflow(page,width);
-  const demoLink=page.getByRole('link',{name:'Try the two-minute Timbre demo',exact:true});
+  const demoLink=page.getByRole('link',{name:'Try the port demo',exact:true});
   assert.equal(await demoLink.count(),1);
   const lead=page.locator('.hero-copy .hero-lead').first();
   const ownership=(await lead.innerText()).replace(/\s+/g,' ');
@@ -123,6 +123,46 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await noOverflow(page,width);
   await page.goto(root);
   await page.evaluate(()=>document.fonts.ready);
+  result.phase = 'planning, recovery and AI experiments';
+  await press(page,'link','Try the port demo');
+  await page.waitForURL(root+'port-call/');
+  await page.locator('#alternative').waitFor();
+  await noOverflow(page,width);
+  await page.screenshot({path:join(evidence,'port-'+width+'.jpg'),quality:86});
+  assert.match(await page.locator('#decision').innerText(), /No loading in Oslo/);
+  for(const id of ['alternative','review','commit'])await page.locator('#'+id).click();
+  await page.locator('#retry').waitFor();
+  await page.reload();
+  await page.locator('#retry').click();
+  await page.locator('.receipt').waitFor();
+  assert.equal(await page.locator('.total strong').innerText(),'92');
+  await page.locator('#retry').click();
+  await page.getByText(/2 retries/).waitFor();
+  assert.equal(await page.locator('.total strong').innerText(),'92');
+  await page.locator('#trace summary').click();
+  await noOverflow(page,width);
+  await page.locator('a[href="../lab/"]').click();
+  await page.locator('#cacheResults .numbers').waitFor();
+  assert.equal(await page.locator('#cacheResults .numbers').innerText(),'3 unsafe hits');
+  await page.locator('#scoped').check();
+  assert.equal(await page.locator('#cacheResults .numbers').innerText(),'0 unsafe hits');
+  await page.locator('#permit').selectOption({label:'Conflicting'});
+  assert.equal(await page.locator('#sources .numbers').innerText(),'Review');
+  await page.locator('#model').selectOption('first');
+  await page.locator('#choices button').first().click();
+  assert.match(await page.locator('#verdict').innerText(),/after reversal, B/);
+  await noOverflow(page,width);
+  await page.goto(root+'field-guide/#BE12');
+  await page.locator('#BE12[open]').waitFor();
+  await page.locator('#practice').click();
+  await page.locator('#query').fill('idempotency');
+  await page.locator('#BE12 summary').click();
+  await page.locator('#BE12 button').click();
+  assert.ok(await page.locator('#BE12 p').last().isVisible());
+  await noOverflow(page,width);
+  await page.goto(root+'cv/');
+  await noOverflow(page,width);
+  await page.goto(root);
   result.phase = 'request and approval';
   // Seed an unrelated request through the same adapter. Restart must preserve it.
   const unrelated=await page.evaluate(async()=>{
@@ -130,7 +170,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
     return api.createCase({title:'Unrelated rehearsal',musician:'Other group',message:'Two people at 13:00.',
       date:'2033-08-10',start:'13:00',durationMinutes:60,people:2,stepFree:false,reviewed:true,requestId:crypto.randomUUID()});
   });
-  await press(page,'link','Try the two-minute Timbre demo');
+  await press(page,'link','try the studio study');
   await page.waitForURL(guided);
   await heading(page,'One rehearsal in two minutes');
   await press(page,'button','Use these details and start');
@@ -317,7 +357,7 @@ function git(...args) {
   return execFileSync('git', args, { cwd: repoRoot, encoding: 'utf8' }).trim();
 }
 
-test('Timbre guided guest demonstration', async t => {
+test('Recruiter, planner, lab, field guide and studio journeys', async t => {
   const artifacts = join(repoRoot, 'test-results', 'guided-demo');
   mkdirSync(artifacts, { recursive: true });
   const evidence = mkdtempSync(join(artifacts, 'run-'));

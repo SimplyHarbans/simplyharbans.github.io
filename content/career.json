@@ -30,7 +30,8 @@
           "heading": "Turn the planning problem into an agreed contract",
           "paragraphs": [
             "I work directly with planners and business owners to define forecasting and availability rules. I challenged a rule that could count equipment as available too early, then brought the timing and eligibility questions back to their owners before implementation. The resulting work connects business decisions to a shared data contract, features, stories and testable acceptance criteria.",
-            "Excel analysis, business workbooks, solution decks and demonstrations support those decisions. I manage the Azure DevOps backlog and dependencies and lead refinement, planning, reviews and retrospectives. My product responsibilities include keeping unresolved rules visible while structuring the forecast work into phased UI and API changes."
+            "Excel analysis, business workbooks, solution decks and demonstrations support those decisions. I manage the Azure DevOps backlog and dependencies and lead refinement, planning, reviews and retrospectives. My product responsibilities include keeping unresolved rules visible while structuring the forecast work into phased UI and API changes.",
+            "A partner asked to accept bookings wherever the ship stopped. I recommended separating early customer interest from permission to load at a discharge-only call. [Try that decision with synthetic voyage data](../../port-call/)."
           ]
         },
         {

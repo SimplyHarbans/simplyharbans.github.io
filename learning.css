@@ -1,0 +1,40 @@
+.learning main{max-width:1100px;width:90%;margin:auto;padding:clamp(32px,5vw,80px) 0}
+.learning h1{margin:14px 0 20px;font-size:clamp(2.6rem,6vw,5.5rem)}
+.learning h2{font-size:clamp(1.8rem,3.5vw,3rem);margin:12px 0 24px}
+.learning h3{font-size:1.22rem}
+.learning main p:not(.eyebrow){max-width:70ch;color:var(--copy);margin:12px 0}
+.learning main a{color:var(--gold)}
+.learning .route{display:flex;flex-wrap:wrap;gap:12px 24px;margin:20px 0 32px}
+.learning .route a{display:flex;align-items:center;min-height:44px}
+.learning section{border-top:1px solid var(--line);padding:42px 0}
+.learning main button,.learning main input,.learning main select{min-height:45px;padding:8px 14px;background:var(--raised);border:1px solid var(--control);border-radius:8px;max-width:100%}
+.learning main button:hover,.learning main button[aria-pressed=true]{background:var(--gold);color:var(--paper)}
+.learning main label{display:grid;gap:6px;margin:14px 0}
+.learning main label:has([type=checkbox]){display:flex;align-items:center}
+.learning main input[type=checkbox]{width:21px;flex-shrink:0;margin:0 6px 0 0}
+.learning .box{padding:clamp(16px,2.5vw,30px);background:var(--white);border-radius:14px;border:1px solid var(--line);overflow-wrap:anywhere}
+.learning .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,55px)}
+.learning main strong,.learning main output{color:var(--gold)}
+.learning summary{cursor:pointer;min-height:48px;padding:12px 0}
+.learning details{border-top:1px solid var(--line)}
+.learning details[open]{padding-bottom:20px}
+.learning details[open] summary{font-weight:600;color:var(--gold)}
+.learning .cluster{display:flex;flex-wrap:wrap;gap:8px}
+.learning .numbers{font-size:clamp(1.35rem,3vw,2.2rem);line-height:1.2;font-weight:500;letter-spacing:-.03em}
+.learning .meter{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.learning .meter div{height:100%;background:var(--gold)}
+.learning .ledger{display:grid;gap:4px;margin:16px 0}
+.learning .ledger div{display:flex;gap:10px;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:.93rem}
+.learning .ledger strong{text-align:right}
+.learning main .subtle{font-size:.92rem}
+.learning .topics{margin-top:24px}
+.learning .topics summary span{display:inline-block;min-width:68px;color:var(--muted);font: .88rem var(--mono)}
+.learning main .topics summary{padding:16px 0;font-size:1.1rem}
+.learning main .topics details[open]{border-top:1px solid var(--gold)}
+.learning .topics details div{max-width:780px;padding:4px 0 12px}
+.learning .topics a{display:inline-block;margin:10px 22px 0 0}
+.learning .choice{display:grid;gap:10px}
+.learning .choice button{text-align:left}
+.learning :target{scroll-margin-top:14px}
+.learning pre{white-space:pre-wrap;font-size:.86rem;overflow-wrap:anywhere}
+@media(max-width:770px){.learning .split{grid-template-columns:minmax(0,1fr)}.learning section{padding:30px 0}.learning .route{gap:4px 16px}.learning main{width:91%}}

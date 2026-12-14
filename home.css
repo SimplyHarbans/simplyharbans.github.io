@@ -167,3 +167,11 @@
 .story .text-link span,.work-row .text-link span { margin-left: .4em }
 #sound .art { max-width: 450px }
 #sound #pan { inset: 8.5% }
+
+.routes a{display:grid;text-decoration:none;padding:20px 0;border-bottom:1px solid var(--line);gap:6px}
+.routes a strong{color:var(--gold);font-weight:550;font-size:1.12rem}
+.routes a span{color:var(--muted);line-height:1.5}
+.routes a:hover strong{text-decoration:underline}
+.story .button{margin-top:22px}
+@media(max-width:519px){.stage .actions .button{flex:1 0 auto}.stage .mission{display:block}.stage .demo-note{font-size:.78rem}}
+@media(max-width:365px){.stage .demo-note{display:none}}

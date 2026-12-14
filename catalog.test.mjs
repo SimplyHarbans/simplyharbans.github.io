@@ -22,7 +22,7 @@ test('career engagements keep the accepted sequence before the independent produ
   assert.ok(html.indexOf('id="timbre"')>html.indexOf('id="work"'));
   // Hiring entry points lead to the AI evidence and product context. The
   // operational guest workspace remains reachable from the Timbre section.
-  for(const target of ['cv/','ai-engineering/','timbre/'])
+  for(const target of ['cv/','ai-engineering/','port-call/','field-guide/'])
     assert.ok(html.split('id="work"')[0].includes('href="'+target+'"'),target);
   assert.ok(html.split('id="timbre"')[1].includes('href="workspace/"'));
   for(const target of sections){

@@ -33,12 +33,12 @@ MUTED = HexColor('#48596d')
 LINE = HexColor('#ba9860')
 styles = {
     'title': ParagraphStyle('title',fontName='Inter-Bold',fontSize=25,leading=30,textColor=INK,spaceAfter=6),
-    'body': ParagraphStyle('body',fontName='Inter',fontSize=10,leading=12.4,textColor=TEXT,spaceAfter=3),
+    'body': ParagraphStyle('body',fontName='Inter',fontSize=10,leading=13.05,textColor=TEXT,spaceAfter=3),
     'headline': ParagraphStyle('headline',fontName='Inter-Bold',fontSize=11.2,leading=14,textColor=INK,spaceAfter=5),
     'h2': ParagraphStyle('h2',fontName='Inter-Bold',fontSize=12,leading=14.5,textColor=INK,spaceBefore=8,spaceAfter=5,keepWithNext=True),
-    'h3': ParagraphStyle('h3',fontName='Inter-Bold',fontSize=10.8,leading=13.4,textColor=INK,spaceBefore=7,spaceAfter=4.5,keepWithNext=True),
-    'h4': ParagraphStyle('h4',fontName='Inter-Bold',fontSize=9.6,leading=12.4,textColor=INK,spaceBefore=5,spaceAfter=3,keepWithNext=True),
-    'bullet': ParagraphStyle('bullet',fontName='Inter',fontSize=10,leading=12.4,textColor=TEXT,leftIndent=8,firstLineIndent=-8,spaceAfter=2),
+    'h3': ParagraphStyle('h3',fontName='Inter-Bold',fontSize=11.6,leading=14.5,textColor=HexColor('#785423'),spaceBefore=7,spaceAfter=4.5,keepWithNext=True),
+    'h4': ParagraphStyle('h4',fontName='Inter-Bold',fontSize=10.5,leading=13.8,textColor=INK,spaceBefore=5,spaceAfter=3,keepWithNext=True),
+    'bullet': ParagraphStyle('bullet',fontName='Inter',fontSize=10,leading=13.05,textColor=TEXT,leftIndent=8,firstLineIndent=-8,spaceAfter=2),
     'contact': ParagraphStyle('contact',fontName='Inter',fontSize=9,leading=12,textColor=MUTED,spaceAfter=4),
 }
 
@@ -110,7 +110,7 @@ for line in (ROOT/'content/cv.md').read_text().splitlines():
         story.append(Paragraph(rich(line[5:]),styles['h4']))
     elif line.startswith('- '):
         story.append(Paragraph('• '+rich(line[2:]),styles['bullet']))
-    elif line.startswith('[') or line.startswith('Oslo,') or line.startswith('Forward Deployed'):
+    elif line.startswith('[') or line.startswith('Oslo,') or line.startswith('Target role'):
         story.append(Paragraph(rich(line),styles['contact']))
     else:
         story.append(Paragraph(rich(line),styles['body']))

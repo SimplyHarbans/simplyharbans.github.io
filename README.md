@@ -2,7 +2,7 @@
 
 Technical Lead & Solutions Architect · Oslo, Norway · AI systems and enterprise delivery
 
-[Portfolio](https://simplyharbans.github.io/) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261214-studio) · [Timbre product](https://simplyharbans.github.io/timbre/)
+[Portfolio](https://simplyharbans.github.io/) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261214-port) · [Port call](https://simplyharbans.github.io/port-call/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
 
 ## AI engineering
 
@@ -10,7 +10,11 @@ The [AI case study](https://simplyharbans.github.io/ai-engineering/) makes the d
 
 The same page presents actual recorded Spring AI / Ollama outputs for eleven authored English and Norwegian requests. Visitors can inspect both tested model configurations, supporting source phrases, withheld requests and the Norwegian case both missed. The stated rollout decision is to retain rules as the default and staff review; these are small regression results, not production accuracy.
 
-The primary visitor journey is **portfolio → AI case study or Timbre overview → current workspace → focused source evidence**. Earlier studies remain available without competing as alternative product entrances.
+## Port call
+
+The planner starts with 80 scheduled loads. Oslo is discharge-only. Try Gothenburg, review the proposed 12 containers, commit with the lost reply enabled, then retry twice. The single saved allocation brings the total to 92. Inspect the decision trace, reset and try missing or conflicting permissions. The single-voyage exercise uses synthetic data and IndexedDB on this device.
+
+The experiments compare scoped cache reuse, retrieval authority and order-reversed model judgments. The cache and search use small transparent local algorithms. The judge uses one recorded batch and two deterministic controls. The field guide separates demonstrations from study questions across eight engineering areas.
 
 ## Selected work
 
