@@ -67,6 +67,10 @@ async function guidedJourney(page, site, result, errors, evidence) {
   const guided = root + 'workspace/#/demo';
   await page.goto(site.origin);
   await noOverflow(page,width);
+  const author='Harbans Singh Grewal';
+  const headline=page.getByRole('heading',{level:1,name:author,exact:true});
+  assert.equal(await headline.textContent(),author);
+  assert.equal((await headline.innerText()).replace(/\s+/g,' '),author);
   const demoLink=page.getByRole('link',{name:'Try Port Call',exact:true});
   assert.equal(await demoLink.count(),1);
   const lead=page.locator('.hero-copy .hero-lead').first();

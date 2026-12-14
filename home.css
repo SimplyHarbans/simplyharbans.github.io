@@ -26,7 +26,6 @@
   text-wrap: initial;
 }
 .stage h1 br { display: block }
-.stage h1 span { color: var(--gold) }
 .position { font-size: clamp(1rem, 1.6vw, 1.32rem); color: var(--gold); letter-spacing: -.025em; font-weight: 500 }
 .stage .hero-lead, .mission { max-width: 54ch; font: 400 1.045rem/1.68 var(--sans); color: #243f4f; margin-top: 18px }
 .mission { margin-top: 8px; color: var(--muted) }

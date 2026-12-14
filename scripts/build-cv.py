@@ -30,13 +30,13 @@ pdfmetrics.registerFontFamily('Inter', normal='Inter', bold='Inter-Bold', italic
 INK = HexColor('#101d2d')
 TEXT = HexColor('#1d2936')
 MUTED = HexColor('#48596d')
-LINE = HexColor('#ba9860')
+LINE = HexColor('#4875c5')
 styles = {
     'title': ParagraphStyle('title',fontName='Inter-Bold',fontSize=25,leading=30,textColor=INK,spaceAfter=6),
     'body': ParagraphStyle('body',fontName='Inter',fontSize=10,leading=13.05,textColor=TEXT,spaceAfter=3),
     'headline': ParagraphStyle('headline',fontName='Inter-Bold',fontSize=11.2,leading=14,textColor=INK,spaceAfter=5),
     'h2': ParagraphStyle('h2',fontName='Inter-Bold',fontSize=12,leading=14.5,textColor=INK,spaceBefore=8,spaceAfter=5,keepWithNext=True),
-    'h3': ParagraphStyle('h3',fontName='Inter-Bold',fontSize=11.6,leading=14.5,textColor=HexColor('#785423'),spaceBefore=7,spaceAfter=4.5,keepWithNext=True),
+    'h3': ParagraphStyle('h3',fontName='Inter-Bold',fontSize=11.6,leading=14.5,textColor=HexColor('#214da9'),spaceBefore=7,spaceAfter=4.5,keepWithNext=True),
     'h4': ParagraphStyle('h4',fontName='Inter-Bold',fontSize=10.5,leading=13.8,textColor=INK,spaceBefore=5,spaceAfter=3,keepWithNext=True),
     'bullet': ParagraphStyle('bullet',fontName='Inter',fontSize=10,leading=13.05,textColor=TEXT,leftIndent=8,firstLineIndent=-8,spaceAfter=2),
     'contact': ParagraphStyle('contact',fontName='Inter',fontSize=9,leading=12,textColor=MUTED,spaceAfter=4),
@@ -44,8 +44,8 @@ styles = {
 
 def rich(text):
     text=text.replace('\u2013', '-').replace('\u2014', '-').replace('\u2011', '-')
-    text=escape(text)
-    text=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',r'<a href="\2" color="#715023">\1</a>',text)
+    text=escape(text.replace('](../', '](https://simplyharbans.github.io/'))
+    text=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',r'<a href="\2" color="#214da9">\1</a>',text)
     text=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',text)
     return text
 
@@ -96,7 +96,7 @@ for line in (ROOT/'content/cv.md').read_text().splitlines():
     if line in ('## Profile', '## Highlighted Projects'):
         story.append(Spacer(1, 4))
         continue
-    if line=='### Widerøe / Norwegian':
+    if line.startswith(('### Widerøe / Norwegian','### [Widerøe / Norwegian]')):
         story.append(PageBreak())
     if line.startswith('**Technical Lead | Solutions Architect |'):
         story.append(Paragraph(rich(line),styles['headline']))
