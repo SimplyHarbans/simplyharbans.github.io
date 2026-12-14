@@ -64,7 +64,7 @@ Led modernisation of booking, middleware, profile and payment services, aligning
 - **Integration ownership.** Built the Java relay between IBM MQ and Azure Service Bus, its GitHub Actions pipeline and Key Vault integration. Automated certificate management with Java libraries.
 - **Developer tools.** Built Python tooling to migrate Maven artefacts in dependency order with retries and parallel uploads. Created shared workflows for migration and deployment.
 
-### JPMorgan Chase, India
+### JPMorgan Chase
 
 **Senior Full-Stack Engineer · Account management and reference data**
 

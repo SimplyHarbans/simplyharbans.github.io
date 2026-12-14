@@ -2,7 +2,7 @@
 
 Technical Lead & Solutions Architect · Oslo, Norway · AI systems and enterprise delivery
 
-[Portfolio](https://simplyharbans.github.io/) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261214-port) · [Port call](https://simplyharbans.github.io/port-call/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
+[Portfolio](https://simplyharbans.github.io/) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261214-r7) · [Port call](https://simplyharbans.github.io/port-call/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
 
 ## AI engineering
 
@@ -23,7 +23,7 @@ The career pages preserve the reviewed CV's order and responsibilities:
 1. [Wallenius Wilhelmsen](https://simplyharbans.github.io/work/wallenius-wilhelmsen/) — customer discovery, EMS architecture, product and sprint delivery, production decisions and Software Delivery Intelligence.
 2. [Widerøe / Norwegian](https://simplyharbans.github.io/work/wideroe-norwegian/) — Java and Spring modernization, AWS foundations, identity migration, Kotlin tooling, observability and release engineering.
 3. [Storebrand / SPP Technology](https://simplyharbans.github.io/work/storebrand-spp/) — Azure integration, messaging, certificate automation and Python developer tooling.
-4. [JPMorgan Chase, India](https://simplyharbans.github.io/work/jpmorgan-chase/) — earlier direct employment, modular architecture, processing performance and a six-team infrastructure migration.
+4. [JPMorgan Chase](https://simplyharbans.github.io/work/jpmorgan-chase/) — earlier direct employment, modular architecture, processing performance and a six-team infrastructure migration.
 5. [Products and earlier work](https://simplyharbans.github.io/work/products-and-earlier-work/) — Characterdaily, Vowels Technology & Services, SAS Cargo and TUI UK.
 
 The employer title at Cognizant Norge and the responsibilities performed on engagements are distinguished in the CV. Outcomes are attached to their specific engagements. Synthetic portfolio results are identified separately.

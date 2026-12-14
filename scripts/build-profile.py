@@ -8,7 +8,7 @@ BASE = "https://simplyharbans.github.io/"
 LINKEDIN = "https://www.linkedin.com/in/harbans-singh-grewal-19081991/"
 GITHUB = "https://github.com/SimplyHarbans"
 BRAND_DIR = "assets/branding/"
-CV_PDF = "Harbans-Grewal-CV.pdf?v=20261214-port"
+CV_PDF = "Harbans-Grewal-CV.pdf?v=20261214-r7"
 def write(path, text):
     p = ROOT / path
     p.parent.mkdir(parents=True, exist_ok=True)
