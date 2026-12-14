@@ -109,6 +109,9 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await noOverflow(page,width);
   await page.goto(site.origin);
   await page.evaluate(() => document.fonts.ready);
+  for(const id of ['work','stack']){
+    await page.locator('#'+id).screenshot({path:join(evidence,id+'-'+width+'.jpg'),quality:88});
+  }
   await page.locator('#demos').screenshot({path:join(evidence,'demos-'+width+'.jpg'),quality:88});
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
   result.phase = 'musical identity';
@@ -144,12 +147,26 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await page.evaluate(()=>document.fonts.ready);
   await noOverflow(page,width);
   await page.screenshot({path:join(evidence,'archive-'+width+'.jpg'),quality:80});
+  await page.goto(root+'work/wideroe-norwegian/');
+  await page.locator('#matches tr').first().waitFor();
+  await noOverflow(page,width);
+  await page.locator('#identity-check').screenshot({path:join(evidence,'identity-'+width+'.jpg'),quality:88});
+  for(const [key,expected] of [['collision','Hold batch'],['replay','Ready for sign-in tests'],['missing','Hold batch'],['split','Hold batch'],['clean','Ready for sign-in tests']]){
+    await page.selectOption('#batch',key);
+    assert.ok((await page.locator('#migration-result').innerText()).startsWith(expected));
+    await noOverflow(page,width);
+  }
+  for(const slug of ['products-and-earlier-work','freelance-products','wallenius-wilhelmsen','storebrand-spp']){
+    await page.goto(root+'work/'+slug+'/');
+    await page.evaluate(()=>document.fonts.ready);
+    await noOverflow(page,width);
+  }
   await page.goto(root+'cv/');
   await page.screenshot({path:join(evidence,'cv-'+width+'.jpg'),quality:87});
   const download=await page.getByRole('link',{name:'Download the two-page CV'}).getAttribute('href');
   const pdf=await page.request.get(new URL(download,page.url()).href);
   assert.equal(pdf.status(),200);
-  assert.equal(require('node:crypto').createHash('sha256').update(await pdf.body()).digest('hex'),'3fa1490214acb914093e1bd8c49cb8a9c054fd39682c927e7f3fde53a57193b4');
+  assert.equal(require('node:crypto').createHash('sha256').update(await pdf.body()).digest('hex'),'452b18432c6d4ac0a100e052e4439bd515cc6828c7a869290e8fc206ed3577a5');
   await noOverflow(page,width);
   await page.goto(root+'ai-engineering/');
   await page.screenshot({path:join(evidence,'sdi-'+width+'.jpg'),quality:87});

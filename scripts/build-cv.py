@@ -33,12 +33,12 @@ MUTED = HexColor('#48596d')
 LINE = HexColor('#4875c5')
 styles = {
     'title': ParagraphStyle('title',fontName='Inter-Bold',fontSize=25,leading=30,textColor=INK,spaceAfter=6),
-    'body': ParagraphStyle('body',fontName='Inter',fontSize=9.5,leading=12,textColor=TEXT,spaceAfter=3),
+    'body': ParagraphStyle('body',fontName='Inter',fontSize=9.1,leading=11.2,textColor=TEXT,spaceAfter=2),
     'headline': ParagraphStyle('headline',fontName='Inter-Bold',fontSize=11.2,leading=14,textColor=INK,spaceAfter=5),
-    'h2': ParagraphStyle('h2',fontName='Inter-Bold',fontSize=12,leading=14.5,textColor=INK,spaceBefore=6,spaceAfter=4,keepWithNext=True),
-    'h3': ParagraphStyle('h3',fontName='Inter-Bold',fontSize=11.6,leading=14.5,textColor=HexColor('#214da9'),spaceBefore=6,spaceAfter=4,keepWithNext=True),
+    'h2': ParagraphStyle('h2',fontName='Inter-Bold',fontSize=12,leading=14.5,textColor=INK,spaceBefore=4,spaceAfter=2,keepWithNext=True),
+    'h3': ParagraphStyle('h3',fontName='Inter-Bold',fontSize=11.6,leading=14.5,textColor=HexColor('#214da9'),spaceBefore=4,spaceAfter=2,keepWithNext=True),
     'h4': ParagraphStyle('h4',fontName='Inter-Bold',fontSize=10.5,leading=13.8,textColor=INK,spaceBefore=4,spaceAfter=2,keepWithNext=True),
-    'bullet': ParagraphStyle('bullet',fontName='Inter',fontSize=9.5,leading=12,textColor=TEXT,leftIndent=8,firstLineIndent=-8,spaceAfter=2),
+    'bullet': ParagraphStyle('bullet',fontName='Inter',fontSize=9.1,leading=11.2,textColor=TEXT,leftIndent=8,firstLineIndent=-8,spaceAfter=2),
     'contact': ParagraphStyle('contact',fontName='Inter',fontSize=9,leading=12,textColor=MUTED,spaceAfter=4),
 }
 
@@ -93,7 +93,7 @@ story=[]
 for line in (ROOT/'content/cv.md').read_text().splitlines():
     line=line.strip()
     if not line: continue
-    if line in ('## Profile', '## Highlighted Projects'):
+    if line in ('## Profile', '## Highlighted Projects', '## Key projects'):
         story.append(Spacer(1, 4))
         continue
     if line.startswith(('### Widerøe / Norwegian','### [Widerøe / Norwegian]')):

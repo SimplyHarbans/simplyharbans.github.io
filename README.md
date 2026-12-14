@@ -2,7 +2,7 @@
 
 Technical Lead & Solutions Architect · Oslo, Norway · AI systems and enterprise delivery
 
-[Portfolio](https://simplyharbans.github.io/) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261214-3fa14902) · [Port call](https://simplyharbans.github.io/port-call/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
+[Portfolio](https://simplyharbans.github.io/) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261214-452b1843) · [Port call](https://simplyharbans.github.io/port-call/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
 
 ## Software Delivery Intelligence
 
@@ -50,17 +50,16 @@ The separate single-booking planner starts with 80 scheduled loads. Oslo is disc
 
 The experiments compare scoped cache reuse, retrieval authority and order-reversed model judgments. The cache and search use small transparent local algorithms. The judge uses one recorded batch and two deterministic controls. The field guide separates demonstrations from study questions across eight engineering areas.
 
-## Selected work
+## Key projects
 
-The career pages preserve the reviewed CV's order and responsibilities:
+- **[Wallenius Wilhelmsen](https://simplyharbans.github.io/work/wallenius-wilhelmsen/)** · I lead architecture, product delivery and production recovery for the Equipment Management System. I built Software Delivery Intelligence to connect planning decisions, implementation, review and runtime verification.
+- **[Widerøe / Norwegian](https://simplyharbans.github.io/work/wideroe-norwegian/)** · I migrated Widerøe users to Norwegian with the Norwegian team using SAP Customer Data Cloud. I led the modernisation of booking, profiles and payments across Java 8 to 21, Spring Boot 2 to 3 and AWS. I built reusable Jenkins pipelines and connected test runs to traces in Elastic.
+- **[Storebrand / SPP](https://simplyharbans.github.io/work/storebrand-spp/)** · I led the move from IBM Integration Bus and MQ to Azure Data Factory, built the Java relay to Azure Service Bus and automated certificate management with Key Vault.
+- **[JPMorgan Chase](https://simplyharbans.github.io/work/jpmorgan-chase/)** · I coordinated an infrastructure upgrade across six teams that cut deployment time from 45 to 10 minutes. I refactored reference data services to reduce product onboarding from three months to two weeks.
 
-1. [Wallenius Wilhelmsen](https://simplyharbans.github.io/work/wallenius-wilhelmsen/) — customer discovery, EMS architecture, product and sprint delivery, production decisions and Software Delivery Intelligence.
-2. [Widerøe / Norwegian](https://simplyharbans.github.io/work/wideroe-norwegian/) — Java and Spring modernization, AWS foundations, identity migration, Kotlin tooling, observability and release engineering.
-3. [Storebrand / SPP Technology](https://simplyharbans.github.io/work/storebrand-spp/) — Azure integration, messaging, certificate automation and Python developer tooling.
-4. [JPMorgan Chase](https://simplyharbans.github.io/work/jpmorgan-chase/) — earlier direct employment, modular architecture, processing performance and a six-team infrastructure migration.
-5. [Products and earlier work](https://simplyharbans.github.io/work/products-and-earlier-work/) — Characterdaily, Vowels Technology & Services, SAS Cargo and TUI UK.
+[Earlier client work](https://simplyharbans.github.io/work/products-and-earlier-work/) includes SAS Cargo, TUI UK and software for tracking and managing Cisco devices. [Freelance products](https://simplyharbans.github.io/work/freelance-products/) covers Characterdaily and Vowels.
 
-The employer title at Cognizant Norge and the responsibilities performed on engagements are distinguished in the CV. Outcomes are attached to their specific engagements. Synthetic portfolio results are identified separately.
+[Explore the stack by project](https://simplyharbans.github.io/#stack) · [Reconcile synthetic user accounts](https://simplyharbans.github.io/work/wideroe-norwegian/#identity-check) · [Check all 512 three-user mapping combinations](identity.test.mjs)
 
 ## Timbre: a studio coordinator's workflow
 

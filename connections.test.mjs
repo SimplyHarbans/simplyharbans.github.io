@@ -45,3 +45,25 @@ test('the web CV links every client to a case study and includes the current pub
     assert.ok(readFileSync('work/'+slug+'/index.html','utf8').includes('Related public work'));
   }
 });
+test('four key engagements lead, earlier client projects and freelance work stay distinct',()=>{
+  const html=readFileSync('index.html','utf8');
+  const rows=[...html.matchAll(/<article class="work-row">.*?<h3><a href="work\/([^/]+)\//g)];
+  assert.deepEqual(rows.map(r=>r[1]),['wallenius-wilhelmsen','wideroe-norwegian','storebrand-spp','jpmorgan-chase']);
+  const {engagements}=JSON.parse(readFileSync('content/career.json','utf8'));
+  const earlier=JSON.stringify(engagements[4]),products=JSON.stringify(engagements[5]);
+  assert.match(earlier,/SAS Cargo.*TUI UK.*tracking and managing Cisco devices/);
+  assert.doesNotMatch(earlier,/Characterdaily|Vowels/);
+  assert.match(products,/Characterdaily.*Vowels/);
+  assert.doesNotMatch(products,/SAS Cargo|TUI UK|Cisco/);
+  for(const page of [html,readFileSync('cv/index.html','utf8'),readFileSync('work/wideroe-norwegian/index.html','utf8')]){
+    assert.match(page,/Widerøe users to Norwegian/);
+    assert.match(page,/SAP Customer Data Cloud/);
+  }
+});
+test('the hero links to six stack areas with paths to the work',()=>{
+  const html=readFileSync('index.html','utf8');
+  assert.match(html,/<p class="mission">.*href="#stack"/);
+  const stack=html.split('id="stack"')[1].split('</section>')[0];
+  assert.equal([...stack.matchAll(/<article>.*?<a href=/g)].length,6);
+  for(const tech of ['Spring AI','WebFlux','Kotlin','React','Azure','AWS','OpenTelemetry','Terraform','Playwright'])assert.ok(stack.includes(tech));
+});

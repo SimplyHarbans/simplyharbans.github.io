@@ -6,10 +6,10 @@ import {reference,changes,assessRelease} from './ai-engineering/release.mjs';
 
 test('the published CV is the reviewed two-page version and downloads bypass earlier cached versions',()=>{
   const bytes=readFileSync(new URL('Harbans-Grewal-CV.pdf',import.meta.url));
-  assert.equal(createHash('sha256').update(bytes).digest('hex'),'3fa1490214acb914093e1bd8c49cb8a9c054fd39682c927e7f3fde53a57193b4');
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),'452b18432c6d4ac0a100e052e4439bd515cc6828c7a869290e8fc206ed3577a5');
   for (const path of ['index.html','cv/index.html','ai-engineering/index.html','engineering/index.html','work/wallenius-wilhelmsen/index.html']){
     const html=readFileSync(new URL(path,import.meta.url),'utf8');
-    assert.ok(html.includes('Harbans-Grewal-CV.pdf?v=20261214-3fa14902'));
+    assert.ok(html.includes('Harbans-Grewal-CV.pdf?v=20261214-452b1843'));
   }
 });
 test('public release exercise distinguishes blocked candidates from unverified deployments',()=>{

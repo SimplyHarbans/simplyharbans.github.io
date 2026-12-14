@@ -47,8 +47,9 @@ def shell(title, description, body, *, depth=0, path="", script="", cls=""):
 <title>{e(title)} · Harbans Singh Grewal</title>
 <meta name="description" content="{e(description)}"><meta name="theme-color" content="#f8faf8">
 <link rel="canonical" href="{BASE+path}"><meta property="og:title" content="{e(title)} · Harbans Singh Grewal">
+<meta property="og:image" content="{BASE}assets/branding/harbans-grewal.jpg"><meta property="og:image:alt" content="Harbans Singh Grewal">
 <meta property="og:description" content="{e(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+path}">
-<link rel="icon" href="{rel}{BRAND_DIR}mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="{rel}profile.css?v=12"><link rel="stylesheet" href="{rel}{BRAND_DIR}brand.css?v=7">
+<link rel="icon" href="{rel}{BRAND_DIR}mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="{rel}profile.css?v=13"><link rel="stylesheet" href="{rel}{BRAND_DIR}brand.css?v=7">
 <script type="module" src="{rel}profile.mjs?v=3"></script>{script}
 </head><body class="{cls}"><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap bar"><a class="brand" href="{rel or './'}"><img class="brand-mark" src="{rel}{BRAND_DIR}mandala.png?v=royal1" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
@@ -60,18 +61,22 @@ def shell(title, description, body, *, depth=0, path="", script="", cls=""):
 
 data=json.loads((ROOT/"content/career.json").read_text())
 eng=data["engagements"]
-contexts={"wallenius-wilhelmsen":"Logistics · Cognizant Norge", "wideroe-norwegian":"Aviation · Cognizant Norge", "storebrand-spp":"Insurance · Cognizant Norge", "jpmorgan-chase":"Banking · Direct employment", "products-and-earlier-work":"Products · Earlier engagements"}
+contexts={"wallenius-wilhelmsen":"Logistics · Cognizant Norge", "wideroe-norwegian":"Aviation · Cognizant Norge", "storebrand-spp":"Insurance · Cognizant Norge", "jpmorgan-chase":"Banking · Direct employment", "products-and-earlier-work":"Earlier client work", "freelance-products":"Freelance products"}
 by={r["slug"]:r for r in eng}
 routes = {
     "wallenius-wilhelmsen": ("ai-engineering/#walkthrough", "Test an equipment availability rule", "blog/availability/", "Why a returned unit can still be unavailable"),
     "wideroe-norwegian": ("studio-ai/", "Inspect inference latency and failures", "blog/ready-but-unavailable/", "Why a health check missed 16 timeouts"),
     "storebrand-spp": ("ai-engineering/?events=delayed#walkthrough", "Replay out-of-order messages", "blog/retrieval/", "Which source owns a decision?"),
     "jpmorgan-chase": ("port-call/", "Compare two allocation algorithms", "lab/#cache", "Test the cost of stale answers"),
-    "products-and-earlier-work": ("workspace/#/demo", "Try the full-stack booking demo", "timbre/", "Trace a booking across the stack"),
+    "products-and-earlier-work": ("port-call/", "Explore shipment planning", "blog/retrieval/", "Which port notice is authoritative?"),
+    "freelance-products": ("workspace/#/demo", "Try the full-stack booking demo", "timbre/", "Trace a booking across the stack"),
 }
 for n,r in enumerate(eng):
     demo,action,article,label=routes[r["slug"]]
     sections=[]
+    is_airline=r["slug"]=="wideroe-norwegian"
+    exercise=(ROOT/"templates/identity.html").read_text() if is_airline else ""
+    extra='<script type="module" src="../../identity.mjs"></script>' if is_airline else ""
     for k,s in enumerate(r["sections"]):
         content="".join("<p>"+inline(p)+"</p>" for p in s.get("paragraphs",[]))
         if s.get("bullets"): content+="<ul>"+"".join("<li>"+inline(b)+"</li>" for b in s["bullets"])+"</ul>"
@@ -82,12 +87,12 @@ for n,r in enumerate(eng):
     nextcase=eng[(n+1)%len(eng)]
     body=f'''<div class="wrap case-top"><a class="back" href="../../#work">All work</a><p class="eyebrow">{e(contexts[r["slug"]])}</p>
 <h1>{e(r["client"])}</h1><p class="case-role">{e(r["role"])}</p><p class="case-lead">{e(r["lead"])}</p>{outcomes}</div>
-<div class="wrap case-layout"><aside class="case-index"><p class="eyebrow">In this engagement</p><nav aria-label="On this page">{"".join(f'<a href="#section-{k}">{e(s["heading"])}</a>' for k,s in enumerate(r["sections"]))}</nav>
+<div class="wrap case-layout"><aside class="case-index"><p class="eyebrow">On this page</p><nav aria-label="On this page">{"".join(f'<a href="#section-{k}">{e(s["heading"])}</a>' for k,s in enumerate(r["sections"]))}</nav>
 <h3>Technology in context</h3><p class="stack-text">{e(" · ".join(r["stack"]))}</p><a href="../../{CV_PDF}">Download the CV</a></aside>
-<article>{"".join(sections)}<p class="evidence-note">{e(r["boundary"])}</p>
+<article>{"".join(sections)}<p class="evidence-note">{e(r["boundary"])}</p>{exercise}
 <section class="case-section"><h2>Related public work</h2><p>These independent examples use synthetic data.</p><p><a href="../../{demo}">{action} ↗</a></p><p><a href="../../{article}">{label} ↗</a></p></section></article></div>
 <section class="wrap next-case"><p class="eyebrow">Continue through the work</p><h2><a href="../{e(nextcase["slug"])}/"><span>{e(nextcase["client"])}</span><span class="next-arrow" aria-hidden="true">↗</span></a></h2><a class="button secondary" href="../../ai-engineering/">Explore AI engineering</a></section>'''
-    write(f"work/{r['slug']}/index.html",shell(r["client"],r["lead"],body,depth=2,path=f"work/{r['slug']}/"))
+    write(f"work/{r['slug']}/index.html",shell(r["client"],r["lead"],body,depth=2,script=extra,path=f"work/{r['slug']}/"))
 
 catalog = [
 ("Timbre booking service","timbre-studio","Python · SQL","A persisted booking, receipt and invoice register with restart recovery.","Backend"),
@@ -105,25 +110,24 @@ catalog = [
 rows="".join(f'<li data-technologies="{e(tech)}"><a href="{GITHUB}/{url}"><span class="repo-type">{category}</span><h3>{e(name)}</h3><p>{e(desc)}</p><small>{e(tech)}</small></a></li>' for name,url,tech,desc,category in catalog)
 
 teasers={
-"wallenius-wilhelmsen":("Technical Lead & Solutions Architect · EMS","I lead delivery with business owners, engineering and QA. I built Software Delivery Intelligence to connect requirements, implementation, verification and release across the systems we use."),
-"wideroe-norwegian":("Modernising the airline platform","I led the Java 8 to 21 and Spring Boot 2 to 3 migrations across airline services, from booking and payments to customer profiles, alongside AWS and identity changes."),
-"storebrand-spp":("Connecting enterprise platforms","I owned messaging between IBM MQ and Azure Service Bus, automated certificate management and built Python tools for a Maven migration."),
-"jpmorgan-chase":("Architecture with measurable outcomes","I coordinated an infrastructure migration across six teams. Deployments went from 45 minutes to 10. Processing 10,000 records fell from eight hours to two."),
-"products-and-earlier-work":("Full-stack products across industries","I built React and Spring products for education and commerce, worked on cargo logistics and developed travel booking services.")
+"wallenius-wilhelmsen":("Technical Lead & Solutions Architect · EMS","I work with planners to define when equipment can be promised to a customer. I built Software Delivery Intelligence to carry those decisions into implementation, independent review and release verification. When a schema change ruled out rollback, I owned the forward recovery decision."),
+"wideroe-norwegian":("Lead Java Architect · Customer identity and airline platforms","I migrated Widerøe users to Norwegian with the group team using SAP Customer Data Cloud. I led the Java 8 to 21 and Spring Boot 2 to 3 upgrades, moved the database to Aurora Serverless v2 and built reusable release pipelines. I connected traces and logs so engineers could follow a request across services."),
+"storebrand-spp":("Backend Java Lead · Integration and developer platforms","I led an IBM Integration Bus and MQ migration to Azure Data Factory through production testing. I built the Java relay to Azure Service Bus, automated certificate management and wrote a Python tool to migrate Maven artefacts in dependency order."),
+"jpmorgan-chase":("Senior Full-Stack Engineer · Corporate and Investment Banking","I secured approval for an infrastructure upgrade across six teams. Deployments fell from 45 to 10 minutes. I modularised reference-data services to cut onboarding from three months to two weeks and parallelised a 10,000-record workload from eight hours to two.")
 }
 case_rows=[]
-for r in eng:
-    title,desc=teasers.get(r["slug"],(r["role"],r["lead"]))
-    case_rows.append(f'''<article class="work-row"><div><p class="eyebrow">{e(contexts[r["slug"]])}</p><h3><a href="work/{r["slug"]}/">{e(r["client"])}</a></h3><p class="work-role">{e(r["role"])}</p></div><div><p>{e(desc)}</p><a class="text-link" href="work/{r["slug"]}/" aria-label="Read about {e(r['client'])}">Read the case <span aria-hidden="true">↗</span></a></div></article>''')
+for r in eng[:4]:
+    title,desc=teasers[r["slug"]]
+    case_rows.append(f'''<article class="work-row"><div><p class="eyebrow">{e(contexts[r["slug"]])}</p><h3><a href="work/{r["slug"]}/">{e(r["client"])}</a></h3><p class="work-role">{e(title)}</p></div><div><p>{e(desc)}</p><a class="text-link" href="work/{r["slug"]}/" aria-label="Read about {e(r['client'])}">Read the case <span aria-hidden="true">↗</span></a></div></article>''')
 sound='''<figure class="art" aria-label="Interactive steel instrument"><div class="instrument"><div class="plate" aria-hidden="true"></div><div id="pan" role="group" aria-label="Choose a note"><canvas id="steel" aria-hidden="true"></canvas></div></div><figcaption><button type="button" id="toggle" aria-pressed="false"><span id="playtext">Play piece</span></button><span id="tone" aria-live="polite">D Kurd</span></figcaption></figure>'''
 from build_blog import build_blog
 articles=build_blog(ROOT,shell,write,markdown)
 body=(ROOT/"templates/home.html").read_text().replace("{{ARTICLES}}",articles).replace("{{CAREER_ROWS}}","".join(case_rows)).replace("{{CATALOG_ROWS}}",rows).replace("{{SOUND}}",sound).replace("{{CV_PDF}}",CV_PDF)
-write("index.html",shell("Forward deployed engineering & agentic AI","Harbans Singh Grewal, Technical Lead and Solutions Architect. End-to-end Software Delivery Intelligence at Wallenius Wilhelmsen, airline modernisation at Widerøe, Studio and Port Call.",body,script='<link rel="stylesheet" href="home.css?v=13"><script type="module" src="music.mjs?v=11"></script>',cls="portfolio-home"))
+write("index.html",shell("Forward deployed engineering & agentic AI","Harbans Singh Grewal, Technical Lead and Solutions Architect. End-to-end Software Delivery Intelligence at Wallenius Wilhelmsen, Widerøe user migration to Norwegian and airline modernisation, Studio and Port Call.",body,script='<link rel="stylesheet" href="home.css?v=14"><script type="module" src="music.mjs?v=11"></script>',cls="portfolio-home"))
 
 cv=(ROOT/"content/cv.md").read_text()
 body=f'''<section class="wrap case-top cv-top"><img width="397" height="397" class="cv-portrait" src="../assets/branding/harbans-grewal.jpg" alt="Harbans Singh Grewal"><p class="eyebrow">Applied AI systems · Forward deployed engineering</p><h1>Harbans Singh Grewal</h1><p class="case-role">Technical Lead &amp; Solutions Architect</p><p class="case-lead">Forward deployed engineering · Agentic AI · Product &amp; delivery</p><div class="actions"><a class="button" href="../{CV_PDF}">Download the two-page CV</a><a class="text-link" href="../ai-engineering/">Explore Software Delivery Intelligence</a></div></section>
-<div class="wrap cv-layout"><aside><p class="eyebrow">Explore the evidence</p><nav aria-label="CV evidence"><a href="../ai-engineering/#walkthrough">Test a delivery decision</a><a href="{GITHUB}">GitHub profile and writing</a><a href="../workspace/#/demo">Run Timbre Studio</a><a href="../studio-ai/">Spring AI console and traces</a><a href="../port-call/">Try the port planning demo</a><a href="../lab/">Compare AI decisions</a><a href="../ai-engineering/#architecture">Software Delivery Intelligence architecture</a><a href="../ai-engineering/#delivery-case">A verified enterprise change</a><a href="../ai-engineering/#evaluation">Recorded model evaluation</a><a href="../#work">Full client case studies</a></nav><p>Oslo area, Norway · Open to on-site delivery and international travel.</p><a href="mailto:harbans_grewal@hotmail.com">Email Harbans</a></aside><article class="cv-content">{markdown(cv[cv.index("## Profile"):])}</article></div>'''
+<div class="wrap cv-layout"><aside><p class="eyebrow">Explore the evidence</p><nav aria-label="CV evidence"><a href="../#stack">Engineering stack by project</a><a href="../ai-engineering/#walkthrough">Test a delivery decision</a><a href="{GITHUB}">GitHub profile and writing</a><a href="../workspace/#/demo">Run Timbre Studio</a><a href="../studio-ai/">Spring AI console and traces</a><a href="../port-call/">Try the port planning demo</a><a href="../lab/">Compare AI decisions</a><a href="../ai-engineering/#architecture">Software Delivery Intelligence architecture</a><a href="../ai-engineering/#delivery-case">A verified enterprise change</a><a href="../ai-engineering/#evaluation">Recorded model evaluation</a><a href="../#work">Full client case studies</a></nav><p>Oslo area, Norway · Open to on-site delivery and international travel.</p><a href="mailto:harbans_grewal@hotmail.com">Email Harbans</a></aside><article class="cv-content">{markdown(cv[cv.index("## Profile"):])}</article></div>'''
 write("cv/index.html",shell("CV",data["profile"]["summary"],body,depth=1,path="cv/"))
 
 body=(ROOT/"templates/timbre.html").read_text()

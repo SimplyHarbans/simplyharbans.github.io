@@ -370,3 +370,14 @@ button{cursor:pointer}
 .next-case h2 a:hover,.next-case h2 a:focus-visible {color:var(--gold)}
 .cv-content h3 a,.essay h2 a {text-decoration-thickness:1px;text-underline-offset:.14em;line-height:1.35}
 @media(max-width:600px){.next-case h2{font-size:clamp(1.4rem,6.1vw,1.75rem)}.next-case h2 a{gap:8px}}
+
+.more-work{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px;padding:20px 0;border-bottom:1px solid var(--line)}
+.more-work a{display:grid;gap:3px;text-decoration:none;color:var(--gold);font-size:1rem}
+.more-work small{font-size:.8rem;color:var(--muted)}
+.more-work a:hover strong{text-decoration:underline;text-decoration-thickness:1px}
+.identity-check select{display:block;width:100%;font:inherit;font-size:1rem;padding:12px 6px;background:white;color:var(--ink);border-radius:6px;border:1px solid var(--control);margin:6px 0 15px}
+.identity-check table{width:100%;border-collapse:collapse;text-align:left;font-size:.96rem;margin-bottom:20px}
+.identity-check th,.identity-check td{padding:9px 7px;border-bottom:1px solid var(--line)}
+.identity-check [role=status]{padding:18px;border-radius:9px;background:var(--raised);margin:0 0 22px}
+.identity-check [role=status] p{margin:7px 0 0}
+@media(max-width:740px){.more-work{grid-template-columns:1fr;gap:19px}.identity-check table{font-size:.88rem}.identity-check select{font-size:.91rem}}
