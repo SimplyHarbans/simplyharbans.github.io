@@ -1,0 +1,25 @@
+// Worked answers focus on the shipping exercise. Other entries are open design questions.
+export const walkthroughs={
+ BE01:'Give the command an identity before sending it. If the response disappears, read its status by ID. A missing response alone tells us nothing about the outcome.',
+ BE06:'Commit the allocation and its operation receipt together. Derive the forecast from the stored allocation. In a database, a unique command key and a capacity check inside the transaction protect concurrent writers.',
+ BE12:'Review creates one request ID for 12 containers in Gothenburg. Retrying it retrieves the same receipt. A second genuine shipment needs a new ID. In a shared service I would also bind the ID to the customer and a hash of the approved terms.',
+ BE13:'A denial is a business result. Repeating it adds load without providing permission. Retry transport failures with the original ID, then reconcile or ask an operator.',
+ BE14:'Temporarily show the last confirmed total of 80. Look up the original request. If it committed, recover the saved receipt and show 92. Never infer a second shipment from a timeout.',
+ LM09:'Require a permit reference in the schema, resolve it in the authorised store and compare the voyage, call, edition and loading rule. A syntactically valid reference is only a claim.',
+ LM14:'Return “needs review” and name the missing permit. The schedule proves the vessel stops there. Only the current permit can establish loading rights.',
+ RG02:'The three exact but unsafe hits share a question vector with the saved answer. A new permit, another customer and expired evidence each invalidate reuse independently of the wording.',
+ RG07:'Scope permission lookups to the caller and voyage, then match the exact port call and current edition. If current notices disagree, surface the conflict instead of selecting the best-scoring one.',
+ RG16:'Cite the issuing source, voyage, port and revision. An expired permit explains an earlier outcome. It cannot justify loading today.',
+ AG12:'Send the decision to be reviewed, the exact candidate, authorised sources, expected invariant and before-and-after evidence. The reviewer can then challenge the result independently.',
+ AG15:'Show Gothenburg, 12 containers, the current notice and the change from 80 to 92. If any term changes, retire the approval and present the new proposal.',
+ AG17:'Preserve the original request in a pending state across reloads. Reconcile that request before offering another allocation. A retry must recover the saved effect.',
+ EV03:'Map the reversed verdict back to the original answer before comparing. The first-position control changes its mind on all six pairs. The longer-answer control stays consistent but rewards verbosity on every tied example.',
+ EV12:'Freeze the three-call fixture and assert the total after the initial commit, reload and two retries. Include a conflicting notice and an over-capacity shipment so success on the happy path cannot mask an unsafe approval.',
+ EV17:'Correlate each attempt with one operation ID. Count effects from the saved allocation. Log the active revision, failed checks and receipt separately from the number of delivery attempts.',
+ SD03:'Even at 100%, three stale or out-of-scope requests reuse an answer in this fixture. Enable the scope check and only one hit remains at that threshold. Similarity finds candidates. Policy decides whether reuse is safe.',
+ SD13:'Bind storage, cache lookup and authorisation to the authenticated customer. Identical wording is common across customers. A tenant key alone is insufficient when permissions within that tenant differ.',
+ SE02:'A memo can outrank a permit by repeating the question. Rank for relevance, then require an authorised source and current edition. Hold when the permit is absent or contradictory.',
+ SE13:'A new notice, quantity, port or schedule edition requires a fresh review. The browser demo freezes edits after review. A shared service would recheck the current revision at commit.',
+ DP14:'For a limited trial, watch unauthorised loads and duplicate allocations separately from average success. A single forbidden write stops expansion. Reconcile any affected shipments before resuming.',
+ DP15:'Replay a permitted copy of each request through a read-only path. Capture proposed outcomes in a separate store. Compare them with actual planner decisions without creating a second allocation.'
+};

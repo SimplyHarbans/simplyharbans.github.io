@@ -38,3 +38,4 @@
 .learning :target{scroll-margin-top:14px}
 .learning pre{white-space:pre-wrap;font-size:.86rem;overflow-wrap:anywhere}
 @media(max-width:770px){.learning .split{grid-template-columns:minmax(0,1fr)}.learning section{padding:30px 0}.learning .route{gap:4px 16px}.learning main{width:91%}}
+.learning main button:disabled{background:var(--white);color:var(--muted);border-color:var(--line);cursor:not-allowed}

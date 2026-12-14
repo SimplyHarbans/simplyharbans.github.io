@@ -36,3 +36,28 @@ function judge(){
 for(const [ids,fn] of [[['limit','scoped'],reuse],[['permit','memo'],search],[['example','model'],judge]]){
  ids.forEach(id=>$(id).addEventListener('input',fn));fn();
 }
+
+import {preflight} from './model.mjs';
+const settings=()=>({limit:Number($('limit').value)/100,scoped:$('scoped').checked,authority:$('authority').checked,mode:$('model').value});
+function report(){
+ const config=settings(),data=preflight(config);
+ $('gate').innerHTML='<strong class="numbers">'+(data.ready?'Ready for review':'Hold release')+'</strong>'+
+ ledger(data.criteria.map(([title,count])=>[title,count?'Fix '+count:'Pass']))+
+ '<details><summary>Compare ten permit decisions</summary>'+ledger(data.checks.map(r=>[r.permit+(r.memo?' + memo':''),r.actual===r.expected?r.actual:r.actual+' → expected '+r.expected]))+'</details>'+
+ '<p>'+(data.ready?'All fixtures passed. A person still has to approve a limited trial.':'Fix every failing check first. Try matching scope, checking permit authority and selecting the recorded judge.')+'</p>';
+ $('review').disabled=!data.ready;
+ $('receipt').textContent='';
+}
+for(const id of ['scoped','limit','authority','model'])$(id).addEventListener('input',report);
+$('review').onclick=()=>{
+ const c=settings();if(!preflight(c).ready)return;
+ $('receipt').textContent='Trial approved locally for '+Math.round(c.limit*100)+'% similarity, matching scope, verified permits and the recorded judge. Changing these settings clears approval. No traffic was sent.';
+};
+$('export').onclick=()=>{
+ const config=settings();
+ const file={version:1,exercise:'Port call · synthetic preflight',config,results:preflight(config),localDecision:$('receipt').textContent||'No approval'};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}));
+ const link=document.createElement('a');link.href=url;link.download='port-call-review.json';link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+report();

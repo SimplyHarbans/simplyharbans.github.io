@@ -1,3 +1,4 @@
+import {walkthroughs} from './walkthroughs.mjs';
 import {topics} from './topics.mjs';
 const $=id=>document.getElementById(id);
 const areas=[...new Set(topics.map(r=>r.area))];
@@ -7,6 +8,7 @@ const example={
  'port-call/':['BE12','BE13','BE14','AG14','AG15','AG17','SD17','SE13','EV17'],
  'lab/#cache':['SD03','SD13','SD19','SD20','RG02','SE08','EV19'],
  'lab/#retrieval':['RG07','RG16','SE02','SE06','EV20','EV06'],
+ 'lab/#release':['DP14','DP15','EV12','EV13','EV01','EV11','AG16','SE18'],
  'lab/#judge':['EV03','EV04','EV05','EV02']
 };
 const related={BE:'work/wideroe-norwegian/',AG:'ai-engineering/#architecture',LM:'ai-engineering/#evaluation',RG:'lab/#retrieval',SD:'lab/#cache',DP:'work/wideroe-norwegian/',SE:'ai-engineering/#architecture',EV:'ai-engineering/#evaluation'};
@@ -16,7 +18,7 @@ function entry(r){
  title.append(number,r.topic);d.append(title);
  const info=document.createElement('div');
  const prompt=document.createElement('p');prompt.textContent=r.question;
- const answer=document.createElement('p');answer.textContent=r.meaning;answer.hidden=practice;
+ const answer=document.createElement('p');answer.textContent=r.meaning+(walkthroughs[r.id]?' '+walkthroughs[r.id]:'');answer.hidden=practice;
  const reveal=document.createElement('button');reveal.textContent='Reveal concept';reveal.hidden=!practice;
  reveal.onclick=()=>{answer.hidden=false;reveal.hidden=true;answer.tabIndex=-1;answer.focus()};
  const label=document.createElement('strong');label.textContent=r.area;

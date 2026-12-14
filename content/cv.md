@@ -35,6 +35,8 @@ Java 17 · Spring Boot 3 · Angular 17 · Azure Container Apps · Azure SQL · K
 - **Connected engineering tools.** Integrated code-graph retrieval, Git, Azure DevOps, pipelines, SQL and browser checks through MCP and structured tools. Tied review evidence to the exact change awaiting human approval.
 - **Resolved a delayed voyage update.** Directed agents to reproduce a stale arrival time and correct the order of database writes. The regression test failed on the original code and passed on the fix. Reviewed the SQL Server comparison and raised the pull request that was merged.
 
+- **Delivery through test.** Used the workflow from pull request through deployment to the test environment, keeping QA responsible for test sign-off.
+
 #### Customer discovery, product leadership and production decisions
 
 - **Forecasting.** Led planners and engineers through a shared Excel data contract. Spotted a rule that could count equipment too early and took it back to business owners before implementation.

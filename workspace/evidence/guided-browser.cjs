@@ -152,6 +152,14 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await page.locator('#choices button').first().click();
   assert.match(await page.locator('#verdict').innerText(),/after reversal, B/);
   await noOverflow(page,width);
+  assert.ok(await page.locator('#review').isDisabled());
+  await page.locator('#model').selectOption('recorded');
+  await page.locator('#review').click();
+  assert.match(await page.locator('#receipt').innerText(),/Trial approved/);
+  await page.locator('#authority').uncheck();
+  assert.ok(await page.locator('#review').isDisabled());
+  assert.equal(await page.locator('#receipt').innerText(),'');
+  await page.screenshot({path:join(evidence,'lab-'+width+'.jpg'),quality:84});
   await page.goto(root+'field-guide/#BE12');
   await page.locator('#BE12[open]').waitFor();
   await page.locator('#practice').click();
@@ -160,6 +168,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await page.locator('#BE12 button').click();
   assert.ok(await page.locator('#BE12 p').last().isVisible());
   await noOverflow(page,width);
+  await page.screenshot({path:join(evidence,'guide-'+width+'.jpg'),quality:84});
   await page.goto(root+'cv/');
   await noOverflow(page,width);
   await page.goto(root);

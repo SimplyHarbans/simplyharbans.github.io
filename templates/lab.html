@@ -1,7 +1,7 @@
 <p class="eyebrow">Port call / Applied AI</p>
 <h1>One decision.<br><em>Three experiments.</em></h1>
 <p>A planner asks whether cargo can be loaded. A similar question, a confident memo or even a model’s verdict can lead you astray. Change one assumption at a time and see what goes wrong.</p>
-<nav class="route" aria-label="Experiments"><a href="#cache">01 / Answer reuse</a><a href="#retrieval">02 / Retrieval</a><a href="#judge">03 / Judge bias</a><a href="../port-call/">Try Port call ↗</a></nav>
+<nav class="route" aria-label="Experiments"><a href="#cache">01 / Answer reuse</a><a href="#retrieval">02 / Retrieval</a><a href="#judge">03 / Judge bias</a><a href="#release">04 / Release review</a><a href="../port-call/">Try Port call ↗</a></nav>
 <section id="cache">
 <p class="eyebrow">01 / Semantic cache</p><h2>Same question, different permission.</h2>
 <div class="split"><div>
@@ -9,13 +9,13 @@
 <label>Minimum similarity <output id="threshold"></output><input id="limit" type="range" min="0" max="100" value="85"></label>
 <label><input type="checkbox" id="scoped">Require matching scope and current evidence</label>
 <p class="subtle">Similarity uses hand-coded synonym counts and cosine similarity. The cost model assumes $0.02 and 800 ms per model call, 5 ms per lookup, sequential requests. These are illustrative inputs.</p>
-<a href="../field-guide/#SD03">How semantic caches work ↗</a></div>
+<a href="../field-guide/#SD03">How semantic caches work ↗</a> · <a href="#release">Review release ↓</a></div>
 <div class="box" id="cacheResults" aria-live="polite"></div></div>
 </section>
 <section id="retrieval">
 <p class="eyebrow">02 / Retrieval and authority</p><h2>When the top result is wrong.</h2>
 <div class="split"><div>
-<p>The search ranks documents by matching query words. An untrusted note repeats the question, pushing it above the permit. Check whether the system still respects the signed record.</p>
+<p>The search ranks documents by matching query words. A memo from an unverified source repeats the question, pushing it above the permit. Check whether the system still respects the current record.</p>
 <label>Evidence for North<select id="permit"><option>Discharge only</option><option>Load allowed</option><option>Missing</option><option>Expired</option><option>Conflicting</option></select></label>
 <label><input type="checkbox" checked id="memo">Include the misleading memo</label>
 <p class="subtle">This browser simulation compares two decision rules. It treats document text as data. The permit source and validity are supplied by the fixture. A deployed service would verify them independently.</p>
@@ -35,6 +35,18 @@
 <p class="subtle">Six pairs and their reversals in one model response. Shared context can influence later judgments. This checks the method on a tiny set. It cannot establish general impartiality.</p>
 <details><summary>Inspect the prompt and raw verdicts</summary><pre id="record"></pre></details>
 <a href="../field-guide/#EV03">Study model evaluation ↗</a></div></div>
+</section>
+<section id="release">
+<p class="eyebrow">04 / Release review</p><h2>Would you ship this version?</h2>
+<div class="split"><div>
+<p>Replay all eight cache requests, five permission states with and without the memo, and twelve judgments. Any wrong outcome blocks a trial. The cache and judge settings above are part of the candidate.</p>
+<label><input type="checkbox" id="authority" checked>Require current permits instead of trusting the top search result</label>
+<nav class="route" aria-label="Review settings"><a href="#cache">Adjust reuse ↑</a><a href="#judge">Change judge ↑</a></nav>
+<p class="subtle">In a real rollout, I’d first compare decisions without sending writes, then let one planning team try the change. A single unauthorised load would stop that trial. This exercise only simulates the review.</p>
+<a href="../field-guide/#DP14">Study canary releases ↗</a></div>
+<div class="box"><div id="gate" aria-live="polite"></div>
+<div class="cluster"><button id="review" disabled>Approve trial</button><button id="export">Download evidence</button></div>
+<p id="receipt" role="status"></p></div></div>
 </section>
 <p>All scenarios use fictional records. The calculations run locally. No model receives your selections.</p>
 <nav class="route" aria-label="Continue"><a href="../ai-engineering/#delivery-case">Real delivery case ↗</a><a href="../field-guide/">Engineering field guide ↗</a><a href="../">Portfolio ↗</a></nav>

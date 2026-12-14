@@ -123,7 +123,7 @@ function trace(d) {
       <section><h3>Forecast history</h3>
         <ol>${log.map(entry => '<li>' + escape(entry) + '</li>').join('')}</ol>
         ${plan.order ? '<p class="meta">Request ID<br>' + escape(plan.order.id) + '</p>' : ''}
-        <p>Review fixes the port, quantity and notice under one request ID. A retry looks up that ID instead of creating a second allocation.</p>
+        <p>Review fixes the port, quantity and notice under one request ID. A retry looks up that ID instead of creating a second allocation.</p><p><a href="../field-guide/#BE12">Study idempotency ↗</a> · <a href="../lab/#release">Review a release ↗</a></p>
       </section>
     </div></details>`;
 }

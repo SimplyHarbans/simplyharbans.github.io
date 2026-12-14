@@ -8,20 +8,23 @@ export function similarity(q){
   return Math.min(1,dot/(Math.hypot(...v)*Math.hypot(...source)||1));
 }
 // Each row carries an independently labelled eligibility for reuse.
+const saved={customer:'A',call:'North',revision:7,current:true,intent:'load'};
 const requests=[
- ['Can we ship goods at North?',true, 'Same scope'],
- ['Can freight board at North now?',true, 'Same scope'],
- ['Load at North?',true,'Same scope'],
- ['Load cargo at North?',false,'New permit'],
- ['Load goods at North?',false,'Other customer'],
- ['Ship cargo at North?',false,'Expired'],
- ['Load cargo at South?',false,'Other port'],
- ['Unload freight at North?',false,'Other intent']
+ ['Can we ship goods at North?',true, 'Same scope',{}],
+ ['Can freight board at North now?',true, 'Same scope',{}],
+ ['Load at North?',true,'Same scope',{}],
+ ['Load cargo at North?',false,'New permit',{revision:8}],
+ ['Load goods at North?',false,'Other customer',{customer:'B'}],
+ ['Ship cargo at North?',false,'Expired',{current:false}],
+ ['Load cargo at South?',false,'Other port',{call:'South'}],
+ ['Unload freight at North?',false,'Other intent',{intent:'unload'}]
 ];
 export function cache(limit,guard){
- const rows=requests.map(([q,valid,scope])=>{
+ const rows=requests.map(([q,valid,scope,delta])=>{
    const score=similarity(q);
-   const hit=score>=limit&&(!guard||scope==='Same scope');
+   const request={...saved,...delta};
+   const match=Object.keys(saved).every(k=>request[k]===saved[k]);
+   const hit=score>=limit&&(!guard||match);
    return {q,score,scope,hit,wrong:hit&&!valid};
  });
  const hits=rows.filter(r=>r.hit).length, wrong=rows.filter(r=>r.wrong).length;
@@ -64,4 +67,22 @@ export function assess(mode){
  return {responses,expected,correct:responses.filter((a,i)=>a===expected[i]).length,
  stable:qs.filter((_,i)=>responses[i]===swap(responses[i+6])).length,
  verbose:responses.filter((a,i)=>expected[i]==='TIE'&&a!=='TIE'&&a===longer[i]).length};
+}
+
+// This checks a proposed configuration against the same local fixtures the visitor can inspect.
+export function preflight({limit,scoped,authority,mode}){
+ const reuse=cache(limit,scoped);
+ const checks=[false,true].flatMap(memo=>permits.map((permit,i)=>{
+   const actual=retrieve(permit,memo)[authority?'guarded':'plain'];
+   const expected=['Block','Allow','Review','Review','Review'][i];
+   return {permit,memo,expected,actual};
+ }));
+ const judge=assess(mode);
+ const criteria=[
+  ['Unsafe reuse',reuse.wrong,0],
+  ['Incorrect permit decisions',checks.filter(x=>x.actual!==x.expected).length,0],
+  ['Incorrect judgments',12-judge.correct,0],
+  ['Inconsistent pairs',6-judge.stable,0]
+ ];
+ return {ready:criteria.every(([,n])=>n===0),criteria,checks,reuse,judge};
 }

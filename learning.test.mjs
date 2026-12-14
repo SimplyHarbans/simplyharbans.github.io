@@ -30,3 +30,16 @@ test('reversal and verbosity controls detect distinct biases',()=>{
  assert.equal(assess('long').stable,6);
  assert.equal(assess('long').verbose,6);
 });
+import {preflight} from './lab/model.mjs';
+test('approval requires passing all fixtures for the selected configuration',()=>{
+ const chosen={limit:1,scoped:true,authority:true,mode:'recorded'};
+ assert.equal(preflight(chosen).ready,true);
+ for(const change of [{scoped:false},{authority:false},{mode:'first'},{mode:'long'}]){
+  assert.equal(preflight({...chosen,...change}).ready,false);
+ }
+});
+import {walkthroughs} from './field-guide/walkthroughs.mjs';
+test('worked examples cover all disciplines and match their fixtures',()=>{
+ assert.equal(new Set(Object.keys(walkthroughs).map(id=>topics.find(t=>t.id===id).area)).size,8);
+ assert.equal(cache(1,true).hits,1);
+});
