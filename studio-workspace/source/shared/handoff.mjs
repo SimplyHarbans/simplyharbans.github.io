@@ -1,20 +1,47 @@
 import { reconcile } from './invoice.mjs';
 import { nok } from './money.mjs';
 
-const keys = ['schema', 'bookingId', 'room', 'start', 'approvedOre', 'recordedOre', 'invoiceOre', 'invoiceId'];
+const legacyKeys = ['schema', 'bookingId', 'room', 'start', 'approvedOre', 'recordedOre', 'invoiceOre', 'invoiceId'];
+const currentKeys = [...legacyKeys, 'date', 'durationMinutes'];
+const hourlyOre = {Alder:12000, Birch:16500, Cedar:27000};
 const prefix = '#handoff=';
+const amount = value => Number.isSafeInteger(value) && value >= 0 && value <= 99999999;
+const minutes = value => Number(value.slice(0,2)) * 60 + Number(value.slice(3));
+const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
+  && Number.isFinite(Date.parse(value + 'T12:00:00Z'))
+  && new Date(value + 'T12:00:00Z').toISOString().slice(0,10) === value;
 
 function validate(raw) {
-  if (raw?.schema !== 'timbre.handoff.v1' || Object.keys(raw).length !== keys.length ||
-      !keys.every(key => Object.hasOwn(raw, key)) ||
+  const current = raw?.schema === 'timbre.handoff.v2';
+  const keys = current ? currentKeys : legacyKeys;
+  const financeValid = (current && raw.recordedOre === null && raw.invoiceOre === null)
+    || (amount(raw?.recordedOre) && amount(raw?.invoiceOre));
+  const timingValid = current
+    ? validDate(raw.date) && [60,90,120,180].includes(raw.durationMinutes)
+      && typeof raw.start === 'string' && /^(0[8-9]|1\d|2[0-2]):(00|30)$/.test(raw.start)
+      && minutes(raw.start) + raw.durationMinutes <= 1380
+      && Object.hasOwn(hourlyOre, raw.room)
+      && raw.approvedOre === hourlyOre[raw.room] * raw.durationMinutes / 60
+    : ['10:00', '13:00'].includes(raw?.start) && ['Birch', 'Cedar'].includes(raw?.room)
+      && raw.approvedOre === (raw.room === 'Birch' ? 33000 : 54000);
+  if ((!current && raw?.schema !== 'timbre.handoff.v1') || !raw ||
+      Object.keys(raw).length !== keys.length || !keys.every(key => Object.hasOwn(raw, key)) ||
       typeof raw.bookingId !== 'string' || !/^B-[0-9A-F]{8}$/.test(raw.bookingId) ||
-      raw.invoiceId !== 'I-' + raw.bookingId.slice(2) ||
-      !['10:00', '13:00'].includes(raw.start) || !['Birch', 'Cedar'].includes(raw.room) ||
-      raw.approvedOre !== (raw.room === 'Birch' ? 33000 : 54000) ||
-      ![raw.recordedOre, raw.invoiceOre].every(v => Number.isSafeInteger(v) && v >= 0 && v <= 99999999)) {
+      raw.invoiceId !== 'I-' + raw.bookingId.slice(2) || !timingValid || !financeValid) {
     throw Error('Invalid synthetic handoff.');
   }
   return raw;
+}
+
+export function handoffSchedule(input) {
+  const item = validate(input);
+  return {
+    date: item.schema === 'timbre.handoff.v2'
+      ? new Date(item.date + 'T12:00:00Z').toLocaleDateString('en-GB', {timeZone:'UTC', weekday:'short', day:'numeric', month:'long', year:'numeric'})
+      : 'Not included in this legacy snapshot',
+    duration: (item.durationMinutes || 120) + ' minutes',
+    start: item.start,
+  };
 }
 
 // Hash values never enter server requests. Links, downloaded files and fields
@@ -51,6 +78,9 @@ export function readHandoff(hash, expected = false) {
 
 export function compareHandoff(input) {
   const item = validate(input);
+  if (item.recordedOre === null && item.invoiceOre === null) {
+    return {reviewed:false, matched:false, rowsAgree:false, reason:'No finance amounts have been reviewed for this reservation. Compare them in the studio workspace first.', difference:'Not reviewed', matchedOre:0};
+  }
   // Adapt one register row and one invoice to the same pairwise checker as
   // the original export. There is no customer identity in this projection.
   const common = {booking_id:item.bookingId, currency:'NOK', customer_id:'SYNTHETIC'};
@@ -67,8 +97,9 @@ export function compareHandoff(input) {
     : rowsAgree ? 'Both rows agree, but they differ from the approved quote.'
     : 'The register and invoice disagree. Check both against the approved quote.';
   return {
-    matched, rowsAgree, reason,
+    reviewed:true, matched, rowsAgree, reason,
     difference: delta === 0 ? 'Invoice equals quote' : nok(Math.abs(delta)) + (delta < 0 ? ' below quote' : ' above quote'),
     matchedOre: matched ? pair.matched_minor : 0,
   };
 }
+

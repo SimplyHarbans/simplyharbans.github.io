@@ -1,20 +1,24 @@
 <main>
   <h1>Invoice reconciliation</h1>
   @if (desk.record; as item) {
-    <p class="technology">Angular · unsigned synthetic snapshot</p>
+    <p class="technology">Angular · read-only finance snapshot</p>
     @if (comparisonResult; as result) {
-      <div role="status" class="state" [class.success]="result.matched" [class.warn]="!result.matched">
-        <h2 class="result-heading">{{ result.matched ? 'Matched · ' + nok(result.matchedOre) : 'Hold invoice · NOK 0.00 matched' }}</h2>
+      <div role="status" class="state" [class.success]="result.matched" [class.warn]="result.reviewed && !result.matched">
+        <h2 class="result-heading">{{ !result.reviewed ? 'Awaiting finance review' : result.matched ? 'Matched · ' + nok(result.matchedOre) : 'Hold invoice · NOK 0.00 matched' }}</h2>
         <p>{{ result.reason }}</p>
       </div>
       <p class="note">{{ item.room }} · {{ item.start }} · <code>{{ item.bookingId }}</code></p>
       <dl>
+        @if (schedule; as timing) {
+          <div><dt>Rehearsal date</dt><dd>{{ timing.date }}</dd></div>
+          <div><dt>Start &amp; duration</dt><dd>{{ timing.start }} · {{ timing.duration }}</dd></div>
+        }
         <div><dt>Approved quote</dt><dd>{{ nok(item.approvedOre) }}</dd></div>
-        <div><dt>Billing register</dt><dd>{{ nok(item.recordedOre) }}</dd></div>
-        <div><dt>Invoice</dt><dd>{{ nok(item.invoiceOre) }}</dd></div>
+        <div><dt>Billing register</dt><dd>{{ item.recordedOre === null ? 'Not reviewed' : nok(item.recordedOre) }}</dd></div>
+        <div><dt>Invoice</dt><dd>{{ item.invoiceOre === null ? 'Not reviewed' : nok(item.invoiceOre) }}</dd></div>
         <div><dt>Difference</dt><dd>{{ result.difference }}</dd></div>
       </dl>
-      <p class="note">Invoice <code>{{ item.invoiceId }}</code> · Read-only comparison. No payment or update.</p>
+      <p class="note">Invoice <code>{{ item.invoiceId }}</code> · Unsigned synthetic snapshot. Reopen after a change. No payment or update.</p>
     }
   } @else if (desk.error) {
     <p role="alert">Invalid handoff. Reopen the booking from the desk.</p>
@@ -69,5 +73,6 @@
       <p class="note">The invoice panel can be used on its own.</p>
     }
   }
-  @if (!embedded && (desk.error || desk.record)) { <a href="../../desk/">Return to the desk</a> }
+  @if (!embedded && (desk.error || desk.record)) { <a [href]="staffViewer || desk.record?.schema === 'timbre.handoff.v2' ? '../../workspace/' : '../../desk/'">{{ staffViewer ? 'Return to staff workspace' : desk.record?.schema === 'timbre.handoff.v2' ? 'Open public studio workspace' : 'Return to the desk' }}</a> }
 </main>
+

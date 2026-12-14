@@ -1,9 +1,5 @@
-// Exact matches keep Java distinct from JavaScript and SQL distinct from SQLite.
-export const options = ['All', 'Java', 'Kotlin', 'Python', 'SQL', 'TypeScript', 'JavaScript', 'React', 'Angular', 'Spring Security', 'Spring AI'];
-
-export function matches(label, option) {
-  return option === 'All' || label.split('·').some(token => token.trim() === option);
-}
+import {options,matches} from './catalog-data.mjs';
+export {options,matches};
 
 export function mountCatalog(section) {
   const filter = section.querySelector('.filter');
@@ -48,3 +44,4 @@ if (typeof document !== 'undefined') {
   const catalog = document.getElementById('projects');
   if (catalog) mountCatalog(catalog);
 }
+

@@ -1,7 +1,12 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
-  "cli": {"analytics": false, "cache": {"enabled": false}},
+  "cli": {
+    "analytics": false,
+    "cache": {
+      "enabled": false
+    }
+  },
   "projects": {
     "timbre-invoice": {
       "projectType": "application",
@@ -14,11 +19,22 @@
             "browser": "src/main.ts",
             "index": "src/index.html",
             "tsConfig": "tsconfig.json",
-            "styles": ["../shared/panel.css"],
-            "outputPath": {"base":"../../invoice", "browser":""},
-            "baseHref": "./",
+            "styles": [
+              "../shared/panel.css"
+            ],
+            "outputPath": {
+              "base": "../../invoice",
+              "browser": ""
+            },
             "outputHashing": "none",
-            "optimization": {"scripts": true, "styles": {"minify": true, "inlineCritical": false}, "fonts": false},
+            "optimization": {
+              "scripts": true,
+              "styles": {
+                "minify": true,
+                "inlineCritical": false
+              },
+              "fonts": false
+            },
             "extractLicenses": true
           }
         }

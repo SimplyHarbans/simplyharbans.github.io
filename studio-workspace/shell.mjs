@@ -1,6 +1,7 @@
 import { bookingId, CHANNEL, message } from './source/shared/protocol.mjs';
-import { readHandoff } from './source/shared/handoff.mjs';
+import { readHandoff } from './source/shared/handoff.mjs?snapshot=2';
 
+const staffViewer = document.querySelector('meta[name="comparison-runtime"]')?.content === 'staff';
 const desk = readHandoff(location.hash, new URLSearchParams(location.search).has('desk'));
 const fragment = desk.record ? location.hash : '';
 let selected = desk.record?.bookingId;
@@ -21,7 +22,12 @@ if (desk.record || desk.error) {
     summary.setAttribute('role', 'alert');
     summary.textContent = 'This link is incomplete or invalid. Open the comparison again from the desk.';
   } else {
-    summary.textContent = 'Booking ' + selected + ' · Read-only snapshot. Reopen from the desk after any correction.';
+    summary.textContent = 'Booking ' + selected + ' · Read-only snapshot. Close this comparison to return to your original workspace. Reopen after any correction.';
+    if (staffViewer || desk.record.schema === 'timbre.handoff.v2') {
+      const back = document.querySelector('#return a');
+      back.href = '../workspace/';
+      back.textContent = staffViewer ? 'Return to staff workspace' : 'Open public studio workspace';
+    }
   }
   // Keep the snapshot in the URL when moving keyboard focus or using a skip link.
   for (const link of document.querySelectorAll('a[href^="#"]')) {
@@ -65,7 +71,7 @@ function start(panel) {
 
   const frame = document.createElement('iframe');
   frame.title = panel.title;
-  frame.src = './' + panel.path + '/?embedded=1' + (fragment ? '&desk=1' + fragment : '');
+  frame.src = './' + panel.path + '/index.html?embedded=1' + (fragment ? '&desk=1' + fragment : '');
   panel.frame = frame;
   frame.addEventListener('load', () => {
     if (panel.frame === frame) send(panel, 'hello');
@@ -104,10 +110,11 @@ window.addEventListener('message', event => {
 
 for (const panel of panels) {
   if (desk.error) break;
-  if (fragment) panel.region.querySelector('.standalone').href = './' + panel.path + '/?desk=1' + fragment;
+  if (fragment) panel.region.querySelector('.standalone').href = './' + panel.path + '/index.html?desk=1' + fragment;
   panel.retry.onclick = () => {
     start(panel);
     panel.region.querySelector('.standalone').focus();
   };
   start(panel);
 }
+

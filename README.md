@@ -1,58 +1,63 @@
 # Harbans Singh Grewal
 
-Technical Lead & Solutions Architect · Oslo, Norway · 12+ years in enterprise software
+Technical Lead & Solutions Architect · Oslo, Norway · Enterprise delivery and applied AI
 
-[Enterprise work](https://simplyharbans.github.io/#work) · [Career](https://simplyharbans.github.io/#career) · [Banking outcomes](https://simplyharbans.github.io/#results) · [React and Angular workspace](https://simplyharbans.github.io/studio-workspace/) · [Run the studio desk](https://simplyharbans.github.io/desk/) · [Download the runnable pilot](https://simplyharbans.github.io/Timbre.zip)
+[Portfolio](https://simplyharbans.github.io/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf) · [Timbre workspace](https://simplyharbans.github.io/workspace/)
 
-[Printable CV](Harbans-Grewal-CV.pdf) · [Filter projects by technology](https://simplyharbans.github.io/#projects)
+## Selected work
 
-## Enterprise delivery
+The career pages preserve the reviewed CV's order and responsibilities:
 
-I designed and use Software Delivery Intelligence, a multi-agent system for investigating defects, implementing changes and reviewing evidence. The site follows one investigation from a stale arrival time to a merged fix. My client work covers Wallenius Wilhelmsen, Widerøe / Norwegian and Storebrand / SPP Technology through Cognizant Norge, followed here by my earlier work at JPMorgan Chase in India.
+1. [Wallenius Wilhelmsen](https://simplyharbans.github.io/work/wallenius-wilhelmsen/) — customer discovery, EMS architecture, product and sprint delivery, production decisions and Software Delivery Intelligence.
+2. [Widerøe / Norwegian](https://simplyharbans.github.io/work/wideroe-norwegian/) — Java and Spring modernization, AWS foundations, identity migration, Kotlin tooling, observability and release engineering.
+3. [Storebrand / SPP Technology](https://simplyharbans.github.io/work/storebrand-spp/) — Azure integration, messaging, certificate automation and Python developer tooling.
+4. [JPMorgan Chase, India](https://simplyharbans.github.io/work/jpmorgan-chase/) — earlier direct employment, modular architecture, processing performance and a six-team infrastructure migration.
+5. [Products and earlier work](https://simplyharbans.github.io/work/products-and-earlier-work/) — Characterdaily, Vowels Technology & Services, SAS Cargo and TUI UK.
 
-### JPMorgan Chase · Senior Full-Stack Engineer
+The employer title at Cognizant Norge and the responsibilities performed on engagements are distinguished in the CV. Outcomes are attached to their specific engagements. Synthetic portfolio results are identified separately.
 
-| Work | Before | After |
-| --- | ---: | ---: |
-| Deployment across six teams | 45 minutes | 10 minutes |
-| Product onboarding with configurable reference data services | 3 months | 2 weeks |
-| Parallel processing of 10,000 records | 8 hours | 2 hours |
+## Timbre: a studio coordinator's workflow
 
-## Timbre · a studio coordinator’s workflow
+[Open the workspace](https://simplyharbans.github.io/workspace/) · [Product brief](https://simplyharbans.github.io/timbre/) · [Run the authenticated Spring edition](https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake)
 
-[Open the desk](https://simplyharbans.github.io/desk/) · [Read the field brief](https://simplyharbans.github.io/desk/#field) · [Inspect the paired AI trial](https://simplyharbans.github.io/desk/#ai)
+The queue carries several rehearsals from a reviewed request through room offer, recorded musician approval, reservation, invoice reconciliation and sign-off. A changed offer needs fresh approval. Interrupted replies recover the original reservation. The accepted price remains the reference when both finance records agree on the wrong amount.
 
-The [desk](desk/) follows the same synthetic case from reviewed intake to a replacement offer, confirmation recovery, reconciliation and sign-off. It sends a read-only snapshot to both microfrontends. The [Spring Security and Spring AI service](https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake) includes its own copy of this desk behind a staff login. The [Python reviewer](https://github.com/SimplyHarbans/timbre-acceptance/tree/master/case-review) checks a downloaded case independently.
+| Surface | Responsibility and state |
+| --- | --- |
+| Public workspace here | Explicit guest demonstration. Fictional cases persist in browser storage on this device. |
+| Spring workspace | Same UI with a session-authenticated API. Server-derived prices and identities, revision checks, audit events and a durable H2 database. Each staff identity has a separate synthetic studio. |
+| Spring AI intake | Optional English/Norwegian interpretation with supporting source phrases and mandatory staff review. It cannot approve, price or reserve. |
+| React and Angular | Independently built, read-only snapshots of compatible reservations and finance records. They do not mutate the Spring database. |
 
-## Separate recordings and exercises
+The [workspace README](workspace/README.md) explains the adapters and browser scope. The [API contract](https://github.com/SimplyHarbans/studio-schedule-approvals/blob/main/intake/WORKSPACE-API.md) and [server proof](https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake/checks) explain authentication, concurrent booking, stable operation recovery and process restart checks.
 
-A rehearsal room was reserved, but the calendar stopped before the reply arrived. Timbre explores whether the desk can recover the original receipt without booking or invoicing twice.
+This is an independent product with fictional studio records. Customer acceptance is recorded by the coordinator; no musician authentication, external calendar, payment provider or invoice delivery is connected.
 
-- **[Studio workspace](studio-workspace/README.md)** runs independently built React 19 and Angular 21 microfrontends. The shell shares one booking selection. The bare route starts with a recorded export. A handoff from the desk replaces it with the current booking in both panels.
-- **Desk** runs a small browser implementation. Advance a competing booking, approve or decline the higher price and reload after the reply is withheld. IndexedDB holds the command, reservation, invoice and receipt together. Reset starts another exercise. The visible IDs belong to this device.
-- **Pilot report** opens a [recorded shift](pilot-report.json) from the [local Python service](https://github.com/SimplyHarbans/timbre-studio/tree/20ae782fafb76b42bec5f98bcff4ed4ed42d5128). The service actually exits after committing the booking. Choose any request to inspect the event trace. Duplicate an invoice, remove it or change its amount by one øre. The checker compares the entire batch. Restore the original or open your own synthetic report locally.
-- **Policy and language** are short decision exercises. The Python download includes the larger retrieval benchmark and an offline bilingual model with published error cases.
+## Connected engineering studies
 
-The viewer also accepts a single recovered confirmation from the restarted Python desk. The recovered file has no shift history. Its booking and registered invoice, when present, are checked separately from a full run. A proposed, missing, unavailable or conflicting invoice cannot be reported as a match.
+The [earlier engineering page](https://simplyharbans.github.io/engineering/) preserves the recorded shift, decision exercises, routing-cost comparison and playable handpan. The [single-case desk](https://simplyharbans.github.io/desk/) retains its AI comparison and staff-flow recording. These are separate from the new authoritative Spring workflow.
 
-The keyboard-accessible handpan is generated in the browser. Select a note or play the short D Kurd study. The image uses a procedural steel height field. Web Audio synthesises the strike and decaying partials. There are no recorded samples.
+- [React and Angular](studio-workspace/README.md): separately built reservation and finance views with a shared snapshot contract.
+- [AI trial](https://simplyharbans.github.io/desk/#ai): eleven authored English and Norwegian requests, including failed and withheld drafts. These are small synthetic regression results.
+- [Python pilot](https://github.com/SimplyHarbans/timbre-studio): a separate SQLite-backed booking, receipt and invoice service with recovery after a process exit.
+- [Independent acceptance](https://github.com/SimplyHarbans/timbre-acceptance): compare a recorded business outcome with approved terms.
+- [Release decision study](https://simplyharbans.github.io/decision-study/): show how two records can agree on a wrong price.
+- [Routing comparison](https://simplyharbans.github.io/engineering/#routing-cost): explore the cost of a missed escalation using the recorded 24-message challenge.
+- [Kotlin reviewer](https://github.com/SimplyHarbans/submission-outcomes/tree/main/kotlin-review): distinguish confirmation events from unique reservations.
 
-The browser exercise and Python service are independent. No live studio, payment service or hosted calendar is connected. The viewer checks billing consistency only. It cannot authenticate imported records. The downloadable cross-project test also verifies approval, recovery and submission to a durable local invoice register.
+[Browse implementations by technology](https://simplyharbans.github.io/#projects). [Timbre.zip](https://simplyharbans.github.io/Timbre.zip) retains the earlier Python pilot and selected companion sources identified in SOURCES.json. It is not a distribution of the new Spring workflow.
 
-## Run and check
+## Build and check
 
-Serve this directory with `python3 -m http.server 8000 --bind 127.0.0.1` and visit [the local site](http://127.0.0.1:8000/#timbre). Run `node --test` with Node 24. No packages are required.
+The main site and new workspace are static HTML, CSS and JavaScript. Serve this repository with `python3 -m http.server 8000 --bind 127.0.0.1`. No frontend package installation is needed.
 
-The invoice checker is generated from the pure function in [reconcile.ts](https://github.com/SimplyHarbans/timbre-invoice-review/blob/bbfaf6371ae6f5a90f348952c841be46e2863776/reconcile.ts). Run `node sync-check.mjs ../timbre-invoice-review/reconcile.ts --check` to compare using Node 24.24. Remove the flag to regenerate and review the diff before committing. The report tests use the recorded service export as input.
+```sh
+python3 scripts/build-profile.py
+node --test *.test.mjs workspace/*.test.mjs
+```
 
-Run `python3 live.py` from the downloaded timbre-studio directory to drive a fresh shift from start through invoice registration. The download contains the pilot and selected companion sources from eight public revisions identified by commit and Git blob in SOURCES.json. After extracting it, open START-HERE.md. All report data is fictional.
+`content/career.json` supplies the detailed engagements. `content/cv.md` supplies both the web CV and PDF. `scripts/build-cv.py` builds the PDF with ReportLab and Inter fonts; its header documents the font directory override. Inspect both rendered pages after a substantive CV edit.
 
-## What is a missed escalation worth?
+The legacy invoice checker is generated from [reconcile.ts](https://github.com/SimplyHarbans/timbre-invoice-review/blob/bbfaf6371ae6f5a90f348952c841be46e2863776/reconcile.ts). With Node24, run `node sync-check.mjs ../timbre-invoice-review/reconcile.ts --check` to compare it. Report tests use the recorded pilot export.
 
-The [routing comparison](https://simplyharbans.github.io/#routing-cost) uses the 24-message English and Norwegian challenge from [Timbre routing](https://github.com/SimplyHarbans/timbre-studio/tree/9cc794310463659ff36706b9cccfb8e71d88444a/routing). The slider changes the penalty per miss. The original recommendations and observed errors stay fixed. Run `python3 -B -m routing.review --json > /tmp/timbre-routing.json` in the studio checkout, then `ROUTING_REPORT=/tmp/timbre-routing.json node --test routing-cost.test.mjs` here to check the comparison against fresh output.
-
-The [Kotlin reviewer](https://github.com/SimplyHarbans/submission-outcomes/tree/main/kotlin-review) explains why a recovered receipt, a replayed command and the recorded booking represent just one reservation. It withholds that count when the evidence disagrees.
-
-## Would you release this change?
-
-[Compare the three recorded cases](https://simplyharbans.github.io/decision-study/). An unchanged booking matches, a one-øre difference fails both checks, and a consistent but wrong price passes reconciliation while failing independent acceptance. The [recorder](decision-study/record.py) reproduces the output with the source bundle. Run `python3 -B decision-study/test_record.py /path/to/Timbre` after extracting it.
+The D Kurd handpan uses browser-generated geometry and Web Audio synthesis, with no recorded samples. K.O.S. and Satsanga are separate private projects.

@@ -4,12 +4,13 @@ import report from '../shared/pilot-report.json';
 import { readSnapshot, destinationIssue, rooms, slots } from '../shared/scheduling.mjs';
 import { nok } from '../shared/money.mjs';
 import { panelBridge } from '../shared/protocol.mjs';
-import { readHandoff } from '../shared/handoff.mjs';
+import { readHandoff, handoffSchedule } from '../shared/handoff.mjs';
 import '../shared/panel.css';
 
 const desk = readHandoff(location.hash, new URLSearchParams(location.search).has('desk'));
 window.addEventListener('hashchange', () => location.reload());
 const snapshot = desk.record || desk.error ? null : readSnapshot(report);
+const staffViewer = document.querySelector('meta[name="comparison-runtime"]')?.content === 'staff';
 const embedded = window.parent !== window && new URLSearchParams(location.search).get('embedded') === '1';
 
 function Planning({ booking }) {
@@ -79,6 +80,7 @@ function BookingPanel() {
 }
 
 function DeskBooking({ item }) {
+  const timing = item ? handoffSchedule(item) : null;
   const main = useRef(null);
   useEffect(() => {
     const bridge = panelBridge(main.current, () => {});
@@ -87,22 +89,25 @@ function DeskBooking({ item }) {
   return (
     <main ref={main}>
       <h1>Booking review</h1>
-      <p className="technology">React · unsigned synthetic snapshot</p>
+      <p className="technology">React · read-only booking snapshot</p>
       {item ? <>
         <div className="state">
           <h2>{item.room} · {item.start}</h2>
           <p>Approved quote · <strong>{nok(item.approvedOre)}</strong></p>
         </div>
         <dl>
+          <div><dt>Rehearsal date</dt><dd>{timing.date}</dd></div>
+          <div><dt>Start &amp; duration</dt><dd>{timing.start} · {timing.duration}</dd></div>
           <div><dt>Booking ID</dt><dd><code>{item.bookingId}</code></dd></div>
           <div><dt>Invoice ID</dt><dd><code>{item.invoiceId}</code></dd></div>
-          <div><dt>Billing register</dt><dd>{nok(item.recordedOre)}</dd></div>
+          <div><dt>Billing register</dt><dd>{item.recordedOre === null ? 'Not reviewed' : nok(item.recordedOre)}</dd></div>
         </dl>
-        <p className="note">{item.recordedOre === item.approvedOre
+        <p className="note">{item.recordedOre === null ? 'The reservation is confirmed. The finance amounts have not been reviewed.' : item.recordedOre === item.approvedOre
           ? 'The register reflects the approved price.'
           : 'The register differs from the accepted price. Reconcile it before closing the case.'}</p>
       </> : <p role="alert">Invalid handoff. Reopen the booking from the desk.</p>}
-      {!embedded && <a href="../../desk/">Return to the desk</a>}
+      <p className="note">Unsigned synthetic snapshot. Reopen from the workspace after a change. This view does not reserve a room or update its saved record.</p>
+      {!embedded && <a href={staffViewer || item?.schema === 'timbre.handoff.v2' ? '../../workspace/' : '../../desk/'}>{staffViewer ? 'Return to staff workspace' : item?.schema === 'timbre.handoff.v2' ? 'Open public studio workspace' : 'Return to the desk'}</a>}
     </main>
   );
 }
@@ -110,3 +115,4 @@ function DeskBooking({ item }) {
 createRoot(document.getElementById('root')).render(
   desk.record || desk.error ? <DeskBooking item={desk.record} /> : <BookingPanel />
 );
+

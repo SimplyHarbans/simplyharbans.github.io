@@ -14,10 +14,18 @@ test('every technology opens at least one relevant example', () => {
   assert.ok(!matches('Python · SQLite','SQL'));
   assert.ok(matches('Java · Spring Security','Spring Security'));
 });
-test('current delivery, AI, aviation, insurance, banking, then the public exercise',()=>{
-  const sections=['id="work-title"','id="intelligence"','<h3>Widerøe','<h3>Storebrand','id="results-title"','id="timbre-title"'];
-  const positions=sections.map(tag=>html.indexOf(tag));
+test('career engagements keep the accepted sequence before the independent product',()=>{
+  const career=html.split('id="work"')[1].split('id="intelligence"')[0];
+  const sections=['work/wallenius-wilhelmsen/','work/wideroe-norwegian/','work/storebrand-spp/','work/jpmorgan-chase/','work/products-and-earlier-work/'];
+  const positions=sections.map(tag=>career.indexOf(tag));
   assert.ok(positions.every((i,n)=>i>0&&(!n||i>positions[n-1])));
-  for(const target of ['Harbans-Grewal-CV.pdf','desk/','desk/#ai'])
-    assert.ok(html.split('id="work-title"')[0].includes('href="'+target+'"'),target);
+  assert.ok(html.indexOf('id="timbre"')>html.indexOf('id="work"'));
+  for(const target of ['cv/','workspace/'])
+    assert.ok(html.split('id="work"')[0].includes('href="'+target+'"'),target);
+  for(const target of sections){
+    const detail=readFileSync(new URL(target+'index.html',import.meta.url),'utf8');
+    assert.ok(detail.includes('class="case-section"'),target);
+    assert.ok(detail.includes('Harbans-Grewal-CV.pdf'),target);
+  }
 });
+

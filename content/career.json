@@ -1,0 +1,301 @@
+{
+  "profile": {
+    "name": "Harbans Singh Grewal",
+    "headline": "Technical Lead & Solutions Architect",
+    "summary": "I lead enterprise software delivery from customer discovery through architecture, implementation and production. My 12+ years span logistics, aviation, insurance, banking and independent products. At Wallenius Wilhelmsen, I combine technical leadership and product responsibilities with Software Delivery Intelligence, a multi-agent engineering system I architected and built."
+  },
+  "engagements": [
+    {
+      "slug": "wallenius-wilhelmsen",
+      "client": "Wallenius Wilhelmsen",
+      "role": "Technical Lead · Equipment management",
+      "context": "Current engagement through Cognizant Norge, where I have worked since 2021. My formal designation is Senior Software Engineer. On EMS I perform Technical Lead, Solutions Architect, Product Owner and Scrum Master responsibilities.",
+      "lead": "An equipment-management platform connects planning, availability, maintenance, bookings and voyage schedules. My responsibility is to make the business rules, application behavior and delivery decisions agree, working with business owners, engineers and QA through production release.",
+      "stack": [
+        "Java 17",
+        "Spring Boot 3",
+        "Angular 17",
+        "Azure Container Apps",
+        "Azure SQL",
+        "Key Vault",
+        "Azure Front Door",
+        "Entra ID / B2C",
+        "WebSocket / STOMP",
+        "Microsoft Fabric",
+        "Azure DevOps",
+        "MCP"
+      ],
+      "sections": [
+        {
+          "heading": "Turn the planning problem into an agreed contract",
+          "paragraphs": [
+            "I work directly with planners and business owners to define forecasting and availability rules. I challenged a rule that could count equipment as available too early, then brought the timing and eligibility questions back to their owners before implementation. The resulting work connects business decisions to a shared data contract, features, stories and testable acceptance criteria.",
+            "Excel analysis, business workbooks, solution decks and demonstrations support those decisions. I manage the Azure DevOps backlog and dependencies and lead refinement, planning, reviews and retrospectives. My product responsibilities include keeping unresolved rules visible while structuring the forecast work into phased UI and API changes."
+          ]
+        },
+        {
+          "heading": "Build intelligence around the delivery lifecycle",
+          "paragraphs": [
+            "I architected and built Software Delivery Intelligence for work on this engagement, directing AI-assisted implementation and setting the acceptance standards. It brings project understanding, engineering tasks, specialist agents, enterprise tools and verification into a coordinated delivery workflow.",
+            "Persistent project knowledge and durable task state support continuity across sessions. A code graph helps retrieve related services and trace dependencies. I designed coordinator, builder and reviewer roles, with scoped briefs, checkpoints and independent challenge. A task carries the intended outcome, boundaries and expected return so delegated work can be examined in context.",
+            "Structured tools and Model Context Protocol integrations connect repositories, Azure DevOps, pipelines, database evidence and browser checks. Staged patches and verification connect a proposed implementation to the exact candidate being reviewed. I retain human control over production release decisions and require read-back from the receiving system to establish the result."
+          ]
+        },
+        {
+          "heading": "Trace the defect through code and data",
+          "paragraphs": [
+            "One voyage-schedule update left the last arrival time stale even though the incoming data was correct. I directed the investigation through the Java persistence path and SQL Server evidence. A pending ORM update had not been flushed before a SQL merge read the table within the transaction.",
+            "I reviewed the regression that failed on the original code and passed after the correction, checked the database comparison and submitted the pull request that the team merged. The case required a precise explanation of the transaction behavior and verification of the affected result."
+          ]
+        },
+        {
+          "heading": "Own the release and the recovery decision",
+          "paragraphs": [
+            "I defined and adopted the EMS delivery design standard for protected reviews, build validation, artifact promotion and release verification. I also own hotfix release and recovery decisions. A schema change made the previous application an unsafe fallback, requiring forward-only recovery.",
+            "My broader work includes Java, Angular and Azure solution design, security analysis and recovery evidence. I identified a production reload that threatened a new voyage feed and defined the cutover condition. These findings become engineering priorities and decisions for the responsible business and IT owners."
+          ]
+        }
+      ],
+      "boundary": "Client implementation stays private, and the broader portable Software Delivery Intelligence product remains in development."
+    },
+    {
+      "slug": "wideroe-norwegian",
+      "client": "Widerøe / Norwegian",
+      "role": "Lead Java Architect · Airline platforms",
+      "context": "Modernization of Widerøe's booking, middleware, profile and payment platforms, with architecture, identity and delivery work aligned to Norwegian group standards.",
+      "lead": "The migration crossed application code, database infrastructure, identity, release pipelines and production visibility. I led the platform modernization and worked with the Norwegian group team and engineering colleagues to carry those changes through the delivery lifecycle.",
+      "stack": [
+        "Java 21",
+        "Kotlin tooling",
+        "Spring Boot 3",
+        "Jakarta EE",
+        "Kafka",
+        "AWS",
+        "Aurora Serverless",
+        "IAM",
+        "Terraform",
+        "Jenkins",
+        "CodeDeploy",
+        "SonarQube",
+        "Flyway",
+        "Elastic 8",
+        "OpenTelemetry"
+      ],
+      "sections": [
+        {
+          "heading": "Modernize the application architecture",
+          "paragraphs": [
+            "I led the upgrade from Java 8 to Java 21 and Spring Boot 2 to Spring Boot 3.x across the airline middleware platform. The work included multi-module refactoring and migration from the older Java enterprise APIs to Jakarta EE.",
+            "The responsibility covered the booking, profile and payment integrations that depended on that middleware. I worked through legacy service behavior, shared build configuration and compatibility changes as part of the wider platform upgrade."
+          ]
+        },
+        {
+          "heading": "Change the cloud foundations",
+          "paragraphs": [
+            "I led the move to Aurora Serverless and introduced Terraform infrastructure as code. I also replaced static AWS credentials with IAM roles. These changes connected the application's access model and database configuration to the cloud environment it ran in.",
+            "Performance work included tuning HikariCP and Aurora, refactoring complex services, optimizing multi-module Maven builds and improving service startup. The scope extended across application behavior and infrastructure configuration."
+          ]
+        },
+        {
+          "heading": "Connect releases to production evidence",
+          "paragraphs": [
+            "I designed modular, parameterized Jenkins pipelines integrating AWS CodeDeploy, SonarQube and Flyway. The pipelines supported controlled application and database releases across environments, with reusable delivery logic.",
+            "I modernized the observability stack from ELK 7 to Elastic 8 with OpenTelemetry and MDC correlation. Standardized logging and trace context helped connect tests with runtime behavior. That work made application changes easier to investigate through the systems involved."
+          ]
+        },
+        {
+          "heading": "Carry identity and engineering knowledge forward",
+          "paragraphs": [
+            "I delivered the SAP CDC user and identity migration with the Norwegian group team. The work formed part of aligning Widerøe's platforms with the group's architecture and infrastructure standards.",
+            "I also built tooling in Kotlin during the engagement. Alongside implementation, I developed architecture diagrams, integration documentation, CI/CD workflows and deployment runbooks. I established code-review and clean-code standards and mentored developers, QA and DevOps colleagues so the knowledge could remain useful within the team."
+          ]
+        }
+      ],
+      "boundary": "This case describes my modernization and delivery responsibilities, with client code and operational configuration retained within the engagement."
+    },
+    {
+      "slug": "storebrand-spp",
+      "client": "Storebrand / SPP Technology",
+      "role": "Backend Java Lead · Azure integration",
+      "context": "Enterprise integration and platform engineering across Java services, Azure data flows, messaging, credentials and delivery automation.",
+      "lead": "I combined solution design with direct implementation, carrying integrations from their data and messaging contracts through build, deployment and production testing. The work included an Azure migration, a messaging relay and tooling to make project migration repeatable.",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "Python",
+        "Azure Data Factory",
+        "IBM MQ",
+        "Azure Service Bus",
+        "Azure Key Vault",
+        "GitHub Actions",
+        "Maven",
+        "SSL / TLS"
+      ],
+      "sections": [
+        {
+          "heading": "Move integration flows onto Azure",
+          "paragraphs": [
+            "I designed and led migration of an IBM Integration Bus/MQ integration to Azure Data Factory. The work covered ingestion, transformation and production testing, with Azure services and Java development forming part of the solution.",
+            "I worked through the integration's data movement and testing requirements within the company's delivery standards. The scope required attention to the source and destination systems as well as the transformation between them."
+          ]
+        },
+        {
+          "heading": "Build and operate the messaging connection",
+          "paragraphs": [
+            "I built the end-to-end Java relay between IBM MQ and Azure Service Bus, the GitHub Actions deployment pipeline and its Azure Key Vault integration. This connected the service implementation with the credentials and deployment workflow needed to run it.",
+            "I also developed custom Java libraries for Key Vault and automated SSL/TLS certificate lifecycle management. Certificate handling and configuration formed part of the service's operational responsibilities."
+          ]
+        },
+        {
+          "heading": "Treat artifact migration as a dependency problem",
+          "paragraphs": [
+            "For Maven artifact migration, I built Python tooling that handled dependency ordering, parallel uploads and retries. Parent and child artifacts need a valid publication sequence, while independent artifacts can be transferred concurrently.",
+            "The tooling covered POM-related migration work and sequential or concurrent deployment. The implementation addressed the ordering and failure handling that arise when moving a connected set of Java artifacts."
+          ]
+        },
+        {
+          "heading": "Make the delivery work reusable",
+          "paragraphs": [
+            "I authored GitHub Actions pipelines that centralized project migration and standardized build and deployment workflows. These reusable workflows connected the service changes, artifact movement and deployment steps.",
+            "The responsibility included the implementation behind each integration and the automation used to deliver it. That combination is central to how I approach platform work."
+          ]
+        }
+      ],
+      "boundary": "The case records implemented integration and automation work without attributing unmeasured savings or adoption figures."
+    },
+    {
+      "slug": "jpmorgan-chase",
+      "client": "JPMorgan Chase, India",
+      "role": "Senior Full-Stack Engineer · Account management and reference data",
+      "context": "Earlier direct employment at JPMorgan Chase. Work in Corporate and Investment Banking covered account-related reference data, application modernization and production delivery.",
+      "lead": "I combined full-stack implementation with requirements work, Scrum responsibilities and cross-team delivery. The strongest outcomes came from making services reusable, restructuring a demanding processing workload and coordinating an infrastructure upgrade through business approval and migration.",
+      "stack": [
+        "Java 8",
+        "Spring Boot 2",
+        "Angular 2",
+        "Oracle",
+        "Kafka",
+        "Drools",
+        "REST",
+        "Microservices",
+        "Jenkins",
+        "Control-M"
+      ],
+      "sections": [
+        {
+          "heading": "Make product onboarding reusable",
+          "paragraphs": [
+            "I restructured existing standing-settlement-instruction services into a modular architecture with reusable components and database-configurable parameters. New products could use the common reference-data capabilities and configuration.",
+            "The recorded onboarding time fell from three months to two weeks. This result concerns new-product onboarding within that system-of-record work."
+          ]
+        },
+        {
+          "heading": "Restructure processing and extract capabilities",
+          "paragraphs": [
+            "I restructured the GC Direct microservice using multithreading, an event store and Java 8 features, improving its modularity and processing behavior. The recorded time for 10,000 records fell from eight hours to two.",
+            "In separate collateral work, I extracted account-opening and maintenance logic from a monolith and implemented it as microservices. That capability was released in phases. I also worked on automation for securities-account maintenance and closure."
+          ]
+        },
+        {
+          "heading": "Secure the decision and coordinate the migration",
+          "paragraphs": [
+            "I analyzed RAM and storage utilization, explored upgrade options with Infrastructure and built the cost case for hardware and SAN changes. I secured approval from architecture, operations and finance leaders and presented the proposal to technology heads.",
+            "My coordination spanned six teams with more than 300 developers in total. I planned the migration across three servers, including validation before and after the change. Deployment time fell from 45 to 10 minutes following the upgrade."
+          ]
+        },
+        {
+          "heading": "Stay accountable through production",
+          "paragraphs": [
+            "I worked with end users and product owners to gather requirements and shape complete stories, then implemented them through the application layers. I participated in design and code reviews, incorporated security and IT-control requirements and contributed technical documentation.",
+            "My delivery work included Jenkins and environment setup for microservices, Control-M jobs, deployment documentation, production automation and release support. I handled severity-one fixes, took on Scrum Master responsibilities and mentored new team members in the technical and functional context."
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "value": "3 months → 2 weeks",
+          "label": "New-product onboarding",
+          "detail": "Modular reference-data services with reusable components and configurable parameters."
+        },
+        {
+          "value": "8 hours → 2 hours",
+          "label": "Processing 10,000 records",
+          "detail": "A specific workload after restructuring the GC Direct microservice."
+        },
+        {
+          "value": "45 min → 10 min",
+          "label": "Deployment time",
+          "detail": "Following the infrastructure upgrade coordinated across six teams."
+        }
+      ],
+      "boundary": "These are historical project outcomes recorded in my career evidence, with each result attached to its stated intervention and workload."
+    },
+    {
+      "slug": "products-and-earlier-work",
+      "client": "Independent products, SAS Cargo & TUI UK",
+      "role": "Full-stack product engineering · Customer delivery",
+      "context": "Freelance consulting for Characterdaily and Vowels Technology & Services, alongside earlier logistics and travel-platform work.",
+      "lead": "These projects show the product journeys behind my React, Angular and Spring experience, from educator scheduling and payment workflows to cargo bookings and holiday services.",
+      "stack": [
+        "React",
+        "Redux",
+        "Angular",
+        "Java",
+        "Spring Boot",
+        "Spring Security",
+        "JWT",
+        "MongoDB",
+        "Redis",
+        "PostgreSQL",
+        "AWS EKS",
+        "Elastic Beanstalk",
+        "PayPal"
+      ],
+      "sections": [
+        {
+          "heading": "Characterdaily · Educator and administrator workflows",
+          "paragraphs": [
+            "I delivered an educator/admin application with lesson scheduling, notifications and personalization. The user journey included signup and profile information, classroom content and daily assignments within a year-long schedule. Administrators configured lessons, behaviors, quotes and monthly themes.",
+            "The application used React/Redux, Spring Boot, Spring Security, MongoDB, Redis and AWS EKS, with services for user management, core content, notifications and personalization."
+          ]
+        },
+        {
+          "heading": "Vowels Technology & Services · Business operations",
+          "paragraphs": [
+            "I delivered inventory, order, customer and payment management using React and Spring Boot. The product covered stock changes, order creation and cancellation, customer details and payment history.",
+            "The implementation used PostgreSQL, Flyway, AWS Elastic Beanstalk and PayPal integration. Inventory, orders, customers and payments formed distinct application domains."
+          ]
+        },
+        {
+          "heading": "SAS Cargo · Logistics workflows",
+          "paragraphs": [
+            "I worked with the client to refine high-level requirements into detailed designs and Angular/Spring logistics workflows. The product supported cargo planning, booking, rate quotes, flight schedules and shipment status.",
+            "My contribution included UI components, REST controllers, services, persistence, validation and exception handling, with JUnit, Mockito and Concordion testing, code review and post-production support."
+          ]
+        },
+        {
+          "heading": "TUI UK · Shared holiday platform",
+          "paragraphs": [
+            "I built Java and Spring services for a shared holiday-booking platform supporting multiple TUI UK websites. The work included CRM REST services consumed by the WebShop interface and the customer-order flows behind packaged holidays."
+          ]
+        }
+      ],
+      "boundary": "The descriptions reflect delivered work and the technology used at the time; current product usage is not measured here."
+    }
+  ],
+  "practice": [
+    {
+      "heading": "Define the business rule",
+      "text": "I work with the people who own the workflow to resolve its meaning, turn decisions into testable contracts and keep open questions attached to their owners. Requirements, analysis and demonstrations support the delivery decision."
+    },
+    {
+      "heading": "Follow the change across systems",
+      "text": "I trace behavior through application code, data, integrations, deployment and runtime. Architecture decisions include how a change will be released, observed and recovered when a dependency behaves unexpectedly."
+    },
+    {
+      "heading": "Make the result inspectable",
+      "text": "I connect the proposed change to the reviewed implementation and evidence of its effect. Regression tests, database comparisons and runtime checks help establish the result. Independent review remains part of engineering ownership."
+    }
+  ]
+}
+

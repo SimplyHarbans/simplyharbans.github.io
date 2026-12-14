@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Typeset the reviewed Markdown CV. Requires ReportLab and an Inter font family.
+
+Set CV_FONT_DIR to a folder containing Inter_400Regular.ttf and Inter_700Bold.ttf,
+or install the matching fonts in /usr/share/fonts/truetype/artifacts/inter.
+The public web CV is generated from the same content/cv.md by build-profile.py.
+"""
+from pathlib import Path
+from html import escape
+import os
+import re
+from reportlab.pdfgen import canvas
+from reportlab.platypus import SimpleDocTemplate, Paragraph, PageBreak, Spacer
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.colors import HexColor
+from reportlab.lib.pagesizes import A4
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
+ROOT = Path(__file__).resolve().parents[1]
+FONT = Path(os.environ.get('CV_FONT_DIR', '/usr/share/fonts/truetype/artifacts/inter'))
+pdfmetrics.registerFont(TTFont('Inter', str(FONT/'Inter_400Regular.ttf')))
+pdfmetrics.registerFont(TTFont('Inter-Bold', str(FONT/'Inter_700Bold.ttf')))
+pdfmetrics.registerFontFamily('Inter', normal='Inter', bold='Inter-Bold', italic='Inter', boldItalic='Inter-Bold')
+INK = HexColor('#203831')
+TEXT = HexColor('#25312d')
+MUTED = HexColor('#51645b')
+LINE = HexColor('#c9d2cd')
+styles = {
+    'title': ParagraphStyle('title',fontName='Inter-Bold',fontSize=25,leading=30,textColor=INK,spaceAfter=6),
+    'body': ParagraphStyle('body',fontName='Inter',fontSize=9.6,leading=11.6,textColor=TEXT,spaceAfter=3),
+    'h2': ParagraphStyle('h2',fontName='Inter-Bold',fontSize=12,leading=14.5,textColor=INK,spaceBefore=8,spaceAfter=5,keepWithNext=True),
+    'h3': ParagraphStyle('h3',fontName='Inter-Bold',fontSize=10.8,leading=13.4,textColor=INK,spaceBefore=7,spaceAfter=4.5,keepWithNext=True),
+    'h4': ParagraphStyle('h4',fontName='Inter-Bold',fontSize=9.6,leading=12.4,textColor=INK,spaceBefore=5,spaceAfter=3,keepWithNext=True),
+    'bullet': ParagraphStyle('bullet',fontName='Inter',fontSize=9.6,leading=11.6,textColor=TEXT,leftIndent=8,firstLineIndent=-8,spaceAfter=2),
+    'contact': ParagraphStyle('contact',fontName='Inter',fontSize=9,leading=12,textColor=MUTED,spaceAfter=4),
+}
+
+def rich(text):
+    text=escape(text)
+    text=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',r'<a href="\2" color="#204f41">\1</a>',text)
+    text=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',text)
+    return text
+
+class CVCanvas(canvas.Canvas):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args,**kwargs)
+        self._pages=[]
+    def showPage(self):
+        self._pages.append(dict(self.__dict__))
+        self._startPage()
+    def save(self):
+        count=len(self._pages)
+        for state in self._pages:
+            self.__dict__.update(state)
+            self.setStrokeColor(LINE)
+            self.setLineWidth(.45)
+            self.line(41,37,A4[0]-41,37)
+            self.setFillColor(MUTED)
+            self.setFont('Inter',7.5)
+            self.drawString(41,25,'HARBANS SINGH GREWAL  /  Technical Lead · Solutions Architect')
+            self.drawRightString(A4[0]-41,25,f'{self._pageNumber} / {count}')
+            super().showPage()
+        super().save()
+
+story=[]
+for line in (ROOT/'content/cv.md').read_text().splitlines():
+    line=line.strip()
+    if not line: continue
+    if line in ('## Profile', '## Highlighted Projects'):
+        story.append(Spacer(1, 4))
+        continue
+    if line=='### Widerøe / Norwegian':
+        story.append(PageBreak())
+    if line.startswith('# '):
+        story.append(Paragraph(rich(line[2:]),styles['title']))
+    elif line.startswith('## '):
+        story.append(Paragraph(rich(line[3:]),styles['h2']))
+    elif line.startswith('### '):
+        story.append(Paragraph(rich(line[4:]),styles['h3']))
+    elif line.startswith('#### '):
+        story.append(Paragraph(rich(line[5:]),styles['h4']))
+    elif line.startswith('- '):
+        story.append(Paragraph('• '+rich(line[2:]),styles['bullet']))
+    elif line.startswith('[') or line.startswith('Oslo,') or line.startswith('Forward Deployed'):
+        story.append(Paragraph(rich(line),styles['contact']))
+    else:
+        story.append(Paragraph(rich(line),styles['body']))
+
+dest=ROOT/'Harbans-Grewal-CV.pdf'
+doc=SimpleDocTemplate(str(dest),pagesize=A4,rightMargin=41,leftMargin=41,topMargin=34,bottomMargin=48,
+    title='Harbans Singh Grewal — Technical Lead & Solutions Architect',author='Harbans Singh Grewal',
+    subject='Enterprise delivery, agentic AI, solution architecture and forward deployed engineering')
+doc.build(story,canvasmaker=CVCanvas)
+print(dest)

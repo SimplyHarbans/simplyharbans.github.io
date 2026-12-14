@@ -37,3 +37,6 @@ summary { padding: .68rem 0; cursor: pointer; font-weight: 680; }
   main { padding-inline: .9rem; }
   .columns > * { padding-inline: .45rem; }
 }
+
+
+.result-heading{font:inherit;font-weight:700;letter-spacing:normal}

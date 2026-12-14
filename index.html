@@ -1,332 +1,51 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f5ef">
-<title>Harbans Singh Grewal · Forward deployed engineering &amp; applied AI</title>
-<link rel="canonical" href="https://simplyharbans.github.io/">
-<meta property="og:url" content="https://simplyharbans.github.io/">
-<meta property="og:title" content="Harbans Singh Grewal | Forward deployed engineering &amp; applied AI">
-<meta property="og:description" content="Applied AI in enterprise delivery, a six-team migration and a working booking recovery demo.">
-<meta property="og:type" content="website">
-<meta name="description" content="Harbans Singh Grewal, technical lead and solutions architect in Oslo. Explore 12+ years in enterprise delivery, multi-agent engineering and cloud modernisation.">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="main.css?v=1eecef0840">
-<link rel="stylesheet" href="routing-cost.css?v=640655f9d7">
-<script type="module" src="routing-cost.mjs?v=2256a30507"></script>
-<script src="portfolio.js?v=b0827a419b" defer></script>
-<script type="module" src="catalog.mjs?v=bdfe087687"></script>
-<script src="handpan.js?v=ebe074eff7" type="module"></script>
-<script type="module" src="studio.mjs?v=c2ebf322ac"></script>
-</head>
-<body>
-<a href="#main" class="skip">Skip to main content</a>
-<header class="wrap">
-  <a class="home" href="#main"><img alt="" src="mark.svg" width="38" height="38"><span>Harbans Grewal</span></a>
-  <a class="gh mobile-gh" href="https://github.com/SimplyHarbans">GitHub <span aria-hidden="true"><svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></span></a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#career">Career</a><a href="desk/">Timbre</a><a href="#projects">Projects</a><a href="#sound">Music</a></nav>
-  <a class="gh desktop-gh" href="https://github.com/SimplyHarbans">GitHub <span aria-hidden="true"><svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></span></a>
-</header>
-<main id="main">
-  <section class="hero wrap" aria-labelledby="name">
-    <div class="bio">
-      <p class="over"><span class="location"></span> Oslo, Norway <span class="sep">/</span> Open to international travel</p>
-      <div class="signature"><h1 id="name">Harbans<br>Singh <em>Grewal</em></h1><a class="mini-pan" href="#sound" aria-label="Visit the playable handpan"><canvas id="mini-steel" width="180" height="180" aria-hidden="true"></canvas></a></div>
-      <p class="role">Technical Lead &amp; Solutions Architect</p>
-      <p class="intro">I work with customers from discovery through production. I built a multi-agent system for software delivery and led the modernisation of airline booking and payment platforms.</p>
-      <p class="clients"><strong>12+ years of engineering</strong> · Wallenius Wilhelmsen, Widerøe / Norwegian, Storebrand / SPP Technology and JPMorgan Chase.</p>
-      <div class="cta"><a class="primary" href="Harbans-Grewal-CV.pdf">CV <span aria-hidden="true">↓</span></a><a href="desk/">Try Timbre</a><a href="desk/#ai">AI trial</a></div>
-    </div>
-    <figure class="art" aria-label="A playable nine-note handpan in D Kurd">
-      <div class="instrument">
-        <div class="plate" aria-hidden="true"><span class="stamp">D3</span><span class="stamp">A4</span></div>
-        <div id="pan" role="group" aria-label="Select a tone field to hear its note"><canvas id="steel" aria-hidden="true"></canvas></div>
-      </div>
-      <figcaption><button type="button" id="toggle" aria-pressed="false"><span aria-hidden="true" class="play"></span><span id="playtext">Play study</span></button>
-      <span class="signal" aria-hidden="true"></span>
-      <span id="tone" aria-live="polite">D Kurd · 12 sec</span>
-      <span class="play-hint">Tap any of the nine notes to play the handpan.</span></figcaption>
-    </figure>
-  </section>
-  <section class="enterprise" id="work" aria-labelledby="work-title">
-    <div class="wrap">
-      <div class="work-heading customer">
-        <div>
-          <p class="over">01 <span class="sep">/</span> Current engagement · Cognizant Norge</p>
-          <h2 id="work-title">Wallenius<br><em>Wilhelmsen</em></h2>
-        </div>
-        <div>
-          <p class="small">Technical Lead · Equipment management</p>
-          <p class="lead">I own solution design, sprint delivery and production release decisions. I work with planners, product owners and QA on bookings, equipment availability and voyage schedules.</p>
-        </div>
-      </div>
-      <div class="work-body judgement">
-        <div><h3>When is equipment available?</h3><p>A planner needs to know which units can be promised. While defining the forecast with planners and engineers, I flagged a rule that could count units too early. I brought the data contract back to the business owners before implementation.</p></div>
-        <div><h3>What happens if rollback is unsafe?</h3><p>A schema change made the previous application version an unsafe fallback. I chose forward-only recovery. I also established standards for build validation, reviews, promotion and release verification.</p></div>
-      </div>
-      <p class="tools">Java 17 · Spring Boot 3 · Angular 17 · Azure Container Apps · Azure SQL · Key Vault · Azure DevOps</p>
-      <div class="work-heading intelligence">
-        <div>
-          <p class="over">Applied AI <span class="sep">/</span> Engineering practice</p>
-          <h2 id="intelligence">Software Delivery<br><em>Intelligence</em></h2>
-        </div>
-        <p class="lead">I designed and built a multi-agent system to coordinate investigation, implementation and review. I set the acceptance criteria for each change.</p>
-      </div>
-      <div class="work-body">
-        <div>
-          <h3>How the system works</h3>
-          <p>Project knowledge and task state persist across sessions. Agents use a code graph to find related services and follow dependencies. Model Context Protocol (MCP) connects them to repositories, Azure DevOps, pipelines, databases and the browser.</p>
-          <p>I own the release decision. My Product Owner and Scrum Master responsibilities include turning open questions into acceptance criteria, prioritising the backlog and running reviews with the people who will use the change.</p>
-        </div>
-        <article class="case" aria-labelledby="case-title">
-          <p class="small">Logistics <span class="sep">/</span> A change the team merged</p>
-          <h3 id="case-title">Why was the last arrival time wrong?</h3>
-          <ol>
-            <li><strong>Observation</strong><span>The source data was right. The final record in a batch still showed an old arrival time.</span></li>
-            <li><strong>Finding</strong><span>I directed an investigation that reproduced a read occurring before the pending write had finished.</span></li>
-            <li><strong>Decision</strong><span>I reviewed a regression test that failed before the fix and passed afterwards, checked the database comparison and raised the pull request. The team merged it.</span></li>
-          </ol>
-        </article>
-      </div>
-    </div>
-  </section>
-  <section class="career wrap" id="career" aria-labelledby="career-title">
-    <div class="work-heading">
-      <div>
-        <p class="over">02 <span class="sep">/</span> Earlier client work</p>
-        <h2 id="career-title">Aviation &amp;<br><em>insurance</em></h2>
-      </div>
-      <p>I’ve worked at Cognizant Norge since 2021. My role is Senior Software Engineer. Alongside client work, I contribute to solution proposals and hiring.</p>
-    </div>
-    <article class="engagement">
-      <div>
-        <p class="small">Aviation</p>
-        <h3>Widerøe / Norwegian</h3>
-        <p class="position">Lead Java Architect</p>
-      </div>
-      <div>
-        <p>I led the migration of booking, payment and customer profile middleware from Java 8 to 21 and Spring Boot 2 to 3, including the move to Jakarta.</p>
-        <p>I led the move to Aurora Serverless and delivered the SAP CDC identity migration with the Norwegian group team. I introduced Terraform, designed reusable release pipelines and linked tests to traces. I also mentored engineers, QA and DevOps colleagues and built a Kotlin tool at Widerøe.</p>
-        <p class="tools">Java · Kotlin · AWS · Aurora Serverless · IAM · Terraform · Jenkins · CodeDeploy · Flyway · SonarQube · Elastic 8 · OpenTelemetry</p>
-      </div>
-    </article>
-    <article class="engagement">
-      <div>
-        <p class="small">Insurance</p>
-        <h3>Storebrand / SPP Technology</h3>
-        <p class="position">Backend Java Lead</p>
-      </div>
-      <div>
-        <p>I led an integration migration from IBM Integration Bus and MQ to Azure Data Factory, including production testing. I built the Java relay to Azure Service Bus and automated certificate management with Azure Key Vault.</p>
-        <p>For the migration to GitHub Packages, I wrote a Python utility that resolved Maven dependencies so independent artifacts could be uploaded in parallel.</p>
-        <p class="tools">Java · Python · Azure · Maven · GitHub Actions</p>
-      </div>
-    </article>
-  </section>
-  <section class="bank wrap" aria-labelledby="results-title" id="results">
-    <p class="over">03 <span class="sep">/</span> Banking · India</p>
-    <h2 id="results-title">JPMorgan Chase</h2>
-    <p class="bank-role">Senior Full-Stack Engineer · Account management and reference data</p>
-    <div class="results">
-      <article>
-        <h3>Deployment time</h3>
-        <p class="metric"><span>45 <small>min</small></span> <span class="arrow" aria-hidden="true">→</span><span class="sr-only">to</span> <span>10 <small>min</small></span></p>
-        <p>I secured approval from architecture, operations and finance for an infrastructure upgrade and coordinated the migration across six teams.</p>
-      </article>
-      <article>
-        <h3>Product onboarding</h3>
-        <p class="metric"><span>3 <small>months</small></span> <span class="arrow" aria-hidden="true">→</span><span class="sr-only">to</span> <span>2 <small>weeks</small></span></p>
-        <p>I built reusable reference data services. Teams could configure the same services for each new product.</p>
-      </article>
-      <article>
-        <h3>Processing 10,000 records</h3>
-        <p class="metric"><span>8 <small>hours</small></span> <span class="arrow" aria-hidden="true">→</span><span class="sr-only">to</span> <span>2 <small>hours</small></span></p>
-        <p>I parallelised batch processing. I also extracted collateral workflows from a monolith into microservices.</p>
-      </article>
-    </div>
-    <div class="other-work">
-      <div>
-        <h3>SAS Cargo &amp; TUI UK</h3>
-        <p>At SAS Cargo I translated customer requirements into Angular and Spring logistics workflows. At TUI UK I built Java services for a shared holiday booking platform.</p>
-        <p>As a freelancer, I built Characterdaily with React, Redux, Spring, MongoDB and Redis on Amazon EKS. For Vowels Technology &amp; Services, I used React, Spring, PostgreSQL and PayPal on AWS Elastic Beanstalk.</p>
-      </div>
-      <div>
-        <h3>Engineering practice</h3>
-        <p>I design enterprise APIs and event-driven integrations with Kafka and messaging platforms, and work with Docker, Kubernetes and CI/CD across AWS and Azure.</p>
-        <p class="credential"><strong>OpenAI ChatGPT Solutions Practitioner</strong><span>October 2026 – October 2027</span></p>
-        <p>B.E. in Computer Science and Engineering, 2013. Professional English and Norwegian A2.</p>
-      </div>
-    </div>
-    <div class="cta"><a href="desk/" class="primary">Try the studio desk</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">Connect on LinkedIn <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div>
-  </section>
-  <section class="night" id="timbre" aria-labelledby="timbre-title">
-  <div class="wrap">
-    <div class="labintro">
-      <div><p class="over">04 <span class="sep">/</span> Forward deployed engineering</p><h2 id="timbre-title">Timbre</h2></div>
-      <div><h3>Would you send this invoice?</h3>
-      <p>A musician approved NOK 540. Two billing records agree on NOK 330. I built a rehearsal desk to find the missing approval check between the inbox, calendar and finance.</p></div>
-    </div>
-<div class="pilot-run field-pilot">
-      <div><p class="over">Studio operations <span class="sep">/</span> Synthetic pilot</p>
-      <h3>Follow one booking to sign-off.</h3>
-      <p>Read a request in English or Norwegian. Requote when the room changes. Recover a lost reply and inspect the same booking in React and Angular. A separate Python check reconstructs the decision from the exported case.</p>
-      <p class="pilot-links"><a href="desk/#field">Read the field brief</a> <a href="desk/staff/">Watch the signed-in workflow</a> <a href="desk/#ai">Compare two local models</a> <a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake">Run the signed-in Spring AI service</a></p></div>
-      <a class="primary" href="desk/">Open rehearsal desk</a>
-    </div>
-<details class="lab-archive"><summary>Explore the earlier desk, recorded shift and policy exercises</summary>
-<div class="console">
-<div class="steps" role="group" aria-label="Choose an experiment">
-<button data-section="booking" aria-pressed="true">Desk</button><button data-section="report" aria-pressed="false">Pilot report</button><button data-section="policy" aria-pressed="false">Policy</button><button data-section="language" aria-pressed="false">Language</button>
-</div>
-<div id="booking" class="panel">
-<div>
-<p class="small">01 &nbsp; / &nbsp; Browser exercise</p>
-<h3>At the studio desk</h3>
-<p>Four musicians need step-free access at 10:00. Let another band take Birch. Try the original approval. Would you accept the new price?</p>
-<ul id="rooms"><li>Juniper <span>Stairs · NOK 220</span></li><li>Birch <span id="birch">Available · NOK 330</span></li><li>Cedar <span id="cedar">Available · NOK 540</span></li></ul>
-<button class="reset" id="inspect">Open a separate recorded example</button>
-</div>
-<div class="receipt">
-<div role="status" aria-atomic="true"><span class="small" id="phase">Opening the local calendar</span><h3 id="offer">Checking the desk…</h3><p id="decision">This exercise requires browser storage.</p>
-<p class="refs" id="refs"></p></div>
-<div class="actions" id="desk-controls"></div>
-<button id="reset" class="reset" disabled>Reset local desk</button>
-</div>
-</div>
-<div id="report" class="panel" hidden>
-<div>
-<p class="small">02 &nbsp; / &nbsp; Python + SQLite</p>
-<h3 id="run-title">Inspect a recorded run</h3>
-<p id="report-origin">Loading the recorded pilot…</p>
-<div id="request-menu"><label for="request">Follow a request</label><select id="request" disabled></select></div>
-<p id="queue"></p>
-<ol id="trail" aria-label="Request history"></ol>
-</div>
-<div class="receipt" id="billbox">
-<div role="status" aria-atomic="true"><span class="small" id="billphase">Invoice reconciliation</span>
-<h3 id="verdict">Checking records…</h3>
-<p id="totals"></p><p class="refs" id="issues"></p></div>
-<label for="fault">Change a copy of the first invoice</label>
-<select id="fault" disabled><option value="">Use original invoices</option><option value="duplicate">Add a duplicate</option><option value="amount">Increase by one øre</option><option value="missing">Remove the invoice</option></select>
-<div class="actions"><button id="undo" class="secondary">Restore invoices</button><a href="pilot-report.json" download>Save recorded example</a></div>
-<hr>
-<h4>Inspect your own run</h4>
-<p>In the <a href="Timbre.zip?v=aaaf91c202" download>pilot download</a>, open <code>timbre-studio</code> and run</p>
-<pre>python3 live.py</pre>
-<p>Open the address it prints. Choose a saved shift report or a recovered confirmation. The latter checks a single booking against the register.</p>
-<label for="load">Choose a synthetic shift or recovery report · local only</label>
-<input id="load" type="file" accept=".json,application/json">
-<p role="alert" id="load-error"></p>
-<button id="restore" class="reset">Reload the recorded example</button>
-</div>
-</div>
-<div class="panel" id="policy" hidden>
-<div>
-<h3>When do doors open?</h3>
-<p>Harbor changed its policy in July. Pine has its own rule. What happens when the date falls outside the available evidence?</p>
-<label for="venue">Venue</label><select id="venue"><option>Harbor</option><option>Pine</option><option value="">Unspecified</option></select>
-<label for="day">Visit date</label><select id="day"><option value="2030-06-30">30 June 2030</option><option value="2030-07-01" selected>1 July 2030</option><option value="2031-01-01">1 January 2031</option></select>
-</div>
-<div class="receipt" role="status"><span class="small" id="rule"></span><h3 id="answer"></h3><p id="basis"></p></div>
-</div>
-<div class="panel" id="language" hidden>
-<div><h3>Is the request complete?</h3><p id="ask" lang="no">“Har dere et øvingsrom kl. 13 for fem personer?”</p><div class="actions"><button class="secondary" id="translate">Show in English</button></div></div>
-<div class="receipt"><span class="small">Your decision</span><h3>Quote or clarify?</h3><p id="reply" role="status">The studio needs a time, group size and access preference to choose a room.</p>
-<div class="actions"><button class="primary" id="clarify">Ask about access</button><button class="secondary" id="assume">Offer a room</button></div></div>
-</div>
-<p class="disclaimer">The desk saves fictional bookings on this device until reset. The pilot report comes from a separate Python service run. Files you open stay in this tab. No real reservations, payments or live AI calls.</p>
-</div>
-</details>
-    <div class="pilot-run" id="microfrontends">
-      <div><p class="over">React 19 + Angular 21 <span class="sep">/</span> Microfrontends</p><h3>Compare a recorded shift.</h3>
-      <p>The rehearsal desk sends your own booking to both panels. To explore a separate sample, select Cedar in React and check its invoice in Angular. Add one øre and compare the results. The panels build separately, and either can run on its own.</p></div>
-      <a href="studio-workspace/" class="primary">Open workspace <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="pilot-run">
-      <div><p class="over">Release review <span class="sep">/</span> Python + TypeScript</p><h3>Both records agree. The price is still wrong.</h3>
-      <p>Two checks reach different conclusions on the same booking. Compare the three recorded runs and decide whether to release a change that could cost the studio NOK 210.</p></div>
-      <a href="decision-study/" class="primary">Review the evidence <span aria-hidden="true">→</span></a>
-    </div>
-    <section class="route-cost" id="routing-cost" aria-labelledby="route-title">
-      <div>
-        <p class="over">Routing study <span class="sep">/</span> 24 synthetic messages</p>
-        <h3 id="route-title">When should staff step in?</h3>
-        <blockquote>“Does the venue allow amplifiers? The socket in our room sparked during soundcheck.”</blockquote>
-        <p>Both model settings suggested a policy answer. Staff needed to intervene. A wider confidence margin sent five more messages to staff and still missed the same three cases.</p>
-        <a href="https://github.com/SimplyHarbans/timbre-studio/tree/main/routing">Inspect the English and Norwegian cases <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
-      </div>
-      <div>
-        <label for="route-weight">Cost of one missed escalation <span id="route-readout" aria-hidden="true">5×</span></label>
-        <input type="range" min="1" max="10" step="1" value="5" id="route-weight" aria-describedby="route-help" disabled>
-        <p id="route-help">Each unnecessary handoff costs one point. Move the slider to change the penalty for a miss.</p>
-        <table aria-label="Routing strategies and total penalty points">
-          <thead><tr><th scope="col">Strategy</th><th scope="col">Misses</th><th scope="col">Extra<br>handoffs</th><th scope="col">Points</th></tr></thead>
-          <tbody>
-            <tr data-policy="baseline"><th scope="row">Baseline</th><td>3</td><td>1</td><td>16</td></tr>
-            <tr data-policy="wider_margin"><th scope="row">Wider margin</th><td>3</td><td>6</td><td>21</td></tr>
-            <tr data-policy="staff_only"><th scope="row">Staff only</th><td>0</td><td>16</td><td>16</td></tr>
-          </tbody>
-        </table>
-        <p id="route-result" role="status">Baseline and staff-only routing tie at 16 points.</p>
-        <p class="route-limit">Lower scores cost less under these assumptions. This offline exercise measures neither real costs nor staff capacity.</p>
-      </div>
-    </section>
-    <div class="pilot-run">
-      <div><p class="over">Local pilot <span class="sep">/</span> Python 3.11+</p><h3>Put the service under pressure.</h3><p>Unzip the pilot and run <code>python3 live.py</code> inside <code>timbre-studio</code>. Open the printed link. Approve both offers, recover the booking after the calendar stops and try registering the original invoice twice.</p></div>
-      <a href="Timbre.zip?v=aaaf91c202" download class="primary">Download the pilot <span aria-hidden="true">↓</span></a>
-    </div>
-    <div class="evidence">
-      <div><h3>Why a retry is safe</h3><p>The Python calendar commits the reservation and its receipt together. If the reply goes missing, the desk can recover the original ID. A separate register checks customer, currency and amount before accepting the invoice.</p>
-      <a href="https://github.com/SimplyHarbans/timbre-studio/blob/main/verify_shift.py">Cross-project test <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div>
-      <div><h3>Why the model only advises</h3><p>In an earlier evaluation, the offline classifier matched 29 of 36 synthetic English and Norwegian enquiries. Four requests needing staff went to booking, including a duplicate charge. These errors are why a queue suggestion cannot book a room.</p>
-      <a href="https://github.com/SimplyHarbans/timbre-studio/tree/main/routing">Review the errors <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div>
-    </div>
-    <div class="download">
-      <a href="https://github.com/SimplyHarbans/timbre-studio">Timbre on GitHub <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
-      <a href="https://github.com/SimplyHarbans/timbre-studio/blob/main/PILOT.md">Operator guide <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
-      <a href="https://github.com/SimplyHarbans/timbre-invoice-review/blob/main/reconcile.ts">TypeScript invoice check <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
-    </div>
-  </div>
-  </section>
-  <section class="wrap catalog" id="projects" aria-labelledby="proj-title">
-    <p class="over">05 <span class="sep">/</span> Project index</p>
-    <h2 id="proj-title">Inside the <em>code.</em></h2>
-    <p>Choose a language or framework to see the decision it supports. The <a class="tour-link" href="https://github.com/SimplyHarbans/timbre-studio/blob/main/verify_portfolio.py">cross-project runner</a> exercises eight projects from the <a class="tour-link" href="Timbre.zip?v=aaaf91c202" download>download</a>.</p>
-    <div class="filter" role="group" aria-label="Filter projects by technology" hidden></div>
-    <p class="count" role="status" aria-live="polite"></p>
-    <div class="group"><h3>One shared booking report</h3><p>Follow one customer decision through the calendar, invoice and register.</p></div>
-    <ul>
-      <li><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/studio-workspace"><strong>Studio workspace</strong><span>React and Angular check a desk booking against a quoted price or open a separate recorded shift.</span><small>React · Angular</small><b aria-hidden="true">→</b></a></li>
-      <li><a href="https://github.com/SimplyHarbans/timbre-studio"><strong>Booking recovery</strong><span>Approve a replacement room, recover a lost reply and reconcile an invoice.</span><small>Python · SQLite</small><b aria-hidden="true"><svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a></li>
-      <li><a href="https://github.com/SimplyHarbans/timbre-invoice-review"><strong>Invoice reconciliation</strong><span>Check whether each booking has exactly one matching invoice.</span><small>TypeScript</small><b aria-hidden="true"><svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a></li>
-      <li><a href="https://github.com/SimplyHarbans/timbre-studio/blob/main/sql-proof/reconcile.sql"><strong>Register audit</strong><span>Check the quote, receipt and invoice after a retry. A missing invoice still appears in the result.</span><small>SQL · SQLite</small><b aria-hidden="true">→</b></a></li>
-      <li><a href="https://github.com/SimplyHarbans/timbre-acceptance"><strong>Independent acceptance</strong><span>See which checks can still run when another check fails.</span><small>Python</small><b aria-hidden="true"><svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a></li>
-    </ul>
-    <div class="group"><h3>Schedule changes</h3><p>The proposed move leaves the original calendar untouched.</p></div>
-    <ul>
-      <li><a href="https://github.com/SimplyHarbans/studio-schedule-review"><strong>Schedule review</strong><span>Propose a room change without displacing another band by mistake.</span><small>React</small><b aria-hidden="true"><svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a></li>
-      <li><a href="https://github.com/SimplyHarbans/studio-schedule-approvals"><strong>Staff intake and approval</strong><span>Sign in, check an AI draft against the message and take it into the desk. Review a separate schedule change.</span><small>Java · Spring AI · Spring Security</small><b aria-hidden="true"><svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a></li>
-    </ul>
-    <div class="group"><h3>Timing, geometry and outcomes</h3><p>Compare a delayed calendar reply, a crossed venue outline and repeated confirmation events.</p></div>
-    <ul>
-      <li><a href="https://github.com/SimplyHarbans/room-conflict-checker"><strong>Calendar conflicts</strong><span>Allow adjoining sessions and identify the rows that overlap.</span><small>Java</small><b aria-hidden="true"><svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a></li>
-      <li><a href="https://github.com/SimplyHarbans/room-availability-cache"><strong>Availability under delay</strong><span>Keep a slow response from advertising a room that was just taken.</span><small>JavaScript</small><b aria-hidden="true"><svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a></li>
-      <li><a href="https://github.com/SimplyHarbans/room-outline-validator"><strong>Room outlines</strong><span>Catch a self-intersecting floor plan before drawing a room.</span><small>Java</small><b aria-hidden="true"><svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a></li>
-      <li><a href="https://github.com/SimplyHarbans/submission-outcomes/tree/main/kotlin-review"><strong>Counting distinct outcomes</strong><span>Find out why three confirmation events represent one reservation.</span><small>Kotlin · JVM</small><b aria-hidden="true"><svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a></li>
-    </ul>
-  </section>
-  <section class="wrap chapter" id="sound" aria-labelledby="sound-title">
-    <div class="aside"><p class="over">06 <span class="sep">/</span> Music</p></div>
-    <div><h2 id="sound-title">The Arc of<br><em>Remembering</em></h2>
-      <p class="lead">I play handpan and tongue drums. I’m interested in the space after a note, when the overtones are still audible and the next sound could wait.</p>
-      <p>I made a small study in D Kurd for this page. Your browser synthesises each note. Play the piece or touch the nine tone fields to find your own sequence.</p>
-      <div class="cta handpan-link"><a class="primary" href="#pan">Play the handpan <span aria-hidden="true">↑</span></a></div>
-    </div>
-  </section>
-</main>
-<footer class="wrap">
-  <strong>Harbans Singh Grewal</strong><a href="Harbans-Grewal-CV.pdf">Download CV · PDF</a><a href="https://github.com/SimplyHarbans">github.com/SimplyHarbans <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a href="#main">Back to top ↑</a>
-</footer>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technical leadership, enterprise delivery &amp; applied AI · Harbans Singh Grewal</title>
+<meta name="description" content="Harbans Singh Grewal, Technical Lead and Solutions Architect. Enterprise delivery at Wallenius Wilhelmsen, Widerøe, Storebrand/SPP and JPMorgan Chase. Explore the work and Timbre."><meta name="theme-color" content="#173d34">
+<link rel="canonical" href="https://simplyharbans.github.io/"><meta property="og:title" content="Technical leadership, enterprise delivery &amp; applied AI · Harbans Singh Grewal">
+<meta property="og:description" content="Harbans Singh Grewal, Technical Lead and Solutions Architect. Enterprise delivery at Wallenius Wilhelmsen, Widerøe, Storebrand/SPP and JPMorgan Chase. Explore the work and Timbre."><meta property="og:type" content="website"><meta property="og:url" content="https://simplyharbans.github.io/">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="profile.css?v=2">
+<script type="module" src="profile.mjs?v=2"></script><script type="module" src="music.mjs"></script>
+</head><body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap bar"><a class="brand" href="./"><img src="mark.svg" width="32" height="32" alt=""><span>Harbans Grewal</span></a>
+<nav aria-label="Main"><a href="#work">Selected work</a><a href="workspace/">Timbre</a><a href="#projects">Engineering</a><a href="cv/">CV</a></nav><a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
+<main id="main"><section class="wrap hero">
+<div><p class="eyebrow">Forward deployed engineering &amp; applied AI</p><h1>Harbans<br>Singh <em>Grewal</em></h1>
+<p class="hero-role">Technical Lead &amp; Solutions Architect</p>
+<p class="hero-lead">I take enterprise problems from discovery to production. I architect AI delivery systems, modernise critical platforms and lead the work through implementation and release.</p>
+<div class="actions"><a class="button" href="cv/">Read my CV</a><a class="button secondary" href="workspace/">Explore Timbre</a></div>
+<p class="location">Oslo, Norway · 12+ years in engineering · Open to international travel</p></div>
+<aside class="field-card"><p class="eyebrow">Current field work</p><h2>Wallenius <br>Wilhelmsen</h2><p class="card-context">Equipment management · Cognizant Norge</p>
+<div class="field-lines"><p><span>Customer</span>Forecasting, availability and booking rules</p><p><span>Engineering</span>Java, Angular, Azure and enterprise integration</p><p><span>Ownership</span>Architecture, product decisions and production delivery</p><p><span>Applied AI</span>Software Delivery Intelligence</p></div>
+<a href="work/wallenius-wilhelmsen/">Read the full engagement</a></aside>
+</section>
+<div class="clients"><div class="wrap"><span>Selected career work</span><p>Wallenius Wilhelmsen</p><p>Widerøe / Norwegian</p><p>Storebrand / SPP</p><p>JPMorgan Chase</p></div></div>
+<section id="work" class="wrap section"><div class="section-heading"><div><p class="eyebrow">Customer ownership &amp; engineering depth</p><h2>Work that crosses<br><em>system boundaries.</em></h2></div><p>Business rules, architecture, implementation and the people who operate the result. Explore the decisions I owned across my career.</p></div>
+<div class="work-list"><article class="work-row"><div><p class="eyebrow">Logistics · Cognizant Norge</p><h3><a href="work/wallenius-wilhelmsen/">Wallenius Wilhelmsen</a></h3><p class="work-role">Technical Lead · Equipment management</p></div><div><h4>From customer rules to production decisions</h4><p>Equipment planning, enterprise integration and an AI delivery system. I lead the architecture, the backlog and the evidence needed to release.</p><a class="text-link" href="work/wallenius-wilhelmsen/">Explore the engagement</a></div></article><article class="work-row"><div><p class="eyebrow">Aviation · Cognizant Norge</p><h3><a href="work/wideroe-norwegian/">Widerøe / Norwegian</a></h3><p class="work-role">Lead Java Architect · Airline platforms</p></div><div><h4>Modernising the airline platform</h4><p>Java 8 to 21, Spring Boot 2 to 3, AWS and identity migration. I led the changes across booking, middleware, profile and payment systems.</p><a class="text-link" href="work/wideroe-norwegian/">Explore the engagement</a></div></article><article class="work-row"><div><p class="eyebrow">Insurance · Cognizant Norge</p><h3><a href="work/storebrand-spp/">Storebrand / SPP Technology</a></h3><p class="work-role">Backend Java Lead · Azure integration</p></div><div><h4>Connecting enterprise platforms</h4><p>IBM MQ, Azure Service Bus and Key Vault. I owned integration services, certificate automation and Python tooling for Maven migration.</p><a class="text-link" href="work/storebrand-spp/">Explore the engagement</a></div></article><article class="work-row"><div><p class="eyebrow">Banking · Direct employment</p><h3><a href="work/jpmorgan-chase/">JPMorgan Chase, India</a></h3><p class="work-role">Senior Full-Stack Engineer · Account management and reference data</p></div><div><h4>Architecture with measurable outcomes</h4><p>New-product onboarding from three months to two weeks. Ten thousand records processed in two hours. A six-team infrastructure migration.</p><a class="text-link" href="work/jpmorgan-chase/">Explore the engagement</a></div></article><article class="work-row"><div><p class="eyebrow">Products · Earlier engagements</p><h3><a href="work/products-and-earlier-work/">Independent products, SAS Cargo &amp; TUI UK</a></h3><p class="work-role">Full-stack product engineering · Customer delivery</p></div><div><h4>Full-stack products across industries</h4><p>React and Spring products for education and commerce, plus logistics workflows for SAS Cargo and booking services for TUI UK.</p><a class="text-link" href="work/products-and-earlier-work/">Explore the engagement</a></div></article></div>
+<p class="career-note">Cognizant Norge since 2021. Senior Software Engineer with Technical Lead and Solutions Architect responsibilities on EMS. Earlier direct employment at JPMorgan Chase in India. Project roles and employer titles are stated separately in the <a href="cv/">full CV</a>.</p>
+</section>
+<section class="intelligence" id="intelligence"><div class="wrap intelligence-grid"><div><p class="eyebrow">Software Delivery Intelligence</p><h2>Architecture for<br><em>AI-assisted delivery.</em></h2><p class="lead">I architected and built an integrated system of project knowledge, agents and enterprise tools for my delivery work.</p>
+<p>Context persists across sessions. A coordinator delegates investigation, implementation and independent review. MCP connects the work to repositories, pipelines, data and browser evidence. I own the acceptance standard and production release decision.</p>
+<a class="button pale" href="work/wallenius-wilhelmsen/#section-1">Inside the architecture</a></div>
+<div class="architecture" aria-label="Software Delivery Intelligence architecture">
+<div class="arch-context"><span>Persistent project context</span><strong>Business rules · Source evidence · Task state</strong></div>
+<div class="arch-roles"><span>Coordinator</span><span>Builder</span><span>Independent reviewer</span></div>
+<div class="arch-tools"><span>Enterprise tools through MCP</span><strong>Repositories · Azure DevOps · Pipelines · SQL · Browser</strong></div>
+<div class="arch-decision"><span>Human acceptance</span><strong>Review the candidate, verify the result, decide the release</strong></div>
+<p>The system supports work on a live client engagement. Its broader product acceptance remains open.</p></div></div></section>
+<section class="wrap section" id="timbre"><div class="section-heading"><div><p class="eyebrow">Independent product engineering</p><h2>Timbre<br><em>Studio operations.</em></h2></div><p>A studio coordinator turns English or Norwegian enquiries into reviewed room offers and bookings, with recovery and invoice reconciliation.</p></div>
+<div class="product"><div class="product-copy"><h3>From the inbox to a reconciled booking.</h3><p>Manage several requests. Review a room offer. Record the musician’s decision. Recover an interrupted reservation and close the case only when finance matches the agreement.</p>
+<div class="actions"><a class="button" href="workspace/">Open the workspace</a><a class="text-link" href="timbre/">Explore the engineering</a></div>
+<p class="fine">The public workspace uses fictional data saved on your device. The runnable Spring edition makes the server authoritative and persists cases in a database.</p></div>
+<div class="journey" aria-label="Timbre workflow"><div><span>Request</span><strong>What does the musician need?</strong></div><div><span>Agreement</span><strong>Which room and price were accepted?</strong></div><div><span>Recovery</span><strong>Did the reservation succeed?</strong></div><div><span>Finance</span><strong>Does the invoice honour the agreement?</strong></div></div></div>
+</section>
+<section class="wrap section catalog" id="projects"><div class="section-heading"><div><p class="eyebrow">Connected implementation</p><h2>A purpose for<br><em>each technology.</em></h2></div><p>Explore the code behind the product and the engineering studies. Each repository addresses a specific part of the workflow.</p></div>
+<div class="filter" aria-label="Filter implementation by technology" role="group"></div><p class="count" role="status">11 engineering components</p><ul class="repo-grid"><li data-technologies="Python · SQL"><a href="https://github.com/SimplyHarbans/timbre-studio"><span class="repo-type">Backend</span><h3>Timbre booking service</h3><p>A persisted booking, receipt and invoice register with restart recovery.</p><small>Python · SQL</small></a></li><li data-technologies="Java · Spring Security · Spring AI"><a href="https://github.com/SimplyHarbans/studio-schedule-approvals"><span class="repo-type">Backend</span><h3>Authenticated operations</h3><p>Request, quote, approval and booking under one authenticated server workflow.</p><small>Java · Spring Security · Spring AI</small></a></li><li data-technologies="Python · SQL"><a href="https://github.com/SimplyHarbans/timbre-acceptance"><span class="repo-type">Verification</span><h3>Independent acceptance</h3><p>Check the business outcome separately from the implementation.</p><small>Python · SQL</small></a></li><li data-technologies="TypeScript"><a href="https://github.com/SimplyHarbans/timbre-invoice-review"><span class="repo-type">Finance</span><h3>Invoice reconciliation</h3><p>Reconcile the accepted price, billing register and invoice.</p><small>TypeScript</small></a></li><li data-technologies="JavaScript · React"><a href="https://github.com/SimplyHarbans/studio-schedule-review"><span class="repo-type">Verification</span><h3>Schedule review</h3><p>Review availability and acceptance when a proposal changes.</p><small>JavaScript · React</small></a></li><li data-technologies="JavaScript · React"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/studio-workspace/source/react"><span class="repo-type">Interfaces</span><h3>Booking interface</h3><p>A separately built React view of a read-only reservation snapshot and quoted terms.</p><small>JavaScript · React</small></a></li><li data-technologies="TypeScript · Angular"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/studio-workspace/source/angular"><span class="repo-type">Interfaces</span><h3>Finance interface</h3><p>A separately built Angular view checks the same read-only booking and invoice snapshot.</p><small>TypeScript · Angular</small></a></li><li data-technologies="JavaScript"><a href="https://github.com/SimplyHarbans/room-availability-cache"><span class="repo-type">Concurrency</span><h3>Availability under delay</h3><p>Prevent a late reply from restoring obsolete availability.</p><small>JavaScript</small></a></li><li data-technologies="Java"><a href="https://github.com/SimplyHarbans/room-conflict-checker"><span class="repo-type">Concurrency</span><h3>Reservation conflicts</h3><p>Test overlapping reservations before a room is accepted.</p><small>Java</small></a></li><li data-technologies="Java"><a href="https://github.com/SimplyHarbans/room-outline-validator"><span class="repo-type">Validation</span><h3>Room geometry</h3><p>Validate room outlines and reject self-intersecting floor plans.</p><small>Java</small></a></li><li data-technologies="Kotlin"><a href="https://github.com/SimplyHarbans/submission-outcomes/tree/main/kotlin-review"><span class="repo-type">Verification</span><h3>Distinct outcomes</h3><p>Check that replayed operations still represent one reservation.</p><small>Kotlin</small></a></li></ul>
+<div class="stack-index"><div><h3>Enterprise application work</h3><p>Java · Kotlin tooling · Python · JavaScript · TypeScript · SQL · Bash · PowerShell · HTML / CSS · XML / YAML</p></div><div><h3>Platforms &amp; delivery</h3><p>Spring Boot / Security · React / Redux · Angular · Kafka · IBM MQ · Azure Service Bus · REST / SOAP · AWS / Azure · Docker / Kubernetes · Terraform · CI/CD · OpenTelemetry</p></div></div>
+<p class="fine">The <a href="cv/">CV</a> shows enterprise experience. The linked implementations show the independent portfolio work. <a href="engineering/#timbre">Explore the earlier policy, routing and verification studies</a>.</p>
+</section>
+<section class="sound-section" id="sound"><div class="wrap sound-grid"><div><p class="eyebrow">Music &amp; long-term direction</p><h2>The Arc of<br><em>Remembering.</em></h2><p>I’m a musician and lifelong contemplative practitioner. My longer-term work brings software, AI, music and practice together through K.O.S. and Satsanga.</p><p>I play handpan and tongue drums. This small D Kurd study is generated in your browser. Choose a note or play the sequence.</p><p class="fine">The instruments and studio setting give Timbre a personal connection. K.O.S. and Satsanga remain separate private projects.</p></div><figure class="art" aria-label="Playable handpan in D Kurd"><div class="instrument"><div class="plate" aria-hidden="true"></div><div id="pan" role="group" aria-label="Choose a handpan note"><canvas id="steel" aria-hidden="true"></canvas></div></div><figcaption><button type="button" id="toggle" aria-pressed="false"><span id="playtext">Play study</span></button><span id="tone" aria-live="polite">D Kurd · 12 sec</span></figcaption></figure></div></section>
+<section class="wrap contact section"><p class="eyebrow">Technical leadership · Customer delivery · Applied AI</p><h2>Let’s work on<br><em>the whole problem.</em></h2><p>Architecture, hands-on engineering and delivery with the customer.</p><div class="actions"><a class="button" href="mailto:harbans_grewal@hotmail.com">Email Harbans</a><a class="button secondary" href="Harbans-Grewal-CV.pdf">Download CV</a><a class="text-link" href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a></div></section></main>
+<footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Available for international delivery</span></div>
+<div class="footer-links"><a href="Harbans-Grewal-CV.pdf">CV PDF</a><a href="https://github.com/SimplyHarbans">GitHub</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
+</body></html>

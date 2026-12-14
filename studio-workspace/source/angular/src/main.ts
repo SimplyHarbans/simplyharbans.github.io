@@ -6,20 +6,22 @@ import report from '../../shared/pilot-report.json';
 import { invoiceView } from '../../shared/invoice-view.mjs';
 import { nok } from '../../shared/money.mjs';
 import { panelBridge } from '../../shared/protocol.mjs';
-import { readHandoff, compareHandoff } from '../../shared/handoff.mjs';
+import { readHandoff, compareHandoff, handoffSchedule } from '../../shared/handoff.mjs';
 
 const desk = readHandoff(location.hash, new URLSearchParams(location.search).has('desk'));
 window.addEventListener('hashchange', () => location.reload());
+const staffViewer = document.querySelector('meta[name="comparison-runtime"]')?.getAttribute('content') === 'staff';
 const embedded = window.parent !== window && new URLSearchParams(location.search).get('embedded') === '1';
 
 @Component({
   selector: 'timbre-invoice',
   templateUrl: './panel.html',
-  styles: ['.result-heading { font: inherit; font-weight: 700; letter-spacing: normal; }'],
 })
 class InvoicePanel {
   readonly desk = desk;
   readonly embedded = embedded;
+  readonly staffViewer = staffViewer;
+  readonly schedule = desk.record ? handoffSchedule(desk.record) : null;
   readonly comparisonResult = desk.record ? compareHandoff(desk.record) : null;
   readonly bookings = desk.record || desk.error ? [] : report.bookings;
   readonly id = signal<string | null>(embedded ? null : (this.bookings[0]?.booking_id ?? null));
@@ -63,3 +65,4 @@ class InvoicePanel {
 }
 
 bootstrapApplication(InvoicePanel).catch(error => console.error('Invoice panel failed to start.', error));
+
