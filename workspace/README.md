@@ -66,3 +66,18 @@ TIMBRE_GUEST_EXPORT_DIR=/tmp/timbre-guest-review node adapter-journey.test.mjs
 ```
 
 Pass `guest-closed-normal.json` and `guest-closed-interrupted.json` from that directory to the independent checker linked in the product. Existing locally stored histories were not rewritten or erased by this change.
+
+## Guided guest demonstration
+
+Open `workspace/#/demo` from the portfolio. The guide starts a fictional seven-person request and follows its saved case through the existing offer, approval, booking, recovery and billing actions. Progress comes from the case and its pending booking reference. Reloading the case URL keeps that reference. From the guided request, **Skip guidance, keep this case** opens the same record in the normal desk. **Restart demo** offers a new case and leaves previous requests in the queue. The guest guide uses manual review and stores fictional data on this browser.
+
+From the repository root, serve a local checkout with `python3 -m http.server 8897 --bind 127.0.0.1` and open `http://127.0.0.1:8897/workspace/#/demo`. For the browser check, use Playwright 1.62.1 and Chromium. They can be installed outside the checkout:
+
+```sh
+browser_tools=$(mktemp -d)
+npm install --prefix "$browser_tools" playwright@1.62.1
+"$browser_tools/node_modules/.bin/playwright" install chromium
+NODE_PATH="$browser_tools/node_modules" node workspace/evidence/guided-browser.cjs
+```
+
+Set `TIMBRE_CHROMIUM` to use an existing Chromium binary, or `TIMBRE_SCREENSHOTS` to save captures to an existing directory. The browser check passed at 1440, 390 and 320 CSS pixels with reduced motion. It exercised keyboard controls, reload during a lost response, the original booking ID, the billing hold and correction, Back, restart isolation and a stale edit from a second tab. Captures show the [desktop homepage](evidence/home-desktop.webp), [phone billing hold](evidence/billing-hold-phone.webp) and [desktop sign-off](evidence/completed-desktop.webp).
