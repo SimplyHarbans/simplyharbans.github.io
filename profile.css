@@ -31,8 +31,8 @@ button,input,select{font:inherit;color:inherit;accent-color:var(--gold)}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 ::selection{background:var(--gold);color:var(--paper)}
-.skip{position:fixed;top:-100px;left:24px;padding:12px;background:var(--white);z-index:10}
-.skip:focus{top:12px}
+.skip{position:fixed;clip-path:inset(50%);pointer-events:none;top:12px;left:24px;padding:12px;background:var(--white);z-index:10}
+.skip:focus{clip-path:none;pointer-events:auto}
 .wrap{width:min(1200px,90%);margin-inline:auto}
 
 /* Shared masthead and navigation */
