@@ -192,3 +192,13 @@
 #sound #toggle[aria-pressed=true],#sound #journey[aria-pressed=true]{background:#143e42}
 #sound #movement{font-size:.89rem;margin-top:10px;color:var(--gold)}
 @media(max-width:800px){.signature .portrait{width:95%;border:3px solid #fff;box-shadow:0 6px 20px #123c4212,0 0 0 5px #ffffff75}.discipline{font-size:.68rem}.demo-note a{padding-inline:1px}}
+
+@media (max-width: 800px) {
+  .clients .wrap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 12px;
+  }
+  .clients span { grid-column: 1 / -1; margin-bottom: 4px }
+  .clients a { display: flex; align-items: center; min-height: 32px; font-size: clamp(.79rem, 3.93vw, .92rem) }
+}

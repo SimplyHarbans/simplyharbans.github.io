@@ -84,6 +84,20 @@ async function guidedJourney(page, site, result, errors, evidence) {
     cv: await firstScreen(cv, viewport, 48),
     sdiHeading: await firstScreen(page.getByRole('heading', {name:'Software Delivery Intelligence.'}), viewport),
   };
+  const selectedWork = page.locator('.clients');
+  const clients = selectedWork.getByRole('link');
+  assert.deepEqual(await clients.allTextContents(), [
+    'Wallenius Wilhelmsen', 'Widerøe / Norwegian', 'Storebrand / SPP', 'JPMorgan Chase'
+  ]);
+  const bank = clients.last();
+  assert.ok(await bank.isVisible());
+  assert.equal(await bank.getAttribute('href'), 'work/jpmorgan-chase/');
+  await selectedWork.screenshot({path:join(evidence,'selected-work-'+width+'.jpg'),quality:94});
+  await bank.click();
+  await page.getByRole('heading', {name:'JPMorgan Chase', level:1, exact:true}).waitFor();
+  await noOverflow(page,width);
+  await page.goto(site.origin);
+  await page.evaluate(() => document.fonts.ready);
   await page.locator('#demos').screenshot({path:join(evidence,'demos-'+width+'.jpg'),quality:88});
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
   result.phase = 'musical identity';
