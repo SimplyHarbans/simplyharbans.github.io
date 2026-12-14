@@ -2,7 +2,7 @@
   "name": "timbre-portfolio-checks",
   "private": true,
   "scripts": {
-    "test:guided": "node --test --test-timeout=120000 workspace/evidence/guided-browser.cjs"
+    "test:guided": "node --test --test-force-exit --test-timeout=120000 workspace/evidence/guided-browser.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

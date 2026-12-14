@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
-const { mkdir, mkdtemp, writeFile } = require('node:fs/promises');
+const { mkdirSync, mkdtempSync, writeFileSync } = require('node:fs');
 const { join, relative, resolve } = require('node:path');
 const test = require('node:test');
 const { chromium } = require('playwright');
@@ -14,6 +14,7 @@ const configurations = [
 ];
 const actionTimeoutMs = 8000;
 const navigationTimeoutMs = 15000;
+const cleanupTimeoutMs = 5000;
 
 const state=page=>page.evaluate(async()=> (await import('/workspace/adapter.mjs')).makeAdapter('guest').workspace());
 async function press(page,role,name,key='Enter'){
@@ -195,15 +196,34 @@ async function guidedJourney(page, site, result, errors) {
   assert.deepEqual(errors,[]);
 }
 
-async function retainDiagnostic(result, action) {
+async function limitCleanup(label, action) {
+  let timer;
   try {
-    await action();
+    return await Promise.race([
+      Promise.resolve().then(action),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(label + ' exceeded ' + cleanupTimeoutMs + ' ms')), cleanupTimeoutMs);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function closeOnce(label, resource) {
+  let closing;
+  return () => closing ??= limitCleanup(label, () => resource.close());
+}
+
+async function retainDiagnostic(result, label, action) {
+  try {
+    await limitCleanup(label, action);
   } catch (error) {
     (result.diagnosticErrors ??= []).push(String(error));
   }
 }
 
-async function checkViewport(browser, site, result, evidence) {
+async function checkViewport(browser, site, result, evidence, signal) {
   const externalRequests = [];
   const pageErrors = [];
   const context = await browser.newContext({
@@ -231,24 +251,25 @@ async function checkViewport(browser, site, result, evidence) {
     context.on('weberror', error => pageErrors.push(error.error().message));
     page = await context.newPage();
     await guidedJourney(page, site, result, pageErrors);
+    signal.throwIfAborted();
     assert.deepEqual(externalRequests, [], 'The demo attempted a non-local request');
-    await context.tracing.stop();
+    await limitCleanup('Stop viewport trace', () => context.tracing.stop());
   } catch (error) {
     const label = result.viewport.width + 'x' + result.viewport.height;
     result.pageUrl = page?.url();
     result.pageErrors = pageErrors;
     result.blockedRequests = externalRequests;
-    if (page) await retainDiagnostic(result, () => page.screenshot({
+    if (page && !signal.aborted) await retainDiagnostic(result, 'Capture failure screenshot', () => page.screenshot({
       path: join(evidence, label + '-failure.png'),
       fullPage: true,
       animations: 'disabled',
       timeout: 5000,
     }));
-    if (tracing) await retainDiagnostic(result, () =>
+    if (tracing && !signal.aborted) await retainDiagnostic(result, 'Save failure trace', () =>
       context.tracing.stop({ path: join(evidence, label + '-trace.zip') }));
     throw error;
   } finally {
-    await context.close();
+    await limitCleanup('Close viewport context', () => context.close());
   }
 }
 
@@ -258,8 +279,8 @@ function git(...args) {
 
 test('Timbre guided guest demonstration', async t => {
   const artifacts = join(repoRoot, 'test-results', 'guided-demo');
-  await mkdir(artifacts, { recursive: true });
-  const evidence = await mkdtemp(join(artifacts, 'run-'));
+  mkdirSync(artifacts, { recursive: true });
+  const evidence = mkdtempSync(join(artifacts, 'run-'));
   const summary = {
     revision: git('rev-parse', 'HEAD'),
     workingTreeDirty: Boolean(git('status', '--porcelain')),
@@ -269,44 +290,88 @@ test('Timbre guided guest demonstration', async t => {
     browser: { engine: 'chromium', headless: true },
     configuration: {
       reducedMotion: 'reduce', serviceWorkers: 'block', network: 'loopback only',
-      actionTimeoutMs, navigationTimeoutMs,
+      actionTimeoutMs, navigationTimeoutMs, cleanupTimeoutMs,
     },
+    phase: 'setup',
     results: [],
   };
 
-  try {
-    const site = await startLocalSite(repoRoot);
+  let closeSite;
+  let closeBrowser;
+  async function closeResources() {
+    const outcomes = await Promise.allSettled([closeSite?.(), closeBrowser?.()]);
+    const failures = outcomes.filter(outcome => outcome.status === 'rejected').map(outcome => outcome.reason);
+    if (failures.length) {
+      throw new AggregateError(failures, failures.map(error => error.message ?? String(error)).join(', '));
+    }
+  }
+
+  let evidenceWritten = false;
+  function finishEvidence() {
+    if (evidenceWritten) return;
+    if (t.signal.aborted) {
+      summary.status = 'cancelled';
+      summary.cancellation = String(t.signal.reason);
+    } else {
+      summary.status = !summary.error && summary.results.length === configurations.length &&
+        summary.results.every(result => result.status === 'passed') ? 'passed' : 'failed';
+    }
+    writeFileSync(join(evidence, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
+    evidenceWritten = true;
+  }
+
+  t.diagnostic('Guided demo evidence: ' + relative(repoRoot, evidence));
+  t.signal.addEventListener('abort', () => {
+    // The test body can still be awaiting Playwright when node:test cancels it.
     try {
+      finishEvidence();
+    } catch (error) {
+      t.diagnostic('Could not save cancellation evidence: ' + error);
+    }
+  }, { once: true });
+  t.after(async () => {
+    if (summary.status !== 'cancelled') return;
+    try {
+      await closeResources();
+    } catch (error) {
+      t.diagnostic('Cleanup after cancellation: ' + error);
+    }
+  }, { timeout: cleanupTimeoutMs + 1000 });
+
+  try {
+    try {
+      const site = await startLocalSite(repoRoot);
+      closeSite = closeOnce('Close loopback server', site);
+      t.signal.throwIfAborted();
       const browser = await chromium.launch({ headless: true, timeout: navigationTimeoutMs });
-      try {
-        summary.browser.version = browser.version();
-        for (const { width, height, resolution } of configurations) {
-          const result = { viewport: { width, height }, resolution, phase: 'homepage', status: 'running' };
-          summary.results.push(result);
-          await t.test(width + 'x' + height, async () => {
-            try {
-              await checkViewport(browser, site, result, evidence);
-              result.status = 'passed';
-            } catch (error) {
-              result.status = 'failed';
-              result.error = String(error.stack ?? error);
-              throw error;
-            }
-          });
-        }
-      } finally {
-        await browser.close();
+      closeBrowser = closeOnce('Close Chromium', browser);
+      t.signal.throwIfAborted();
+      summary.browser.version = browser.version();
+      summary.phase = 'viewports';
+      for (const { width, height, resolution } of configurations) {
+        t.signal.throwIfAborted();
+        const result = { viewport: { width, height }, resolution, phase: 'homepage', status: 'running' };
+        summary.results.push(result);
+        await t.test(width + 'x' + height, async () => {
+          try {
+            await checkViewport(browser, site, result, evidence, t.signal);
+            t.signal.throwIfAborted();
+            result.status = 'passed';
+          } catch (error) {
+            result.status = t.signal.aborted ? 'cancelled' : 'failed';
+            result.error = String(error.stack ?? error);
+            throw error;
+          }
+        });
       }
     } finally {
-      await site.close();
+      summary.phase = 'cleanup';
+      await closeResources();
     }
   } catch (error) {
     summary.error = String(error.stack ?? error);
     throw error;
   } finally {
-    summary.status = !summary.error && summary.results.length === configurations.length &&
-      summary.results.every(result => result.status === 'passed') ? 'passed' : 'failed';
-    await writeFile(join(evidence, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
-    t.diagnostic('Guided demo evidence: ' + relative(repoRoot, evidence));
+    finishEvidence();
   }
 });
