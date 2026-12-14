@@ -2,7 +2,7 @@
   "profile": {
     "name": "Harbans Singh Grewal",
     "headline": "Technical Lead & Solutions Architect",
-    "summary": "I lead enterprise software delivery from customer discovery through architecture, implementation and production. My 12+ years span logistics, aviation, insurance, banking and independent products. At Wallenius Wilhelmsen, I combine technical leadership and product responsibilities with Software Delivery Intelligence, a multi-agent engineering system I architected and built."
+    "summary": "Technical Lead and Solutions Architect building AI-assisted delivery systems with scoped agent work, durable context, enterprise integration and evidence-bound release decisions. Twelve-plus years of customer-facing engineering."
   },
   "engagements": [
     {
@@ -36,9 +36,11 @@
         {
           "heading": "Build intelligence around the delivery lifecycle",
           "paragraphs": [
-            "I architected and built Software Delivery Intelligence for work on this engagement, directing AI-assisted implementation and setting the acceptance standards. It brings project understanding, engineering tasks, specialist agents, enterprise tools and verification into a coordinated delivery workflow.",
-            "Persistent project knowledge and durable task state support continuity across sessions. A code graph helps retrieve related services and trace dependencies. I designed coordinator, builder and reviewer roles, with scoped briefs, checkpoints and independent challenge. A task carries the intended outcome, boundaries and expected return so delegated work can be examined in context.",
-            "Structured tools and Model Context Protocol integrations connect repositories, Azure DevOps, pipelines, database evidence and browser checks. Staged patches and verification connect a proposed implementation to the exact candidate being reviewed. I retain human control over production release decisions and require read-back from the receiving system to establish the result."
+            "I architected and built Software Delivery Intelligence for work on this engagement, directing AI-assisted implementation and defining its acceptance standards. It coordinates project understanding, engineering tasks, specialist agents, enterprise tools and verification across a delivery workflow.",
+            "Canonical project knowledge is kept separate from operational worklogs. Durable task state, session reconstruction and a code graph retain decisions and relationships across services. Staleness flags help distinguish current retrieval evidence from context that needs rechecking.",
+            "Coordinator, builder and reviewer roles exchange scoped task packets: intended outcome, locked decisions, permitted reads and writes, stop conditions and a return contract. Tool policy examines the resolved operation and target before execution. The workflow makes delegated work and its authority explicit.",
+            "A proposed patch is replayed against its recorded source state in a clean workspace. Before/after checks and resulting file hashes identify the candidate that passed verification. Human release control is bound to that candidate; read-back from the receiving system establishes the result of the action.",
+            "[Explore the architecture, the delivery case and the public model evaluation](../../ai-engineering/)."
           ]
         },
         {
@@ -298,4 +300,3 @@
     }
   ]
 }
-

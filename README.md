@@ -1,8 +1,16 @@
 # Harbans Singh Grewal
 
-Technical Lead & Solutions Architect · Oslo, Norway · Enterprise delivery and applied AI
+Technical Lead & Solutions Architect · Oslo, Norway · AI systems and enterprise delivery
 
-[Portfolio](https://simplyharbans.github.io/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf) · [Timbre workspace](https://simplyharbans.github.io/workspace/)
+[Portfolio](https://simplyharbans.github.io/) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf) · [Timbre product](https://simplyharbans.github.io/timbre/)
+
+## AI engineering
+
+The [AI case study](https://simplyharbans.github.io/ai-engineering/) makes the design decisions inspectable: durable project knowledge, scoped agent tasks, governed tools, staged patch verification and human release authority. It connects the architecture to a reported enterprise defect investigation, keeping the client's implementation private and the broader product acceptance boundary explicit.
+
+The same page presents actual recorded Spring AI / Ollama outputs for eleven authored English and Norwegian requests. Visitors can inspect both tested model configurations, supporting source phrases, withheld requests and the Norwegian case both missed. The stated rollout decision is to retain rules as the default and staff review; these are small regression results, not production accuracy.
+
+The primary visitor journey is **portfolio → AI case study or Timbre overview → current workspace → focused source evidence**. Earlier studies remain available without competing as alternative product entrances.
 
 ## Selected work
 
@@ -38,7 +46,7 @@ This is an independent product with fictional studio records. Customer acceptanc
 The [earlier engineering page](https://simplyharbans.github.io/engineering/) preserves the recorded shift, decision exercises, routing-cost comparison and playable handpan. The [single-case desk](https://simplyharbans.github.io/desk/) retains its AI comparison and staff-flow recording. These are separate from the new authoritative Spring workflow.
 
 - [React and Angular](studio-workspace/README.md): separately built reservation and finance views with a shared snapshot contract.
-- [AI trial](https://simplyharbans.github.io/desk/#ai): eleven authored English and Norwegian requests, including failed and withheld drafts. These are small synthetic regression results.
+- [AI evaluation](https://simplyharbans.github.io/ai-engineering/#evaluation): eleven authored English and Norwegian requests, including failed and withheld drafts. The original single-case study is retained under `desk/`.
 - [Python pilot](https://github.com/SimplyHarbans/timbre-studio): a separate SQLite-backed booking, receipt and invoice service with recovery after a process exit.
 - [Independent acceptance](https://github.com/SimplyHarbans/timbre-acceptance): compare a recorded business outcome with approved terms.
 - [Release decision study](https://simplyharbans.github.io/decision-study/): show how two records can agree on a wrong price.
@@ -56,7 +64,7 @@ python3 scripts/build-profile.py
 node --test *.test.mjs workspace/*.test.mjs
 ```
 
-`content/career.json` supplies the detailed engagements. `content/cv.md` supplies both the web CV and PDF. `scripts/build-cv.py` builds the PDF with ReportLab and Inter fonts; its header documents the font directory override. Inspect both rendered pages after a substantive CV edit.
+`content/career.json` supplies the detailed engagements. `templates/home.html` and `templates/timbre.html` define the main visitor journey. `content/cv.md` supplies both the web CV and PDF. `scripts/build-cv.py` builds the PDF with ReportLab and Inter fonts; its header documents the font directory override. Inspect both rendered pages after a substantive CV edit. The AI case page reuses the checked-in `desk/inference.mjs` observations; its controls explain and replay evidence without making model calls.
 
 The legacy invoice checker is generated from [reconcile.ts](https://github.com/SimplyHarbans/timbre-invoice-review/blob/bbfaf6371ae6f5a90f348952c841be46e2863776/reconcile.ts). With Node24, run `node sync-check.mjs ../timbre-invoice-review/reconcile.ts --check` to compare it. Report tests use the recorded pilot export.
 

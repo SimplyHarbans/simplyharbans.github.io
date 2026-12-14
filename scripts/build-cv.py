@@ -28,15 +28,17 @@ MUTED = HexColor('#51645b')
 LINE = HexColor('#c9d2cd')
 styles = {
     'title': ParagraphStyle('title',fontName='Inter-Bold',fontSize=25,leading=30,textColor=INK,spaceAfter=6),
-    'body': ParagraphStyle('body',fontName='Inter',fontSize=9.6,leading=11.6,textColor=TEXT,spaceAfter=3),
+    'body': ParagraphStyle('body',fontName='Inter',fontSize=10,leading=12.4,textColor=TEXT,spaceAfter=3),
+    'headline': ParagraphStyle('headline',fontName='Inter-Bold',fontSize=11.2,leading=14,textColor=INK,spaceAfter=5),
     'h2': ParagraphStyle('h2',fontName='Inter-Bold',fontSize=12,leading=14.5,textColor=INK,spaceBefore=8,spaceAfter=5,keepWithNext=True),
     'h3': ParagraphStyle('h3',fontName='Inter-Bold',fontSize=10.8,leading=13.4,textColor=INK,spaceBefore=7,spaceAfter=4.5,keepWithNext=True),
     'h4': ParagraphStyle('h4',fontName='Inter-Bold',fontSize=9.6,leading=12.4,textColor=INK,spaceBefore=5,spaceAfter=3,keepWithNext=True),
-    'bullet': ParagraphStyle('bullet',fontName='Inter',fontSize=9.6,leading=11.6,textColor=TEXT,leftIndent=8,firstLineIndent=-8,spaceAfter=2),
+    'bullet': ParagraphStyle('bullet',fontName='Inter',fontSize=10,leading=12.4,textColor=TEXT,leftIndent=8,firstLineIndent=-8,spaceAfter=2),
     'contact': ParagraphStyle('contact',fontName='Inter',fontSize=9,leading=12,textColor=MUTED,spaceAfter=4),
 }
 
 def rich(text):
+    text=text.replace('\u2013', '-').replace('\u2014', '-').replace('\u2011', '-')
     text=escape(text)
     text=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',r'<a href="\2" color="#204f41">\1</a>',text)
     text=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',text)
@@ -58,7 +60,7 @@ class CVCanvas(canvas.Canvas):
             self.line(41,37,A4[0]-41,37)
             self.setFillColor(MUTED)
             self.setFont('Inter',7.5)
-            self.drawString(41,25,'HARBANS SINGH GREWAL  /  Technical Lead · Solutions Architect')
+            self.drawString(41,25,'HARBANS SINGH GREWAL  /  Applied AI · Enterprise Delivery')
             self.drawRightString(A4[0]-41,25,f'{self._pageNumber} / {count}')
             super().showPage()
         super().save()
@@ -72,7 +74,9 @@ for line in (ROOT/'content/cv.md').read_text().splitlines():
         continue
     if line=='### Widerøe / Norwegian':
         story.append(PageBreak())
-    if line.startswith('# '):
+    if line.startswith('**Technical Lead | Solutions Architect |'):
+        story.append(Paragraph(rich(line),styles['headline']))
+    elif line.startswith('# '):
         story.append(Paragraph(rich(line[2:]),styles['title']))
     elif line.startswith('## '):
         story.append(Paragraph(rich(line[3:]),styles['h2']))
@@ -89,7 +93,7 @@ for line in (ROOT/'content/cv.md').read_text().splitlines():
 
 dest=ROOT/'Harbans-Grewal-CV.pdf'
 doc=SimpleDocTemplate(str(dest),pagesize=A4,rightMargin=41,leftMargin=41,topMargin=34,bottomMargin=48,
-    title='Harbans Singh Grewal — Technical Lead & Solutions Architect',author='Harbans Singh Grewal',
-    subject='Enterprise delivery, agentic AI, solution architecture and forward deployed engineering')
+    title='Harbans Singh Grewal - Applied AI, Technical Leadership & Solutions Architecture',author='Harbans Singh Grewal',
+    subject='AI systems engineering, forward deployed delivery, enterprise architecture and verified outcomes')
 doc.build(story,canvasmaker=CVCanvas)
 print(dest)

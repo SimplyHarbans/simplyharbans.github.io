@@ -4,6 +4,8 @@ const legacy={"#routing-cost":"engineering/#routing-cost","#career":"#work","#re
 if((location.pathname==='/'||location.pathname==='/index.html')&&legacy[location.hash])location.replace(legacy[location.hash]);
 const section=document.querySelector('.catalog');
 if(section){
+ const revealCatalog=()=>{if(location.hash==='#projects'&&section.tagName==='DETAILS')section.open=true;};
+ revealCatalog();window.addEventListener('hashchange',revealCatalog);
  const rows=[...section.querySelectorAll('.repo-grid li')];
  const filter=section.querySelector('.filter');
  const select=choice=>{
