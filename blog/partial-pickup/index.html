@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can we roll back after the first mug leaves? · Harbans Singh Grewal</title>
+<meta name="description" content="A pottery studio adds partial collection. The recovery plan changes as soon as someone uses it."><meta name="theme-color" content="#f8faf8">
+<link rel="canonical" href="https://simplyharbans.github.io/blog/partial-pickup/"><meta property="og:title" content="Can we roll back after the first mug leaves? · Harbans Singh Grewal">
+<meta property="og:image" content="https://simplyharbans.github.io/assets/branding/harbans-grewal.jpg"><meta property="og:image:alt" content="Harbans Singh Grewal">
+<meta property="og:description" content="A pottery studio adds partial collection. The recovery plan changes as soon as someone uses it."><meta property="og:type" content="article"><meta property="og:url" content="https://simplyharbans.github.io/blog/partial-pickup/">
+<link rel="icon" href="../../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../../profile.css?v=13"><link rel="stylesheet" href="../../assets/branding/brand.css?v=7">
+<script type="module" src="../../profile.mjs?v=3"></script><link rel="stylesheet" href="../notes.css?v=1">
+</head><body class="field-article"><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap bar"><a class="brand" href="../../"><img class="brand-mark" src="../../assets/branding/mandala.png?v=royal1" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
+<nav aria-label="Main"><a href="../../ai-engineering/">AI</a><a href="../../#work">Work</a><a href="../../workspace/#/demo">Studio</a><a href="../../port-call/">Port Call</a><a href="../../blog/">Blog</a><a href="../../field-guide/">Guide</a><a href="../../#sound">Sound</a><a href="../../cv/">CV</a></nav><a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
+<main id="main"><article class="wrap essay"><a href="../#delivery">← Software Delivery Intelligence</a>
+<h1>Can we roll back after the first mug leaves?</h1><p class="byline">Harbans Singh Grewal · Software Delivery Intelligence · 3 min read</p>
+<p>Three mugs from the same order sit on a shelf. The blue one is a birthday present and the customer needs it today.</p>
+<p>Imagine a pottery studio where the collection desk has always handed over a whole order at once. The old application stores one yes or no answer to “Has this order been collected?” The new one records each piece separately.</p>
+<p>The customer takes the blue mug home and leaves the other two.</p>
+<p>What value would you put in the old field?</p>
+<h2>A rollback rehearsal</h2>
+<p>“Yes” makes two pieces disappear from the collection list. “No” puts the blue mug back on it. The old application might start up perfectly and give the person on the desk an impossible job.</p>
+<p>Before opening the feature to customers, I would put that order in a test database using the new build. Then I would start the old build against a copy and ask someone to finish the collection. I want to see which pieces they can hand over and what the next person on shift sees afterwards.</p>
+<p>One option is to release an intermediate version while the desk still hands over whole orders. It can display a partial collection and lets staff finish one without losing the earlier record. Only the next version lets staff start one. That costs an extra release, but I can test the intermediate version as a fallback before a customer walks out with the first mug.</p>
+<p>Try <a href="../../ai-engineering/?logic=version&amp;release=recovery#walkthrough">the unsafe rollback</a>. The simulator already knows the previous build cannot read the new format. It asks for a verified fix that moves the system forward. The rehearsal is how I would investigate compatibility in the first place.</p>
+<h2>I would choose the first order carefully</h2>
+<p>For a small trial, or canary, I want someone to collect one piece, then come back for another. Twenty customers taking whole orders would tell me very little about the change.</p>
+<p>After the first visit I would compare the desk’s list with the collection slip and the pieces left on the shelf. Even a correct count of two could hide the wrong pair. If the blue mug appears again, I would pause new partial collections and check every open order that used the feature.</p>
+<p>The <a href="../../ai-engineering/?logic=version&amp;release=drift#walkthrough">forecast canary</a> makes one wrong promise in 20 reads. Select <strong>Download trace</strong> and look at the canary results. The 95th percentile response time, the 19th of those 20 reads ordered from fastest to slowest, is 170 milliseconds. The limit is 250. <a href="../../ai-engineering/?logic=version&amp;release=slow#walkthrough">Try the slow sample</a> and the answers are correct but the same measure rises to 640 milliseconds. Both runs pause the rollout.</p>
+<p>The difference matters to the person taking over the desk. A slow screen may leave them with a queue. A wrong collection list means they need to check what they can hand over to the next customer, even after the software is back to normal.</p>
+<a class="next" href="../invisible-booking/">Read next · “I can’t find the booking.” Should I make another one? →</a>
+<a href="../">All 13 field notes</a></article></main>
+<footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Available for international delivery</span></div>
+<div class="footer-links"><a href="../../Harbans-Grewal-CV.pdf?v=20261215-2d9ce591">CV PDF</a><a href="https://github.com/SimplyHarbans">GitHub</a><a href="../../ai-engineering/#walkthrough">Delivery simulator</a><a href="../../#projects">Source code</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
+</body></html>

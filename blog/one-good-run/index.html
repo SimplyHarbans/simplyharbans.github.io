@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Would this test catch me putting the bug back? · Harbans Singh Grewal</title>
+<meta name="description" content="One forecast gives the right answer with either rule. Moving a single message shows which rule I can trust."><meta name="theme-color" content="#f8faf8">
+<link rel="canonical" href="https://simplyharbans.github.io/blog/one-good-run/"><meta property="og:title" content="Would this test catch me putting the bug back? · Harbans Singh Grewal">
+<meta property="og:image" content="https://simplyharbans.github.io/assets/branding/harbans-grewal.jpg"><meta property="og:image:alt" content="Harbans Singh Grewal">
+<meta property="og:description" content="One forecast gives the right answer with either rule. Moving a single message shows which rule I can trust."><meta property="og:type" content="article"><meta property="og:url" content="https://simplyharbans.github.io/blog/one-good-run/">
+<link rel="icon" href="../../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../../profile.css?v=13"><link rel="stylesheet" href="../../assets/branding/brand.css?v=7">
+<script type="module" src="../../profile.mjs?v=3"></script><link rel="stylesheet" href="../notes.css?v=1">
+</head><body class="field-article"><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap bar"><a class="brand" href="../../"><img class="brand-mark" src="../../assets/branding/mandala.png?v=royal1" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
+<nav aria-label="Main"><a href="../../ai-engineering/">AI</a><a href="../../#work">Work</a><a href="../../workspace/#/demo">Studio</a><a href="../../port-call/">Port Call</a><a href="../../blog/">Blog</a><a href="../../field-guide/">Guide</a><a href="../../#sound">Sound</a><a href="../../cv/">CV</a></nav><a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
+<main id="main"><article class="wrap essay"><a href="../#onsite">← Working with people and AI</a>
+<h1>Would this test catch me putting the bug back?</h1><p class="byline">Harbans Singh Grewal · Regression testing · 2 min read</p>
+<p>Sometimes the most useful thing I can do with a fix is take it out again. If the test stays green, I want to know what it actually checked.</p>
+<p>Take the two pieces of equipment in the synthetic forecast exercise. A planner can promise a unit once it has passed inspection and has no active hold.</p>
+<p>Unit A comes back and passes inspection. For unit B, version 1 records its return, version 2 clears it and version 3 puts it on hold. I write down A as the only unit I’d promise.</p>
+<p>Try the <a href="../../ai-engineering/?events=ordered&amp;logic=arrival#walkthrough">ordered run</a>. I’ve switched off the version check by choosing <strong>Last arrival wins</strong>. Each message replaces the previous answer for that unit.</p>
+<p>The forecast says one unit. Open <strong>Forecast accuracy</strong> and it confirms A. My test passes.</p>
+<h2>Why the screen still says Hold release</h2>
+<p>Open <strong>See the five regression cases</strong>. Only 3 of 5 pass. <strong>Late clearance</strong> and <strong>Replayed clearance</strong> both put B back on the list. In the ordered example, the newest update for each unit also arrived last. Either rule would have passed my test.</p>
+<p><a href="../../ai-engineering/?events=delayed&amp;logic=arrival#walkthrough">Move B’s clearance behind its hold</a>. All five messages are still there. B’s three arrive in the order 1, 3, 2. The older clearance overwrites the hold. The forecast offers A and B, and the first check to stop the release is now <strong>Forecast accuracy</strong>.</p>
+<p>I could shuffle all five messages. Swapping just those two makes it easier to see why B slipped through.</p>
+<h2>Run that exact input again</h2>
+<p><a href="../../ai-engineering/?events=delayed&amp;logic=version#walkthrough">Keep the delay and switch to the highest version per unit</a>. B’s hold at 3 survives the arrival of 2. A is the only unit left. All five cases pass. With the other settings unchanged, the exercise says <strong>Expand canary</strong>, a go-ahead to try the change with a larger group.</p>
+<p>I need a reliable sequence of versions for each unit. The exercise also requires a complete history. <a href="../../ai-engineering/?events=gap&amp;logic=version#walkthrough">Leave out B’s version 2</a> and all five tests still pass. The forecast now reads <strong>Unknown</strong>. The planner has to wait while I check the missing record.</p>
+<p>I’d keep the ordered and delayed runs side by side in the review. Take out the version check and only the delayed forecast goes wrong. Now I can show exactly what the extra test buys me.</p>
+<a class="next" href="../availability/">Read next · The unit came back. Can I promise it to a customer? →</a>
+<a href="../">All 13 field notes</a></article></main>
+<footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Available for international delivery</span></div>
+<div class="footer-links"><a href="../../Harbans-Grewal-CV.pdf?v=20261215-2d9ce591">CV PDF</a><a href="https://github.com/SimplyHarbans">GitHub</a><a href="../../ai-engineering/#walkthrough">Delivery simulator</a><a href="../../#projects">Source code</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
+</body></html>

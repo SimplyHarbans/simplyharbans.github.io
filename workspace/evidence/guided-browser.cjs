@@ -76,7 +76,13 @@ async function guidedJourney(page, site, result, errors, evidence) {
   const lead=page.locator('.hero-copy .hero-lead').first();
   const ownership=(await lead.innerText()).replace(/\s+/g,' ');
   assert.match(ownership,/I architected and built Software Delivery Intelligence/);
-  assert.match(ownership,/AI orchestration/);
+  assert.match(ownership,/AI agents/);
+  assert.match(await page.locator('#stack').innerText(),/AI orchestration/);
+  const overview=page.locator('#overview');
+  await firstScreen(page.locator('.mission a[href="#overview"]'),viewport);
+  assert.ok((await overview.innerText()).trim().split(/\s+/).length<=135);
+  await overview.screenshot({path:join(evidence,'overview-'+width+'.jpg'),quality:92});
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
   assert.match(ownership,/Wallenius Wilhelmsen/);
   const cv=page.getByRole('link',{name:'Read my CV',exact:true});
   assert.equal(await cv.getAttribute('href'),'cv/');
@@ -166,7 +172,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
   const download=await page.getByRole('link',{name:'Download the two-page CV'}).getAttribute('href');
   const pdf=await page.request.get(new URL(download,page.url()).href);
   assert.equal(pdf.status(),200);
-  assert.equal(require('node:crypto').createHash('sha256').update(await pdf.body()).digest('hex'),'452b18432c6d4ac0a100e052e4439bd515cc6828c7a869290e8fc206ed3577a5');
+  assert.equal(require('node:crypto').createHash('sha256').update(await pdf.body()).digest('hex'),'2d9ce59118336f5537a13311bd9cf236f64b011b5815e280bd97bfaa18ddac1a');
   await noOverflow(page,width);
   await page.goto(root+'ai-engineering/');
   await page.screenshot({path:join(evidence,'sdi-'+width+'.jpg'),quality:87});
@@ -410,6 +416,17 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await page.locator('[href="#launch"]').click();
   await page.locator('#launch a[href^="https://codespaces.new/"]').waitFor();
   await page.goto(root+'blog/');
+  await page.locator('.listen:not([hidden])').waitFor();
+  await page.screenshot({path:join(evidence,'blog-'+width+'.jpg'),quality:92});
+  await noOverflow(page,width);
+  await page.getByRole('button',{name:'Take 6'}).click();
+  assert.match(await page.locator('.cut-note').innerText(),/keeps every note/);
+  await page.getByRole('button',{name:'Take 7'}).click();
+  await page.getByRole('button',{name:'Hear original'}).click();
+  await page.locator('.listen').getByText('Stop',{exact:true}).click();
+  await page.getByRole('button',{name:'Hear edit'}).click();
+  await page.locator('.listen').getByText('Stop',{exact:true}).click();
+  assert.equal(await page.locator('.listen-error').innerText(),'');
   const links=await page.locator('.posts a').evaluateAll(items=>items.map(a=>a.href));
   const posts=require('node:fs').readdirSync(join(repoRoot,'content/blog'))
     .filter(name=>name.endsWith('.md')).map(name=>root+'blog/'+name.replace(/^\d+-|\.md$/g,'')+'/');
@@ -418,6 +435,13 @@ async function guidedJourney(page, site, result, errors, evidence) {
   for(const link of links){
     await page.goto(link);
     await page.locator('article h1').waitFor();
+    if(link.endsWith('/counts-match/'))await page.locator('#matches tr').first().waitFor();
+    if(link.endsWith('/review-time/')){
+      await page.locator('#minutes').press('Home');
+      assert.equal(await page.locator('#done').innerText(),'20/20');
+      await page.locator('#minutes').press('End');
+      assert.equal(await page.locator('#done').innerText(),'6/20');
+    }
     await noOverflow(page,width);
   }
   assert.deepEqual(errors,[]);

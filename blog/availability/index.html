@@ -4,16 +4,16 @@
 <meta name="description" content="A planner’s question about timing becomes a data contract, an event-ordering test and a reason to stop a rollout."><meta name="theme-color" content="#f8faf8">
 <link rel="canonical" href="https://simplyharbans.github.io/blog/availability/"><meta property="og:title" content="The unit came back. Can I promise it to a customer? · Harbans Singh Grewal">
 <meta property="og:image" content="https://simplyharbans.github.io/assets/branding/harbans-grewal.jpg"><meta property="og:image:alt" content="Harbans Singh Grewal">
-<meta property="og:description" content="A planner’s question about timing becomes a data contract, an event-ordering test and a reason to stop a rollout."><meta property="og:type" content="website"><meta property="og:url" content="https://simplyharbans.github.io/blog/availability/">
+<meta property="og:description" content="A planner’s question about timing becomes a data contract, an event-ordering test and a reason to stop a rollout."><meta property="og:type" content="article"><meta property="og:url" content="https://simplyharbans.github.io/blog/availability/">
 <link rel="icon" href="../../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../../profile.css?v=13"><link rel="stylesheet" href="../../assets/branding/brand.css?v=7">
-<script type="module" src="../../profile.mjs?v=3"></script>
-</head><body class=""><a class="skip" href="#main">Skip to content</a>
+<script type="module" src="../../profile.mjs?v=3"></script><link rel="stylesheet" href="../notes.css?v=1">
+</head><body class="field-article"><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap bar"><a class="brand" href="../../"><img class="brand-mark" src="../../assets/branding/mandala.png?v=royal1" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
 <nav aria-label="Main"><a href="../../ai-engineering/">AI</a><a href="../../#work">Work</a><a href="../../workspace/#/demo">Studio</a><a href="../../port-call/">Port Call</a><a href="../../blog/">Blog</a><a href="../../field-guide/">Guide</a><a href="../../#sound">Sound</a><a href="../../cv/">CV</a></nav><a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
-<main id="main"><article class="wrap essay"><a href="../">← All field notes</a>
+<main id="main"><article class="wrap essay"><a href="../#experiments">← Engineering experiments</a>
 <h1>The unit came back. Can I promise it to a customer?</h1><p class="byline">Harbans Singh Grewal · Software Delivery Intelligence · 3 min read</p>
 <p>If I tell a planner that two units are available, they may make two promises. Finding out tomorrow that one of those units needed maintenance makes today’s answer expensive.</p>
-<p>In my equipment management work I challenged a forecasting rule that could make equipment count too early. I took the timing and eligibility questions back to the people who owned them. I built <a href="../../ai-engineering/#walkthrough">a small public exercise</a> with fictional rules and messages to show how I would test a decision like that. The numbers and event sequence below belong to the exercise.</p>
+<p>I built <a href="../../ai-engineering/#walkthrough">a small exercise</a> to answer that question. The depot, inspection rules, events and rollout thresholds are fictional. You can change one assumption at a time and follow the effect all the way to a release decision.</p>
 <h2>First agree on what the number means</h2>
 <p>I would put a returned unit in front of a planner and ask which action they can take. Can they include it in a forecast? Can they promise it to a customer? If those answers differ, we need two quantities. One field called available would hide the distinction.</p>
 <p>For this example, only an inspected unit without an active hold can be promised. An incomplete history means we need to reconcile the record. Returning zero would make missing evidence look like a real shortage.</p>
@@ -27,7 +27,8 @@
 <h2>The last check belongs to the planner</h2>
 <p>I want the service’s latency and the number of false promises side by side. A fast answer can be wrong. <a href="../../ai-engineering/?logic=version&amp;release=drift#walkthrough">Try a canary with one incorrect result</a>. The running version matches the approved build. I would still pause expansion and reconcile that unit.</p>
 <p>The next conversation would be about the people doing the work. How often did they have to override the forecast? How long did a reconciliation take? I would measure those before and after a pilot, and ask planners to explain a sample of overrides. That is how I would decide which part of the system deserves the next week of engineering.</p>
-<a class="next" href="../ready-but-unavailable/">Read next · The health check passed. All 16 requests timed out. →</a></article></main>
+<a class="next" href="../ready-but-unavailable/">Read next · The health check passed. All 16 requests timed out. →</a>
+<a href="../">All 13 field notes</a></article></main>
 <footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Available for international delivery</span></div>
-<div class="footer-links"><a href="../../Harbans-Grewal-CV.pdf?v=20261214-452b1843">CV PDF</a><a href="https://github.com/SimplyHarbans">GitHub</a><a href="../../ai-engineering/#walkthrough">Delivery simulator</a><a href="../../#projects">Source code</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
+<div class="footer-links"><a href="../../Harbans-Grewal-CV.pdf?v=20261215-2d9ce591">CV PDF</a><a href="https://github.com/SimplyHarbans">GitHub</a><a href="../../ai-engineering/#walkthrough">Delivery simulator</a><a href="../../#projects">Source code</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
 </body></html>

@@ -1,0 +1,16 @@
+<figure class="listen" hidden aria-labelledby="sample-title">
+ <figcaption><strong id="sample-title">Listen to the edit</strong><span>Synthesised guitar</span></figcaption>
+ <div class="take-choice" role="group" aria-label="Recording">
+  <button type="button" aria-pressed="false" data-take="6">Take 6</button>
+  <button type="button" aria-pressed="true" data-take="7">Take 7</button>
+ </div>
+ <div class="recording" aria-hidden="true">
+  <canvas width="900" height="180"></canvas><span class="cut-label">Cut at 2 s</span>
+ </div>
+ <div role="status" class="cut-note"></div>
+ <div class="listen-actions" role="group" aria-label="Compare the two previews">
+  <button type="button" data-clip="full">Hear original</button>
+  <button type="button" data-clip="cut">Hear edit</button>
+ </div>
+ <div class="listen-error" role="status"></div>
+</figure>

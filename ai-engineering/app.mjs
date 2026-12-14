@@ -35,13 +35,13 @@ export const architecture = {
     question:'Should this candidate advance, and what happens if recovery is needed?',
     choice:'The release workflow binds a human decision to a specific candidate. Execution rechecks the bound facts, and read-back checks what the runtime or receiving system actually observed.',
     purpose:'Approval applies to the reviewed artifact and its recovery assumptions. Changed bytes or changed release facts require a fresh decision.',
-    review:'Candidate identity, current holds, release evidence and recovery constraints. On EMS, a schema change made the old application an unsafe fallback and required forward-only recovery.'
+    review:'Candidate identity, current holds, release evidence and recovery constraints. Could the previous version still read data written by the new one?'
   }
 };
 
 const sequences={
-  before:{rows:[['Java persistence','Update remains pending'],['SQL merge','Reads the previous table value'],['Observed result','Last arrival time stays stale']],result:'Being inside one transaction did not make this pending update visible to that SQL read.'},
-  after:{rows:[['Java persistence','Flush the pending update'],['SQL merge','Read the updated table value'],['Verification','Regression passes; database result compared']],result:'The correction changes the ordering at the persistence boundary. The before/after regression and database comparison support this specific case.'}
+  before:{rows:[['Java persistence','Update remains pending'],['Export query','Reads the previous table value'],['Observed result','Old credit appears in the export']],result:'Here the export query runs while the new credit is still in memory.'},
+  after:{rows:[['Java persistence','Flush the pending update'],['Export query','Read the updated table value'],['Verification','New credit appears in the export']],result:'The update reaches the database before the export reads it. The transaction is still open.'}
 };
 
 const cases=[

@@ -1,0 +1,51 @@
+#overview {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 2rem 8%;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+#overview h2 {
+  font-size: clamp(2.15rem, 4vw, 3.65rem);
+  letter-spacing: -.046em;
+}
+
+#overview p { color: var(--copy) }
+#overview h2 + p { max-width: 38ch; margin-top: 1.25rem; font-size: 1.125rem }
+#overview h3 { font-size: 1.25rem }
+#overview h3 a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold) }
+#overview article + article { margin-top: 1.125rem; padding-top: .875rem; border-top: 1px solid var(--line) }
+
+#overview .overview-result {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--gold);
+}
+
+#overview .overview-time {
+  grid-area: 1 / 1;
+  font-weight: 500;
+}
+
+#overview strong {
+  display: block;
+  font: 560 clamp(3rem, 5.1vw, 4.75rem)/1.12 var(--sans);
+  letter-spacing: -.045em;
+  color: var(--ink);
+}
+
+#overview strong span { font-size: .42em; letter-spacing: -.025em }
+
+@media (max-width: 50rem) {
+  #overview { grid-template-columns: 1fr; row-gap: 1.25rem }
+  #overview h2 + p { max-width: none; margin-top: .875rem }
+  #overview .actions { margin-top: .625rem }
+  #overview .overview-result { padding-top: .875rem; row-gap: 1rem }
+  #overview .overview-time { grid-area: auto }
+  #overview strong { font-size: clamp(3rem, 14vw, 4rem) }
+}

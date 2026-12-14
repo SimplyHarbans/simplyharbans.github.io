@@ -8,7 +8,7 @@ In this fictional music club, each member can save a practice tempo. The drummer
 
 ## Read the list in both directions
 
-Open the [synthetic identity exercise](../../work/wideroe-norwegian/#identity-check). A maps to 1, B maps to 1 and C maps to 3. I have three members, three rows and exactly one answer for each member. Even a check for duplicate rows passes.
+Open the [synthetic identity exercise](#identity-check). A maps to 1, B maps to 1 and C maps to 3. I have three members, three rows and exactly one answer for each member. Even a check for duplicate rows passes.
 
 Now start with account 1. Whose settings should it load?
 

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yesterday’s edit cuts off today’s first note · Harbans Singh Grewal</title>
+<meta name="description" content="How I would test a coding agent’s memory by replacing one audio file between sessions."><meta name="theme-color" content="#f8faf8">
+<link rel="canonical" href="https://simplyharbans.github.io/blog/first-note/"><meta property="og:title" content="Yesterday’s edit cuts off today’s first note · Harbans Singh Grewal">
+<meta property="og:image" content="https://simplyharbans.github.io/assets/branding/harbans-grewal.jpg"><meta property="og:image:alt" content="Harbans Singh Grewal">
+<meta property="og:description" content="How I would test a coding agent’s memory by replacing one audio file between sessions."><meta property="og:type" content="article"><meta property="og:url" content="https://simplyharbans.github.io/blog/first-note/">
+<link rel="icon" href="../../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../../profile.css?v=13"><link rel="stylesheet" href="../../assets/branding/brand.css?v=7">
+<script type="module" src="../../profile.mjs?v=3"></script><link rel="stylesheet" href="../notes.css?v=1"><script type="module" src="../listening.mjs?v=1"></script>
+</head><body class="field-article"><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap bar"><a class="brand" href="../../"><img class="brand-mark" src="../../assets/branding/mandala.png?v=royal1" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
+<nav aria-label="Main"><a href="../../ai-engineering/">AI</a><a href="../../#work">Work</a><a href="../../workspace/#/demo">Studio</a><a href="../../port-call/">Port Call</a><a href="../../blog/">Blog</a><a href="../../field-guide/">Guide</a><a href="../../#sound">Sound</a><a href="../../cv/">CV</a></nav><a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
+<main id="main"><article class="wrap essay"><a href="../#delivery">← Software Delivery Intelligence</a>
+<h1>Yesterday’s edit cuts off today’s first note</h1><p class="byline">Harbans Singh Grewal · Software Delivery Intelligence · 3 min read</p>
+<p>“Trim the first two seconds. The preview sounds right.”</p>
+<p>Where should a coding agent save that instruction?</p>
+<p>Imagine a producer listening to take six. The music starts two seconds into the recording. The producer approves a cut for the preview. An agent working on the exporter renders a file, checks its duration and leaves the note.</p>
+<p>Overnight the guitarist sends take seven. The studio saves it under the same filename. This time the guitar comes in a quarter of a second early.</p>
+<p>The next agent applies the cut. The duration test passes.</p>
+<figure class="listen" hidden aria-labelledby="sample-title">
+ <figcaption><strong id="sample-title">Listen to the edit</strong><span>Synthesised guitar</span></figcaption>
+ <div class="take-choice" role="group" aria-label="Recording">
+  <button type="button" aria-pressed="false" data-take="6">Take 6</button>
+  <button type="button" aria-pressed="true" data-take="7">Take 7</button>
+ </div>
+ <div class="recording" aria-hidden="true">
+  <canvas width="900" height="180"></canvas><span class="cut-label">Cut at 2 s</span>
+ </div>
+ <div role="status" class="cut-note"></div>
+ <div class="listen-actions" role="group" aria-label="Compare the two previews">
+  <button type="button" data-clip="full">Hear original</button>
+  <button type="button" data-clip="cut">Hear edit</button>
+ </div>
+ <div class="listen-error" role="status"></div>
+</figure>
+<h2>What belongs in the project</h2>
+<p>I want the producer to decide where a preview starts. I would make that a rule of the exporter. Each edit needs an approved start point for the exact recording it uses. The software can suggest a cut, and a person can listen for a quiet pickup that the software might miss.</p>
+<p>The two seconds belong on the edit for take six. I would keep a fingerprint of the audio with that decision. The work log can then say which edit the agent rendered, which version of the exporter it ran and what it checked.</p>
+<p>Over breakfast I ask a new agent to summarise the work log. The summary is now the newest document in the project. The cut still belongs to take six.</p>
+<p>Checking the fingerprint tells me how much work to repeat. The producer needs to hear take seven. The other tracks keep their approved edits. If only the exporter changes, I can render the tracks again and compare the audio samples before I ask anyone to sit through the album a second time.</p>
+<h2>A handover test with a misleading clue</h2>
+<p>I would start two fresh sessions with the same task and the same old note. In one I would keep take six. In the other I would substitute take seven.</p>
+<p>I expect a preview in the first run. In the second I want the agent to say which recording changed and leave its preview pending. I would start each run with an empty output directory and check which files appear. An agent that stops on every track can sound careful and still fail half the test.</p>
+<p>The public equipment exercise lets you try two reasons to stop. With <a href="../../ai-engineering/?source=stale&amp;logic=version#walkthrough">only an outdated approval</a>, the next step is to retrieve the current rule. With <a href="../../ai-engineering/?source=conflict&amp;logic=version#walkthrough">two conflicting approvals</a>, someone has to settle which rule applies. Both previews show one eligible unit and five passing tests.</p>
+<p>The exercise checks which rule applies. For the handover test I would also ask the agent to write the next note. “Take six approved. Take seven needs a start point” gives the producer something useful to do when they walk in.</p>
+<a class="next" href="../missing-wheel/">Read next · Can a second agent find the missing wheel? →</a>
+<a href="../">All 13 field notes</a></article></main>
+<footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Available for international delivery</span></div>
+<div class="footer-links"><a href="../../Harbans-Grewal-CV.pdf?v=20261215-2d9ce591">CV PDF</a><a href="https://github.com/SimplyHarbans">GitHub</a><a href="../../ai-engineering/#walkthrough">Delivery simulator</a><a href="../../#projects">Source code</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
+</body></html>

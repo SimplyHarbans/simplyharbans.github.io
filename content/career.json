@@ -39,27 +39,27 @@
         {
           "heading": "Turn the planning problem into an agreed contract",
           "paragraphs": [
-            "I work directly with planners and business owners to define forecasting and availability rules. I challenged a rule that could count equipment as available too early, then brought the timing and eligibility questions back to their owners before implementation. The resulting work connects business decisions to a shared data contract, features, stories and testable acceptance criteria.",
+            "I work directly with planners and business owners to define forecasting and availability rules. I ask what decision a number supports and which evidence would change it. I turn the answers into a shared data contract and acceptance criteria that engineering and QA can test.",
             "Excel analysis, business workbooks, solution decks and demonstrations support those decisions. I manage the Azure DevOps backlog and dependencies and lead refinement, planning, reviews and retrospectives. My product responsibilities include keeping unresolved rules visible while structuring the forecast work into phased UI and API changes.",
-            "A partner asked to accept bookings wherever the ship stopped. I recommended separating early customer interest from permission to load at a discharge-only call. [Try that decision with synthetic voyage data](../../port-call/)."
+            "[Try the fictional Port Call exercise](../../port-call/). It shows how I separate a customer’s request from an operational commitment."
           ]
         },
         {
-          "heading": "Trace the defect through code and data",
+          "heading": "Verify a change from Java through SQL",
           "paragraphs": [
-            "One voyage-schedule update left the last arrival time stale even though the incoming data was correct. I directed the investigation through the Java persistence path and SQL Server evidence. A pending ORM update had not been flushed before a SQL merge read the table within the transaction.",
-            "I reviewed the regression that failed on the original code and passed after the correction, checked the database comparison and submitted the pull request that the team merged. The case required a precise explanation of the transaction behavior and verification of the affected result."
+            "I directed an investigation across Java persistence and SQL Server. I asked for a repeatable failure and an independent comparison of the affected data. I reviewed the failing and passing tests and submitted the change that the team merged.",
+            "In [a fictional studio example](../../ai-engineering/#delivery-case), a musician changes a recording credit. Follow the update to see why I check the final exported result."
           ]
         },
         {
           "heading": "Own the release and the recovery decision",
           "paragraphs": [
-            "I defined and adopted the EMS delivery design standard for protected reviews, build validation, artifact promotion and release verification. I also own hotfix release and recovery decisions. A schema change made the previous application an unsafe fallback, requiring forward-only recovery.",
-            "My broader work includes Java, Angular and Azure solution design, security analysis and recovery evidence. I identified a production reload that threatened a new voyage feed and defined the cutover condition. These findings become engineering priorities and decisions for the responsible business and IT owners."
+            "I established standards for code review, build validation, artifact promotion and release verification. I own hotfix and recovery decisions. Before a release I check how each recovery option would handle data written by the new version.",
+            "I lead Java, Angular and Azure solution design and security analysis. I work with the owners of data sources to define when a replacement can take over and the evidence needed to make that decision."
           ]
         }
       ],
-      "boundary": "SDI is the delivery system I use in my EMS work. The client implementation remains private. These examples document specific mechanisms and delivery decisions."
+      "boundary": "I built Software Delivery Intelligence for my delivery work. The public exercises use fictional scenarios and independent code."
     },
     {
       "slug": "wideroe-norwegian",
@@ -92,7 +92,7 @@
           "heading": "Migrating Widerøe users to Norwegian",
           "paragraphs": [
             "The migration changed which system owned the customer identity. Booking and profile services still needed to recognise the right customer. I worked with the Norwegian team on the SAP CDC migration and on how the airline middleware would handle those identities.",
-            "One distinction mattered throughout the integration. A newsletter subscription and a registered customer account have different lifecycles. The subscription flow took its result from SAP CDC. The new-account flow used queued events to pass the customer identifier and relevant profile data to downstream services.",
+            "I reviewed how each service should recognise an account after migration. For any identity migration, I want to know which records belong together, how conflicting matches are resolved and how to test access after the move.",
             "For a public example of how I would review a migration batch, [inspect a synthetic account reconciliation](#identity-check)."
           ]
         },
@@ -107,7 +107,7 @@
           "heading": "Owning the AWS and database migration",
           "paragraphs": [
             "I led the move from MySQL on EC2 to Aurora Serverless v2, introduced Terraform and replaced static AWS credentials with IAM roles. I tuned HikariCP, reviewed database waits and investigated query performance alongside service startup and build times.",
-            "In one fare-cache investigation, a slow query made a read replica look attractive. Indexing the query resolved the immediate bottleneck. We could keep the simpler database topology."
+            "I used query plans to decide when an index could address a performance problem before adding infrastructure. That kept the discussion focused on the cost of the actual query."
           ]
         },
         {

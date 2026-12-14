@@ -2,7 +2,7 @@
 
 Technical Lead & Solutions Architect · Oslo, Norway · AI systems and enterprise delivery
 
-[Portfolio](https://simplyharbans.github.io/) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261214-452b1843) · [Port call](https://simplyharbans.github.io/port-call/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
+[Portfolio](https://simplyharbans.github.io/) · [One-minute overview](https://simplyharbans.github.io/#overview) · [Engineering stack](https://simplyharbans.github.io/#stack) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261215-2d9ce591) · [Port call](https://simplyharbans.github.io/port-call/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
 
 ## Software Delivery Intelligence
 
@@ -17,6 +17,12 @@ The depot has two returned units and one active hold. An old clearance arrives l
 I built this synthetic example to make the design choices inspectable. A reviewer can change retrieval authority, tool permissions, event order, the projection and release conditions. Download a trace and run `node ai-engineering/replay.mjs forecast-trace.json` to check that every recorded result follows from its inputs.
 
 ## Engineering writing
+
+[All field notes](https://simplyharbans.github.io/blog/) use independent examples. The portfolio exercises run locally in the browser.
+
+- [Listen to a stale edit](https://simplyharbans.github.io/blog/first-note/), [test independent review](https://simplyharbans.github.io/blog/missing-wheel/), [trace a build](https://simplyharbans.github.io/blog/printed-ticket/) and [rehearse a rollback](https://simplyharbans.github.io/blog/partial-pickup/).
+- [What can the assistant see?](https://simplyharbans.github.io/blog/invisible-booking/) and [what actually reaches the customer?](https://simplyharbans.github.io/blog/review-time/) examine how people work with AI.
+- [Compare account identities](https://simplyharbans.github.io/blog/counts-match/) and [bring a bug back](https://simplyharbans.github.io/blog/one-good-run/) to see exactly which tests detect each mistake.
 
 - [The unit came back. Can I promise it to a customer?](https://simplyharbans.github.io/blog/availability/) turns a planning question into an event contract and a rollout test.
 - [A passing health check and 16 timeouts](https://simplyharbans.github.io/blog/ready-but-unavailable/) documents the recovery of local inference.

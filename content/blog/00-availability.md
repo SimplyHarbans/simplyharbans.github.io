@@ -4,7 +4,7 @@ A planner’s question about timing becomes a data contract, an event-ordering t
 
 If I tell a planner that two units are available, they may make two promises. Finding out tomorrow that one of those units needed maintenance makes today’s answer expensive.
 
-In my equipment management work I challenged a forecasting rule that could make equipment count too early. I took the timing and eligibility questions back to the people who owned them. I built [a small public exercise](../../ai-engineering/#walkthrough) with fictional rules and messages to show how I would test a decision like that. The numbers and event sequence below belong to the exercise.
+I built [a small exercise](../../ai-engineering/#walkthrough) to answer that question. The depot, inspection rules, events and rollout thresholds are fictional. You can change one assumption at a time and follow the effect all the way to a release decision.
 
 ## First agree on what the number means
 

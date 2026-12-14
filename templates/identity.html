@@ -6,6 +6,6 @@
  <select id="batch"><option value="collision">Two users share an identity</option><option value="replay">A mapping arrives twice</option><option value="missing">One user is missing</option><option value="split">One user has two identities</option><option value="clean">All users map uniquely</option></select>
  <table aria-label="Account reconciliation"><thead><tr><th>User</th><th>Target ID</th><th>Decision</th></tr></thead><tbody id="matches"></tbody></table>
  <div role="status"><strong id="migration-result"></strong><p id="migration-reason"></p></div>
- <p>Matching IDs alone cannot establish that a customer can sign in and see the right profile. Those checks come next. The exercise uses fictional data and does not describe either airline’s migration rules.</p>
+ <p>Matching IDs alone cannot establish that a customer can sign in and see the right profile. Those checks come next. This example uses fictional accounts and a simplified one-to-one rule.</p>
  <p><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/identity.mjs">Mapping code ↗</a> · <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/identity.test.mjs">Tests ↗</a></p>
 </section>

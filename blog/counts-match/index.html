@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The counts match. Whose settings did I just load? · Harbans Singh Grewal</title>
+<meta name="description" content="I use a music club’s practice tempos to check whether three musicians got the right accounts."><meta name="theme-color" content="#f8faf8">
+<link rel="canonical" href="https://simplyharbans.github.io/blog/counts-match/"><meta property="og:title" content="The counts match. Whose settings did I just load? · Harbans Singh Grewal">
+<meta property="og:image" content="https://simplyharbans.github.io/assets/branding/harbans-grewal.jpg"><meta property="og:image:alt" content="Harbans Singh Grewal">
+<meta property="og:description" content="I use a music club’s practice tempos to check whether three musicians got the right accounts."><meta property="og:type" content="article"><meta property="og:url" content="https://simplyharbans.github.io/blog/counts-match/">
+<link rel="icon" href="../../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../../profile.css?v=13"><link rel="stylesheet" href="../../assets/branding/brand.css?v=7">
+<script type="module" src="../../profile.mjs?v=3"></script><link rel="stylesheet" href="../notes.css?v=1"><script type="module" src="../../identity.mjs?v=1"></script>
+</head><body class="field-article"><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap bar"><a class="brand" href="../../"><img class="brand-mark" src="../../assets/branding/mandala.png?v=royal1" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
+<nav aria-label="Main"><a href="../../ai-engineering/">AI</a><a href="../../#work">Work</a><a href="../../workspace/#/demo">Studio</a><a href="../../port-call/">Port Call</a><a href="../../blog/">Blog</a><a href="../../field-guide/">Guide</a><a href="../../#sound">Sound</a><a href="../../cv/">CV</a></nav><a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
+<main id="main"><article class="wrap essay"><a href="../#onsite">← Working with people and AI</a>
+<h1>The counts match. Whose settings did I just load?</h1><p class="byline">Harbans Singh Grewal · Account mapping · 2 min read</p>
+<p>I’d put a metronome in the sign-in test.</p>
+<p>In this fictional music club, each member can save a practice tempo. The drummer, A, likes a slow click at 72 beats a minute. The bass player, B, practises at 96. C plays piano. The club is moving to a new practice app and each musician needs a separate account.</p>
+<h2>Read the list in both directions</h2>
+<p>Open the <a href="#identity-check">synthetic identity exercise</a>. A maps to 1, B maps to 1 and C maps to 3. I have three members, three rows and exactly one answer for each member. Even a check for duplicate rows passes.</p>
+<p>Now start with account 1. Whose settings should it load?</p>
+<p>The <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/6e5943a6fb32cfa4644bbe25c6282b194df92dd8/identity.mjs">mapping code</a> marks A and B as <strong>Shared target</strong>. C is <strong>Matched</strong>. There are only two distinct destinations. The result is <strong>Hold batch</strong>.</p>
+<p>I’d ask whoever keeps the club register to check both claims to account 1. Keeping the first row would let the order of the file decide who owns the account. I can see that nobody points to account 2. I still need evidence that it belongs to B.</p>
+<p>The pianist has to wait too. For three members I’d accept that delay. If I let C through separately, I also have to record that C has moved and make sure the next attempt leaves that account alone.</p>
+<h2>What the fourth row tells me</h2>
+<p>Suppose the register confirms that A owns 1, B owns 2 and C owns 3. Choose <strong>All users map uniquely</strong>, then <strong>A mapping arrives twice</strong>. The fourth row repeats B’s link to 2. Counting that pair once gives the same three matches. Both runs are ready for sign-in tests.</p>
+<p>I still have a way to get this wrong. Give A account 2 and B account 1. The numbers stay unique and the check passes again.</p>
+<p>That’s where I’d bring back the metronome. I’d save the two tempos before the move, then sign in separately as A and B in the new app. If the drummer hears 96, I’d check whose profile opened, even if every row says <strong>Matched</strong>.</p><section class="case-section identity-check" id="identity-check">
+ <p class="eyebrow">Independent exercise · Synthetic identities</p>
+ <h2>Three users. Three rows. Can the batch advance?</h2>
+ <p>I would start with a one-to-one rule for this cohort. Each eligible account needs one destination, and each destination must belong to one account. Change the batch to test the rule.</p>
+ <label for="batch">Mapping scenario</label>
+ <select id="batch"><option value="collision">Two users share an identity</option><option value="replay">A mapping arrives twice</option><option value="missing">One user is missing</option><option value="split">One user has two identities</option><option value="clean">All users map uniquely</option></select>
+ <table aria-label="Account reconciliation"><thead><tr><th>User</th><th>Target ID</th><th>Decision</th></tr></thead><tbody id="matches"></tbody></table>
+ <div role="status"><strong id="migration-result"></strong><p id="migration-reason"></p></div>
+ <p>Matching IDs alone cannot establish that a customer can sign in and see the right profile. Those checks come next. This example uses fictional accounts and a simplified one-to-one rule.</p>
+ <p><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/identity.mjs">Mapping code ↗</a> · <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/identity.test.mjs">Tests ↗</a></p>
+</section>
+
+<a class="next" href="../one-good-run/">Read next · Would this test catch me putting the bug back? →</a>
+<a href="../">All 13 field notes</a></article></main>
+<footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Available for international delivery</span></div>
+<div class="footer-links"><a href="../../Harbans-Grewal-CV.pdf?v=20261215-2d9ce591">CV PDF</a><a href="https://github.com/SimplyHarbans">GitHub</a><a href="../../ai-engineering/#walkthrough">Delivery simulator</a><a href="../../#projects">Source code</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
+</body></html>

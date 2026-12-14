@@ -67,8 +67,8 @@
         </div>
       </div>
       <div class="work-body judgement">
-        <div><h3>When is equipment available?</h3><p>A planner needs to know which units can be promised. While defining the forecast with planners and engineers, I flagged a rule that could count units too early. I brought the data contract back to the business owners before implementation.</p></div>
-        <div><h3>What happens if rollback is unsafe?</h3><p>A schema change made the previous application version an unsafe fallback. I chose forward-only recovery. I also established standards for build validation, reviews, promotion and release verification.</p></div>
+        <div><h3>When is equipment available?</h3><p>A planner needs to know which units can be promised. I work with planners and engineers to agree on a definition, then turn the decision into an acceptance test.</p></div>
+        <div><h3>What happens if rollback is unsafe?</h3><p>I assess whether an older version can read the latest data before selecting a recovery plan. I also established standards for build validation, reviews, promotion and release verification.</p></div>
       </div>
       <p class="tools">Java 17 · Spring Boot 3 · Angular 17 · Azure Container Apps · Azure SQL · Key Vault · Azure DevOps</p>
       <div class="work-heading intelligence">
@@ -86,10 +86,10 @@
         </div>
         <article class="case" aria-labelledby="case-title">
           <p class="small">Logistics <span class="sep">/</span> A change the team merged</p>
-          <h3 id="case-title">Why was the last arrival time wrong?</h3>
+          <h3 id="case-title">How did I verify the correction?</h3>
           <ol>
-            <li><strong>Observation</strong><span>The source data was right. The final record in a batch still showed an old arrival time.</span></li>
-            <li><strong>Finding</strong><span>I directed an investigation that reproduced a read occurring before the pending write had finished.</span></li>
+            <li><strong>Observation</strong><span>I asked for a repeatable test that demonstrated the data discrepancy.</span></li>
+            <li><strong>Finding</strong><span>I directed an investigation across Java persistence and SQL and checked the order of operations.</span></li>
             <li><strong>Decision</strong><span>I reviewed a regression test that failed before the fix and passed afterwards, checked the database comparison and raised the pull request. The team merged it.</span></li>
           </ol>
         </article>
@@ -332,7 +332,7 @@
   </section>
 </main>
 <footer class="wrap">
-  <strong>Harbans Singh Grewal</strong><a href="Harbans-Grewal-CV.pdf?v=20261214-452b1843">Download CV · PDF</a><a href="https://github.com/SimplyHarbans">github.com/SimplyHarbans <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a href="engineering/#main">Back to top ↑</a>
+  <strong>Harbans Singh Grewal</strong><a href="Harbans-Grewal-CV.pdf?v=20261215-2d9ce591">Download CV · PDF</a><a href="https://github.com/SimplyHarbans">github.com/SimplyHarbans <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a href="engineering/#main">Back to top ↑</a>
 </footer>
 </body>
 </html>
