@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#f8faf8">
   <title>Port Call · Cargo planning by Harbans Grewal</title>
   <meta name="description" content="Find a port that can load your cargo, protect the forecast and recover a lost reply in a synthetic voyage.">
-  <link rel="icon" href="../assets/branding/mandala.png">
+  <link rel="icon" href="../assets/branding/mandala.png?v=royal1">
   <link rel="stylesheet" href="../assets/branding/brand.css?v=7">
-  <link rel="stylesheet" href="../profile.css?v=11">
+  <link rel="stylesheet" href="../profile.css?v=12">
   <link rel="stylesheet" href="./port.css?v=11">
   <script type="module" src="./app.mjs"></script>
   <script type="module" src="./board.mjs"></script>
@@ -16,7 +16,7 @@
 <body>
   <a class="skip" href="#main">Skip to planner</a>
   <header class="site-head"><div class="wrap bar">
-    <a class="brand" href="../"><img class="brand-mark" src="../assets/branding/mandala.png" width="128" height="128" alt="">Harbans Grewal</a>
+    <a class="brand" href="../"><img class="brand-mark" src="../assets/branding/mandala.png?v=royal1" width="128" height="128" alt="">Harbans Grewal</a>
     <nav aria-label="Main"><a href="../">Portfolio</a><a href="../workspace/#/demo">Studio</a><a href="../blog/">Blog</a><a href="../field-guide/">Field guide</a><a href="../cv/">CV</a></nav>
   </div></header>
   <main id="main">
@@ -34,7 +34,7 @@
         <label>Port conditions<select id="incident"><option value="clear">As scheduled</option><option value="withdraw">Gothenburg closes to loads</option><option value="conflict">Aarhus notices disagree</option><option value="late">12 Aarhus spaces taken</option></select></label></div>
         <div id="manifest" aria-live="polite"></div>
         <button class="button secondary" id="export-plan">Download scenario JSON</button>
-        <a href="../blog/retrieval/">Which notice has authority?</a>
+        <a href="../blog/retrieval/">Which notice has authority?</a> · <a href="../ai-engineering/#walkthrough">Test a planning rule</a>
       </section>
       <div class="single"><p class="eyebrow">02 / Single booking · Separate simulation</p>
       <h2>Did we count it twice?</h2><p>Find a port for 12 containers. Commit with an interrupted reply, reload and retry. The forecast should move from 80 to 92 exactly once.</p></div>
@@ -51,6 +51,6 @@
       <p class="limits">Synthetic voyage · Saved only in this browser. Rule checks run locally. No live schedules, AI calls or shipping instructions.</p>
     </div>
   </main>
-  <footer class="wrap footer"><strong>Harbans Singh Grewal</strong><div class="footer-links"><a href="../">Portfolio</a><a href="../field-guide/">Field guide</a><a href="../cv/">CV</a></div></footer>
+  <footer class="wrap footer"><strong>Harbans Singh Grewal</strong><div class="footer-links"><a href="../">Portfolio</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/port-call/dispatch.mjs">Planner source</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/dispatch.test.mjs">Exhaustive tests</a><a href="../field-guide/">Field guide</a><a href="../cv/">CV</a></div></footer>
 </body>
 </html>

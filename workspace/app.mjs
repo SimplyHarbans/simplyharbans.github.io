@@ -2,7 +2,7 @@ import {makeAdapter,WorkspaceError,catalog} from './adapter.mjs?v=8';
 const mode=document.querySelector('meta[name=runtime]')?.content==='guest'?'guest':'server';
 const {demoCue,demoDate,demoRequest}=mode==='guest'?await import('./demo.mjs'):{};
 const brandMark=mode==='guest'
-  ? '<img class="brand-mark" src="../assets/branding/mandala.png" width="128" height="128" alt="">'
+  ? '<img class="brand-mark" src="../assets/branding/mandala.png?v=royal1" width="128" height="128" alt="">'
   : '<img src="./mark.svg" width="36" height="36" alt="">';
 const api=makeAdapter(mode),app=document.getElementById('app');
 const root='https://simplyharbans.github.io/';
@@ -127,7 +127,7 @@ function renderDemo(){
       <select id="intake-example">${replay.messages.map((m,i)=>`<option value="${i}" ${i===1?'selected':''}>${i+1}. ${esc(m)}</option>`).join('')}</select>
       <div aria-live="polite" id="intake-cards" data-date="${esc(date)}">${modelCards(1,date)}</div>
     </div>
-    <div class="demo-links"><a href="../studio-ai/">Private Spring AI console ↗</a><a href="../ai-engineering/#evaluation">Evaluation</a><a href="../timbre/">Design</a><a href="../#projects">Source code</a><a href="../port-call/">Port Call</a><a href="../blog/">Blog</a><a href="#/requests">Explore the desk</a></div>
+    <div class="demo-links"><a href="../studio-ai/">Private Spring AI console ↗</a><a href="../ai-engineering/#evaluation">Evaluation</a><a href="../timbre/">Design</a><a href="../#projects">Source code</a><a href="../ai-engineering/#walkthrough">Delivery simulation</a><a href="../port-call/">Port Call</a><a href="../blog/">Blog</a><a href="#/requests">Explore the desk</a></div>
   </section>`);
 }
 function demoBanner(c){

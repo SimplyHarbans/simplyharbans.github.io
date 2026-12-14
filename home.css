@@ -168,7 +168,7 @@
 @media(max-width:800px){.signature .studio-link{display:none}.signature .portrait{width:95%;border-width:2px}}
 
 /* Directional daylight around the portrait. The orbit belongs to the instrument. */
-.intro{background:radial-gradient(ellipse 50% 74% at 79% 49%,#d7ebe5 0%,transparent 92%),linear-gradient(116deg,#fbfcfa 18%,#eff5f4)}
+.intro{background:radial-gradient(ellipse 50% 74% at 79% 49%,#dee8fc 0%,transparent 92%),linear-gradient(116deg,#fbfcfa 18%,#f2f6fc)}
 .stage h1{font-weight:595;letter-spacing:-.057em}
 .discipline{font:620 .76rem/1.55 var(--sans);letter-spacing:.108em}
 .position{font-weight:580}
@@ -177,7 +177,7 @@
 .demo-note{color:#416367}
 .demo-note a{padding-inline:3px;text-decoration-color:#9eb9b7}
 .selected-case{border-top:1px solid #b9d2ce}
-.selected-case a{color:#075d58}
+.selected-case a{color:#214988}
 .selected-case a:hover{text-decoration:underline}
 .selected-case p{max-width:55ch}
 .trial{box-shadow:0 10px 28px #16343507}
@@ -202,3 +202,6 @@
   .clients span { grid-column: 1 / -1; margin-bottom: 4px }
   .clients a { display: flex; align-items: center; min-height: 32px; font-size: clamp(.79rem, 3.93vw, .92rem) }
 }
+
+.decision-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:9px}
+.selected-case .decision-links a{font-weight:580;font-size:.88rem;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#98b8b3;padding-block:5px}

@@ -21,7 +21,7 @@ Senior Software Engineer. Technical Lead and Solutions Architect on EMS. I also 
 
 ## Highlighted Projects
 
-### Wallenius Wilhelmsen — Equipment Management System (EMS)
+### [Wallenius Wilhelmsen](../work/wallenius-wilhelmsen/) — Equipment Management System (EMS)
 
 **Technical Lead · Solution architecture, Product Owner and Scrum Master responsibilities**
 
@@ -47,7 +47,7 @@ Java 17 · Spring Boot 3 · Angular 17 · Azure Container Apps · Azure SQL · K
 - **CI/CD and production.** I defined and adopted the EMS delivery standard for protected reviews, build validation, artifact promotion and release verification. I own hotfix releases and recovery decisions.
 - **Architecture and recovery.** Lead Java, Angular and Azure design and security analysis. Identified a scheduled reload that could overwrite a new feed and defined the cutover condition. Chose a forward fix when a schema change made rollback unsafe.
 
-### Widerøe / Norwegian
+### [Widerøe / Norwegian](../work/wideroe-norwegian/)
 
 **Lead Java Architect · Airline platforms and modernisation**
 
@@ -59,7 +59,7 @@ Led modernisation of booking, middleware, profile and payment services, aligning
 - **Observability.** Migrated ELK 7 to Elastic 8. Connected tests to traces using OpenTelemetry and log correlation. Tuned database connection pools, build times and service startup.
 - **Team leadership.** Delivered SAP CDC identity migration with the Norwegian group. Established runbooks and review standards and mentored developers, QA and DevOps colleagues.
 
-### Storebrand / SPP Technology
+### [Storebrand / SPP Technology](../work/storebrand-spp/)
 
 **Backend Java Lead · Azure integration and platform engineering**
 
@@ -67,7 +67,7 @@ Led modernisation of booking, middleware, profile and payment services, aligning
 - **Integration ownership.** Built the Java relay between IBM MQ and Azure Service Bus, its GitHub Actions pipeline and Key Vault integration. Automated certificate management with Java libraries.
 - **Developer tools.** Built Python tooling to migrate Maven artefacts in dependency order with retries and parallel uploads. Created shared workflows for migration and deployment.
 
-### JPMorgan Chase
+### [JPMorgan Chase](../work/jpmorgan-chase/)
 
 **Senior Full-Stack Engineer · Account management and reference data**
 
@@ -78,17 +78,19 @@ Led modernisation of booking, middleware, profile and payment services, aligning
 
 ### Independent engineering
 
+- **[Delivery decision simulator](../ai-engineering/#walkthrough).** I modelled how source authority, event order and canary results affect the same release. [Review the implementation and tests](https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/ai-engineering).
+
 - **[Port call](https://simplyharbans.github.io/port-call/) and [AI experiments](https://simplyharbans.github.io/lab/).** Built a cargo optimiser with permission checks and retry-safe booking. Tested answer reuse, retrieval controls and model judgments against explicit rules.
 - **[Timbre Studio](https://simplyharbans.github.io/timbre/).** Built an authenticated Java 21 service with Spring Security, Spring AI, local inference, a separate reviewer pass, trace inspection and a 16-case evaluation. [Inspect the traces and run the service](../studio-ai/).
 
-### Freelance and earlier projects
+### [Freelance and earlier projects](../work/products-and-earlier-work/)
 
 **Characterdaily, USA** · Educator scheduling and notifications with React, Redux, Spring Boot, MongoDB, Redis and AWS EKS.
-**Vowels Technology & Services, India** · Inventory, orders and payments with React, Spring Boot, PostgreSQL, Elastic Beanstalk and PayPal.
+**Vowels Technology & Services** · Inventory, orders and payments with React, Spring Boot, PostgreSQL, Elastic Beanstalk and PayPal.
 **SAS Cargo** · Angular and Spring logistics workflows. **TUI UK** · Java services for holiday bookings.
 
 ## Certification and Education
 
 **ChatGPT Solutions Practitioner** · OpenAI · October 2026–October 2027
-**B.E., Computer Science and Engineering** · Visvesvaraya Technological University, India · 2013
+**B.E., Computer Science and Engineering** · Visvesvaraya Technological University · 2013
 **Languages** · Professional English · Norwegian A2, improving

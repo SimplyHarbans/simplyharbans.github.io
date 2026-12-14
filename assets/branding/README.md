@@ -1,6 +1,6 @@
 # Harbans Grewal’s mark
 
-The champagne mandala is a generated three-dimensional interpretation of Harbans’s interwoven purple mark. It appears in the masthead and favicon. The portrait introduces the author. Playback controls sit with the instrument. Inter Variable is self-hosted under the [SIL Open Font License](../fonts/OFL.txt).
+**Nili Shahi** is Harbans’s royal-blue interpretation of the interwoven mandala. The woven ribbons surround a quiet point of light. This generated variation of the previous champagne mark represents Sahaj, the effortless presence behind his contemplative work. The 128 px PNG is the site mark and favicon. The larger WebP preserves the detail. Inter Variable is self-hosted under the [SIL Open Font License](../fonts/OFL.txt).
 
 ## Earlier versions
 

@@ -5,11 +5,11 @@
   --ink:#132f40;
   --muted:#475e69;
   --line:#cbdad9;
-  --gold:#086863;
+  --gold:#214da9;
   --copper:#895419;
   --sans:'Inter',system-ui,sans-serif;
   --mono:ui-monospace,monospace;
-  --raised:#e6f0ee;
+  --raised:#edf2fc;
   --copy:#354e5b;
   --control:#799092;
 }
@@ -341,7 +341,7 @@ button{cursor:pointer}
 /* Common elements for the portfolio, evidence pages and engineering guides. */
 @media screen {
   .site-head{background:#fff;border-color:#dce6e4}
-  .site-head .brand-mark{background:#162e38;padding:3px;box-shadow:0 0 0 1px #ddd4c0}
+  .site-head .brand-mark{background:transparent;padding:0;filter:drop-shadow(0 1px 2px #16369815)}
   .brand{font-weight:630;letter-spacing:-.034em}
   .bar nav{color:var(--ink);font-weight:510}
   .bar nav a[aria-current=page]{text-decoration-thickness:2px;text-underline-offset:7px}
@@ -361,3 +361,12 @@ button{cursor:pointer}
   .cv-portrait{outline-color:var(--line)}
   .footer{border-color:#c4d6d3}
 }
+
+/* Leave the full second line clear even with increased text size. */
+.next-case h2 {font-size:clamp(1.55rem,3.1vw,2.65rem);line-height:1.23;margin:14px 0 24px}
+.next-case h2 a {display:inline-grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:baseline;text-decoration:none;max-width:100%;color:var(--ink)}
+.next-case h2 a span:first-child {text-wrap:balance;overflow-wrap:anywhere}
+.next-case .next-arrow {color:var(--gold);font-size:.85em}
+.next-case h2 a:hover,.next-case h2 a:focus-visible {color:var(--gold)}
+.cv-content h3 a,.essay h2 a {text-decoration-thickness:1px;text-underline-offset:.14em;line-height:1.35}
+@media(max-width:600px){.next-case h2{font-size:clamp(1.4rem,6.1vw,1.75rem)}.next-case h2 a{gap:8px}}

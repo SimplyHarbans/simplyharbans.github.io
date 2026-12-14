@@ -40,7 +40,7 @@ function render(key){
   }));
   get('gate-target').textContent=decision.outcome==='Hold release'?'Target check pending':'Runtime reports '+state.observed;
 }
-if(typeof document!=='undefined'){
+if(typeof document!=='undefined' && document.getElementById('gate-example')){
   const menu=document.getElementById('gate-example');
   menu.addEventListener('change',()=>render(menu.value));
   render(menu.value);

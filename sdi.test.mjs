@@ -4,12 +4,12 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {reference,changes,assessRelease} from './ai-engineering/release.mjs';
 
-test('the published CV is the supplied original and downloads bypass earlier cached versions',()=>{
+test('the published CV is the reviewed two-page version and downloads bypass earlier cached versions',()=>{
   const bytes=readFileSync(new URL('Harbans-Grewal-CV.pdf',import.meta.url));
-  assert.equal(createHash('sha256').update(bytes).digest('hex'),'057eb18ed99d07c993214081fa1237c0aba6a7269790765a13dce1f7ff20a24d');
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),'3fa1490214acb914093e1bd8c49cb8a9c054fd39682c927e7f3fde53a57193b4');
   for (const path of ['index.html','cv/index.html','ai-engineering/index.html','engineering/index.html','work/wallenius-wilhelmsen/index.html']){
     const html=readFileSync(new URL(path,import.meta.url),'utf8');
-    assert.ok(html.includes('Harbans-Grewal-CV.pdf?v=20261214-057eb18e'));
+    assert.ok(html.includes('Harbans-Grewal-CV.pdf?v=20261214-3fa14902'));
   }
 });
 test('public release exercise distinguishes blocked candidates from unverified deployments',()=>{

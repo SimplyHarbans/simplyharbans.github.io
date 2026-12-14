@@ -3,12 +3,13 @@
 from pathlib import Path
 from html import escape as e
 import json, re
+from hashlib import sha256
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://simplyharbans.github.io/"
 LINKEDIN = "https://www.linkedin.com/in/harbans-singh-grewal-19081991/"
 GITHUB = "https://github.com/SimplyHarbans"
 BRAND_DIR = "assets/branding/"
-CV_PDF = "Harbans-Grewal-CV.pdf?v=20261214-057eb18e"
+CV_PDF = "Harbans-Grewal-CV.pdf?v=20261214-" + sha256((ROOT/"Harbans-Grewal-CV.pdf").read_bytes()).hexdigest()[:8]
 def write(path, text):
     p = ROOT / path
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -47,21 +48,29 @@ def shell(title, description, body, *, depth=0, path="", script="", cls=""):
 <meta name="description" content="{e(description)}"><meta name="theme-color" content="#f8faf8">
 <link rel="canonical" href="{BASE+path}"><meta property="og:title" content="{e(title)} · Harbans Singh Grewal">
 <meta property="og:description" content="{e(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+path}">
-<link rel="icon" href="{rel}{BRAND_DIR}mandala.png" type="image/png"><link rel="stylesheet" href="{rel}profile.css?v=11"><link rel="stylesheet" href="{rel}{BRAND_DIR}brand.css?v=7">
+<link rel="icon" href="{rel}{BRAND_DIR}mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="{rel}profile.css?v=12"><link rel="stylesheet" href="{rel}{BRAND_DIR}brand.css?v=7">
 <script type="module" src="{rel}profile.mjs?v=3"></script>{script}
 </head><body class="{cls}"><a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><div class="wrap bar"><a class="brand" href="{rel or './'}"><img class="brand-mark" src="{rel}{BRAND_DIR}mandala.png" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
+<header class="site-head"><div class="wrap bar"><a class="brand" href="{rel or './'}"><img class="brand-mark" src="{rel}{BRAND_DIR}mandala.png?v=royal1" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
 <nav aria-label="Main"><a href="{rel}ai-engineering/">AI</a><a href="{rel}#work">Work</a><a href="{rel}workspace/#/demo">Studio</a><a href="{rel}port-call/">Port Call</a><a href="{rel}blog/">Blog</a><a href="{rel}field-guide/">Guide</a><a href="{rel}#sound">Sound</a><a href="{rel}cv/">CV</a></nav><a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
 <main id="main">{body}</main>
 <footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Available for international delivery</span></div>
-<div class="footer-links"><a href="{rel}{CV_PDF}">CV PDF</a><a href="{GITHUB}">GitHub</a><a href="{LINKEDIN}">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
+<div class="footer-links"><a href="{rel}{CV_PDF}">CV PDF</a><a href="{GITHUB}">GitHub</a><a href="{rel}ai-engineering/#walkthrough">Delivery simulator</a><a href="{rel}#projects">Source code</a><a href="{LINKEDIN}">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
 </body></html>'''
 
 data=json.loads((ROOT/"content/career.json").read_text())
 eng=data["engagements"]
 contexts={"wallenius-wilhelmsen":"Logistics · Cognizant Norge", "wideroe-norwegian":"Aviation · Cognizant Norge", "storebrand-spp":"Insurance · Cognizant Norge", "jpmorgan-chase":"Banking · Direct employment", "products-and-earlier-work":"Products · Earlier engagements"}
 by={r["slug"]:r for r in eng}
+routes = {
+    "wallenius-wilhelmsen": ("ai-engineering/#walkthrough", "Test an equipment availability rule", "blog/availability/", "Why a returned unit can still be unavailable"),
+    "wideroe-norwegian": ("studio-ai/", "Inspect inference latency and failures", "blog/ready-but-unavailable/", "Why a health check missed 16 timeouts"),
+    "storebrand-spp": ("ai-engineering/?events=delayed#walkthrough", "Replay out-of-order messages", "blog/retrieval/", "Which source owns a decision?"),
+    "jpmorgan-chase": ("port-call/", "Compare two allocation algorithms", "lab/#cache", "Test the cost of stale answers"),
+    "products-and-earlier-work": ("workspace/#/demo", "Try the full-stack booking demo", "timbre/", "Trace a booking across the stack"),
+}
 for n,r in enumerate(eng):
+    demo,action,article,label=routes[r["slug"]]
     sections=[]
     for k,s in enumerate(r["sections"]):
         content="".join("<p>"+inline(p)+"</p>" for p in s.get("paragraphs",[]))
@@ -75,8 +84,9 @@ for n,r in enumerate(eng):
 <h1>{e(r["client"])}</h1><p class="case-role">{e(r["role"])}</p><p class="case-lead">{e(r["lead"])}</p>{outcomes}</div>
 <div class="wrap case-layout"><aside class="case-index"><p class="eyebrow">In this engagement</p><nav aria-label="On this page">{"".join(f'<a href="#section-{k}">{e(s["heading"])}</a>' for k,s in enumerate(r["sections"]))}</nav>
 <h3>Technology in context</h3><p class="stack-text">{e(" · ".join(r["stack"]))}</p><a href="../../{CV_PDF}">Download the CV</a></aside>
-<article>{"".join(sections)}<p class="evidence-note">{e(r["boundary"])}</p></article></div>
-<section class="wrap next-case"><p class="eyebrow">Continue through the work</p><h2><a href="../{e(nextcase["slug"])}/">{e(nextcase["client"])}</a></h2><a class="button secondary" href="../../ai-engineering/">Explore AI engineering</a></section>'''
+<article>{"".join(sections)}<p class="evidence-note">{e(r["boundary"])}</p>
+<section class="case-section"><h2>Related public work</h2><p>These independent examples use synthetic data.</p><p><a href="../../{demo}">{action} ↗</a></p><p><a href="../../{article}">{label} ↗</a></p></section></article></div>
+<section class="wrap next-case"><p class="eyebrow">Continue through the work</p><h2><a href="../{e(nextcase["slug"])}/"><span>{e(nextcase["client"])}</span><span class="next-arrow" aria-hidden="true">↗</span></a></h2><a class="button secondary" href="../../ai-engineering/">Explore AI engineering</a></section>'''
     write(f"work/{r['slug']}/index.html",shell(r["client"],r["lead"],body,depth=2,path=f"work/{r['slug']}/"))
 
 catalog = [
@@ -109,11 +119,11 @@ sound='''<figure class="art" aria-label="Interactive steel instrument"><div clas
 from build_blog import build_blog
 articles=build_blog(ROOT,shell,write,markdown)
 body=(ROOT/"templates/home.html").read_text().replace("{{ARTICLES}}",articles).replace("{{CAREER_ROWS}}","".join(case_rows)).replace("{{CATALOG_ROWS}}",rows).replace("{{SOUND}}",sound).replace("{{CV_PDF}}",CV_PDF)
-write("index.html",shell("Forward deployed engineering & agentic AI","Harbans Singh Grewal, Technical Lead and Solutions Architect. End-to-end Software Delivery Intelligence at Wallenius Wilhelmsen, airline modernisation at Widerøe, Studio and Port Call.",body,script='<link rel="stylesheet" href="home.css?v=12"><script type="module" src="music.mjs?v=11"></script>',cls="portfolio-home"))
+write("index.html",shell("Forward deployed engineering & agentic AI","Harbans Singh Grewal, Technical Lead and Solutions Architect. End-to-end Software Delivery Intelligence at Wallenius Wilhelmsen, airline modernisation at Widerøe, Studio and Port Call.",body,script='<link rel="stylesheet" href="home.css?v=13"><script type="module" src="music.mjs?v=11"></script>',cls="portfolio-home"))
 
 cv=(ROOT/"content/cv.md").read_text()
 body=f'''<section class="wrap case-top cv-top"><img width="397" height="397" class="cv-portrait" src="../assets/branding/harbans-grewal.jpg" alt="Harbans Singh Grewal"><p class="eyebrow">Applied AI systems · Forward deployed engineering</p><h1>Harbans Singh Grewal</h1><p class="case-role">Technical Lead &amp; Solutions Architect</p><p class="case-lead">Forward deployed engineering · Agentic AI · Product &amp; delivery</p><div class="actions"><a class="button" href="../{CV_PDF}">Download the two-page CV</a><a class="text-link" href="../ai-engineering/">Explore Software Delivery Intelligence</a></div></section>
-<div class="wrap cv-layout"><aside><p class="eyebrow">Explore the evidence</p><nav aria-label="CV evidence"><a href="../workspace/#/demo">Run Timbre Studio</a><a href="../studio-ai/">Spring AI console and traces</a><a href="../port-call/">Try the port planning demo</a><a href="../lab/">Compare AI decisions</a><a href="../ai-engineering/#architecture">Software Delivery Intelligence architecture</a><a href="../ai-engineering/#delivery-case">A verified enterprise change</a><a href="../ai-engineering/#evaluation">Recorded model evaluation</a><a href="../#work">Full client case studies</a></nav><p>Oslo area, Norway · Open to on-site delivery and international travel.</p><a href="mailto:harbans_grewal@hotmail.com">Email Harbans</a></aside><article class="cv-content">{markdown(cv[cv.index("## Profile"):])}</article></div>'''
+<div class="wrap cv-layout"><aside><p class="eyebrow">Explore the evidence</p><nav aria-label="CV evidence"><a href="../ai-engineering/#walkthrough">Test a delivery decision</a><a href="{GITHUB}">GitHub profile and writing</a><a href="../workspace/#/demo">Run Timbre Studio</a><a href="../studio-ai/">Spring AI console and traces</a><a href="../port-call/">Try the port planning demo</a><a href="../lab/">Compare AI decisions</a><a href="../ai-engineering/#architecture">Software Delivery Intelligence architecture</a><a href="../ai-engineering/#delivery-case">A verified enterprise change</a><a href="../ai-engineering/#evaluation">Recorded model evaluation</a><a href="../#work">Full client case studies</a></nav><p>Oslo area, Norway · Open to on-site delivery and international travel.</p><a href="mailto:harbans_grewal@hotmail.com">Email Harbans</a></aside><article class="cv-content">{markdown(cv[cv.index("## Profile"):])}</article></div>'''
 write("cv/index.html",shell("CV",data["profile"]["summary"],body,depth=1,path="cv/"))
 
 body=(ROOT/"templates/timbre.html").read_text()

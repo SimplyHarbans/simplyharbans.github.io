@@ -135,7 +135,7 @@
 .author-lockup img{flex:none;border-radius:50%;outline:1px solid var(--gold);outline-offset:2px}
 .author-lockup .eyebrow{margin:4px 0 0;font-size:.7rem}
 
-.ai-page{background:linear-gradient(152deg,#e8f3f0 0,transparent 760px),var(--paper)}
+.ai-page{background:linear-gradient(152deg,#eaf0fd 0,transparent 760px),var(--paper)}
 .ai-intro h1{font-weight:600;letter-spacing:-.054em}
 .ai-lead{color:var(--copy);line-height:1.66}
 .ai-ownership{border:1px solid var(--line);border-radius:18px;background:#ffffffdc;padding:clamp(21px,3vw,36px);box-shadow:0 12px 36px #12343808}
