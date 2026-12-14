@@ -4,27 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0a1018">
-  <title>Port call · Cargo planning by Harbans Grewal</title>
+  <title>Port Call · Cargo planning by Harbans Grewal</title>
   <meta name="description" content="Find a port that can load your cargo, protect the forecast and recover a lost reply in a synthetic voyage.">
   <link rel="icon" href="../assets/branding/mandala.png">
   <link rel="stylesheet" href="../assets/branding/brand.css?v=7">
   <link rel="stylesheet" href="../profile.css?v=7">
-  <link rel="stylesheet" href="./port.css">
+  <link rel="stylesheet" href="./port.css?v=8">
   <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./board.mjs"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to planner</a>
   <header class="site-head"><div class="wrap bar">
     <a class="brand" href="../"><img class="brand-mark" src="../assets/branding/mandala.png" width="128" height="128" alt="">Harbans Grewal</a>
-    <nav aria-label="Main"><a href="../">Portfolio</a><a href="../ai-engineering/">AI engineering</a><a href="../field-guide/">Field guide</a><a href="../cv/">CV</a></nav>
+    <nav aria-label="Main"><a href="../">Portfolio</a><a href="../workspace/#/demo">Studio</a><a href="../blog/">Blog</a><a href="../field-guide/">Field guide</a><a href="../cv/">CV</a></nav>
   </div></header>
   <main id="main">
     <div class="harbour"><div class="wrap">
       <p class="eyebrow">Synthetic voyage · Local demo</p>
-      <h1>Port call<span>.</span></h1>
-      <p>Choose a loading port. <br>Keep the count right, even if the reply gets lost.</p>
+      <h1>Port Call<span>.</span></h1>
+      <p>Six shipments. Fifty places.<br>Fill the ship or serve more customers?<br><a href="#planner">Skip to booking recovery ↓</a></p>
     </div></div>
     <div class="wrap">
+      <section id="dispatch">
+        <p class="eyebrow">01 / Compare manifests · NS-204</p>
+        <h2>Which shipments sail?</h2>
+        <p>Oslo can only unload. Gothenburg has 20 spaces and Aarhus has 30. Each shipment must travel together. Change the goal or disrupt the voyage.</p>
+        <div class="inputs"><label>Planning goal<select id="goal"><option value="volume">Most containers</option><option value="orders">Most shipments</option></select></label>
+        <label>Port conditions<select id="incident"><option value="clear">As scheduled</option><option value="withdraw">Gothenburg closes to loads</option><option value="conflict">Aarhus notices disagree</option><option value="late">12 Aarhus spaces taken</option></select></label></div>
+        <div id="manifest" aria-live="polite"></div>
+        <button class="button secondary" id="export-plan">Download scenario JSON</button>
+        <a href="../blog/retrieval/">Which notice has authority?</a>
+      </section>
+      <div class="single"><p class="eyebrow">02 / Single booking · Separate simulation</p>
+      <h2>Did we count it twice?</h2><p>Find a port for 12 containers. Commit with an interrupted reply, reload and retry. The forecast should move from 80 to 92 exactly once.</p></div>
       <div id="error" role="alert" tabindex="-1" hidden></div>
       <section id="planner" aria-label="Cargo planner">
         <p>Opening the local voyage…</p>

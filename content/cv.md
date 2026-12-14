@@ -5,11 +5,11 @@
 Target role · Senior Forward Deployed Engineer · Enterprise AI and integration
 
 Oslo, Norway · Open to on-site work and international travel
-[harbans_grewal@hotmail.com](mailto:harbans_grewal@hotmail.com) · [LinkedIn](https://www.linkedin.com/in/harbans-singh-grewal-19081991/) · [Portfolio](https://simplyharbans.github.io/) · [AI case study](https://simplyharbans.github.io/ai-engineering/) · [Interactive demo](https://simplyharbans.github.io/port-call/)
+[harbans_grewal@hotmail.com](mailto:harbans_grewal@hotmail.com) · [LinkedIn](https://www.linkedin.com/in/harbans-singh-grewal-19081991/) · [Portfolio](https://simplyharbans.github.io/) · [AI case study](https://simplyharbans.github.io/ai-engineering/) · [Studio](https://simplyharbans.github.io/workspace/#/demo) · [Port Call](https://simplyharbans.github.io/port-call/)
 
 ## Profile
 
-I bring **12+ years** of customer-facing engineering across logistics, aviation, insurance and banking. At JPMorgan Chase, I coordinated a six-team upgrade that **cut deployment time from 45 to 10 minutes**. Today I lead equipment management delivery at Wallenius Wilhelmsen and build AI tools to investigate defects and verify changes.
+I lead equipment management delivery at **Wallenius Wilhelmsen** and built Software Delivery Intelligence to investigate defects and verify changes. At **Widerøe**, I led the move from Java 8 to 21. I bring **12+ years** of hands-on delivery across logistics, aviation, insurance and banking.
 
 **Applied AI** · Multi-agent orchestration, Model Context Protocol (MCP), code retrieval, evaluation and runtime verification.
 **Engineering** · Java, Spring Boot, Python, TypeScript, Angular, React, SQL, enterprise APIs and messaging.
@@ -75,8 +75,8 @@ Led modernisation of booking, middleware, profile and payment services, aligning
 
 ### Independent engineering
 
-- **[Port call](https://simplyharbans.github.io/port-call/) and [AI experiments](https://simplyharbans.github.io/lab/).** Built a synthetic planner workflow to demonstrate permission checks and retry safety. Tested answer reuse, retrieval controls and model judgments against explicit rules.
-- **Model evaluation.** Compared two Qwen configurations through Spring AI on 11 English and Norwegian requests. Both missed a clear Norwegian enquiry. Kept staff review and a rules-based default.
+- **[Port call](https://simplyharbans.github.io/port-call/) and [AI experiments](https://simplyharbans.github.io/lab/).** Built a cargo optimiser with permission checks and retry-safe booking. Tested answer reuse, retrieval controls and model judgments against explicit rules.
+- **[Timbre Studio](https://simplyharbans.github.io/timbre/).** Compared two Qwen configurations through Spring AI on 11 English and Norwegian requests. Both missed a clear Norwegian enquiry. Kept staff review and a rules-based default.
 
 ### Freelance and earlier projects
 

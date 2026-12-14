@@ -4,13 +4,14 @@
    <p class="discipline">Forward deployed engineering <span>Oslo, Norway</span></p>
    <h1 id="name">Harbans Singh<br>Grewal<span>.</span></h1>
    <p class="position">Technical Lead &amp; Solutions Architect</p>
-   <p class="hero-lead">I built Software Delivery Intelligence, the AI orchestration system I use to deliver Wallenius Wilhelmsen’s equipment management software.</p>
-   <p class="mission">12+ years in customer delivery. At JPMorgan Chase, I coordinated a six-team upgrade that cut deployments from 45 to 10 minutes.</p>
+   <p class="hero-lead">At Wallenius Wilhelmsen, I built Software Delivery Intelligence. I use AI orchestration, SQL and browser tests to trace defects from a planner’s screen to a verified fix.</p>
+   <p class="mission">12+ years building enterprise software. I lead delivery with customers and write the code, from Java and Spring Boot to Angular and Python.</p>
    <div class="actions">
-    <a class="button" href="port-call/">Try the port demo</a>
+    <a class="button" href="workspace/#/demo">Try Studio</a>
+    <a class="button secondary" href="port-call/">Try Port Call</a>
     <a class="button secondary" href="cv/">Read my CV</a>
    </div>
-   <p class="demo-note">Can a ship stop here but refuse cargo? Try it with sample data.</p>
+   <p class="demo-note"><a href="#projects">Explore the code</a> &nbsp; / &nbsp; <a href="lab/">Run AI experiments</a> &nbsp; / &nbsp; <a href="blog/">Blog</a></p>
   </div>
   <div class="signature">
    <button type="button" id="listen" aria-pressed="false" aria-label="Play D Kurd">
@@ -25,17 +26,42 @@
   </div>
   <div class="selected-case">
    <a href="ai-engineering/#delivery-case"><h2>Software Delivery Intelligence.</h2><span aria-hidden="true">↗</span></a>
-   <p>Follow a stale arrival time from a planner’s screen to a merged fix.</p>
+   <p>One arrival time, two writes in the wrong order. See the regression test and release decision.</p>
   </div>
  </div>
 </section>
-<div class="clients"><div class="wrap"><span>Selected work</span><a href="work/wallenius-wilhelmsen/">Wallenius Wilhelmsen</a><a href="work/wideroe-norwegian/">Widerøe / Norwegian</a><a href="work/storebrand-spp/">Storebrand / SPP</a><a href="work/jpmorgan-chase/">JPMorgan Chase</a></div></div>
+<div class="clients"><div class="wrap"><span>Selected work</span><a href="work/wallenius-wilhelmsen/">Wallenius Wilhelmsen</a><a href="work/wideroe-norwegian/">Widerøe / Norwegian</a><a href="work/storebrand-spp/">Storebrand / SPP</a></div></div>
 
 
+<section id="demos" class="wrap demo-pair">
+ <div class="duo-heading"><p class="eyebrow">Hands-on engineering</p><h2>Two decisions you can test.</h2></div>
+ <div class="twins">
+ <article class="trial">
+  <p class="eyebrow">01 &nbsp; / &nbsp; Timbre Studio</p>
+  <h3>Two records agree.<br>Both are wrong.</h3>
+  <div class="sample studio-bars" aria-label="Accepted quote 540 kroner, register and invoice 330 kroner each">
+   <div><span>Agreement</span><i></i><b>540 kr</b></div>
+   <div><span>Register</span><i></i><b>330 kr</b></div>
+   <div><span>Invoice</span><i></i><b>330 kr</b></div>
+  </div>
+  <p>Compare two models on a Norwegian booking request. Approve a room, lose the confirmation and recover the booking. Catch the wrong price before sign-off.</p>
+  <div class="actions"><a class="button" href="workspace/#/demo">Run Studio ↗</a><a href="timbre/">System design</a></div>
+  <small>Guest workflow · Recorded Spring AI results</small>
+ </article>
+ <article class="trial ship">
+  <p class="eyebrow">02 &nbsp; / &nbsp; Port Call</p>
+  <h3>Six shipments.<br>Which ones sail?</h3>
+  <div class="sample harbour-view"><b>NS-204</b><span>Oslo &nbsp; → &nbsp; Gothenburg &nbsp; → &nbsp; Aarhus</span></div>
+  <p>Compare first come, first served with an optimised manifest. Withdraw a loading permit and see who gets displaced. Recover a lost reply without double counting.</p>
+  <div class="actions"><a class="button" href="port-call/">Run Port Call ↗</a><a href="port-call/#planner">Single booking</a></div>
+  <small>Local simulation · Synthetic shipments</small>
+ </article>
+ </div>
+</section>
 <section id="work" class="wrap section experience-section">
  <div class="section-heading">
   <div><p class="eyebrow">Enterprise delivery</p><h2>Selected work.</h2></div>
-  <p>A port call can appear on a schedule even when a vessel can’t take a booking. Working with planners to uncover that distinction is where my engineering starts.</p>
+  <p>At Wallenius Wilhelmsen I work with planners on forecasting and equipment availability. At Widerøe I led the move from Java 8 to 21 across airline services.</p>
  </div>
  <div class="work-list">{{CAREER_ROWS}}</div>
  <p class="career-note">At Cognizant Norge since 2021, I combine solution architecture and hands-on development with Product Owner and Scrum Master responsibilities. <a href="cv/">Full experience and qualifications</a></p>
@@ -43,11 +69,11 @@
 
 <section class="proof-band" id="intelligence">
  <div class="wrap story">
-  <div><p class="eyebrow">Interactive case · Synthetic shipping data</p>
-   <h2>The ship stops here. Can we load?</h2>
-   <p>A customer wanted bookings at every scheduled stop. I asked how we should handle a port where the crew can only unload. We could capture interest early and still require permission before counting cargo.</p>
-   <p>Take the planner’s seat. Find an eligible call, change the forecast and recover a lost confirmation.</p>
-   <a class="button" href="port-call/">Open Port call ↗</a>
+  <div><p class="eyebrow">AI evaluation</p>
+   <h2>Where would you let the model act?</h2>
+   <p>I ran two Qwen models on eleven English and Norwegian enquiries through Spring AI. The larger model drafted five of six clear requests. Both missed the same Norwegian message.</p>
+   <p>I kept staff review. Inspect the source phrases behind each draft, then test the same question of authority in a shipping workflow.</p>
+   <a class="button" href="ai-engineering/#evaluation">Inspect model outputs ↗</a>
   </div>
   <div class="routes">
    <p class="eyebrow">Investigate the decision</p>
@@ -61,11 +87,13 @@
 </section>
 
 <section class="wrap section" id="timbre">
- <p class="eyebrow">Earlier engineering work</p>
- <p class="career-note">In a studio booking study, I compared two models on English and Norwegian requests. Both missed a clear Norwegian enquiry. <a href="ai-engineering/#evaluation">Inspect the evaluation</a>, <a href="timbre/">read the design</a> or <a href="workspace/#/demo">try the studio study</a>.</p>
-  <details class="component-disclosure catalog" id="projects"><summary><span>Explore the studio code</span><span class="disclosure-count">11 components · Java, Kotlin, Python, React, Angular and SQL</span></summary><div class="component-body"><p class="component-intro">The components support the same customer workflow. Open a repository to inspect its responsibility and code.</p><div class="filter" aria-label="Filter implementation by technology" role="group"></div><p class="count" role="status">11 engineering components</p><ul class="repo-grid">{{CATALOG_ROWS}}</ul><div class="stack-index"><div><h3>Enterprise application work</h3><p>Java · Kotlin tooling · Python · JavaScript · TypeScript · SQL · Bash · PowerShell · HTML / CSS · XML / YAML</p></div><div><h3>Platforms &amp; delivery</h3><p>Spring Boot / Security / AI · React / Redux · Angular · Kafka · IBM MQ · Azure Service Bus · REST / SOAP · AWS / Azure · Docker / Kubernetes · Terraform · CI/CD · OpenTelemetry</p></div></div><p class="fine"><a href="engineering/">Earlier engineering studies</a> retain the policy retrieval, routing-cost and verification experiments. Continue to the <a href="workspace/">studio workspace</a>.</p></div></details>
+ <div class="section-heading"><div><p class="eyebrow">Source code &amp; verification</p><h2>Follow a booking through the stack.</h2></div>
+ <p>The public demos run in your browser. Run the authenticated Spring service locally, compare the React and Angular views, then check an exported case with an independent Python program.</p></div>
+ <div class="source-path"><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake"><small>01 / Java · Spring Security · AI</small>Review the request ↗</a><a href="studio-workspace/"><small>02 / React · Angular</small>Compare the records ↗</a><a href="https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review"><small>03 / Python</small>Verify the receipt ↗</a></div>
+ <details open class="component-disclosure catalog" id="projects"><summary><span>Browse the implementation</span><span class="disclosure-count">11 components · Java, Kotlin, Python, React, Angular and SQL</span></summary><div class="component-body"><p class="component-intro">The core workflow sits alongside independent studies of scheduling, concurrency and verification. Select a technology to find the source.</p><div class="filter" aria-label="Filter implementation by technology" role="group"></div><p class="count" role="status">11 engineering components</p><ul class="repo-grid">{{CATALOG_ROWS}}</ul><div class="stack-index"><div><h3>Enterprise application work</h3><p>Java · Kotlin tooling · Python · JavaScript · TypeScript · SQL · Bash · PowerShell · HTML / CSS · XML / YAML</p></div><div><h3>Platforms &amp; delivery</h3><p>Spring Boot / Security / AI · React / Redux · Angular · Kafka · IBM MQ · Azure Service Bus · REST / SOAP · AWS / Azure · Docker / Kubernetes · Terraform · CI/CD · OpenTelemetry</p></div></div><p class="fine"><a href="engineering/">Earlier engineering studies</a> retain the policy retrieval, routing-cost and verification experiments. Continue to the <a href="workspace/">studio workspace</a>.</p></div></details>
 </section>
 
+<section class="wrap section writing"><div class="section-heading"><div><p class="eyebrow">Engineering blog</p><h2>Field notes.</h2></div><p>What survives a model change? Who can approve a decision? I write about the questions I run into while building software with AI.</p></div>{{ARTICLES}}</section>
 <section class="proof-band" id="sound">
  <div class="wrap story">
   <div><p class="eyebrow">Music &amp; contemplative practice</p>

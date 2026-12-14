@@ -2,7 +2,18 @@
 
 Technical Lead & Solutions Architect · Oslo, Norway · AI systems and enterprise delivery
 
-[Portfolio](https://simplyharbans.github.io/) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261214-r7) · [Port call](https://simplyharbans.github.io/port-call/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
+[Portfolio](https://simplyharbans.github.io/) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261214-r8) · [Port call](https://simplyharbans.github.io/port-call/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
+
+## Start with a failure
+
+| Question | Run it | Inspect the implementation |
+| --- | --- | --- |
+| Can a draft become a booking without staff review? | [Compare Studio drafts](https://simplyharbans.github.io/workspace/#/demo) | [Recorded model adapter](workspace/intake-replay.mjs) · [Authenticated Java service](https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake) |
+| Can two matching amounts still be wrong? | [Complete a rehearsal](https://simplyharbans.github.io/workspace/#/demo) | [Playwright export](workspace/evidence/guided-browser.cjs) · [Independent Python checker](https://github.com/SimplyHarbans/timbre-acceptance/tree/3a0ddaf4552f820bcaa41f482f4176347c78068a/workspace-review) |
+| Does filling the ship serve the most customers? | [Disrupt a voyage](https://simplyharbans.github.io/port-call/) | [Dynamic programming](port-call/dispatch.mjs) · [Exhaustive oracle](dispatch.test.mjs) |
+| Can a correct answer expire? | [Change the permission](https://simplyharbans.github.io/lab/#cache) | [Evaluation logic](lab/model.mjs) · [Engineering blog](https://simplyharbans.github.io/blog/) |
+
+[Component index](https://simplyharbans.github.io/#projects) · [Browser and contract checks](https://github.com/SimplyHarbans/simplyharbans.github.io/actions/workflows/portfolio.yml)
 
 ## AI engineering
 
@@ -12,7 +23,9 @@ The same page presents actual recorded Spring AI / Ollama outputs for eleven aut
 
 ## Port call
 
-The planner starts with 80 scheduled loads. Oslo is discharge-only. Try Gothenburg, review the proposed 12 containers, commit with the lost reply enabled, then retry twice. The single saved allocation brings the total to 92. Inspect the decision trace, reset and try missing or conflicting permissions. The single-voyage exercise uses synthetic data and IndexedDB on this device.
+The batch planner compares first-fit with a bounded dynamic program. For six indivisible shipments with two eligible loading ports, the exhaustive test checks 729 possible assignments per scenario. The default choice trades four shipments carrying 48 containers for three carrying 50. Neither simulation reserves actual capacity.
+
+The separate single-booking planner starts with 80 scheduled loads. Oslo is discharge-only. Try Gothenburg, review the proposed 12 containers, commit with the lost reply enabled, then retry twice. The single saved allocation brings the total to 92. Inspect the decision trace, reset and try missing or conflicting permissions. The single-voyage exercise uses synthetic data and IndexedDB on this device.
 
 The experiments compare scoped cache reuse, retrieval authority and order-reversed model judgments. The cache and search use small transparent local algorithms. The judge uses one recorded batch and two deterministic controls. The field guide separates demonstrations from study questions across eight engineering areas.
 

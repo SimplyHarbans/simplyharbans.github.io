@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {dispatch} from './port-call/dispatch.mjs';
+import {compare, rehearsal} from './workspace/intake-replay.mjs';
+
+// Independent brute-force oracle, no planner decisions or solver data imported.
+const sizes=[12,20,18,8,10,6];
+for (const incident of ['clear','withdraw','conflict','late']) {
+  for (const goal of ['orders','volume']) test(incident+' / '+goal+' matches all feasible assignments',()=>{
+    const feasible=new Map();
+    for(let n=0;n<729;n++){
+      const ports=sizes.map((_,i)=>[-1,1,2][Math.floor(n/3**i)%3]);
+      if([1,3].some(i=>ports[i]===2)||[2,4].some(i=>ports[i]===1))continue;
+      const sum=p=>sizes.reduce((s,v,i)=>s+(ports[i]===p?v:0),0);
+      if(sum(1)>(incident==='withdraw'?0:20)||sum(2)>({late:18,conflict:0}[incident]??30))continue;
+      feasible.set(ports.join(),{orders:ports.filter(p=>p>0).length,volume:sum(1)+sum(2)});
+    }
+    const {plan,first}=dispatch(incident,goal);
+    for(const candidate of [plan,first]){
+      const {assignment,...metrics}=candidate;
+      assert.deepEqual(feasible.get(assignment.join()),metrics);
+    }
+    for(const opt of feasible.values()){
+      assert.ok(plan[goal]>=opt[goal]);
+      if(plan[goal]===opt[goal])assert.ok(plan.volume+plan.orders>=opt.volume+opt.orders);
+    }
+  });
+}
+test('a recorded model can only propose supported fields, never approve',()=>{
+  const counts=[0,0];
+  for(let i=0;i<11;i++)compare(i).forEach((r,m)=>{
+    if(!r.draft)return assert.throws(()=>rehearsal(i,m));
+    counts[m]++;
+    const c=rehearsal(i,m);
+    assert.equal(c.reviewed,undefined);
+    assert.equal(c.message,r.text);
+    assert.equal(c.stepFree,r.draft.stepFree);
+  });
+  assert.deepEqual(counts,[2,5]);
+  assert.throws(()=>rehearsal(9,1));
+  assert.equal(rehearsal(1,1).people,4);
+});

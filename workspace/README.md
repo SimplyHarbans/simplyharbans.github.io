@@ -86,3 +86,16 @@ The suite checks the fictional request and NOK 540 Cedar offer, the pending case
 Portfolio CI runs this check on pushes and pull requests. The ignored `test-results/guided-demo/` directory holds the revision, browser configuration and results as JSON, with a screenshot and trace when a viewport check fails and the browser can capture them. CI retains uploaded evidence for seven days. The runner records test cancellation before waiting for cleanup and bounds how long it waits for diagnostics and teardown. A process kill or job cancellation can interrupt capture or upload. The check covers the static guest workflow in Chromium with emulated viewports. It does not exercise the deployed site, staff authentication, server persistence, live inference or physical devices.
 
 The [320 px homepage](evidence/home-phone.webp), [pending confirmation](evidence/pending-phone.webp), [resolved confirmation](evidence/recovered-phone.webp), [billing hold](evidence/billing-hold-phone.webp) and [desktop sign-off](evidence/completed-desktop.webp) are prior review captures.
+
+
+## Reproduce the cross-repository check
+
+The guided guest journey downloads a fresh full case at each viewport. After one clean browser run, with timbre-acceptance checked out at 3a0ddaf4552f820bcaa41f482f4176347c78068a in a sibling directory, run the following command.
+
+```sh
+python3 scripts/verify_exports.py ../timbre-acceptance/workspace-review/check_workspace.py
+```
+
+Run from the portfolio root. The script checks the verifier digest before invoking it. It requires PASS for each downloaded case and HOLD after changing all three billing amounts to NOK 330. These are synthetic consistency tests. A successful result says nothing about real consent or payment.
+
+The optional model intake replays the eleven recorded pairs from desk/inference.mjs. Only a grounded draft with supporting phrases and matching exported fields can be accepted. The operator supplies the rehearsal date and duration. There is no inference service on GitHub Pages.

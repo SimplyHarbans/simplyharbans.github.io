@@ -8,7 +8,7 @@ BASE = "https://simplyharbans.github.io/"
 LINKEDIN = "https://www.linkedin.com/in/harbans-singh-grewal-19081991/"
 GITHUB = "https://github.com/SimplyHarbans"
 BRAND_DIR = "assets/branding/"
-CV_PDF = "Harbans-Grewal-CV.pdf?v=20261214-r7"
+CV_PDF = "Harbans-Grewal-CV.pdf?v=20261214-r8"
 def write(path, text):
     p = ROOT / path
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -47,11 +47,11 @@ def shell(title, description, body, *, depth=0, path="", script="", cls=""):
 <meta name="description" content="{e(description)}"><meta name="theme-color" content="#0a1018">
 <link rel="canonical" href="{BASE+path}"><meta property="og:title" content="{e(title)} · Harbans Singh Grewal">
 <meta property="og:description" content="{e(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE+path}">
-<link rel="icon" href="{rel}{BRAND_DIR}mandala.png" type="image/png"><link rel="stylesheet" href="{rel}profile.css?v=8"><link rel="stylesheet" href="{rel}{BRAND_DIR}brand.css?v=7">
+<link rel="icon" href="{rel}{BRAND_DIR}mandala.png" type="image/png"><link rel="stylesheet" href="{rel}profile.css?v=9"><link rel="stylesheet" href="{rel}{BRAND_DIR}brand.css?v=7">
 <script type="module" src="{rel}profile.mjs?v=3"></script>{script}
 </head><body class="{cls}"><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap bar"><a class="brand" href="{rel or './'}"><img class="brand-mark" src="{rel}{BRAND_DIR}mandala.png" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
-<nav aria-label="Main"><a href="{rel}ai-engineering/">AI engineering</a><a href="{rel}#work">Work</a><a href="{rel}port-call/">Port call</a><a href="{rel}field-guide/">Guide</a><a href="{rel}#sound">Sound</a><a href="{rel}cv/">CV</a></nav><a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
+<nav aria-label="Main"><a href="{rel}ai-engineering/">AI</a><a href="{rel}#work">Work</a><a href="{rel}workspace/#/demo">Studio</a><a href="{rel}port-call/">Port Call</a><a href="{rel}blog/">Blog</a><a href="{rel}field-guide/">Guide</a><a href="{rel}#sound">Sound</a><a href="{rel}cv/">CV</a></nav><a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
 <main id="main">{body}</main>
 <footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Available for international delivery</span></div>
 <div class="footer-links"><a href="{rel}{CV_PDF}">CV PDF</a><a href="{GITHUB}">GitHub</a><a href="{LINKEDIN}">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
@@ -106,12 +106,14 @@ for r in eng:
     title,desc=teasers.get(r["slug"],(r["role"],r["lead"]))
     case_rows.append(f'''<article class="work-row"><div><p class="eyebrow">{e(contexts[r["slug"]])}</p><h3><a href="work/{r["slug"]}/">{e(r["client"])}</a></h3><p class="work-role">{e(r["role"])}</p></div><div><p>{e(desc)}</p><a class="text-link" href="work/{r["slug"]}/" aria-label="Read about {e(r['client'])}">Read the case <span aria-hidden="true">↗</span></a></div></article>''')
 sound='''<figure class="art" aria-label="Interactive steel instrument"><div class="instrument"><div class="plate" aria-hidden="true"></div><div id="pan" role="group" aria-label="Choose a note"><canvas id="steel" aria-hidden="true"></canvas></div></div><figcaption><button type="button" id="toggle" aria-pressed="false"><span id="playtext">Play piece</span></button><span id="tone" aria-live="polite">D Kurd</span></figcaption></figure>'''
-body=(ROOT/"templates/home.html").read_text().replace("{{CAREER_ROWS}}","".join(case_rows)).replace("{{CATALOG_ROWS}}",rows).replace("{{SOUND}}",sound).replace("{{CV_PDF}}",CV_PDF)
-write("index.html",shell("Forward deployed engineering & applied AI","Harbans Singh Grewal, Technical Lead and Solutions Architect. AI delivery architecture, model evaluation and customer ownership across Wallenius Wilhelmsen, Widerøe, Storebrand/SPP and JPMorgan Chase.",body,script='<link rel="stylesheet" href="home.css?v=8"><script type="module" src="music.mjs?v=7"></script>',cls="portfolio-home"))
+from build_blog import build_blog
+articles=build_blog(ROOT,shell,write,markdown,inline)
+body=(ROOT/"templates/home.html").read_text().replace("{{ARTICLES}}",articles).replace("{{CAREER_ROWS}}","".join(case_rows)).replace("{{CATALOG_ROWS}}",rows).replace("{{SOUND}}",sound).replace("{{CV_PDF}}",CV_PDF)
+write("index.html",shell("Forward deployed engineering & applied AI","Harbans Singh Grewal, Technical Lead and Solutions Architect. AI delivery architecture, model evaluation and customer ownership across Wallenius Wilhelmsen, Widerøe, Storebrand/SPP and JPMorgan Chase.",body,script='<link rel="stylesheet" href="home.css?v=9"><script type="module" src="music.mjs?v=7"></script>',cls="portfolio-home"))
 
 cv=(ROOT/"content/cv.md").read_text()
 body=f'''<section class="wrap case-top cv-top"><p class="eyebrow">Applied AI systems · Forward deployed engineering</p><h1>Harbans Singh Grewal</h1><p class="case-role">Technical Lead &amp; Solutions Architect</p><div class="actions"><a class="button" href="../{CV_PDF}">Download the two-page CV</a><a class="text-link" href="../ai-engineering/">Inspect the AI engineering</a></div></section>
-<div class="wrap cv-layout"><aside><p class="eyebrow">Explore the evidence</p><nav aria-label="CV evidence"><a href="../port-call/">Try the port planning demo</a><a href="../lab/">Compare AI decisions</a><a href="../ai-engineering/#architecture">Software Delivery Intelligence architecture</a><a href="../ai-engineering/#delivery-case">A verified enterprise change</a><a href="../ai-engineering/#evaluation">Recorded model evaluation</a><a href="../#work">Full client case studies</a></nav><p>Oslo area, Norway · Open to on-site delivery and international travel.</p><a href="mailto:harbans_grewal@hotmail.com">Email Harbans</a></aside><article class="cv-content">{markdown(cv[cv.index("## Profile"):])}</article></div>'''
+<div class="wrap cv-layout"><aside><p class="eyebrow">Explore the evidence</p><nav aria-label="CV evidence"><a href="../workspace/#/demo">Run Timbre Studio</a><a href="../port-call/">Try the port planning demo</a><a href="../lab/">Compare AI decisions</a><a href="../ai-engineering/#architecture">Software Delivery Intelligence architecture</a><a href="../ai-engineering/#delivery-case">A verified enterprise change</a><a href="../ai-engineering/#evaluation">Recorded model evaluation</a><a href="../#work">Full client case studies</a></nav><p>Oslo area, Norway · Open to on-site delivery and international travel.</p><a href="mailto:harbans_grewal@hotmail.com">Email Harbans</a></aside><article class="cv-content">{markdown(cv[cv.index("## Profile"):])}</article></div>'''
 write("cv/index.html",shell("CV",data["profile"]["summary"],body,depth=1,path="cv/"))
 
 body=(ROOT/"templates/timbre.html").read_text()

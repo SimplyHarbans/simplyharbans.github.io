@@ -89,16 +89,45 @@ function latestDemo(){
 function rememberDemo(id){
   try{localStorage.setItem(demoKey,id);}catch{/* The case URL still identifies this rehearsal. */}
 }
+const replay = mode==='guest' ? await import('./intake-replay.mjs') : null;
+function modelCards(index,date){
+  const pair = replay.compare(index);
+  const cards = pair.map(({model, draft, duration, phrases},i)=>{
+    const terms=draft ? esc(draft.people)+' musicians · '+esc(draft.start)+' · '+(draft.stepFree?'Step-free':'Stairs OK') : 'No draft for review';
+    return `<article><small>Qwen2.5 ${esc(model)} · ${duration.toFixed(2)} s</small>
+      <h3>${terms}</h3>${draft ? '<p>'+phrases.map(s=>'“'+esc(s)+'”').join(' &nbsp; ')+'</p>'+
+      button('use-model','Accept '+model+' draft','',`data-date="${esc(date)}" data-model="${i}"`) :
+      '<p>Keep the case with staff. No booking can start from this result.</p>'}</article>`;
+  }).join('');
+  return `<blockquote class="demo-message">${esc(pair[0].text)}</blockquote>
+    <div class="model-grid">${cards}</div>
+    <p class="help-text">${index===9?'Both models missed this clear request for five people. A coordinator needs to enter it manually.':pair.every(r=>!r.draft)?'No usable draft. Check intent and missing details with the group.':'Check the quoted words against the request. Accepting a draft opens a request for review. The room and price still need separate approval.'}</p>`;
+}
+app.addEventListener('change',event=>{
+  if(event.target.id!=='intake-example') return;
+  const results=document.querySelector('#intake-cards');
+  results.innerHTML=modelCards(Number(event.target.value),results.dataset.date);
+});
 function renderDemo(){
   const recent=workspace.cases.find(c=>c.id===latestDemo()),date=demoDate(workspace.cases);
   shell(`<section class="panel demo-start" aria-labelledby="demo-title">
-    <p class="eyebrow">Step 1 of 8 · Review the request</p>
+    <p class="eyebrow">Timbre Studio · Step 1 of 8</p>
     <h1 id="demo-title" tabindex="-1">One rehearsal in two minutes</h1>
-    <p class="lede">You’re the studio coordinator. Take this fictional request from the first message to a checked invoice.</p>
+    <p class="lede">A band needs a room. Can you recover a lost confirmation and catch an invoice that is NOK 210 short?</p>
+    <div class="demo-track"><span>Request</span><span>Offer</span><span>Approval</span><span>Recovery</span><span>Invoice</span></div>
     <blockquote class="demo-message">${esc(demoRequest.message)}</blockquote>
-    <p>Manual review for ${esc(demoRequest.musician)}: seven musicians, ${esc(dateLabel(date))} at 10:00, two hours, and step-free access. This browser demo doesn’t call an AI model.</p>
-    <div class="actions">${recent?link('#/demo/'+recent.id,'Resume last demonstration',''):''}${button('start-demo',recent?'Start a new demonstration':'Use these details and start',recent?'secondary':'',`data-date="${esc(date)}"`)}${link('#/requests','Explore the desk')}</div>
+    <p>Northbound ensemble · 7 musicians · ${esc(dateLabel(date))} at 10:00 · 2 hours · Step-free</p>
+    <div class="actions">${recent?link('#/demo/'+recent.id,'Resume last demonstration',''):''}${button('start-demo',recent?'Start a new demonstration':'Use these details and start',recent?'secondary':'',`data-date="${esc(date)}"`)}<button type="button" class="button secondary" data-action="focus-intake">Compare AI drafts ↓</button></div>
     ${recent?'<p class="help-text">Starting another demonstration keeps earlier rehearsals in your request list.</p>':''}
+    <div class="intake" id="intake">
+      <p class="eyebrow">Spring AI · Recorded results · 11 requests</p>
+      <h2>Would you accept this draft?</h2>
+      <p>Choose an English or Norwegian request and inspect the two model runs. The coordinator supplies the date (${esc(dateLabel(date))}) and a two-hour session. No live inference.</p>
+      <label for="intake-example">Sample enquiry</label>
+      <select id="intake-example">${replay.messages.map((m,i)=>`<option value="${i}" ${i===1?'selected':''}>${i+1}. ${esc(m)}</option>`).join('')}</select>
+      <div aria-live="polite" id="intake-cards" data-date="${esc(date)}">${modelCards(1,date)}</div>
+    </div>
+    <div class="demo-links"><a href="../ai-engineering/#evaluation">Evaluation</a><a href="../timbre/">Design</a><a href="../#projects">Source code</a><a href="../port-call/">Port Call</a><a href="../blog/">Blog</a><a href="#/requests">Explore the desk</a></div>
   </section>`);
 }
 function demoBanner(c){
@@ -111,7 +140,7 @@ function demoBanner(c){
 function renderCase(){
   const c=active;if(!c)return;
   const body=pendingFor(c.id)?uncertain(c):c.status==='REQUESTED'?`<h2>Find the right room</h2><p class="intro">These totals cover ${duration(c.durationMinutes)} on ${dateLabel(c.date)} at ${esc(c.start)}. Capacity, access and current bookings determine which rooms you can offer.</p>${roomOptions(c,guided)}${cancelControl(c)}`:c.status==='QUOTED'?quoted(c):c.status==='APPROVED'?approved(c):['CLOSED','CANCELLED'].includes(c.status)?complete(c):finance(c);
-  shell(`<a class="back" href="#/requests">${svg('back')}All requests</a><div class="case-head"><p class="eyebrow">${esc(c.musician)} ${status(c)}</p><h1>${esc(c.title)}</h1><p class="lede">${dateLabel(c.date)} · ${esc(c.start)} · ${c.people} people</p></div>${guided?demoBanner(c):progress(c)}<div class="case-main"><section class="panel task-panel">${body}${guided?`<div class="demo-links"><a href="#/case/${esc(c.id)}">Skip guidance, keep this case</a><a href="#/demo">Restart demo</a></div>`:''}</section>${requestAside(c)}</div>`);
+  shell(`<a class="back" href="#/requests">${svg('back')}All requests</a><div class="case-head"><p class="eyebrow">${esc(c.musician)} ${status(c)}</p><h1>${esc(c.title)}</h1><p class="lede">${dateLabel(c.date)} · ${esc(c.start)} · ${c.people} people</p></div>${guided?demoBanner(c):progress(c)}<div class="case-main"><section class="panel task-panel">${body}${guided?`<div class="demo-links"><a href="#/case/${esc(c.id)}">Skip guidance, keep this case</a><a href="#/demo">Restart demo</a><a href="../blog/delivery/">Why verify independently?</a></div>`:''}</section>${requestAside(c)}</div>`);
 }
 function focusDemo(){
   const title=guided&&document.getElementById('demo-title');
@@ -119,7 +148,7 @@ function focusDemo(){
   title.focus({preventScroll:true});
   title.closest('section').scrollIntoView({block:'nearest'});
 }
-async function startDemo(date){
+async function startDemo(date, request=demoRequest){
   const version=navigation;
   setBusy(true);
   try{
@@ -128,7 +157,7 @@ async function startDemo(date){
     if(date!==demoDate(workspace.cases)){
       renderDemo();flash('A request now uses that day. Review the new date before starting.');focusDemo();return;
     }
-    const item=await api.createCase({...demoRequest,date,reviewed:true,requestId:crypto.randomUUID()});
+    const item=await api.createCase({...request,date,reviewed:true,requestId:crypto.randomUUID()});
     rememberDemo(item.id);
     await refresh();
     if(version===navigation)location.hash='/demo/'+item.id;
@@ -218,6 +247,11 @@ function download(data,name){const url=URL.createObjectURL(new Blob([JSON.string
 app.addEventListener('click',async event=>{
   const f=event.target.closest('[data-filter]');if(f){filter=f.dataset.filter;renderRequests();return;}
   const target=event.target.closest('[data-action]');if(!target||busy)return;const action=target.dataset.action;
+  if(action==='focus-intake'){event.preventDefault();document.getElementById('intake-example').focus();document.getElementById('intake').scrollIntoView();return;}
+  if(action==='use-model'&&mode==='guest'&&route==='demo'){
+    const index=Number(document.querySelector('#intake-example').value);
+    return startDemo(target.dataset.date,replay.rehearsal(index,Number(target.dataset.model)));
+  }
   if(action==='start-demo'&&mode==='guest'&&route==='demo')return startDemo(target.dataset.date);
   if(action==='dismiss'){alert=null;document.getElementById('banner').innerHTML='';return;}
   if(action==='start-samples'||action==='start-blank'){setBusy(true);try{await api.startGuest(action==='start-samples');await refresh();render();flash(action==='start-samples'?'Two fictional requests are ready to work through.':'Your blank guest desk is ready.',true);}catch(e){flash(e.message);}finally{setBusy(false);}return;}

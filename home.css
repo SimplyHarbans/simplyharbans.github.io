@@ -175,3 +175,28 @@
 .story .button{margin-top:22px}
 @media(max-width:519px){.stage .actions .button{flex:1 0 auto}.stage .mission{display:block}.stage .demo-note{font-size:.78rem}}
 @media(max-width:365px){.stage .demo-note{display:none}}
+
+.stage .actions .button{padding:11px 15px}
+.demo-note a{display:inline-block;padding:5px 0}
+.demo-pair{padding-block:clamp(44px,6vw,88px)}
+.duo-heading h2{margin:16px 0 36px;font-size:clamp(2.15rem,4vw,3.65rem)}
+.twins,.source-path{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.trial{padding:clamp(22px,3vw,44px);background:linear-gradient(145deg,#161f2c,#101923);border:1px solid #384453;border-radius:17px;display:flex;flex-direction:column;min-width:0}
+.trial h3{margin:18px 0 26px;font:500 clamp(2.05rem,3.25vw,3.4rem)/1.08 var(--sans);letter-spacing:-.052em}
+.trial .actions{margin:0;gap:20px;padding-top:24px}
+.trial p:not(.eyebrow){color:var(--copy);margin:24px 0 auto;line-height:1.65}
+.trial small{color:var(--muted);margin-top:18px}
+.sample{padding:20px;background:#0c141e;border:1px solid #2e3c4b;border-radius:10px;min-height:148px;font:500 .86rem/1.5 var(--sans);display:grid;align-content:center;gap:12px}
+.studio-bars div{display:grid;grid-template-columns:6em auto 4em;gap:8px;align-items:center}
+.studio-bars b{font-weight:500;text-align:right}
+.studio-bars i{height:8px;border-radius:6px;background:linear-gradient(90deg,#eac58b 61.11%,#29384a 61.11%)}
+.studio-bars div:first-child i{background:#91ded0}
+.harbour-view{background:linear-gradient(0deg,#09131ff5,transparent 80%),url(port-call/harbour.svg) center/cover;align-content:space-between}
+.harbour-view b,.ship .eyebrow{color:#91ded0}
+.harbour-view b{font:500 .94rem var(--mono)}
+.source-path{grid-template-columns:repeat(3,1fr);gap:0;border-block:1px solid var(--line);margin:26px 0}
+.source-path a{display:grid;gap:10px;padding:24px 10px 24px 0;text-decoration:none;font-size:1.13rem}
+.source-path small{color:var(--gold)}
+.writing{border-top:1px solid var(--line)}
+@media(max-width:800px){.twins,.source-path{grid-template-columns:1fr}.source-path a+a{border-top:1px solid var(--line)}}
+@media(max-width:519px){.stage .actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.stage .actions .button{font-size:.83rem;line-height:1.25;padding:7px 3px;letter-spacing:-.03em}.stage .hero-lead{font-size:.92rem}.stage .mission{font-size:.85rem}.stage .demo-note{display:block}.trial .actions{gap:14px}.sample{padding:13px;font-size:.8rem}}

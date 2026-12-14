@@ -67,7 +67,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
   const guided = root + 'workspace/#/demo';
   await page.goto(site.origin);
   await noOverflow(page,width);
-  const demoLink=page.getByRole('link',{name:'Try the port demo',exact:true});
+  const demoLink=page.getByRole('link',{name:'Try Port Call',exact:true});
   assert.equal(await demoLink.count(),1);
   const lead=page.locator('.hero-copy .hero-lead').first();
   const ownership=(await lead.innerText()).replace(/\s+/g,' ');
@@ -79,6 +79,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await page.evaluate(() => document.fonts.ready);
   result.homeBounds = {
     ownership: await firstScreen(lead, viewport),
+    studio: await firstScreen(page.getByRole('link',{name:'Try Studio',exact:true}), viewport, 48),
     demo: await firstScreen(demoLink, viewport, 48),
     cv: await firstScreen(cv, viewport, 48),
     sdiHeading: await firstScreen(page.getByRole('heading', {name:'Software Delivery Intelligence.'}), viewport),
@@ -124,12 +125,21 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await page.goto(root);
   await page.evaluate(()=>document.fonts.ready);
   result.phase = 'planning, recovery and AI experiments';
-  await press(page,'link','Try the port demo');
+  await press(page,'link','Try Port Call');
   await page.waitForURL(root+'port-call/');
   await page.locator('#alternative').waitFor();
   await noOverflow(page,width);
   await page.screenshot({path:join(evidence,'port-'+width+'.jpg'),quality:86});
   assert.match(await page.locator('#decision').innerText(), /No loading in Oslo/);
+  const optimised=page.locator('#manifest .scores strong').last();
+  assert.equal(await optimised.innerText(),'50');
+  await page.selectOption('#goal','orders');
+  assert.equal(await optimised.innerText(),'48');
+  await page.selectOption('#incident','withdraw');
+  assert.equal(await optimised.innerText(),'28');
+  await page.locator('#manifest summary').click();
+  await noOverflow(page,width);
+  await page.locator('#manifest summary').click();
   for(const id of ['alternative','review','commit'])await page.locator('#'+id).click();
   await page.locator('#retry').waitFor();
   await page.reload();
@@ -179,7 +189,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
     return api.createCase({title:'Unrelated rehearsal',musician:'Other group',message:'Two people at 13:00.',
       date:'2033-08-10',start:'13:00',durationMinutes:60,people:2,stepFree:false,reviewed:true,requestId:crypto.randomUUID()});
   });
-  await press(page,'link','try the studio study');
+  await press(page,'link','Try Studio');
   await page.waitForURL(guided);
   await heading(page,'One rehearsal in two minutes');
   await press(page,'button','Use these details and start');
@@ -257,6 +267,9 @@ async function guidedJourney(page, site, result, errors, evidence) {
   assert.equal(completed.events.filter(e=>e.type==='booking_committed').length,1);
   assert.equal(completed.events.filter(e=>e.type==='reply_interrupted').length,1);
   assert.deepEqual([completed.billing.invoiceOre,completed.billing.registerOre],[54000,54000]);
+  const exported=page.waitForEvent('download');
+  await press(page,'button','Export case');
+  await (await exported).saveAs(join(evidence,'case-'+width+'.json'));
   result.phase = 'Back, restart isolation and stale edit';
   await press(page,'link','Skip guidance, keep this case');
   await page.waitForURL(root+'workspace/#/case/'+id);
@@ -282,6 +295,24 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await heading(page,'Record the exact agreement');
   await page.getByRole('alert').getByText('This request changed in another tab.',{exact:false}).waitFor();
   assert.equal((await state(page)).cases.find(c=>c.id===next).events.filter(e=>e.type==='quote_created').length,1);
+  result.phase = 'paired intake and engineering blog';
+  await page.goto(guided);
+  await page.locator('#intake-example').selectOption('9');
+  assert.equal(await page.locator('[data-action=use-model]').count(),0);
+  await page.locator('#intake-example').selectOption('1');
+  await noOverflow(page,width);
+  await press(page,'button','Accept 1.5B draft');
+  await heading(page,'Make a room offer');
+  const replayed=(await state(page)).cases.find(c=>c.id===page.url().split('/').at(-1));
+  assert.deepEqual([replayed.people,replayed.stepFree,replayed.start],[4,true,'10:00']);
+  await page.goto(root+'blog/');
+  const links=await page.locator('.posts a').evaluateAll(items=>items.map(a=>a.href));
+  assert.equal(links.length,3);
+  for(const link of links){
+    await page.goto(link);
+    await page.locator('article h1').waitFor();
+    await noOverflow(page,width);
+  }
   assert.deepEqual(errors,[]);
 }
 

@@ -15,7 +15,7 @@ jobs:
       - name: Rebuild the reviewed career pages
         run: |
           python3 scripts/build-profile.py
-          git diff --exit-code -- index.html cv/index.html timbre/index.html work/
+          git diff --exit-code -- index.html cv/index.html timbre/index.html work/ blog/ field-guide/ lab/
       - name: Check workflow invariants and portfolio contracts
         run: node --test *.test.mjs workspace/*.test.mjs studio-workspace/source/shared/*.test.mjs
 
@@ -35,6 +35,16 @@ jobs:
         run: npm exec --offline -- playwright install chromium --only-shell
       - name: Exercise the guided guest journey
         run: npm run test:guided
+      - name: Check out the independent case verifier
+        uses: actions/checkout@v4
+        with:
+          repository: SimplyHarbans/timbre-acceptance
+          ref: 3a0ddaf4552f820bcaa41f482f4176347c78068a
+          path: acceptance
+          persist-credentials: false
+          sparse-checkout: workspace-review
+      - name: Verify new Studio exports and reject altered prices
+        run: python3 scripts/verify_exports.py acceptance/workspace-review/check_workspace.py
       - name: Upload guided demo evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

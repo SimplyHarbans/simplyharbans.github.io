@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The model changes. The project keeps delivering. · Harbans Singh Grewal</title>
+<meta name="description" content="How I would judge a handover when an invoice and a register agree on the wrong price."><meta name="theme-color" content="#0a1018">
+<link rel="canonical" href="https://simplyharbans.github.io/blog/delivery/"><meta property="og:title" content="The model changes. The project keeps delivering. · Harbans Singh Grewal">
+<meta property="og:description" content="How I would judge a handover when an invoice and a register agree on the wrong price."><meta property="og:type" content="website"><meta property="og:url" content="https://simplyharbans.github.io/blog/delivery/">
+<link rel="icon" href="../../assets/branding/mandala.png" type="image/png"><link rel="stylesheet" href="../../profile.css?v=9"><link rel="stylesheet" href="../../assets/branding/brand.css?v=7">
+<script type="module" src="../../profile.mjs?v=3"></script>
+</head><body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap bar"><a class="brand" href="../../"><img class="brand-mark" src="../../assets/branding/mandala.png" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
+<nav aria-label="Main"><a href="../../ai-engineering/">AI</a><a href="../../#work">Work</a><a href="../../workspace/#/demo">Studio</a><a href="../../port-call/">Port Call</a><a href="../../blog/">Blog</a><a href="../../field-guide/">Guide</a><a href="../../#sound">Sound</a><a href="../../cv/">CV</a></nav><a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
+<main id="main"><article class="wrap essay"><a href="../">← All field notes</a>
+<h1>The model changes. The project keeps delivering.</h1><p class="byline">Harbans Singh Grewal · Software delivery · 2 min read</p>
+<p>Two green checks on a screen can make me more suspicious than one red one. It depends on whether they got their answers from the same place.</p>
+<p>A band accepts a replacement room at NOK 540. The studio register still says NOK 330. The invoice copies the register. A comparison between those two records passes. The studio is short NOK 210.</p>
+<p>If I ask a second agent to read the same two records, I can easily end up with three opinions and one source.</p>
+<h2>Give the reviewer a way to disagree</h2>
+<p>I built a separate <a href="https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review">Python case checker</a> for the rehearsal workflow. It owns a small tariff table. Cedar costs NOK 270 per hour. For two hours it expects NOK 540. It checks the selected room, the accepted quote, the booking and the recorded decisions before accepting closure.</p>
+<p>There is a cost to carrying a second tariff table. When prices change, I have to decide which version applies and update the reference deliberately. For this synthetic exercise the tariff is fixed. In an operating studio I would need dated terms and a way to honour agreements made under the previous price.</p>
+<h2>What I would measure</h2>
+<p>If I were comparing two agents, I would count how many cases reached a correct, independently checked outcome on the first attempt. I would also keep the cases sent back, the staff minutes spent fixing them and the ones that never closed.</p>
+<p>Take a fictional trial costing NOK 100 in inference and NOK 400 in staff time. Ten drafts might make the model look cheap. If only five cases pass review, I spent NOK 100 per accepted case. A second model could cost twice as much to run and still be cheaper overall if it removes enough rework.</p>
+<p>That is the comparison I want when someone tells me the new model is faster.</p>
+<p><a href="../../workspace/#/demo">Run the Studio rehearsal</a>, interrupt the reply and submit two matching wrong amounts. After correction, export the case. The checker can establish internal consistency. A file on its own cannot prove who approved it or whether a real payment took place.</p>
+<a class="next" href="../model-change/">Read next · One intelligence, many AI pilots. What survives a model change? →</a></article></main>
+<footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Available for international delivery</span></div>
+<div class="footer-links"><a href="../../Harbans-Grewal-CV.pdf?v=20261214-r8">CV PDF</a><a href="https://github.com/SimplyHarbans">GitHub</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
+</body></html>
