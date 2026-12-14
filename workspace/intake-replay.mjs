@@ -17,6 +17,6 @@ export function rehearsal(index, model) {
   if (!result?.draft) throw Error('Clarify the request before booking');
   const {people, start, stepFree} = result.draft;
   return {title:'Studio session · Qwen '+result.model, musician:'Fjord ensemble',
-    message:result.text, people, start, stepFree, durationMinutes:120};
+    message:result.text, people, start, stepFree, durationMinutes:120, replay:{index,model:result.model}};
 }
 export const messages = small.map(item => item.text);

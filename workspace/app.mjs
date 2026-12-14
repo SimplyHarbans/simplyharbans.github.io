@@ -1,4 +1,4 @@
-import {makeAdapter,WorkspaceError,catalog} from './adapter.mjs';
+import {makeAdapter,WorkspaceError,catalog} from './adapter.mjs?v=8';
 const mode=document.querySelector('meta[name=runtime]')?.content==='guest'?'guest':'server';
 const {demoCue,demoDate,demoRequest}=mode==='guest'?await import('./demo.mjs'):{};
 const brandMark=mode==='guest'

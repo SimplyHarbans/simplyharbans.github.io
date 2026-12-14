@@ -58,7 +58,14 @@ function create(db,input) {
   failure(db.cases.length>=100,'This guest desk holds up to 100 requests. Export the cases you need before starting a fresh demonstration.');
   const createdAt=now();
   const c={id:uuid(),requestId:input.requestId||uuid(),revision:1,status:'REQUESTED',title:input.title.trim(),musician:input.musician.trim(),message:input.message.trim(),date:input.date,start:input.start,durationMinutes:input.durationMinutes,people:input.people,stepFree:input.stepFree,source:'manual',createdAt,updatedAt:createdAt,quote:null,approval:null,booking:null,billing:null,events:[]};
-  event(c,'request_created','Guest coordinator reviewed the rehearsal request. Intake source: manual.');c.updatedAt=now();db.cases.unshift(c);db.started=true;return view(db,c);
+  if (input.replay && ['0.5B','1.5B'].includes(input.replay.model) &&
+      Number.isInteger(input.replay.index) && input.replay.index>=0 && input.replay.index<11) {
+    c.source='spring-ai';
+    event(c,'request_created','Guest coordinator accepted recorded Spring AI output. Qwen2.5 '+input.replay.model+', example '+(input.replay.index+1)+'. Date and duration supplied separately.');
+  } else {
+    event(c,'request_created','Guest coordinator reviewed the rehearsal request. Intake source: manual.');
+  }
+  c.updatedAt=now();db.cases.unshift(c);db.started=true;return view(db,c);
 }
 function calculate(db) {
   return {total:db.cases.length,active:db.cases.filter(c=>!['CLOSED','CANCELLED'].includes(c.status)).length,awaitingApproval:db.cases.filter(c=>c.status==='QUOTED').length,booked:db.cases.filter(activeBooking).length,onHold:db.cases.filter(c=>c.status==='BILLING_HOLD').length,closed:db.cases.filter(c=>c.status==='CLOSED').length,approvedOre:db.cases.filter(c=>c.status==='CLOSED').reduce((a,c)=>a+c.booking.amountOre,0)};

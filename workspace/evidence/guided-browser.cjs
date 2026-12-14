@@ -84,6 +84,8 @@ async function guidedJourney(page, site, result, errors, evidence) {
     cv: await firstScreen(cv, viewport, 48),
     sdiHeading: await firstScreen(page.getByRole('heading', {name:'Software Delivery Intelligence.'}), viewport),
   };
+  await page.locator('#demos').screenshot({path:join(evidence,'demos-'+width+'.jpg'),quality:88});
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
   result.phase = 'musical identity';
   const emblem=page.locator('#listen');
   const player=page.locator('#toggle');
@@ -133,6 +135,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
   assert.match(await page.locator('#decision').innerText(), /No loading in Oslo/);
   const optimised=page.locator('#manifest .scores strong').last();
   assert.equal(await optimised.innerText(),'50');
+  await page.locator('#manifest').screenshot({path:join(evidence,'manifest-'+width+'.jpg'),quality:86});
   await page.selectOption('#goal','orders');
   assert.equal(await optimised.innerText(),'48');
   await page.selectOption('#incident','withdraw');
@@ -301,10 +304,13 @@ async function guidedJourney(page, site, result, errors, evidence) {
   assert.equal(await page.locator('[data-action=use-model]').count(),0);
   await page.locator('#intake-example').selectOption('1');
   await noOverflow(page,width);
+  await page.locator('#intake').screenshot({path:join(evidence,'intake-'+width+'.jpg'),quality:88});
   await press(page,'button','Accept 1.5B draft');
   await heading(page,'Make a room offer');
   const replayed=(await state(page)).cases.find(c=>c.id===page.url().split('/').at(-1));
   assert.deepEqual([replayed.people,replayed.stepFree,replayed.start],[4,true,'10:00']);
+  assert.equal(replayed.source,'spring-ai');
+  assert.match(replayed.events[0].detail,/recorded Spring AI/);
   await page.goto(root+'blog/');
   const links=await page.locator('.posts a').evaluateAll(items=>items.map(a=>a.href));
   assert.equal(links.length,3);

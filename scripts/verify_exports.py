@@ -19,7 +19,7 @@ def run(checker, source, verdict):
 
 if __name__ == '__main__':
     checker = Path(sys.argv[1])
-    if hashlib.sha256(checker.read_bytes()).hexdigest() != 'e2c397c05a0f23697de273e020899793ebfb49e9ff3933c2eae4f248b056f09b':
+    if hashlib.sha256(checker.read_bytes()).hexdigest() != 'fb33948fc923c8ccbe69c405ba2f99944ff8f02c0216e178e019f3f9f3c9dc0d':
         raise SystemExit('Unexpected verifier revision')
     with tempfile.TemporaryDirectory() as tmp:
         for width in (320, 390, 1440):

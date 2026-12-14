@@ -2,7 +2,7 @@
 from html import escape
 
 
-def build_blog(root, shell, write, markdown, inline):
+def build_blog(root, shell, write, markdown):
     posts = []
     for source in sorted((root / 'content/blog').glob('*.md')):
         title, topic, summary, body = source.read_text().split('\n', 3)
