@@ -38,3 +38,17 @@ test('rendered voices sound, settle and stay within headroom',()=>{
     }
   }
 });
+
+test('the arc leaves silence after each final resonance and varies the pulse',()=>{
+  let duration=0;
+  for(const piece of Object.values(pieces)){
+    const run=score(piece);
+    duration+=run.duration;
+    assert.ok(run.duration-run.events.at(-1).at>=8);
+    assert.equal(run.events[0].at,0);
+    assert.ok(run.events.filter(e=>e.pad===-1).length<=2);
+    assert.ok(run.events.some((e,i)=>i>0&&e.at-run.events[i-1].at>2));
+    assert.ok(run.events.every(e=>e.velocity<1));
+  }
+  assert.ok(duration>=110 && duration<150);
+});

@@ -1,9 +1,11 @@
 import {scale,renderSteel} from './steel.mjs';
-import {pieces,frequency,score,renderVoice} from './compositions.mjs';
+import {pieces,frequency,score,renderVoice} from './compositions.mjs?v=10';
 
 const byId=id=>document.getElementById(id);
-const pan=byId('pan'), player=byId('toggle'), listen=byId('listen');
-const transports=[listen,player].filter(Boolean);
+const pan=byId('pan'), player=byId('toggle'), journey=byId('journey');
+const cycle=Object.values(pieces);
+const totalSeconds=Math.round(cycle.reduce((s,p)=>s+score(p).duration,0));
+let continuous=false;
 const options=[...document.querySelectorAll('[data-tuning]')];
 let piece=pieces.kurd, engine, playing=false, generation=0;
 const lights=new Map();
@@ -21,15 +23,13 @@ const pads=scale.map((pitch,index)=>{
   return key;
 });
 function showState(){
-  const caption=(playing?'Stop ':'Play ')+piece.name;
-  for(const button of transports)button.setAttribute('aria-pressed',String(playing));
-  if(listen){
-    listen.setAttribute('aria-label',caption);
-    byId('now').textContent=caption;
-  }
-  byId('playtext').textContent=playing?'Stop piece':'Play piece';
+  player.setAttribute('aria-pressed',String(playing));
+  journey.setAttribute('aria-pressed',String(continuous));
+  journey.textContent=continuous?'Stop the arc':'Play the full arc · '+Math.floor(totalSeconds/60)+':'+String(totalSeconds%60).padStart(2,'0');
+  byId('playtext').textContent=playing?'Stop':'Play movement';
   byId('tone').textContent=piece.name+' · '+Math.round(score(piece).duration)+' sec';
-  byId('phrase').textContent=piece.name+' · '+piece.feel+' · '+piece.bpm+' BPM';
+  byId('phrase').textContent=piece.title+' · '+piece.feel;
+  byId('movement').textContent=continuous?'Now playing · '+piece.title:'Choose a single movement or listen to all three.';
   pads.forEach((key,i)=>{
     key.setAttribute('aria-label','Play '+piece.notes[i]);
     key.firstChild.textContent=piece.notes[i];
@@ -45,11 +45,26 @@ function createEngine(){
   bus.gain.value=.82;
   bus.connect(limiter).connect(audio.destination);
   // Two low-level early reflections, with no feedback loop.
-  for(const [delay,level,pan] of [[.071,.115,-.48],[.122,.076,.53]]){
+  for(const [delay,level,pan] of [[.043,.105,-.46],[.077,.08,.55]]){
     const tap=audio.createDelay(), gain=audio.createGain(), stereo=audio.createStereoPanner();
     tap.delayTime.value=delay; gain.gain.value=level; stereo.pan.value=pan;
     bus.connect(tap).connect(gain).connect(stereo).connect(limiter);
   }
+  // Short, diffuse stereo tail. Fixed seed keeps the room consistent across visits.
+  const room=audio.createConvolver(), wet=audio.createGain();
+  const ir=audio.createBuffer(2,Math.floor(audio.sampleRate*2.4),audio.sampleRate);
+  let seed=1727;
+  for(let side=0;side<2;side++){
+    const channel=ir.getChannelData(side);
+    let filtered=0;
+    for(let n=Math.floor(audio.sampleRate*.028);n<channel.length;n++){
+      seed=(1664525*seed+1013904223)>>>0;
+      filtered+=.26*(seed/2147483648-1-filtered);
+      channel[n]=filtered*Math.exp(-6.4*n/channel.length);
+    }
+  }
+  room.buffer=ir;wet.gain.value=.185;
+  bus.connect(room).connect(wet).connect(limiter);
   return {audio,bus,buffers:new Map(),sources:new Set()};
 }
 function voice(key){
@@ -83,6 +98,7 @@ function hit({pad,velocity},at){
 }
 function stop(){
   generation++;
+  continuous=false;
   playing=false;
   for(const [key,id] of lights){clearTimeout(id);key.classList.remove('ringing')}
   lights.clear();
@@ -122,7 +138,16 @@ async function play(single){
         if(e.at>elapsed-.045)hit(e,start+e.at);
       }
       while(visible<events.length&&events[visible].at<=elapsed)light(events[visible++].pad);
-      if(elapsed>=duration){stop();return}
+      if(elapsed>=duration){
+        const following=continuous&&cycle[cycle.indexOf(piece)+1];
+        if(following){
+          playing=false;
+          piece=following;
+          engine.buffers.clear();
+          play();
+        }else stop();
+        return;
+      }
       requestAnimationFrame(tick);
     }
     tick();
@@ -131,10 +156,17 @@ async function play(single){
     stop();byId('tone').textContent=byId('audio-error').textContent='Audio unavailable';
   }
 }
-for(const button of transports)button.addEventListener('click',()=>play());
+player.addEventListener('click',()=>play());
+journey.addEventListener('click',()=>{
+  if(continuous){stop();return;}
+  stop();
+  piece=pieces.kurd;
+  continuous=true;
+  play();
+});
 for(const option of options)option.addEventListener('click',()=>{
   const target=pieces[option.dataset.tuning];
-  if(target===piece)return;
+  if(target===piece&&!continuous)return;
   const resume=playing;
   stop();piece=target;showState();
   if(resume)play();

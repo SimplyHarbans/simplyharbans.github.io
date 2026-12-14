@@ -4,8 +4,8 @@
 <meta name="description" content="Harbans Singh Grewal, Technical Lead and Solutions Architect. End-to-end Software Delivery Intelligence at Wallenius Wilhelmsen, airline modernisation at Widerøe, Studio and Port Call."><meta name="theme-color" content="#0a1018">
 <link rel="canonical" href="https://simplyharbans.github.io/"><meta property="og:title" content="Forward deployed engineering &amp; agentic AI · Harbans Singh Grewal">
 <meta property="og:description" content="Harbans Singh Grewal, Technical Lead and Solutions Architect. End-to-end Software Delivery Intelligence at Wallenius Wilhelmsen, airline modernisation at Widerøe, Studio and Port Call."><meta property="og:type" content="website"><meta property="og:url" content="https://simplyharbans.github.io/">
-<link rel="icon" href="assets/branding/mandala.png" type="image/png"><link rel="stylesheet" href="profile.css?v=9"><link rel="stylesheet" href="assets/branding/brand.css?v=7">
-<script type="module" src="profile.mjs?v=3"></script><link rel="stylesheet" href="home.css?v=9"><script type="module" src="music.mjs?v=7"></script>
+<link rel="icon" href="assets/branding/mandala.png" type="image/png"><link rel="stylesheet" href="profile.css?v=10"><link rel="stylesheet" href="assets/branding/brand.css?v=7">
+<script type="module" src="profile.mjs?v=3"></script><link rel="stylesheet" href="home.css?v=10"><script type="module" src="music.mjs?v=10"></script>
 </head><body class="portfolio-home"><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap bar"><a class="brand" href="./"><img class="brand-mark" src="assets/branding/mandala.png" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
 <nav aria-label="Main"><a href="ai-engineering/">AI</a><a href="#work">Work</a><a href="workspace/#/demo">Studio</a><a href="port-call/">Port Call</a><a href="blog/">Blog</a><a href="field-guide/">Guide</a><a href="#sound">Sound</a><a href="cv/">CV</a></nav><a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
@@ -25,15 +25,8 @@
    <p class="demo-note"><a href="studio-ai/">Spring AI traces</a>  /  <a href="#projects">Source code</a>  /  <a href="lab/">AI lab</a>  /  <a href="blog/">Blog</a></p>
   </div>
   <div class="signature">
-   <button type="button" id="listen" aria-pressed="false" aria-label="Play D Kurd">
-    <span class="orbit">
-     <img src="assets/branding/mandala.webp" width="840" height="840" fetchpriority="high" alt="">
-     <span class="transport" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4 21 12 7 20Z"/><rect x="6" y="6" width="12" height="12" rx="1"/></svg></span>
-    </span>
-    <span class="listen-caption"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="now">Play D Kurd</span></span>
-   </button>
-   <a href="#sound" class="studio-link">Explore three tunings <span aria-hidden="true">↓</span></a>
-   <span role="status" id="audio-error"></span>
+   <img class="portrait" src="assets/branding/harbans-grewal.jpg" width="397" height="397" fetchpriority="high" alt="Harbans Singh Grewal">
+   <a href="#sound" class="studio-link">Hear The Arc of Remembering ↓</a>
   </div>
   <div class="selected-case">
    <a href="ai-engineering/"><h2>Software Delivery Intelligence.</h2><span aria-hidden="true">↗</span></a>
@@ -110,15 +103,18 @@
  <div class="wrap story">
   <div><p class="eyebrow">Music &amp; contemplative practice</p>
    <h2>The Arc of Remembering.</h2>
-   <p>When I play the handpan, I listen to what’s still ringing before I play the next note. Years of meditation have taught me to leave that same space in a conversation with a customer.</p>
-   <p>The Arc of Remembering is my exploration of sound, silence and presence. Here, the instrument is code. Choose a tuning and tap a note, or play along with a short piece.</p>
+   <p>I begin with a low note and wait. I listen for the moment the sound is almost gone. That space is part of the music.</p>
+   <p>D Kurd brings me back to the body. B Celtic holds a gentle pulse, like a mantra. The Moon in D major opens into joy. Then I leave room for silence.</p>
+   <button type="button" id="journey" class="button" aria-pressed="false">Play the full arc</button>
+   <p id="movement" aria-live="polite">Choose a single movement or listen to all three.</p>
+   <p class="synthesis">Tap the instrument to play along.</p>
    <div role="group" aria-label="Choose a tuning" class="tunings">
     <button type="button" data-tuning="kurd" aria-pressed="true">D Kurd</button>
     <button type="button" data-tuning="celtic" aria-pressed="false">B Celtic minor</button>
     <button type="button" data-tuning="major" aria-pressed="false">D major</button>
    </div>
-   <p id="phrase" aria-live="polite">D Kurd · 3 + 3 + 2 pulse</p>
-   <p class="synthesis">Synthesised in your browser. Headphones bring out the low notes.</p>
+   <p id="phrase" aria-live="polite">D Kurd · Grounding</p>
+   <p class="synthesis">Original pieces for this browser instrument, synthesised at A440. Headphones bring out the low notes.</p><span id="audio-error" role="status"></span>
   </div>
   <figure class="art" aria-label="Interactive steel instrument"><div class="instrument"><div class="plate" aria-hidden="true"></div><div id="pan" role="group" aria-label="Choose a note"><canvas id="steel" aria-hidden="true"></canvas></div></div><figcaption><button type="button" id="toggle" aria-pressed="false"><span id="playtext">Play piece</span></button><span id="tone" aria-live="polite">D Kurd</span></figcaption></figure>
  </div>

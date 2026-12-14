@@ -14,15 +14,8 @@
    <p class="demo-note"><a href="studio-ai/">Spring AI traces</a>  /  <a href="#projects">Source code</a>  /  <a href="lab/">AI lab</a>  /  <a href="blog/">Blog</a></p>
   </div>
   <div class="signature">
-   <button type="button" id="listen" aria-pressed="false" aria-label="Play D Kurd">
-    <span class="orbit">
-     <img src="assets/branding/mandala.webp" width="840" height="840" fetchpriority="high" alt="">
-     <span class="transport" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4 21 12 7 20Z"/><rect x="6" y="6" width="12" height="12" rx="1"/></svg></span>
-    </span>
-    <span class="listen-caption"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="now">Play D Kurd</span></span>
-   </button>
-   <a href="#sound" class="studio-link">Explore three tunings <span aria-hidden="true">↓</span></a>
-   <span role="status" id="audio-error"></span>
+   <img class="portrait" src="assets/branding/harbans-grewal.jpg" width="397" height="397" fetchpriority="high" alt="Harbans Singh Grewal">
+   <a href="#sound" class="studio-link">Hear The Arc of Remembering ↓</a>
   </div>
   <div class="selected-case">
    <a href="ai-engineering/"><h2>Software Delivery Intelligence.</h2><span aria-hidden="true">↗</span></a>
@@ -99,15 +92,18 @@
  <div class="wrap story">
   <div><p class="eyebrow">Music &amp; contemplative practice</p>
    <h2>The Arc of Remembering.</h2>
-   <p>When I play the handpan, I listen to what’s still ringing before I play the next note. Years of meditation have taught me to leave that same space in a conversation with a customer.</p>
-   <p>The Arc of Remembering is my exploration of sound, silence and presence. Here, the instrument is code. Choose a tuning and tap a note, or play along with a short piece.</p>
+   <p>I begin with a low note and wait. I listen for the moment the sound is almost gone. That space is part of the music.</p>
+   <p>D Kurd brings me back to the body. B Celtic holds a gentle pulse, like a mantra. The Moon in D major opens into joy. Then I leave room for silence.</p>
+   <button type="button" id="journey" class="button" aria-pressed="false">Play the full arc</button>
+   <p id="movement" aria-live="polite">Choose a single movement or listen to all three.</p>
+   <p class="synthesis">Tap the instrument to play along.</p>
    <div role="group" aria-label="Choose a tuning" class="tunings">
     <button type="button" data-tuning="kurd" aria-pressed="true">D Kurd</button>
     <button type="button" data-tuning="celtic" aria-pressed="false">B Celtic minor</button>
     <button type="button" data-tuning="major" aria-pressed="false">D major</button>
    </div>
-   <p id="phrase" aria-live="polite">D Kurd · 3 + 3 + 2 pulse</p>
-   <p class="synthesis">Synthesised in your browser. Headphones bring out the low notes.</p>
+   <p id="phrase" aria-live="polite">D Kurd · Grounding</p>
+   <p class="synthesis">Original pieces for this browser instrument, synthesised at A440. Headphones bring out the low notes.</p><span id="audio-error" role="status"></span>
   </div>
   {{SOUND}}
  </div>

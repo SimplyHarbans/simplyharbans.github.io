@@ -15,3 +15,5 @@ The current champagne mandala is a generated reinterpretation of Harbans’s int
 - 99,690 bytes
 - SHA-256 `ffc757c2f00cd751ece2e369f3872783a9d2aaa9a993be58526a349120d9ba3d`
 - [Original YouTube CDN image](https://yt3.googleusercontent.com/ytc/AIdro_kLmMhlfIMulDW5STZhmBCQCC_ZUO3HKXTGt2G2wu1kkh0=s900-c-k-c0x00ffffff-no-rj)
+
+The author portrait in `harbans-grewal.jpg` is the original embedded 397 × 397 JPEG from the supplied CV. The homepage, author credit and CV use the same source. The mandala is the site identity and favicon.

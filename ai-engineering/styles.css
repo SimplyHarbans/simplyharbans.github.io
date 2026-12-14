@@ -130,3 +130,7 @@
 .gate-card [data-state=Hold]{color:var(--gold)}
 @media(max-width:890px){.delivery-cycle ol{grid-template-columns:repeat(2,minmax(0,1fr))}.release-check{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:590px){.delivery-cycle ol{grid-template-columns:minmax(0,1fr)}.delivery-cycle li{padding:19px 0}.delivery-cycle li p{margin-bottom:10px}.ai-sections{gap:0}.release-check select{font-size:.85rem}}
+
+.author-lockup{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.author-lockup img{flex:none;border-radius:50%;outline:1px solid var(--gold);outline-offset:2px}
+.author-lockup .eyebrow{margin:4px 0 0;font-size:.7rem}

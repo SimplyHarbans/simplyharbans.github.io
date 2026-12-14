@@ -87,27 +87,23 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await page.locator('#demos').screenshot({path:join(evidence,'demos-'+width+'.jpg'),quality:88});
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
   result.phase = 'musical identity';
-  const emblem=page.locator('#listen');
-  const player=page.locator('#toggle');
-  assert.equal(await emblem.getAttribute('aria-pressed'),'false');
-  assert.equal(await page.locator('#listen img').evaluate(img=>img.naturalWidth),840);
+  const portrait=page.locator('.signature .portrait'), brand=page.locator('.brand-mark').first();
+  assert.equal(await portrait.evaluate(img=>img.naturalWidth),397);
+  assert.ok(await brand.evaluate(img=>img.naturalWidth>0));
+  const imageBox=await portrait.boundingBox(), nameBox=await page.locator('#name').boundingBox();
+  assert.ok(imageBox.x>=nameBox.x+nameBox.width-.5);
+  assert.equal(await page.locator('.signature button').count(),0);
   await page.screenshot({path:join(evidence,'portfolio-'+width+'.jpg'),quality:88});
-  await press(page,'button','Play D Kurd');
+  const player=page.locator('#toggle'), journey=page.locator('#journey');
+  assert.equal(await player.getAttribute('aria-pressed'),'false');
+  await journey.click();
   await page.locator('#toggle[aria-pressed=true]').waitFor();
-  const focusBox=await emblem.boundingBox();
-  const labelBox=await page.locator('#now').boundingBox();
-  assert.ok(labelBox.y+labelBox.height<=focusBox.y+focusBox.height+0.5,'Caption outside the focused button');
+  assert.equal(await journey.getAttribute('aria-pressed'),'true');
+  assert.match(await page.locator('#movement').innerText(),/Returning to the body/);
   for (const [name,root] of [['B Celtic minor','B2'],['D major','D3'],['D Kurd','D3']]){
     await page.getByRole('button',{name,exact:true}).click();
-    assert.equal(await emblem.getAttribute('aria-label'),'Stop '+name);
-    const caption = await page.locator('#now').boundingBox();
-    const title = await page.locator('#name').boundingBox();
-    const role = await page.locator('.position').boundingBox();
-    assert.ok(caption.x >= 0 && caption.x + caption.width <= width,'Tuning caption clipped at '+width);
-    if(width<=800){
-      assert.ok(caption.x >= title.x+title.width,'Tuning overlaps name');
-      assert.ok(caption.y+caption.height < role.y,'Tuning overlaps role');
-    }
+    assert.equal(await journey.getAttribute('aria-pressed'),'false');
+    assert.ok((await page.locator('#tone').innerText()).includes(name));
     assert.equal(await page.locator('#pan button').count(),9);
     await page.getByRole('button',{name:'Play '+root,exact:true}).click();
     assert.equal(await player.getAttribute('aria-pressed'),'true');
@@ -115,7 +111,8 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await player.click();
   await page.locator('#sound').scrollIntoViewIfNeeded();
   await page.locator('#sound').screenshot({path:join(evidence,'sound-'+width+'.jpg'),quality:85});
-  assert.equal(await emblem.getAttribute('aria-pressed'),'false');
+  assert.equal(await player.getAttribute('aria-pressed'),'false');
+  assert.equal(await page.locator('#audio-error').innerText(),'');
   await noOverflow(page,width);
   await page.goto(root+'engineering/');
   await page.locator('#pan button').first().waitFor();

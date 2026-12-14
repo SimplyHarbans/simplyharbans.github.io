@@ -1,4 +1,4 @@
-/* The introduction and the instrument share a single transport. */
+/* The author portrait and the instrument have distinct roles. */
 .intro {
   background: radial-gradient(ellipse 45% 80% at 76% 45%, #1b2a3c80, transparent),
     radial-gradient(ellipse 28% 45% at 76% 45%, #b88c4720, transparent);
@@ -11,7 +11,7 @@
   padding-block: clamp(42px, 4.35vw, 68px) 44px;
 }
 .stage > * { min-width: 0 }
-.discipline, .listen-caption {
+.discipline {
   font: 500 .76rem/1.5 var(--mono);
   letter-spacing: .105em;
   text-transform: uppercase;
@@ -39,45 +39,14 @@
 .selected-case h2 { font: 540 clamp(1.1rem, 1.62vw, 1.38rem)/1.25 var(--sans); letter-spacing: -.035em }
 .selected-case p { font-size: .88rem; margin-top: 5px; color: var(--muted) }
 .signature { grid-area: 1/2/3/3; align-self: center; text-align: center; width: 100%; position: relative }
-#listen {
-  display: flex; flex-direction: column; align-items: center; position: relative; width: 100%;
-  border: 0; background: transparent; padding: 0; color: var(--gold); touch-action: manipulation;
-}
-.orbit { display: grid; place-items: center; position: relative; aspect-ratio: 1; width: min(100%, 536px); border-radius: 50%; border: 1px solid #eac58b24 }
-.orbit::before, .orbit::after { content: ''; border-radius: inherit; position: absolute; pointer-events: none }
-.orbit::before {
-  inset: 2%; background: repeating-conic-gradient(from -.15deg,#eac58b82 0 .28deg,transparent .32deg 3deg);
-  mask: radial-gradient(closest-side, transparent 97%, black 97.5%);
-}
-.orbit::after { inset: 7%; border: 1px solid #eac58b36; box-shadow: 0 0 85px #d4a86715 }
-.orbit img { position: absolute; width: 79%; height: auto; filter: drop-shadow(0 10px 14px #0008); transition: transform .55s ease }
-.transport {
-  position: absolute; inset: 41%; display: grid; place-items: center; border-radius: 50%;
-  background: #101925; border: 1px solid #eac58b88; box-shadow: 0 0 20px #eac58b15;
-  transition: background-color .25s, color .25s;
-}
-.transport svg { width: 44%; fill: currentColor }
-.transport rect, [aria-pressed=true] .transport path { display: none }
-[aria-pressed=true] .transport rect { display: block }
-#listen:is(:focus-visible,:hover,[aria-pressed=true]) .transport { background: var(--gold); color: var(--paper) }
-@media (hover:hover) {
-  #listen:hover .orbit img { transform: rotate(4deg) }
-}
-.listen-caption { margin-top: 19px; display: inline-flex; align-items: center; gap: 12px }
-.wave { display: flex; gap: 3px; align-items: center; height: 22px }
-.wave i { height: 5px; width: 2px; background: currentColor; border-radius: 2px }
-.wave i:nth-child(even) { height: 11px; animation-delay: -.26s }
-.wave i:nth-child(3n) { height: 17px; animation-delay: -.42s }
-.wave i:nth-child(4) { height: 22px; animation-delay: -.1s }
-.studio-link { display: inline-block; margin-top: 5px; color: var(--muted); text-decoration: none; font-size: .84rem; padding: 4px }
-#audio-error:not(:empty) { display: block; font-size: .9rem }
-@media (prefers-reduced-motion:no-preference) {
-  #listen[aria-pressed=true] .wave i { animation-name: pulse; animation-duration: .58s; animation-iteration-count: infinite; animation-direction: alternate }
-  @keyframes pulse { from { transform: scaleY(.35) } to { transform: scaleY(1.1) } }
-  #listen[aria-pressed=true] .orbit::before { animation: cycle 56s linear infinite }
-  @keyframes cycle { to { transform: rotate(1turn) } }
-}
-@media (prefers-reduced-motion:reduce) { .orbit img,.transport { transition: none; transform: none !important } }
+.portrait{display:block;width:min(77%,361px);height:auto;aspect-ratio:1;border-radius:50%;border:4px solid var(--paper);outline:1px solid #bda580;margin:auto;box-shadow:0 18px 60px #03070d80}
+.signature .studio-link{margin-top:25px;display:inline-flex;color:var(--gold);text-underline-offset:6px;font-size:.96rem}
+#journey{margin-top:24px}
+#movement{font-size:.92rem;color:var(--gold)}
+#sound .art figcaption{gap:12px}
+#sound #toggle{border:1px solid var(--control)}
+#sound #toggle[aria-pressed=true],#journey[aria-pressed=true]{background:var(--gold);color:var(--paper)}
+#audio-error:not(:empty){display:block;font-size:.9rem}
 .proof-band { background: #101a26; border-block: 1px solid var(--line); padding: clamp(54px, 7vw, 104px) 0 }
 .story { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 9% }
 .story > * { min-width: 0 }
@@ -124,11 +93,7 @@
   .stage h1 { font-size: clamp(2.5rem, 9.3vw, 4.2rem); margin: 18px 0 15px }
   .stage .hero-lead, .mission { max-width: none; margin-top: 12px; line-height: 1.55 }
   .signature { grid-area: 2/2/3/3; width: 100%; max-width: 152px; justify-self: end }
-  .listen-caption { margin-top: 4px; font-size: .72rem; line-height: 1.3; letter-spacing: 0; text-transform: none; text-wrap: balance; overflow-wrap: anywhere; max-width: 100% }
   #audio-error { overflow-wrap: anywhere }
-  .wave, .studio-link { display: none }
-  .transport { inset: 36%; box-shadow: 0 0 0 2px #0a1018 }
-  .transport svg { width: 60% }
   .position { margin-top: 12px; font-size: clamp(.96rem, 3.6vw, 1.15rem) }
   .selected-case { margin-top: 19px; padding-top: 16px }
   .stage .actions { margin-top: 17px; gap: 10px }
@@ -200,3 +165,4 @@
 .writing{border-top:1px solid var(--line)}
 @media(max-width:800px){.twins,.source-path{grid-template-columns:1fr}.source-path a+a{border-top:1px solid var(--line)}}
 @media(max-width:519px){.stage .actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.stage .actions .button{font-size:.83rem;line-height:1.25;padding:7px 3px;letter-spacing:-.03em}.stage .hero-lead{font-size:.92rem}.stage .mission{font-size:.85rem}.stage .demo-note{display:block}.trial .actions{gap:14px}.sample{padding:13px;font-size:.8rem}}
+@media(max-width:800px){.signature .studio-link{display:none}.signature .portrait{width:95%;border-width:2px}}

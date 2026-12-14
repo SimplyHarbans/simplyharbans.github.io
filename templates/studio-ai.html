@@ -36,9 +36,9 @@
 </section>
 <section class="wrap launch" id="launch">
   <div><p class="eyebrow">Private runtime &nbsp; / &nbsp; Live model</p><h2>Take the staff seat.</h2>
-  <p>Run a private copy of the Spring service with Ollama on CPU. Each instance has its own sign-in and database. Use fictional messages only.</p>
+  <p>Each reviewer can start a private Spring Boot service with Ollama on CPU, a unique password and a separate database. Use fictional messages only.</p>
   <div class="actions"><a class="button" href="https://codespaces.new/SimplyHarbans/studio-schedule-approvals">Open GitHub Codespaces ↗</a><a href="{{repo}}/tree/main/intake#start-with-a-private-instance">Run with Docker</a></div>
-  <p class="note">Codespaces requires GitHub sign-in and uses your compute and storage allowance. Check your budget before creating an instance. Stop it when finished.</p></div>
+  <p class="note">To stay free, use a personal account with remaining <a href="https://docs.github.com/en/codespaces/troubleshooting/troubleshooting-included-usage">included compute and storage</a> and paid usage blocked. Choose two cores. Stop after use and delete the Codespace once you have exported anything you need. Without quota, use the traces above or run locally.</p></div>
   <ol><li><strong>Open private port 8080.</strong> The first build downloads the model. Wait for “Studio ready” in the setup log.</li>
     <li><strong>Sign in as coordinator.</strong> Get the instance password in its terminal.<code>bash intake/deploy/studio.sh password</code></li>
     <li><strong>Run the four checks.</strong> Inspect the stage timings. Submit your own enquiry, review the fields and save a request.</li>
