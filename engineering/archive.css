@@ -1,0 +1,22 @@
+/* Preserve the archived scenario panels as light, printable worksheets. */
+:root { --paper:#f6f3eb; --ink:#0a1018; --muted:#465364; --accent:#795322; --line:#c9cdd1; --serif:Inter,system-ui,sans-serif }
+body { font-family: Inter,system-ui,sans-serif; background:#0a1018; color:var(--paper) }
+header,footer { border-color:#334051 }
+body > header a:hover,footer a:hover,.hero a:hover { color:#eac58b }
+.hero .over,.enterprise .over,.night .over,.case .small,.enterprise em,.case strong,.enterprise .tools,#tone { color:#eac58b }
+.hero .intro, .hero #phrase { color:#b4bfcb }
+.hero h1 { font-size:clamp(2.5rem,6.2vw,5rem); font-weight:520; line-height:1.04; letter-spacing:-.055em; overflow-wrap:anywhere }
+.hero .primary,.hero .primary:hover { background:#eac58b; color:#0a1018 }
+.hero .art #toggle { color:#f6f3eb }
+.hero .plate,.hero .plate::after { border-color:#465364 }
+.hero .play { background:#795322 }
+.enterprise,.night { background:#111b27 }
+.career,.bank,.catalog,#sound { color:var(--ink); background:var(--paper); box-shadow:0 0 0 100vmax var(--paper); clip-path:inset(0 -100vmax) }
+h2,h3 { overflow-wrap:anywhere }
+em { font-style:normal }
+.archive-tunings { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; width:100% }
+.archive-tunings button { font-size:.9rem; min-height:44px; padding:6px 12px; border:1px solid #748295; border-radius:30px; color:inherit }
+.archive-tunings button[aria-pressed=true] { background:#eac58b; color:#0a1018; border-color:#eac58b }
+#phrase { font-size:.9rem }
+#sound #tone { color:var(--accent) }
+@media(max-width:720px){.hero h1 { font-size:clamp(2.4rem,10vw,4rem) }}

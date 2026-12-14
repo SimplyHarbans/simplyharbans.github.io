@@ -3,6 +3,7 @@ import {pieces,frequency,score,renderVoice} from './compositions.mjs';
 
 const byId=id=>document.getElementById(id);
 const pan=byId('pan'), player=byId('toggle'), listen=byId('listen');
+const transports=[listen,player].filter(Boolean);
 const options=[...document.querySelectorAll('[data-tuning]')];
 let piece=pieces.kurd, engine, playing=false, generation=0;
 const lights=new Map();
@@ -14,17 +15,18 @@ const pads=scale.map((pitch,index)=>{
   key.style.top=(50+50*pitch.y)+'%';
   key.style.width=100*pitch.radius+'%';
   key.append(document.createElement('span'));
-  // Fire on contact. Keyboard and assistive activation still use click.
-  key.addEventListener('pointerdown',e=>{if(e.button===0)play(index)});
-  key.addEventListener('click',e=>{if(e.detail===0)play(index)});
+  // Native click distinguishes an intentional tap from the start of a scroll.
+  key.addEventListener('click',()=>play(index));
   pan.append(key);
   return key;
 });
 function showState(){
   const caption=(playing?'Stop ':'Play ')+piece.name;
-  for(const button of [listen,player])button.setAttribute('aria-pressed',String(playing));
-  listen.setAttribute('aria-label',caption);
-  byId('now').textContent=caption;
+  for(const button of transports)button.setAttribute('aria-pressed',String(playing));
+  if(listen){
+    listen.setAttribute('aria-label',caption);
+    byId('now').textContent=caption;
+  }
   byId('playtext').textContent=playing?'Stop piece':'Play piece';
   byId('tone').textContent=piece.name+' · '+Math.round(score(piece).duration)+' sec';
   byId('phrase').textContent=piece.name+' · '+piece.feel+' · '+piece.bpm+' BPM';
@@ -53,8 +55,11 @@ function createEngine(){
 function voice(key){
   const {audio,buffers}=engine;
   if(!buffers.has(key)){
-    const data=renderVoice(key<0?0:frequency(piece.notes[key]),piece.decay,audio.sampleRate);
-    const buffer=audio.createBuffer(1,data.length,audio.sampleRate);
+    // The highest partial is below 2.5 kHz. Cap synthesis work even on
+    // high-rate devices; the AudioBufferSource resamples at playback.
+    const rate=Math.min(audio.sampleRate,24000);
+    const data=renderVoice(key<0?0:frequency(piece.notes[key]),piece.decay,rate);
+    const buffer=audio.createBuffer(1,data.length,rate);
     buffer.copyToChannel(data,0); buffers.set(key,buffer);
   }
   return buffers.get(key);
@@ -105,8 +110,9 @@ async function play(single){
       hit({pad:single,velocity:.92},audio.currentTime+.003);light(single);return;
     }
     const {events,duration}=score(piece);
-    // Schedule against the audio clock. Frames only light the pads and end playback.
-    const start=audio.currentTime+.055;
+    // Feed the audio clock ahead of time. Frame jitter must not set the beat.
+    voice(events[0].pad);
+    const start=audio.currentTime+.045;
     let next=0,visible=0;
     function tick(){
       if(token!==generation)return;
@@ -125,7 +131,7 @@ async function play(single){
     stop();byId('tone').textContent=byId('audio-error').textContent='Audio unavailable';
   }
 }
-for(const button of [player,listen])button.addEventListener('click',()=>play());
+for(const button of transports)button.addEventListener('click',()=>play());
 for(const option of options)option.addEventListener('click',()=>{
   const target=pieces[option.dataset.tuning];
   if(target===piece)return;

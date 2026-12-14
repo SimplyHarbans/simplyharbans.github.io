@@ -95,7 +95,7 @@ catalog = [
 rows="".join(f'<li data-technologies="{e(tech)}"><a href="{GITHUB}/{url}"><span class="repo-type">{category}</span><h3>{e(name)}</h3><p>{e(desc)}</p><small>{e(tech)}</small></a></li>' for name,url,tech,desc,category in catalog)
 
 teasers={
-"wallenius-wilhelmsen":("From customer rules to production decisions","I worked with planners to decide when equipment counts as available. I lead the engineering of those rules and built the AI system my delivery work runs on."),
+"wallenius-wilhelmsen":("From customer rules to production decisions","I work with planners to define when equipment becomes available. I lead the architecture and delivery of those rules and built the AI system I use to investigate and verify changes."),
 "wideroe-norwegian":("Modernising the airline platform","I led the Java 8 to 21 and Spring Boot 2 to 3 migrations across airline services, from booking and payments to customer profiles, alongside AWS and identity changes."),
 "storebrand-spp":("Connecting enterprise platforms","I owned messaging between IBM MQ and Azure Service Bus, automated certificate management and built Python tools for a Maven migration."),
 "jpmorgan-chase":("Architecture with measurable outcomes","I coordinated an infrastructure migration across six teams. Deployments went from 45 minutes to 10. Processing 10,000 records fell from eight hours to two."),

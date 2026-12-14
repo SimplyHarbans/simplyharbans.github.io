@@ -31,8 +31,8 @@ button,input,select{font:inherit;color:inherit;accent-color:var(--gold)}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 ::selection{background:var(--gold);color:var(--paper)}
-.skip{position:fixed;top:-100px;left:24px;padding:12px;background:var(--white);z-index:10}
-.skip:focus{top:12px}
+.skip{position:fixed;clip-path:inset(50%);pointer-events:none;top:12px;left:24px;padding:12px;background:var(--white);z-index:10}
+.skip:focus{clip-path:none;pointer-events:auto}
 .wrap{width:min(1200px,90%);margin-inline:auto}
 
 /* Shared masthead and navigation */
@@ -225,10 +225,12 @@ button{cursor:pointer}
 @media(max-width:360px){
   .hero-evidence{padding-top:14px;gap:12px}
   .hero-evidence .eyebrow{margin-bottom:10px}
-  .hero-evidence .hero-lead{margin-top:8px}
+  .hero-evidence .hero-lead{margin-top:8px;font-size:1rem;line-height:1.42;letter-spacing:-.012em}
   .hero-evidence .actions{margin-top:12px;gap:8px}
   .hero-evidence .location{margin-top:8px}
-  .hero-evidence .system-brief{padding-top:15px}
+  .hero-evidence .actions .button{padding-inline:8px;letter-spacing:-.015em}
+  .hero-evidence .system-brief{padding:15px 16px 22px}
+  .system-brief .eyebrow{letter-spacing:.05em}
 }
 
 /* Work, CV and product overview */

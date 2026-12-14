@@ -91,16 +91,34 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await page.screenshot({path:join(evidence,'portfolio-'+width+'.jpg'),quality:88});
   await press(page,'button','Play D Kurd');
   await page.locator('#toggle[aria-pressed=true]').waitFor();
+  const focusBox=await emblem.boundingBox();
+  const labelBox=await page.locator('#now').boundingBox();
+  assert.ok(labelBox.y+labelBox.height<=focusBox.y+focusBox.height+0.5,'Caption outside the focused button');
   for (const [name,root] of [['B Celtic minor','B2'],['D major','D3'],['D Kurd','D3']]){
     await page.getByRole('button',{name,exact:true}).click();
     assert.equal(await emblem.getAttribute('aria-label'),'Stop '+name);
+    const caption = await page.locator('#now').boundingBox();
+    const title = await page.locator('#name').boundingBox();
+    const role = await page.locator('.position').boundingBox();
+    assert.ok(caption.x >= 0 && caption.x + caption.width <= width,'Tuning caption clipped at '+width);
+    if(width<=800){
+      assert.ok(caption.x >= title.x+title.width,'Tuning overlaps name');
+      assert.ok(caption.y+caption.height < role.y,'Tuning overlaps role');
+    }
     assert.equal(await page.locator('#pan button').count(),9);
     await page.getByRole('button',{name:'Play '+root,exact:true}).click();
     assert.equal(await player.getAttribute('aria-pressed'),'true');
   }
   await player.click();
+  await page.locator('#sound').scrollIntoViewIfNeeded();
+  await page.locator('#sound').screenshot({path:join(evidence,'sound-'+width+'.jpg'),quality:85});
   assert.equal(await emblem.getAttribute('aria-pressed'),'false');
   await noOverflow(page,width);
+  await page.goto(root+'engineering/');
+  await page.locator('#pan button').first().waitFor();
+  await page.evaluate(()=>document.fonts.ready);
+  await noOverflow(page,width);
+  await page.screenshot({path:join(evidence,'archive-'+width+'.jpg'),quality:80});
   await page.goto(root+'ai-engineering/');
   await noOverflow(page,width);
   await page.goto(root);

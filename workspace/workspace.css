@@ -27,7 +27,7 @@ button,input,select,textarea{font:inherit}
 button,a{touch-action:manipulation}
 a{color:inherit;text-underline-offset:4px}
 button{cursor:pointer;color:inherit}
-button:disabled{cursor:wait;opacity:.8}
+button:disabled{cursor:wait;opacity:.85}
 a:hover{color:var(--gold)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 button,input,select,textarea{min-width:0}
@@ -46,15 +46,15 @@ p{max-width:68ch}
 .sidebar{position:sticky;top:0;height:100svh;background:var(--white);border-right:1px solid var(--line);color:var(--ink);display:flex;flex-direction:column;padding:27px 19px 22px;gap:34px}
 .brand{display:flex;gap:10px;align-items:center;text-decoration:none;font:550 1.85rem var(--sans);letter-spacing:-.06em;color:var(--ink)}
 .brand:hover{color:var(--gold)}
-.brand img{width:40px;height:40px}
+.sidebar .brand img{width:40px;height:40px}
 .studio-label{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 9px 0}
 .nav{display:grid;gap:7px}
 .nav a{border-radius:7px;padding:12px 10px;text-decoration:none;display:flex;align-items:center;gap:9px;color:var(--copy);font-size:.9rem;line-height:1.35}
 .nav a:hover{background:var(--raised);color:var(--ink)}
 .nav a[aria-current=page]{background:var(--raised);color:var(--gold);box-shadow:inset 3px 0 var(--gold);font-weight:600}
 .nav svg{width:19px;height:19px;flex:none}
-.nav .count{font:600 .81rem var(--mono);background:#ffffff1a;color:inherit;margin-left:auto;padding:3px 7px;border-radius:4px}
-.nav a[aria-current] .count{background:var(--raised)}
+.nav .count{font:600 .81rem var(--mono);background:var(--raised);color:inherit;margin-left:auto;padding:3px 7px;border-radius:4px}
+.nav a[aria-current] .count{background:var(--paper)}
 .side-bottom{margin-top:auto;padding:0 10px;font-size:.84rem;color:var(--muted)}
 .side-bottom strong{font-size:.9rem;color:var(--gold);display:block;margin-bottom:7px}
 .side-bottom a{display:inline-flex;gap:6px;margin-top:22px;color:var(--ink);min-height:44px;align-items:center}
@@ -97,7 +97,7 @@ p{max-width:68ch}
 .quiet{color:var(--muted);font-size:.88rem}
 .filterline{display:flex;justify-content:space-between;align-items:center;padding:16px 21px 13px;border-bottom:1px solid var(--line);gap:15px;flex-wrap:wrap}
 .filters{display:flex;gap:14px;flex-wrap:wrap}
-.filters button{border:none;background:none;padding:8px 0;color:var(--muted);font-size:.875rem;border-bottom:2px solid transparent}
+.filters button{min-height:44px;border:none;background:none;padding:8px 0;color:var(--muted);font-size:.875rem;border-bottom:2px solid transparent}
 .filters button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);font-weight:650}
 .search{position:relative;flex:1;max-width:235px;min-width:150px}
 .search input{width:100%;padding:9px 10px 9px 34px;font-size:.875rem;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
@@ -203,7 +203,8 @@ input[type=checkbox]{appearance:auto;accent-color:var(--gold);width:18px;height:
 .notice .button{margin-top:12px}
 .alert{position:sticky;top:0;z-index:10;margin:0 0 22px;padding:15px 18px;border:1px solid var(--error);border-radius:8px;background:var(--error-bg);color:var(--error);display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:.93rem}
 .alert.success{border-color:var(--success);background:var(--success-bg);color:var(--success)}
-.alert button{background:none;border:0;display:flex;padding:5px;align-items:center}
+.content:has(.case-head .hold) .alert.success{color:var(--amber);border-color:currentColor;background:var(--amber-bg)}
+.alert button{background:none;border:0;display:flex;min-width:44px;min-height:44px;align-items:center;justify-content:center}
 .alert svg{width:20px;height:20px}
 .timeline{list-style:none;padding:0;display:grid;gap:0}
 .timeline li{font-size:.85rem;line-height:1.5;border-left:1px solid var(--line);padding:0 0 21px 16px;position:relative;margin-left:3px}
@@ -213,7 +214,7 @@ input[type=checkbox]{appearance:auto;accent-color:var(--gold);width:18px;height:
 .timeline .actor{font-size:.73rem;color:var(--muted);display:block;margin-top:4px}
 .events-panel h3{margin-bottom:20px}
 .test-controls{margin-top:25px;border-top:1px solid var(--line);padding-top:15px}
-.test-controls summary{font-size:.86rem;font-weight:550;color:var(--muted);cursor:pointer;min-height:32px}
+.test-controls summary{font-size:.86rem;font-weight:550;color:var(--muted);cursor:pointer;min-height:44px}
 .test-controls p{font-size:.84rem;color:var(--muted);margin:9px 0 15px}
 .test-controls .button{font-size:.82rem;min-height:44px;padding:9px 12px}
 
@@ -223,7 +224,7 @@ input[type=checkbox]{appearance:auto;accent-color:var(--gold);width:18px;height:
 .invoice-line strong{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .invoice-line.first{border-top:1px solid var(--line)}
 .invoice-line small{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
-.invoice-line.diff{border:0;color:var(--error);background:var(--error-bg);margin:0 -13px;padding:13px;border-radius:0 0 7px 7px;font-weight:600}
+.invoice-line.diff{border:0;color:var(--error);background:var(--error-bg);row-gap:6px;padding:13px;border-radius:0 0 7px 7px;font-weight:600}
 .completed-icon{width:50px;height:50px;display:grid;place-items:center;border-radius:50%;background:var(--success-bg);color:var(--success);margin-bottom:18px}
 .completed-icon svg{width:27px;height:27px}
 .completed-reference{padding:18px 0;font:500 .95rem var(--mono);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -492,9 +493,9 @@ to{opacity:1;transform:translateY(0)}
 
 .demo-cue{background:var(--white);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;margin:18px 0 22px;padding:16px 20px}
 
-.demo-cue .eyebrow{margin-bottom:5px}
+.demo-cue .eyebrow{margin-bottom:10px}
 
-.demo-cue h2{font-size:clamp(1.55rem,3vw,2rem);margin-bottom:6px}
+.demo-cue h2{font-size:clamp(1.55rem,3vw,2rem);margin-bottom:12px}
 
 .demo-cue p:last-child{color:var(--muted)}
 
@@ -533,7 +534,7 @@ input,textarea,select{accent-color:var(--gold)}
 }
 @media(max-width:720px){
   .sidebar{border-right:0}
-  .demo-start{margin:4px 0}
+  .demo-start{margin:4px 0;scroll-margin-block:20px}
   .demo-message{margin:19px 0 17px}
   .nav a{min-height:44px}
 }
@@ -546,4 +547,7 @@ input,textarea,select{accent-color:var(--gold)}
   .room-option{display:flex;flex-direction:column;gap:8px}
   .room-option .button{align-self:stretch}
   .quote-top{flex-wrap:wrap}
+}
+@media(max-width:360px){
+  .demo-start{scroll-margin-block-end:52px}
 }

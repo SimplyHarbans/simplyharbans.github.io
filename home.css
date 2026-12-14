@@ -1,6 +1,5 @@
 /* The introduction and the instrument share a single transport. */
 .intro {
-  overflow: clip;
   background: radial-gradient(ellipse 45% 80% at 76% 45%, #1b2a3c80, transparent),
     radial-gradient(ellipse 28% 45% at 76% 45%, #b88c4720, transparent);
 }
@@ -9,7 +8,7 @@
   grid-template-columns: 1.14fr 1fr;
   column-gap: 5%;
   align-items: center;
-  padding-block: clamp(48px, 5vw, 78px) 50px;
+  padding-block: clamp(42px, 4.35vw, 68px) 44px;
 }
 .stage > * { min-width: 0 }
 .discipline, .listen-caption {
@@ -23,7 +22,7 @@
 .stage h1 {
   margin: 24px 0 18px;
   font: 550 clamp(3.5rem, 6.65vw, 5.7rem)/1.01 var(--sans);
-  letter-spacing: -.075em;
+  letter-spacing: -.056em;
   text-wrap: initial;
 }
 .stage h1 br { display: block }
@@ -117,16 +116,20 @@
   .story { gap: 6% }
 }
 @media (max-width: 800px) {
-  .stage { display: flex; flex-direction: column; align-items: stretch; padding: 34px 0 32px }
+  .stage { grid-template-columns: 68% 30%; gap: 0 2%; padding: 34px 0 32px }
+  .hero-copy { display: contents }
+  .stage .hero-copy > *, .selected-case { grid-column: 1/-1 }
+  .stage .hero-copy h1 { grid-column: 1; grid-row: 2; margin: 0 }
+  .discipline { margin-bottom: 12px }
   .stage h1 { font-size: clamp(2.5rem, 9.3vw, 4.2rem); margin: 18px 0 15px }
   .stage .hero-lead, .mission { max-width: none; margin-top: 12px; line-height: 1.55 }
-  .signature { position: absolute; top: 68px; right: 0; width: 27% }
-  .stage { position: relative }
-  .listen-caption { margin: 0; position: absolute; font-size: .64rem; top: 100%; line-height: 1.2; letter-spacing: 0; white-space: nowrap; text-transform: none }
+  .signature { grid-area: 2/2/3/3; width: 100%; max-width: 152px; justify-self: end }
+  .listen-caption { margin-top: 4px; font-size: .72rem; line-height: 1.3; letter-spacing: 0; text-transform: none; text-wrap: balance; overflow-wrap: anywhere; max-width: 100% }
+  #audio-error { overflow-wrap: anywhere }
   .wave, .studio-link { display: none }
   .transport { inset: 36%; box-shadow: 0 0 0 2px #0a1018 }
   .transport svg { width: 60% }
-  .position { margin-top: max(18px, 6vw); font-size: clamp(.96rem, 3.6vw, 1.15rem) }
+  .position { margin-top: 12px; font-size: clamp(.96rem, 3.6vw, 1.15rem) }
   .selected-case { margin-top: 19px; padding-top: 16px }
   .stage .actions { margin-top: 17px; gap: 10px }
   .story { grid-template-columns: 1fr; gap: 32px }
@@ -139,21 +142,28 @@
   .tunings button { font-size: .84rem; padding: 8px 11px }
 }
 @media (min-width: 520px) and (max-width: 800px) {
-  .signature { width: min(23%, 155px); top: 56px }
+  .signature { max-width: 144px }
 }
 @media (max-width: 519px) {
   .stage { padding: 23px 0 26px }
   .discipline { font-size: .675rem; letter-spacing: .07em }
   .discipline span { display: block; margin-top: 2px }
   .discipline span::before { content: none }
-  .signature { top: 63px; width: 28% }
-  .stage h1 { margin-top: 16px; font-size: 9.15vw }
+  .signature { align-self: center }
+  .stage h1 { margin-top: 16px; font-size: 9.5vw }
   .stage .actions .button { flex: 1 0 100%; min-height: 49px; font-size: .92rem; padding: 10px 6px }
   .stage .hero-lead,.mission { font-size: .95rem; line-height: 1.5 }
-  .stage .mission { display: none }
-  .stage .position { margin-top: 8vw; line-height: 1.35 }
+  .stage .mission { font-size: .88rem; line-height: 1.45; margin-top: 7px }
+  .stage .position { margin-top: 14px; line-height: 1.35 }
   .selected-case h2 { font-size: clamp(1rem,4.65vw,1.24rem) }
   .selected-case a { gap: 6px }
   .selected-case p { font-size: .8rem }
   .demo-note { font-size: .75rem }
 }
+@media (max-width: 365px) {
+  .stage .mission { display: none }
+  .stage .hero-copy h1 { font-size: 9.55vw }
+}
+.story .text-link span,.work-row .text-link span { margin-left: .4em }
+#sound .art { max-width: 450px }
+#sound #pan { inset: 8.5% }

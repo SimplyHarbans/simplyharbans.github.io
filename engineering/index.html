@@ -4,10 +4,10 @@
 <base href="../">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f5ef">
+<meta name="theme-color" content="#0a1018">
 <title>Engineering studies · Harbans Grewal</title>
-<link rel="canonical" href="https://simplyharbans.github.io/">
-<meta property="og:url" content="https://simplyharbans.github.io/">
+<link rel="canonical" href="https://simplyharbans.github.io/engineering/">
+<meta property="og:url" content="https://simplyharbans.github.io/engineering/">
 <meta property="og:title" content="Harbans Singh Grewal | Forward deployed engineering &amp; applied AI">
 <meta property="og:description" content="Applied AI in enterprise delivery, a six-team migration and a working booking recovery demo.">
 <meta property="og:type" content="website">
@@ -19,36 +19,39 @@
 <script type="module" src="routing-cost.mjs?v=2256a30507"></script>
 <script src="portfolio.js?v=b0827a419b" defer></script>
 <script type="module" src="catalog.mjs?v=bdfe087687"></script>
-<script src="handpan.js?v=ebe074eff7" type="module"></script>
+<script src="handpan.js?v=7" type="module"></script>
 <script type="module" src="studio.mjs?v=c2ebf322ac"></script>
+<link rel="stylesheet" href="engineering/archive.css">
 </head>
 <body>
 <a href="engineering/#main" class="skip">Skip to main content</a>
 <header class="wrap">
-  <a class="home" href="engineering/#main"><img class="brand-mark" alt="" src="assets/branding/mandala.png" width="128" height="128"><span>Harbans Grewal</span></a>
+  <a class="home" href="./"><img class="brand-mark" alt="" src="assets/branding/mandala.png" width="128" height="128"><span>Harbans Grewal</span></a>
   <a class="gh mobile-gh" href="https://github.com/SimplyHarbans">GitHub <span aria-hidden="true"><svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></span></a>
-  <nav aria-label="Main"><a href="engineering/#work">Work</a><a href="engineering/#career">Career</a><a href="desk/">Timbre</a><a href="engineering/#projects">Projects</a><a href="engineering/#sound">Music</a></nav>
+  <nav aria-label="Main"><a href="engineering/#work">Work</a><a href="engineering/#career">Career</a><a href="timbre/">Timbre</a><a href="engineering/#projects">Projects</a><a href="engineering/#sound">Music</a></nav>
   <a class="gh desktop-gh" href="https://github.com/SimplyHarbans">GitHub <span aria-hidden="true"><svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></span></a>
 </header>
 <main id="main">
   <section class="hero wrap" aria-labelledby="name">
     <div class="bio">
-      <p class="over"><span class="location"></span> Oslo, Norway <span class="sep">/</span> Open to international travel</p>
-      <div class="signature"><h1 id="name">Harbans<br>Singh <em>Grewal</em></h1><a class="mini-pan" href="engineering/#sound" aria-label="Visit the playable handpan"><canvas id="mini-steel" width="180" height="180" aria-hidden="true"></canvas></a></div>
-      <p class="role">Technical Lead &amp; Solutions Architect</p>
-      <p class="intro">I work with customers from discovery through production. I built a multi-agent system for software delivery and led the modernisation of airline booking and payment platforms.</p>
-      <p class="clients"><strong>12+ years of engineering</strong> · Wallenius Wilhelmsen, Widerøe / Norwegian, Storebrand / SPP Technology and JPMorgan Chase.</p>
-      <div class="cta"><a class="primary" href="Harbans-Grewal-CV.pdf?v=20261214-studio">CV <span aria-hidden="true">↓</span></a><a href="desk/">Try Timbre</a><a href="desk/#ai">AI trial</a></div>
+      <p class="over">Harbans Singh Grewal · Archive</p>
+      <h1 id="name">Engineering<br>studies.</h1>
+      <p class="intro">Earlier experiments in recovery, policy retrieval and model selection. For the current booking workflow, open the guided demo.</p>
+      <div class="cta"><a class="primary" href="./">Portfolio</a><a href="workspace/#/demo">Current demo</a><a href="ai-engineering/">AI engineering</a></div>
     </div>
-    <figure class="art" aria-label="A playable nine-note handpan in D Kurd">
+    <figure class="art" aria-label="Interactive steel instrument">
       <div class="instrument">
-        <div class="plate" aria-hidden="true"><span class="stamp">D3</span><span class="stamp">A4</span></div>
+        <div class="plate" aria-hidden="true"></div>
         <div id="pan" role="group" aria-label="Select a tone field to hear its note"><canvas id="steel" aria-hidden="true"></canvas></div>
       </div>
-      <figcaption><button type="button" id="toggle" aria-pressed="false"><span aria-hidden="true" class="play"></span><span id="playtext">Play study</span></button>
+      <figcaption><button type="button" id="toggle" aria-pressed="false"><span aria-hidden="true" class="play"></span><span id="playtext">Play piece</span></button>
       <span class="signal" aria-hidden="true"></span>
-      <span id="tone" aria-live="polite">D Kurd · 12 sec</span>
-      <span class="play-hint">Tap any of the nine notes to play the handpan.</span></figcaption>
+      <span id="tone" aria-live="polite">D Kurd</span>
+      <div class="archive-tunings" role="group" aria-label="Choose a tuning">
+        <button type="button" data-tuning="kurd" aria-pressed="true">D Kurd</button>
+        <button type="button" data-tuning="celtic" aria-pressed="false">B Celtic minor</button>
+        <button type="button" data-tuning="major" aria-pressed="false">D major</button>
+      </div><span id="phrase" aria-live="polite"></span><span id="audio-error" role="status"></span></figcaption>
     </figure>
   </section>
   <section class="enterprise" id="work" aria-labelledby="work-title">
@@ -322,8 +325,8 @@
     <div class="aside"><p class="over">06 <span class="sep">/</span> Music</p></div>
     <div><h2 id="sound-title">The Arc of<br><em>Remembering</em></h2>
       <p class="lead">I play handpan and tongue drums. I’m interested in the space after a note, when the overtones are still audible and the next sound could wait.</p>
-      <p>I made a small study in D Kurd for this page. Your browser synthesises each note. Play the piece or touch the nine tone fields to find your own sequence.</p>
-      <div class="cta handpan-link"><a class="primary" href="engineering/#pan">Play the handpan <span aria-hidden="true">↑</span></a></div>
+      <p>Choose D Kurd, B Celtic minor or D major. Your browser synthesises each note. Tap any of the nine tone fields to play along.</p>
+      <div class="cta handpan-link"><a class="primary" href="./#sound">Open the instrument <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
 </main>
