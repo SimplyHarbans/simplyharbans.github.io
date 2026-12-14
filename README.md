@@ -2,7 +2,7 @@
 
 Technical Lead & Solutions Architect · Oslo, Norway · AI systems and enterprise delivery
 
-[Portfolio](https://simplyharbans.github.io/) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf) · [Timbre product](https://simplyharbans.github.io/timbre/)
+[Portfolio](https://simplyharbans.github.io/) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261214-sdi) · [Timbre product](https://simplyharbans.github.io/timbre/)
 
 ## AI engineering
 
@@ -64,7 +64,7 @@ python3 scripts/build-profile.py
 node --test *.test.mjs workspace/*.test.mjs
 ```
 
-`content/career.json` supplies the detailed engagements. `templates/home.html` and `templates/timbre.html` define the main visitor journey. `content/cv.md` supplies both the web CV and PDF. `scripts/build-cv.py` builds the PDF with ReportLab and Inter fonts; its header documents the font directory override. Inspect both rendered pages after a substantive CV edit. The AI case page reuses the checked-in `desk/inference.mjs` observations; its controls explain and replay evidence without making model calls.
+`content/career.json` supplies the detailed engagements. `templates/home.html` and `templates/timbre.html` define the main visitor journey. `content/cv.md` supplies both the web CV and PDF. `scripts/build-cv.py` builds the PDF with ReportLab and Inter fonts. Use Inter 4.1 from the [official release](https://github.com/rsms/inter/releases/tag/v4.1) and ReportLab 4.4.9 to reproduce the reviewed PDF. Extract `extras/ttf/Inter-Regular.ttf` and `extras/ttf/Inter-Bold.ttf` into a scratch directory as `Inter_400Regular.ttf` and `Inter_700Bold.ttf`, then run `CV_FONT_DIR=/path/to/fonts python3 scripts/build-cv.py`. Inspect both rendered pages after a substantive CV edit. The [brand asset record](assets/branding/README.md) documents the local 3D PNG shared by the site and PDF and its original JPEG source. The AI case page reuses the checked-in `desk/inference.mjs` observations; its controls explain and replay evidence without making model calls.
 
 The legacy invoice checker is generated from [reconcile.ts](https://github.com/SimplyHarbans/timbre-invoice-review/blob/bbfaf6371ae6f5a90f348952c841be46e2863776/reconcile.ts). With Node24, run `node sync-check.mjs ../timbre-invoice-review/reconcile.ts --check` to compare it. Report tests use the recorded pilot export.
 

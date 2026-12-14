@@ -17,7 +17,7 @@ export function demoDate(cases, from = new Date()) {
 
 // These cues describe the saved case. They never advance it.
 export function demoCue(record, pending) {
-  if (pending) return [5,'Recover the original booking','The reply was intentionally interrupted. Recover by the same reference before making another reservation.'];
+  if (pending) return [5,'Check the booking attempt','The reply was intentionally interrupted. Check the result using the same reference before making another reservation.'];
   return ({
     REQUESTED:[2,'Make a room offer','Check capacity and step-free access. Offer an eligible room to get an exact total for the two-hour session.'],
     QUOTED:[3,'Record the exact agreement','Check the room, time and price. Record the fictional group’s acceptance of this offer before you book.'],

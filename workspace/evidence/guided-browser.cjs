@@ -26,6 +26,14 @@ async function noOverflow(page,width){
  if (geometry[1]>width) console.log(await page.evaluate(()=>[...document.querySelectorAll('body *')].map(e=>[e.tagName,e.className,Math.round(e.getBoundingClientRect().right),e.textContent.trim().slice(0,45)]).filter(e=>e[2]>innerWidth+1).slice(0,30)));
  assert.deepEqual(geometry,[width,width],page.url());
 }
+async function noPrematureConfirmation(page,booking){
+ const visible=await page.locator('body').innerText();
+ const text=await page.locator('body').textContent();
+ for(const content of [visible,text]){
+  assert.ok(!content.includes(booking.id),'Booking ID leaked while pending on '+page.url());
+  assert.doesNotMatch(content,/reserved at the approved price|reservation is saved|booking was saved|reply lost after commit|room is confirmed|booking confirmed|original booking is saved/i,page.url());
+ }
+}
 (async()=>{
 const browser=await chromium.launch({executablePath:process.env.TIMBRE_CHROMIUM,args:['--no-sandbox']});
 try{
@@ -37,10 +45,20 @@ try{
   await noOverflow(page,width);
   const demoLink=page.getByRole('link',{name:'Try the two-minute Timbre demo',exact:true});
   assert.equal(await demoLink.count(),1);
-  assert.ok((await demoLink.boundingBox()).y<844);
+  const lead=page.locator('.hero-copy .hero-lead').first();
+  const ownership=(await lead.innerText()).replace(/\s+/g,' ');
+  assert.match(ownership,/I built Software Delivery Intelligence/);
+  assert.match(ownership,/AI orchestration/);
+  assert.match(ownership,/Wallenius Wilhelmsen/);
+  const geometry=await page.evaluate(()=>{
+    const bottom=selector=>Math.round(document.querySelector(selector).getBoundingClientRect().bottom);
+    return {viewport:innerHeight,lead:bottom('.hero-copy .hero-lead'),
+      demo:bottom('.hero-copy .actions .button'),sdiHeading:bottom('#system-title')};
+  });
+  assert.ok([geometry.lead,geometry.demo,geometry.sdiHeading].every(bottom=>bottom<=geometry.viewport),JSON.stringify(geometry));
   const cv=page.getByRole('link',{name:'Read my CV',exact:true});
   assert.equal(await cv.getAttribute('href'),'cv/');
-  if(width===1440)await capture(page,'home-desktop.png');
+  if(width===1440||width===320)await capture(page,width===1440?'home-desktop.png':'home-phone.png');
   // Seed an unrelated request through the same adapter. Restart must preserve it.
   const unrelated=await page.evaluate(async()=>{
     const api=(await import('/workspace/adapter.mjs')).makeAdapter('guest');
@@ -63,17 +81,41 @@ try{
   await press(page,'checkbox','I confirm the musician accepted this room, time and total price.','Space'); await press(page,'button','Record approval');
   await heading(page,'Book and interrupt the reply');
   await press(page,'button','Book & interrupt the reply');
-  await heading(page,'Recover the original booking');
+  await heading(page,'Check the booking attempt');
   assert.equal(page.url(),url);
   const interrupted=(await state(page)).cases.find(c=>c.id===id);
   assert.equal(interrupted.booking.amountOre,54000);
   assert.equal(interrupted.approval.quoteId,interrupted.booking.quoteId);
-  assert.equal(await page.getByText(interrupted.booking.id,{exact:true}).count(),0);
-  await page.reload(); await heading(page,'Recover the original booking');
+  await noPrematureConfirmation(page,interrupted.booking);
+  await page.reload(); await heading(page,'Check the booking attempt');
   await noOverflow(page,width);
-  await press(page,'button','Recover confirmation');
+  await noPrematureConfirmation(page,interrupted.booking);
+  await page.getByText('Booking events will appear once the outcome is confirmed.').waitFor();
+  if(width===390)await capture(page,'pending-phone.png');
+  await press(page,'link','Skip guidance, keep this case');
+  await page.getByRole('heading',{name:'Did the booking go through?'}).waitFor();
+  await noPrematureConfirmation(page,interrupted.booking);
+  assert.equal(await page.locator('.progress [aria-current=step]').innerText(),'Booking');
+  await press(page,'link','Schedule');
+  await page.getByRole('heading',{name:'The rehearsal schedule'}).waitFor();
+  assert.equal(await page.locator('.calendar-entry').count(),0);
+  await press(page,'link',/^Requests/);
+  const search=page.getByRole('searchbox');
+  await search.fill(interrupted.booking.id);
+  await page.getByRole('heading',{name:'No matching requests'}).waitFor();
+  await page.goto(url); await heading(page,'Check the booking attempt');
+  await noPrematureConfirmation(page,interrupted.booking);
+  await press(page,'button',width===390?'Retry the same booking':'Recover confirmation');
   await heading(page,'Compare both billing records');
-  assert.equal((await state(page)).cases.find(c=>c.id===id).booking.id,interrupted.booking.id);
+  const recovered=(await state(page)).cases.find(c=>c.id===id);
+  assert.equal(recovered.booking.id,interrupted.booking.id);
+  assert.deepEqual(recovered.events,interrupted.events);
+  const history=await page.locator('.events-panel').innerText();
+  assert.ok(history.includes(interrupted.booking.id));
+  assert.match(history,/reservation is saved/);
+  if(width===390)await capture(page,'recovered-phone.png');
+  await page.reload(); await heading(page,'Compare both billing records');
+  assert.ok((await page.locator('.events-panel').innerText()).includes(interrupted.booking.id));
   await press(page,'button','Compare two matching but wrong amounts');
   await heading(page,'Correct the billing amounts');
   await noOverflow(page,width);
@@ -119,7 +161,7 @@ try{
   assert.equal((await state(page)).cases.find(c=>c.id===next).events.filter(e=>e.type==='quote_created').length,1);
   assert.deepEqual(errors,[]);
   await context.close();
-  console.log(width+'px PASS: keyboard guide, one case across reload and Back, lost reply, hold/correct/close, restart isolation, stale state, layout');
+  console.log(width+'px PASS: hero and CTA within viewport '+JSON.stringify(geometry)+', pending hides outcome across reload and routes, '+(width===390?'same-operation retry':'recovery')+' restores unchanged history, hold/correct/close, restart isolation, stale state, keyboard');
  }
 }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

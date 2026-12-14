@@ -2,15 +2,15 @@
 
 A coordinator-facing workflow for a fictional rehearsal studio: a request queue, room offers, recorded musician approval, reservations, recoverable confirmation, invoice review and final sign-off. A request can be reopened from the queue after reload. Several requests and actual overlapping dates and times are supported.
 
-## Two runtimes, one operator interface
+## Two runtimes, one rehearsal workflow
 
-`index.html` selects the adapter using its runtime meta element. The Spring copy uses `spring`; the public portfolio copy uses `guest`. `app.mjs`, `adapter.mjs`, `workspace.css` and `mark.svg` are otherwise identical.
+`index.html` selects the adapter using its runtime meta element. The packaged Spring desk uses `spring`. The public portfolio desk uses `guest`. They share the adapter design and rehearsal workflow for requests, offers, explicit approval, booking recovery and billing review. The public presentation has moved ahead of the Spring package. Its app, styles and branding differ, and `demo.mjs` and the guided route are guest-only.
 
 | Capability | Spring workspace | Public guest demonstration |
 | --- | --- | --- |
 | Identity | Staff authentication and Spring Security session | Clearly labelled guest; no simulated login |
 | Storage | Authoritative server cases and decision history | This device’s browser storage |
-| Initial requests | An empty workspace for each staff account | Two fictional requests only after explicitly opening the demo; blank start is available |
+| Initial requests | An empty workspace for each staff account | A new fictional request in the guide, or a blank desk or two samples through Requests |
 | Room and price decisions | Server supplied and checked | Local demonstration rules, using integer øre |
 | Booking recovery | Stable operation UUID retained before POST, server replay and recovery | Same visible journey, with local persisted records |
 | AI suggestion | Optional configured Spring AI provider; human review required | Unavailable; no pretend model output |
@@ -69,7 +69,7 @@ Pass `guest-closed-normal.json` and `guest-closed-interrupted.json` from that di
 
 ## Guided guest demonstration
 
-Open `workspace/#/demo` from the portfolio. The guide starts a fictional seven-person request and follows its saved case through the existing offer, approval, booking, recovery and billing actions. Progress comes from the case and its pending booking reference. Reloading the case URL keeps that reference. From the guided request, **Skip guidance, keep this case** opens the same record in the normal desk. **Restart demo** offers a new case and leaves previous requests in the queue. The guest guide uses manual review and stores fictional data on this browser.
+Open `workspace/#/demo` from the portfolio. The guide starts a fictional seven-person request and follows its saved case through the existing offer, approval, booking, recovery and billing actions. Progress comes from the case and its pending booking reference. Reloading the case URL keeps that reference. While confirmation is pending, the desk shows only decisions through approval and withholds the booking from the calendar. Recovery or a successful retry makes the original booking and full saved history visible. From the guided request, **Skip guidance, keep this case** opens the same record in the normal desk. **Restart demo** offers a new case and leaves previous requests in the queue. The guest guide uses manual review and stores fictional data on this browser.
 
 From the repository root, serve a local checkout with `python3 -m http.server 8897 --bind 127.0.0.1` and open `http://127.0.0.1:8897/workspace/#/demo`. For the browser check, use Playwright 1.62.1 and Chromium. They can be installed outside the checkout:
 
@@ -80,4 +80,4 @@ npm install --prefix "$browser_tools" playwright@1.62.1
 NODE_PATH="$browser_tools/node_modules" node workspace/evidence/guided-browser.cjs
 ```
 
-Set `TIMBRE_CHROMIUM` to use an existing Chromium binary, or `TIMBRE_SCREENSHOTS` to save captures to an existing directory. The browser check passed at 1440, 390 and 320 CSS pixels with reduced motion. It exercised keyboard controls, reload during a lost response, the original booking ID, the billing hold and correction, Back, restart isolation and a stale edit from a second tab. Captures show the [desktop homepage](evidence/home-desktop.webp), [phone billing hold](evidence/billing-hold-phone.webp) and [desktop sign-off](evidence/completed-desktop.webp).
+Set `TIMBRE_CHROMIUM` to use an existing Chromium binary, or `TIMBRE_SCREENSHOTS` to save captures to an existing directory. The browser check passed at 1440, 390 and 320 CSS pixels with reduced motion. It exercised keyboard controls and checked the full page for premature success or a leaked ID before recovery and after reload. It checked the normal case view, schedule and search while confirmation was pending. Recovery and same-attempt retry exposed the original ID and unchanged history. The walkthrough also exercised the billing hold and correction, Back, restart isolation and a stale edit from a second tab. Captures show the [320 px homepage](evidence/home-phone.webp), [pending confirmation](evidence/pending-phone.webp), [resolved confirmation](evidence/recovered-phone.webp), [billing hold](evidence/billing-hold-phone.webp) and [desktop sign-off](evidence/completed-desktop.webp).

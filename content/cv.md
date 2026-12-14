@@ -9,11 +9,11 @@ Oslo, Norway · Open to international travel
 
 ## Profile
 
-Architect and hands-on technical lead building AI-assisted systems for enterprise delivery. At Wallenius Wilhelmsen, architected and built Software Delivery Intelligence: persistent project knowledge, coordinated engineering agents and enterprise tools connected to regression tests, database evidence and human release decisions. Bring 12+ years across logistics, aviation, insurance and banking, including Widerøe / Norwegian, Storebrand / SPP and JPMorgan Chase. Own the work from customer discovery and product decisions through implementation, production release and recovery.
+Technical lead and solutions architect with 12+ years in logistics, aviation, insurance and banking. Lead customer discovery, system design and production decisions for Wallenius Wilhelmsen’s Equipment Management System (EMS). Architected and built Software Delivery Intelligence (SDI), the enterprise AI engineering system I use to keep work moving across sessions and verify candidates before release.
 
 **AI engineering** · Multi-agent orchestration, MCP, code-graph retrieval, durable context and task state, structured outputs, source grounding, model evaluation and independent verification.
 
-**Application engineering** · Java, Kotlin tooling, Python, JavaScript/TypeScript, SQL, Spring Boot / AI / Security, React, Angular and enterprise APIs.
+**Application engineering** · Java, Python, JavaScript/TypeScript, SQL, Spring Boot / AI / Security, React, Angular and enterprise APIs.
 
 **Platforms & delivery** · AWS, Azure, Docker, Kubernetes, Terraform, Kafka, messaging, CI/CD, observability, product ownership and stakeholder alignment.
 
@@ -33,10 +33,12 @@ Java 17 · Spring Boot 3 · Angular 17 · Azure Container Apps · Azure SQL · K
 
 #### Software Delivery Intelligence · AI architecture and engineering ownership
 
-- **System ownership** · Architected, built and used a multi-agent engineering system for investigation, implementation, review and release preparation. Directed AI-assisted implementation and defined its architecture, operating boundaries and acceptance standards.
-- **Context and orchestration** · Separated project knowledge from operational worklogs. Designed code-graph retrieval, durable task state and coordinator/builder/reviewer roles. Task packets specify read/write scope, stop conditions and return contracts; checkpoints support session reconstruction and independent review.
-- **Tools, verification and release** · Connected repositories, Azure DevOps, pipelines, database evidence and browser checks through MCP and structured tools. Replayed staged patches against recorded source versions in a clean workspace, checked resulting hashes and bound human release to the verified candidate; confirmed the outcome from the receiving system.
-- **Verified delivery case** · Directed investigation of stale voyage-schedule data to ORM flush ordering before a SQL merge. Reviewed the failing-before/passing-after regression and database comparison, then raised the pull request the team merged.
+SDI brings scattered enterprise context into a workflow that can resume after an interrupted session. It gives agents bounded authority and provides evidence for accepting a specific change.
+
+- **Architecture and ownership** · Architected and built the multi-agent engineering system I use to deliver EMS. Direct AI-assisted implementation of project knowledge, orchestration, enterprise tool integration and release controls.
+- **Knowledge and coordination** · Separate persistent project knowledge from task state. Combine code-graph retrieval, coordinator, builder and independent reviewer roles, and resumable checkpoints. Typed handoffs specify allowed reads and writes, constraints, stop conditions and required evidence.
+- **Tool execution and authority** · Connect Git, Azure DevOps, CI/CD, SQL and browser evidence through MCP and structured tools. Designed deterministic, fail-closed policy checks for supported agent operations and human authorization for protected changes.
+- **Verification and release** · Design independent review around the exact candidate. Replay staged patches in a clean workspace against recorded source versions and verify output hashes. Bind human release to the reviewed candidate and check the result in the receiving system or runtime.
 
 #### Customer, architecture and production ownership
 

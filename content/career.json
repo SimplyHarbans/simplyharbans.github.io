@@ -36,10 +36,10 @@
         {
           "heading": "Build intelligence around the delivery lifecycle",
           "paragraphs": [
-            "I architected and built Software Delivery Intelligence for work on this engagement, directing AI-assisted implementation and defining its acceptance standards. It coordinates project understanding, engineering tasks, specialist agents, enterprise tools and verification across a delivery workflow.",
+            "I architected and built Software Delivery Intelligence, the enterprise AI engineering orchestration system I use to deliver EMS. I direct its AI-assisted implementation and set the operating boundaries and evidence required to accept a candidate.",
             "Canonical project knowledge is kept separate from operational worklogs. Durable task state, session reconstruction and a code graph retain decisions and relationships across services. Staleness flags help distinguish current retrieval evidence from context that needs rechecking.",
             "Coordinator, builder and reviewer roles exchange scoped task packets: intended outcome, locked decisions, permitted reads and writes, stop conditions and a return contract. Tool policy examines the resolved operation and target before execution. The workflow makes delegated work and its authority explicit.",
-            "A proposed patch is replayed against its recorded source state in a clean workspace. Before/after checks and resulting file hashes identify the candidate that passed verification. Human release control is bound to that candidate; read-back from the receiving system establishes the result of the action.",
+            "The candidate verification workflow replays a staged patch against its recorded source state in a clean workspace. Starting-state and file integrity checks identify what was reviewed. I bind the release decision to the reviewed candidate and use read-back from the receiving system or runtime to observe the result.",
             "[Explore the architecture, the delivery case and the public model evaluation](../../ai-engineering/)."
           ]
         },
@@ -58,7 +58,7 @@
           ]
         }
       ],
-      "boundary": "Client implementation stays private, and the broader portable Software Delivery Intelligence product remains in development."
+      "boundary": "SDI is the delivery system I use in my EMS work. The client implementation remains private. These examples document specific mechanisms and delivery decisions."
     },
     {
       "slug": "wideroe-norwegian",

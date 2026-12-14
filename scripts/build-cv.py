@@ -9,15 +9,20 @@ from pathlib import Path
 from html import escape
 import os
 import re
+from reportlab import rl_config
 from reportlab.pdfgen import canvas
 from reportlab.platypus import SimpleDocTemplate, Paragraph, PageBreak, Spacer
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
+from reportlab.lib.utils import ImageReader
+from PIL import Image
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
+BRAND = ROOT/'assets/branding/harbans-mandala-3d.png'
+rl_config.useA85 = False
 FONT = Path(os.environ.get('CV_FONT_DIR', '/usr/share/fonts/truetype/artifacts/inter'))
 pdfmetrics.registerFont(TTFont('Inter', str(FONT/'Inter_400Regular.ttf')))
 pdfmetrics.registerFont(TTFont('Inter-Bold', str(FONT/'Inter_700Bold.ttf')))
@@ -46,6 +51,7 @@ def rich(text):
 
 class CVCanvas(canvas.Canvas):
     def __init__(self, *args, **kwargs):
+        kwargs['invariant'] = 1
         super().__init__(*args,**kwargs)
         self._pages=[]
     def showPage(self):
@@ -55,6 +61,8 @@ class CVCanvas(canvas.Canvas):
         count=len(self._pages)
         for state in self._pages:
             self.__dict__.update(state)
+            if self._pageNumber == 1:
+                self.draw_mark()
             self.setStrokeColor(LINE)
             self.setLineWidth(.45)
             self.line(41,37,A4[0]-41,37)
@@ -64,6 +72,19 @@ class CVCanvas(canvas.Canvas):
             self.drawRightString(A4[0]-41,25,f'{self._pageNumber} / {count}')
             super().showPage()
         super().save()
+
+    def draw_mark(self):
+        size = 42
+        x, y = A4[0] - 41 - size, A4[1] - 36 - size
+        self.saveState()
+        circle = self.beginPath()
+        circle.circle(x + size / 2, y + size / 2, size / 2)
+        self.clipPath(circle, stroke=0, fill=0)
+        with Image.open(BRAND) as source:
+            mark = source.convert('RGBA')
+        mark.thumbnail((300, 300), Image.Resampling.LANCZOS)
+        self.drawImage(ImageReader(mark), x, y, width=size, height=size, mask='auto')
+        self.restoreState()
 
 story=[]
 for line in (ROOT/'content/cv.md').read_text().splitlines():

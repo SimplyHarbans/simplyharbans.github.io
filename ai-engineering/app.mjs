@@ -14,13 +14,13 @@ export const architecture = {
     question:'What should the delegate change, what must it preserve, and what should it return?',
     choice:'Typed delegation packets carry locked decisions, permitted reads, write scope, stop conditions and an expected return. Coordinator, builder and independent reviewer have separate responsibilities.',
     purpose:'A worker starting without the conversation receives the task contract. Checkpoints and evidence come back to the coordinator for reconciliation.',
-    review:'The returned candidate, findings and unanswered questions against the commissioned scope. A reviewer’s fresh context helps challenge assumptions in the builder’s work.'
+    review:'Check the returned candidate, findings and unanswered questions against the declared scope and evidence contract. An independent reviewer can challenge assumptions in the builder’s work.'
   },
   tools: {
     number:'03 / ENTERPRISE TOOLS', title:'Work across the delivery environment.',
     question:'Which system can establish the fact or perform the step this task needs?',
-    choice:'Structured tools and MCP connect repositories, Azure DevOps, pipelines, database evidence and browser checks. A deterministic permission core classifies the resolved operation and its target.',
-    purpose:'Allowed, restricted and human-released actions have explicit boundaries. Read-only database templates and scoped access constrain investigation on enterprise systems.',
+    choice:'Structured tools and MCP connect repositories, Azure DevOps, pipelines, database evidence and browser checks. Deterministic policy checks evaluate supported tool actions using the resolved operation and target, with a fail-closed default.',
+    purpose:'An agent can gather evidence within its task scope. Protected changes require human authorization, and scoped access constrains investigation on enterprise systems.',
     review:'The actual operation, its authority and the receiving system’s read-back. When an upload service rewrites a document, structured content comparison can verify what the recipient sees.'
   },
   verification: {
@@ -28,12 +28,12 @@ export const architecture = {
     question:'Does the evidence establish the effect of this specific candidate?',
     choice:'A candidate is staged as a unified diff against a recorded preimage, replayed in a fresh directory and checked against SHA-256 hashes of the resulting files. Independent review examines the candidate and its premises.',
     purpose:'Hash verification establishes which bytes would land. Regression, database and browser checks establish bounded facts about their behaviour; review challenges what the tests missed.',
-    review:'The exact candidate, findings and unresolved checks. The delivery system’s own configuration-adoption path checked hashes without requiring the final review verdict; closing that enforcement gap is part of product acceptance.'
+    review:'The reviewed patch and its starting state, the integrity checks and the evidence for its behavior. Record unresolved checks for the release decision.'
   },
   release: {
     number:'05 / RELEASE JUDGMENT', title:'Keep acceptance accountable.',
     question:'Should this candidate advance, and what happens if recovery is needed?',
-    choice:'Human release is bound to an exact candidate package. The gate rechecks the bound facts at execution, followed by runtime read-back. I retain the release decision.',
+    choice:'The release workflow binds a human decision to a specific candidate. Execution rechecks the bound facts, and read-back checks what the runtime or receiving system actually observed.',
     purpose:'Approval applies to the reviewed artifact and its recovery assumptions. Changed bytes or changed release facts require a fresh decision.',
     review:'Candidate identity, current holds, release evidence and recovery constraints. On EMS, a schema change made the old application an unsafe fallback and required forward-only recovery.'
   }

@@ -1,0 +1,13 @@
+.brand-mark {
+  width: 32px;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  flex: none;
+  object-fit: contain;
+}
+
+.home .brand-mark { width: 38px; }
+.head .brand-mark { width: 34px; }
+.sidebar .brand-mark { width: 36px; }
+.mast .brand-mark { width: 30px; }

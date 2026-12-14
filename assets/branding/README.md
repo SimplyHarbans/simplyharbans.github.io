@@ -1,0 +1,13 @@
+# Harbans Grewal’s mark
+
+`harbans-mandala-3d.png` is the user-supplied generated 3D derivative of Harbans’s purple mandala. The portfolio headers and favicon serve this local PNG. The CV uses the same source image. [Supplied source commit](https://github.com/SimplyHarbans/simplyharbans.github.io/blob/c1552204b7e88c20494af550c7c49e84e9f3ce0d/brand/harbans-mandala-3d.png)
+
+- 1254 × 1254 pixels with transparency
+- 1,865,067 bytes
+- SHA-256 `7b6529d081c292ef6c9fc8522cce884c7eccf0c913fecebefa8e8887a15ac2f6`
+
+`harbans-mandala.jpg` preserves the exact 900 × 900 channel avatar supplied and authorized by Harbans Singh Grewal from his [@securityhackanizer YouTube channel](https://www.youtube.com/@securityhackanizer).
+
+- 99,690 bytes
+- SHA-256 `ffc757c2f00cd751ece2e369f3872783a9d2aaa9a993be58526a349120d9ba3d`
+- [Original YouTube CDN image](https://yt3.googleusercontent.com/ytc/AIdro_kLmMhlfIMulDW5STZhmBCQCC_ZUO3HKXTGt2G2wu1kkh0=s900-c-k-c0x00ffffff-no-rj)
