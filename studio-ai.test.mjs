@@ -38,3 +38,13 @@ test('the studio, case study, CV and AI pages all lead to the same service',()=>
     assert.ok(page.includes('studio-ai/'), file);
   }
 });
+
+test('the comparison keeps all 16 cases and reports the two changes in outcome',()=>{
+  const baseline=JSON.parse(load('first-review.json'));
+  assert.equal(baseline.operatorModelSha256,report.operatorModelSha256);
+  assert.equal(baseline.fixturesSha256,report.fixturesSha256);
+  assert.deepEqual([baseline.summary.correct,report.summary.correct],[4,6]);
+  assert.deepEqual([baseline.summary.p95Ms,report.summary.p95Ms],[15321,16548]);
+  assert.deepEqual([baseline.summary.modelCalls,report.summary.modelCalls],[23,23]);
+  assert.deepEqual(report.results.filter((r,i)=>baseline.results[i].outcome!==r.outcome).map(r=>r.case),['probe-01','probe-02']);
+});

@@ -4,6 +4,10 @@ Technical Lead & Solutions Architect · Oslo, Norway · AI systems and enterpris
 
 [Portfolio](https://simplyharbans.github.io/) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261214-057eb18e) · [Port call](https://simplyharbans.github.io/port-call/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
 
+## Software Delivery Intelligence
+
+I architected and built a multi-agent system for end-to-end delivery on Wallenius Wilhelmsen EMS. [Follow the six stages](https://simplyharbans.github.io/ai-engineering/#lifecycle) from planning rules through implementation, review and runtime verification. Then [change the release conditions](https://simplyharbans.github.io/ai-engineering/#release-check) and inspect the [public exercise](ai-engineering/release.mjs). The enterprise implementation stays private.
+
 ## Start with a failure
 
 [Reproduce a passing case and an invoice hold](workspace/evidence/acceptance/) from a real browser run with synthetic data. No account, model download or browser installation is needed for this check.

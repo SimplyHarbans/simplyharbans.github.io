@@ -71,7 +71,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
   assert.equal(await demoLink.count(),1);
   const lead=page.locator('.hero-copy .hero-lead').first();
   const ownership=(await lead.innerText()).replace(/\s+/g,' ');
-  assert.match(ownership,/I built Software Delivery Intelligence/);
+  assert.match(ownership,/I architected and built Software Delivery Intelligence/);
   assert.match(ownership,/AI orchestration/);
   assert.match(ownership,/Wallenius Wilhelmsen/);
   const cv=page.getByRole('link',{name:'Read my CV',exact:true});

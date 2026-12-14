@@ -22,6 +22,14 @@ An independent Codex Cloud run put the same binary and libraries under one insta
 
 Several settings changed together. The library comparison tells me why the optimised backend was missing. It does not tell me how much of the total speedup belongs to each change.
 
+## An available model can still miss the booking
+
+The [first working run](../../studio-ai/first-review.json) returned four correct drafts from eight clear requests. In three misses the second reading disagreed with a proposal that had already passed the source checks.
+
+I changed only the review prompt. I made it explicit that a short note or a polite question can be a booking request. The [next run](../../studio-ai/live-evaluation.json) recovered two cases. Both runs made 23 model calls and withheld all eight unsuitable requests. The slowest draft took 16.55 seconds on the second runner, up from 15.32 seconds on the first.
+
+I would keep manual entry available. Two Norwegian requests still needed it. I would also collect fresh phrasing before making a claim about accuracy. These examples had just helped me write the new prompt.
+
 ## What I check before handing over the desk
 
 The web probe checks that a coordinator can reach the application. The [live suite](../../studio-ai/) signs in, submits a labelled request and follows its trace through both model passes. For each correct draft it also tries to export the fields before review. That attempt has to fail.

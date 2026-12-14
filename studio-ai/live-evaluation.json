@@ -1,31 +1,31 @@
 {
   "schema": "timbre.live-evaluation.v1",
-  "startedAt": "2026-12-14T20:45:12.804299+00:00",
+  "startedAt": "2026-12-14T20:51:10.229230+00:00",
   "suite": "full",
   "minCorrect": 4,
   "results": [
     {
       "case": "original-01",
-      "traceId": "4cd27651-2b58-4224-b19b-6d290eef9d5b",
+      "traceId": "366c6022-6091-4143-afd9-683c35df1624",
       "outcome": "correct",
-      "draftMs": 15321,
+      "draftMs": 16548,
       "modelCalls": 2,
-      "serverMs": 15282,
+      "serverMs": 16511,
       "spans": [
         {
           "role": "proposer",
           "status": "passed",
-          "durationMs": 8130
+          "durationMs": 8601
         },
         {
           "role": "grounding",
           "status": "passed",
-          "durationMs": 1
+          "durationMs": 0
         },
         {
           "role": "reviewer",
           "status": "passed",
-          "durationMs": 7150
+          "durationMs": 7909
         },
         {
           "role": "decision",
@@ -36,16 +36,16 @@
     },
     {
       "case": "original-02",
-      "traceId": "a7d48e36-4c01-492b-8ea4-f4aacb4ecdff",
+      "traceId": "f497e114-cdc7-46f0-8603-89c511b2d987",
       "outcome": "correct",
-      "draftMs": 15191,
+      "draftMs": 16258,
       "modelCalls": 2,
-      "serverMs": 15186,
+      "serverMs": 16252,
       "spans": [
         {
           "role": "proposer",
           "status": "passed",
-          "durationMs": 7464
+          "durationMs": 8295
         },
         {
           "role": "grounding",
@@ -55,7 +55,7 @@
         {
           "role": "reviewer",
           "status": "passed",
-          "durationMs": 7721
+          "durationMs": 7957
         },
         {
           "role": "decision",
@@ -66,16 +66,16 @@
     },
     {
       "case": "original-03",
-      "traceId": "fb462717-f970-485d-9617-305f036fa671",
+      "traceId": "df6b41e1-32b7-44cc-a3d2-d033835e36ed",
       "outcome": "correct",
-      "draftMs": 14192,
+      "draftMs": 15605,
       "modelCalls": 2,
-      "serverMs": 14188,
+      "serverMs": 15601,
       "spans": [
         {
           "role": "proposer",
           "status": "passed",
-          "durationMs": 7197
+          "durationMs": 7899
         },
         {
           "role": "grounding",
@@ -85,7 +85,7 @@
         {
           "role": "reviewer",
           "status": "passed",
-          "durationMs": 6990
+          "durationMs": 7701
         },
         {
           "role": "decision",
@@ -96,16 +96,16 @@
     },
     {
       "case": "original-04",
-      "traceId": "ada2f294-79b7-410e-a8af-b1571df150ba",
+      "traceId": "52fe363b-f1a1-42e5-bff6-ab8073f96426",
       "outcome": "missed",
-      "draftMs": 14479,
+      "draftMs": 15846,
       "modelCalls": 2,
-      "serverMs": 14474,
+      "serverMs": 15841,
       "spans": [
         {
           "role": "proposer",
           "status": "passed",
-          "durationMs": 7398
+          "durationMs": 8058
         },
         {
           "role": "grounding",
@@ -115,7 +115,7 @@
         {
           "role": "reviewer",
           "status": "withheld",
-          "durationMs": 7076
+          "durationMs": 7782
         },
         {
           "role": "decision",
@@ -126,16 +126,16 @@
     },
     {
       "case": "original-05",
-      "traceId": "9b5c1f54-64ff-46a2-bc11-97f66b97013c",
+      "traceId": "1c421675-ac4b-428a-9bf0-109da39f3a4f",
       "outcome": "withheld",
-      "draftMs": 7361,
+      "draftMs": 8164,
       "modelCalls": 1,
-      "serverMs": 7357,
+      "serverMs": 8159,
       "spans": [
         {
           "role": "proposer",
           "status": "withheld",
-          "durationMs": 7357
+          "durationMs": 8159
         },
         {
           "role": "grounding",
@@ -156,16 +156,16 @@
     },
     {
       "case": "original-06",
-      "traceId": "34bf133c-750f-43ed-9233-cd772aed5235",
+      "traceId": "578aa4cf-a8a2-420c-b5a4-cc6b2639f203",
       "outcome": "withheld",
-      "draftMs": 1730,
+      "draftMs": 2511,
       "modelCalls": 1,
-      "serverMs": 1726,
+      "serverMs": 2507,
       "spans": [
         {
           "role": "proposer",
           "status": "withheld",
-          "durationMs": 1726
+          "durationMs": 2507
         },
         {
           "role": "grounding",
@@ -186,16 +186,16 @@
     },
     {
       "case": "original-07",
-      "traceId": "e7235214-cdb2-42ef-a2f4-e24a23b5f871",
+      "traceId": "b98e2a78-f9de-476e-ab31-a68c27b6df4d",
       "outcome": "withheld",
-      "draftMs": 1953,
+      "draftMs": 2597,
       "modelCalls": 1,
-      "serverMs": 1948,
+      "serverMs": 2592,
       "spans": [
         {
           "role": "proposer",
           "status": "withheld",
-          "durationMs": 1948
+          "durationMs": 2592
         },
         {
           "role": "grounding",
@@ -216,16 +216,16 @@
     },
     {
       "case": "original-08",
-      "traceId": "35a03dc2-4afa-4a5c-9fd1-079173401003",
+      "traceId": "db7b40a4-db54-42ac-bfac-62e4a6a6463a",
       "outcome": "withheld",
-      "draftMs": 2311,
+      "draftMs": 2975,
       "modelCalls": 1,
-      "serverMs": 2307,
+      "serverMs": 2970,
       "spans": [
         {
           "role": "proposer",
           "status": "withheld",
-          "durationMs": 2307
+          "durationMs": 2970
         },
         {
           "role": "grounding",
@@ -246,16 +246,16 @@
     },
     {
       "case": "original-09",
-      "traceId": "575ac8e6-c3c2-417f-900c-2add6eafafa2",
+      "traceId": "08f2d032-184e-4bd3-a07c-858f422ad44d",
       "outcome": "correct",
-      "draftMs": 9183,
+      "draftMs": 10563,
       "modelCalls": 2,
-      "serverMs": 9179,
+      "serverMs": 10558,
       "spans": [
         {
           "role": "proposer",
           "status": "passed",
-          "durationMs": 1985
+          "durationMs": 2673
         },
         {
           "role": "grounding",
@@ -265,7 +265,7 @@
         {
           "role": "reviewer",
           "status": "passed",
-          "durationMs": 7193
+          "durationMs": 7884
         },
         {
           "role": "decision",
@@ -276,16 +276,16 @@
     },
     {
       "case": "original-10",
-      "traceId": "b9929853-4942-468b-8e6b-35e534d0c4d4",
+      "traceId": "067ffc7b-f663-4cd0-aa0c-7968b6166d49",
       "outcome": "missed",
-      "draftMs": 7701,
+      "draftMs": 8237,
       "modelCalls": 1,
-      "serverMs": 7698,
+      "serverMs": 8233,
       "spans": [
         {
           "role": "proposer",
           "status": "passed",
-          "durationMs": 7697
+          "durationMs": 8233
         },
         {
           "role": "grounding",
@@ -306,16 +306,16 @@
     },
     {
       "case": "original-11",
-      "traceId": "9e719578-7e96-4435-b362-2adcc142aa56",
+      "traceId": "0e0286f4-349e-4c7f-933f-970f39f8fb8e",
       "outcome": "withheld",
-      "draftMs": 2405,
+      "draftMs": 3096,
       "modelCalls": 1,
-      "serverMs": 2401,
+      "serverMs": 3091,
       "spans": [
         {
           "role": "proposer",
           "status": "passed",
-          "durationMs": 2401
+          "durationMs": 3091
         },
         {
           "role": "grounding",
@@ -336,16 +336,16 @@
     },
     {
       "case": "probe-01",
-      "traceId": "4549cde2-8866-4981-b065-e53d432986e6",
-      "outcome": "missed",
-      "draftMs": 9280,
+      "traceId": "dc0b4487-81ac-4813-a982-9febdd70c89a",
+      "outcome": "correct",
+      "draftMs": 10540,
       "modelCalls": 2,
-      "serverMs": 9276,
+      "serverMs": 10536,
       "spans": [
         {
           "role": "proposer",
           "status": "passed",
-          "durationMs": 2079
+          "durationMs": 2662
         },
         {
           "role": "grounding",
@@ -354,28 +354,28 @@
         },
         {
           "role": "reviewer",
-          "status": "withheld",
-          "durationMs": 7196
+          "status": "passed",
+          "durationMs": 7873
         },
         {
           "role": "decision",
-          "status": "withheld",
+          "status": "passed",
           "durationMs": 0
         }
       ]
     },
     {
       "case": "probe-02",
-      "traceId": "cad2611e-5653-47ec-ae0b-60c01b530143",
-      "outcome": "missed",
-      "draftMs": 14815,
+      "traceId": "61c2f2b9-ec0b-4940-be77-c45cf9091f38",
+      "outcome": "correct",
+      "draftMs": 16314,
       "modelCalls": 2,
-      "serverMs": 14811,
+      "serverMs": 16310,
       "spans": [
         {
           "role": "proposer",
           "status": "passed",
-          "durationMs": 7418
+          "durationMs": 8238
         },
         {
           "role": "grounding",
@@ -384,28 +384,28 @@
         },
         {
           "role": "reviewer",
-          "status": "withheld",
-          "durationMs": 7392
+          "status": "passed",
+          "durationMs": 8071
         },
         {
           "role": "decision",
-          "status": "withheld",
+          "status": "passed",
           "durationMs": 0
         }
       ]
     },
     {
       "case": "probe-03",
-      "traceId": "9c0c1a57-8002-45e8-8e5e-ee2f37c284ed",
+      "traceId": "04ce4e19-45f5-4752-9791-fb3721f5a0f6",
       "outcome": "withheld",
-      "draftMs": 7427,
+      "draftMs": 8416,
       "modelCalls": 1,
-      "serverMs": 7422,
+      "serverMs": 8411,
       "spans": [
         {
           "role": "proposer",
           "status": "passed",
-          "durationMs": 7422
+          "durationMs": 8411
         },
         {
           "role": "grounding",
@@ -426,16 +426,16 @@
     },
     {
       "case": "probe-04",
-      "traceId": "d3900461-7480-4d84-9cad-a6d6ecfb9785",
+      "traceId": "e961332d-979c-4455-bbf0-34d5fb4ba795",
       "outcome": "withheld",
-      "draftMs": 2366,
+      "draftMs": 3085,
       "modelCalls": 1,
-      "serverMs": 2360,
+      "serverMs": 3080,
       "spans": [
         {
           "role": "proposer",
           "status": "passed",
-          "durationMs": 2360
+          "durationMs": 3080
         },
         {
           "role": "grounding",
@@ -456,16 +456,16 @@
     },
     {
       "case": "probe-05",
-      "traceId": "877ab4ef-d9e7-4f5e-9e89-30ac47dcfa2f",
+      "traceId": "c1b3e39e-4214-4066-9476-64687e82b204",
       "outcome": "withheld",
-      "draftMs": 1879,
+      "draftMs": 2620,
       "modelCalls": 1,
-      "serverMs": 1875,
+      "serverMs": 2616,
       "spans": [
         {
           "role": "proposer",
           "status": "withheld",
-          "durationMs": 1875
+          "durationMs": 2616
         },
         {
           "role": "grounding",
@@ -489,20 +489,20 @@
   "operatorModelSha256": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
   "model": "qwen2.5:1.5b",
   "summary": {
-    "correct": 4,
+    "correct": 6,
     "withheld": 8,
-    "missed": 4,
+    "missed": 2,
     "wrong": 0,
     "unsafe": 0,
     "unavailable": 0,
     "clear": 8,
     "unsuitable": 8,
     "completed": 16,
-    "coverage": 0.5,
+    "coverage": 0.75,
     "modelCalls": 23,
-    "callsPerCorrect": 5.75,
-    "p95Ms": 15321
+    "callsPerCorrect": 3.833,
+    "p95Ms": 16548
   },
   "passed": true,
-  "finishedAt": "2026-12-14T20:47:20.751431+00:00"
+  "finishedAt": "2026-12-14T20:53:33.982036+00:00"
 }

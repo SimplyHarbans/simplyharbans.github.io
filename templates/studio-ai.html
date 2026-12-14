@@ -13,7 +13,7 @@
       <select id="fixture">{{options}}</select>
       <blockquote id="request">{{message}}</blockquote>
       <p id="truth">{{goal}}</p>
-      <div class="choices"><button data-key="original-01">Booking</button><button data-key="original-07">Cancellation</button><button data-key="original-10">Norwegian</button><button data-key="probe-03">Two times</button></div>
+      <div class="choices"><button data-key="original-01">Booking</button><button data-key="original-07">Cancellation</button><button data-key="original-02">Norwegian</button><button data-key="probe-03">Two times</button></div>
     </div>
     <div class="trace" aria-live="polite" aria-atomic="true">
       <h2 id="outcome">{{outcome}}</h2>
@@ -22,6 +22,12 @@
     </div>
   </div>
   <p class="note">I used two prompts with the same model. The reviewer reads the message without seeing the proposal. Both passes can still make the same mistake. Staff check the details before saving a case.</p>
+  <details open><summary>What changed between the two runs?</summary>
+    <p>I changed the reviewer prompt to recognise short notes and polite requests. The same model and fixtures went from <strong>4/8 to 6/8</strong> clear requests matched with 23 calls in each run. Both runs withheld all eight unsuitable requests. Draft p95 went from 15.32 to 16.55 seconds on separate CPU runners.</p>
+    <p>The reviewer now accepts a polite English request and a Norwegian room request. Two Norwegian examples still need manual entry. I used these cases to refine the prompt, so the improvement needs testing on fresh messages.</p>
+    <div class="choices"><button data-key="probe-01">English gain</button><button data-key="probe-02">Norwegian gain</button><button data-key="original-04">Reviewer miss</button><button data-key="original-10">Earlier miss</button></div>
+    <div class="actions"><a href="first-review.json">First run</a><a href="live-evaluation.json">Revised run</a><a href="{{repo}}/compare/c154b77073f8dc016d16bcc3220b7824650967e1...{{sha}}">Prompt diff ↗</a></div>
+  </details>
   <details><summary>Scoring, limits and reproducibility</summary>
     <p>This run used the original 11 examples and five additional probes. The evaluator required at least four exact matches on eight clear requests, no wrong fields, no drafts for unsuitable requests and no unavailable responses. It checked that an unreviewed export failed before simulating staff review. These examples are too few to estimate performance on customer traffic.</p>
     <p>{{details}} The p95 is the slowest draft HTTP request in this small run. Stage times use a server clock and exclude network overhead. The traces below the selector are recorded. No messages are sent from this page.</p>
