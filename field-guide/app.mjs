@@ -26,7 +26,15 @@ function entry(r){
  link.href='../'+(ex||related[r.id.slice(0,2)]);
  link.textContent=ex?'Try the related exercise ↗':'Related case ↗';
  const direct=document.createElement('a');direct.href='#'+r.id;direct.textContent='Link to '+r.id;
- info.append(label,prompt,reveal,answer,link,direct);d.append(info);
+ info.append(label,prompt,reveal,answer,link,direct);
+ const scenarios={SE14:'source=conflict',SE12:'tool=self',BE12:'events=duplicate',EV02:'logic=arrival',EV12:'events=ordered&logic=arrival',SE13:'release=approval',SD18:'release=runtime',DP14:'release=drift',DP17:'release=slow'};
+ if(scenarios[r.id]){
+   const replay=document.createElement('a');
+   replay.href='../ai-engineering/?'+scenarios[r.id]+(scenarios[r.id].includes('logic=')?'':'&logic=version')+'#walkthrough';
+   replay.textContent='See this decision in a forecast ↗';
+   info.append(replay);
+ }
+ d.append(info);
  return d;
 }
 function draw(){

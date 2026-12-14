@@ -137,7 +137,7 @@ for slug,title,desc in [
 ]:
     body=(ROOT/f"templates/{slug}.html").read_text()
     write(f"{slug}/index.html",shell(title,desc,body,depth=1,path=slug+'/',cls="learning",
-        script='<link rel="stylesheet" href="../learning.css"><script type="module" src="./app.mjs"></script>'))
+        script='<link rel="stylesheet" href="../learning.css"><script type="module" src="./app.mjs?v=2"></script>'))
 
 from build_studio import studio
 write("studio-ai/index.html",shell("Timbre · Inference traces","Inspect a Spring AI booking decision, compare English and Norwegian model traces and run a private authenticated studio.",studio(ROOT),depth=1,path="studio-ai/",script='<link rel="stylesheet" href="style.css?v=11"><script type="module" src="traces.mjs"></script>'))

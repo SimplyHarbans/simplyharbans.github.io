@@ -8,6 +8,20 @@ Technical Lead & Solutions Architect · Oslo, Norway · AI systems and enterpris
 
 I architected and built a multi-agent system for end-to-end delivery on Wallenius Wilhelmsen EMS. [Follow the six stages](https://simplyharbans.github.io/ai-engineering/#lifecycle) from planning rules through implementation, review and runtime verification. Then [change the release conditions](https://simplyharbans.github.io/ai-engineering/#release-check) and inspect the [public exercise](ai-engineering/release.mjs). The enterprise implementation stays private.
 
+### A runnable decision from discovery to rollout
+
+[Replay a late inspection](https://simplyharbans.github.io/ai-engineering/#walkthrough) · [Decision code](ai-engineering/decision.mjs) · [Reproduction guide](ai-engineering/) · [Tests](decision.test.mjs)
+
+The depot has two returned units and one active hold. An old clearance arrives last. Switch from arrival order to per-unit sequence numbers, then introduce one incorrect canary read. The forecast moves from two units to one. Even with the correct build running, the final decision changes when the business outcome is wrong.
+
+I built this synthetic example to make the design choices inspectable. A reviewer can change retrieval authority, tool permissions, event order, the projection and release conditions. Download a trace and run `node ai-engineering/replay.mjs forecast-trace.json` to check that every recorded result follows from its inputs.
+
+## Engineering writing
+
+- [The unit came back. Can I promise it to a customer?](https://simplyharbans.github.io/blog/availability/) turns a planning question into an event contract and a rollout test.
+- [A passing health check and 16 timeouts](https://simplyharbans.github.io/blog/ready-but-unavailable/) documents the recovery of local inference.
+- [Model changes](https://simplyharbans.github.io/blog/model-change/), [retrieval authority](https://simplyharbans.github.io/blog/retrieval/) and [delivery continuity](https://simplyharbans.github.io/blog/delivery/) cover the rest of the handoff.
+
 ## Start with a failure
 
 [Reproduce a passing case and an invoice hold](workspace/evidence/acceptance/) from a real browser run with synthetic data. No account, model download or browser installation is needed for this check.

@@ -155,6 +155,8 @@ async function guidedJourney(page, site, result, errors, evidence) {
   assert.equal(await verdict.innerText(),'Hold release');
   assert.equal(await page.locator('#forecast').innerText(),'2 units');
   await page.locator('#walkthrough').screenshot({path:join(evidence,'walk-'+width+'.jpg'),quality:88});
+  const guideLink = await page.locator('#checks details[open] a').getAttribute('href');
+  assert.equal(guideLink,'../field-guide/#EV02');
   await page.locator('#fix').click();
   assert.equal(await verdict.innerText(),'Expand canary');
   await page.selectOption('[name=release]','drift');
@@ -165,6 +167,10 @@ async function guidedJourney(page, site, result, errors, evidence) {
   const replay=execFileSync(process.execPath,['ai-engineering/replay.mjs',tracePath],{cwd:repoRoot});
   assert.match(replay.toString(),/Replay matched · Pause rollout/);
   const permalink=await page.locator('#permalink').getAttribute('href');
+  await page.goto(root+'field-guide/#DP14');
+  await page.locator('#DP14[open] a[href*="walkthrough"]').click();
+  await page.locator('#checks li').first().waitFor();
+  assert.equal(await verdict.innerText(),'Pause rollout');
   await page.goto(root+'blog/availability/');
   await noOverflow(page,width);
   await page.goto(permalink);
@@ -384,7 +390,10 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await page.locator('#launch a[href^="https://codespaces.new/"]').waitFor();
   await page.goto(root+'blog/');
   const links=await page.locator('.posts a').evaluateAll(items=>items.map(a=>a.href));
-  assert.equal(links.length,4);
+  const posts=require('node:fs').readdirSync(join(repoRoot,'content/blog'))
+    .filter(name=>name.endsWith('.md')).map(name=>root+'blog/'+name.replace(/^\d+-|\.md$/g,'')+'/');
+  assert.deepEqual([...links].sort(),posts.sort());
+  assert.ok(links.includes(root+'blog/availability/'));
   for(const link of links){
     await page.goto(link);
     await page.locator('article h1').waitFor();
