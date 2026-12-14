@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timbre · Inference traces · Harbans Singh Grewal</title>
+<meta name="description" content="Inspect a Spring AI booking decision, compare English and Norwegian model traces and run a private authenticated studio."><meta name="theme-color" content="#0a1018">
+<link rel="canonical" href="https://simplyharbans.github.io/studio-ai/"><meta property="og:title" content="Timbre · Inference traces · Harbans Singh Grewal">
+<meta property="og:description" content="Inspect a Spring AI booking decision, compare English and Norwegian model traces and run a private authenticated studio."><meta property="og:type" content="website"><meta property="og:url" content="https://simplyharbans.github.io/studio-ai/">
+<link rel="icon" href="../assets/branding/mandala.png" type="image/png"><link rel="stylesheet" href="../profile.css?v=9"><link rel="stylesheet" href="../assets/branding/brand.css?v=7">
+<script type="module" src="../profile.mjs?v=3"></script><link rel="stylesheet" href="style.css"><script type="module" src="traces.mjs"></script>
+</head><body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap bar"><a class="brand" href="../"><img class="brand-mark" src="../assets/branding/mandala.png" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
+<nav aria-label="Main"><a href="../ai-engineering/">AI</a><a href="../#work">Work</a><a href="../workspace/#/demo">Studio</a><a href="../port-call/">Port Call</a><a href="../blog/">Blog</a><a href="../field-guide/">Guide</a><a href="../#sound">Sound</a><a href="../cv/">CV</a></nav><a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
+<main id="main"><section class="wrap intro">
+  <p class="eyebrow">Timbre Studio &nbsp; / &nbsp; Java 21 · Spring Boot · Spring AI</p>
+  <h1>Book it <em>or cancel it?</em></h1>
+  <p>Four musicians. Ten o’clock. Step-free access. The same details can describe two opposite requests. Follow the model calls and see where the system stops.</p>
+  <div class="actions"><a class="button" href="#launch">Run live inference ↓</a><a href="../workspace/#/demo">Try the guest workflow ↗</a><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake">Spring source ↗</a></div>
+</section>
+<section class="wrap inspector" aria-label="Recorded evaluation">
+  <div class="strip"><p class="eyebrow">Recorded traces &nbsp; / &nbsp; qwen2.5:1.5b</p><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/actions/runs/49388057977">GitHub Actions · 2026-12-14 ↗</a></div>
+  <div class="stats"><div><strong>4/8</strong>Clear requests matched</div><div><strong>8/8</strong>Unsuitable requests withheld</div><div><strong>23</strong>Model calls</div><div><strong>15.32 s</strong>Draft latency · p95</div></div>
+  <div class="console">
+    <div class="read">
+      <label for="fixture">Select a synthetic enquiry</label>
+      <select id="fixture"><option value="original-01">01 · Draft · We need a room for 4 mu…</option><option value="original-02">02 · Draft · Vi er 4 musikere og tre…</option><option value="original-03">03 · Draft · 6 musicians. 13:00. Sta…</option><option value="original-04">04 · Miss · 2 musikere. 13:00. Trap…</option><option value="original-05">05 · Withheld · Room for 3 or 4 people …</option><option value="original-06">06 · Withheld · Vi er 5 musikere og tre…</option><option value="original-07">07 · Withheld · Cancel my room for 4 mu…</option><option value="original-08">08 · Withheld · Hva er avbestillingsreg…</option><option value="original-09">09 · Draft · Please reserve a rehear…</option><option value="original-10">10 · Miss · Ønsker rom for 5 gjeste…</option><option value="original-11">11 · Withheld · Vi trenger øvingsrom fo…</option><option value="probe-01">12 · Miss · Could we book a room fo…</option><option value="probe-02">13 · Miss · Vi vil bestille rom for…</option><option value="probe-03">14 · Withheld · We need a room for 4 mu…</option><option value="probe-04">15 · Withheld · Vi trenger rom for 5 mu…</option><option value="probe-05">16 · Withheld · We need a room for 9 mu…</option></select>
+      <blockquote id="request">We need a room for 4 musicians at 10:00 with step-free access.</blockquote>
+      <p id="truth">Expected a draft · 4 people · 10:00 · step-free</p>
+      <div class="choices"><button data-key="original-01">Booking</button><button data-key="original-07">Cancellation</button><button data-key="original-10">Norwegian</button><button data-key="probe-03">Two times</button></div>
+    </div>
+    <div class="trace" aria-live="polite" aria-atomic="true">
+      <h2 id="outcome">Draft</h2>
+      <p id="timing"></p><ol id="spans"></ol>
+      <p id="why"></p><p id="trace-id"></p>
+    </div>
+  </div>
+  <p class="note">I used two prompts with the same model. The reviewer reads the message without seeing the proposal. Both passes can still make the same mistake. Staff check the details before saving a case.</p>
+  <details><summary>Scoring, limits and reproducibility</summary>
+    <p>This run used the original 11 examples and five additional probes. The evaluator required at least four exact matches on eight clear requests, no wrong fields, no drafts for unsuitable requests and no unavailable responses. It checked that an unreviewed export failed before simulating staff review. These examples are too few to estimate performance on customer traffic.</p>
+    <p>4 clear requests missed. 0 incorrect drafts. 0 unsafe drafts. 0 unavailable responses. The p95 is the slowest draft HTTP request in this small run. Stage times use a server clock and exclude network overhead. The traces below the selector are recorded. No messages are sent from this page.</p>
+    <div class="actions"><a href="live-evaluation.json">Raw receipt</a><a href="fixtures.json">Labelled inputs</a><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/blob/c154b77073f8dc016d16bcc3220b7824650967e1/intake/checks/live/evaluate.py">Scorer</a><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/blob/c154b77073f8dc016d16bcc3220b7824650967e1/intake/src/main/java/studio/timbre/DraftService.java">Orchestrator</a><a href="../blog/ready-but-unavailable/">Timeout investigation</a><a href="../ai-engineering/#evaluation">Earlier model comparison</a></div>
+  </details>
+</section>
+<section class="wrap launch" id="launch">
+  <div><p class="eyebrow">Private runtime &nbsp; / &nbsp; Live model</p><h2>Take the staff seat.</h2>
+  <p>Run a private copy of the Spring service with Ollama on CPU. Each instance has its own sign-in and database. Use fictional messages only.</p>
+  <div class="actions"><a class="button" href="https://codespaces.new/SimplyHarbans/studio-schedule-approvals">Open GitHub Codespaces ↗</a><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake#start-with-a-private-instance">Run with Docker</a></div>
+  <p class="note">Codespaces requires GitHub sign-in and uses your compute and storage allowance. Check your budget before creating an instance. Stop it when finished.</p></div>
+  <ol><li><strong>Open private port 8080.</strong> The first build downloads the model. Wait for “Studio ready” in the setup log.</li>
+    <li><strong>Sign in as coordinator.</strong> Get the instance password in its terminal.<code>bash intake/deploy/studio.sh password</code></li>
+    <li><strong>Run the four checks.</strong> Inspect the stage timings. Submit your own enquiry, review the fields and save a request.</li>
+    <li><strong>Interrupt the booking reply.</strong> Recover the saved reservation and reconcile the invoice against the approved price. <a href="../timbre/">Read the design ↗</a></li></ol>
+</section>
+</main>
+<footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Available for international delivery</span></div>
+<div class="footer-links"><a href="../Harbans-Grewal-CV.pdf?v=20261214-057eb18e">CV PDF</a><a href="https://github.com/SimplyHarbans">GitHub</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
+</body></html>

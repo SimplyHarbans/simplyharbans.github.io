@@ -8,7 +8,7 @@ BASE = "https://simplyharbans.github.io/"
 LINKEDIN = "https://www.linkedin.com/in/harbans-singh-grewal-19081991/"
 GITHUB = "https://github.com/SimplyHarbans"
 BRAND_DIR = "assets/branding/"
-CV_PDF = "Harbans-Grewal-CV.pdf?v=20261214-r8"
+CV_PDF = "Harbans-Grewal-CV.pdf?v=20261214-057eb18e"
 def write(path, text):
     p = ROOT / path
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -95,7 +95,7 @@ catalog = [
 rows="".join(f'<li data-technologies="{e(tech)}"><a href="{GITHUB}/{url}"><span class="repo-type">{category}</span><h3>{e(name)}</h3><p>{e(desc)}</p><small>{e(tech)}</small></a></li>' for name,url,tech,desc,category in catalog)
 
 teasers={
-"wallenius-wilhelmsen":("From customer rules to production decisions","I work with planners to define when equipment becomes available. I lead the architecture and delivery of those rules and built the AI system I use to investigate and verify changes."),
+"wallenius-wilhelmsen":("Technical Lead & Solutions Architect · EMS","I lead delivery with business owners, engineering and QA. I built Software Delivery Intelligence to connect requirements, implementation, verification and release across the systems we use."),
 "wideroe-norwegian":("Modernising the airline platform","I led the Java 8 to 21 and Spring Boot 2 to 3 migrations across airline services, from booking and payments to customer profiles, alongside AWS and identity changes."),
 "storebrand-spp":("Connecting enterprise platforms","I owned messaging between IBM MQ and Azure Service Bus, automated certificate management and built Python tools for a Maven migration."),
 "jpmorgan-chase":("Architecture with measurable outcomes","I coordinated an infrastructure migration across six teams. Deployments went from 45 minutes to 10. Processing 10,000 records fell from eight hours to two."),
@@ -109,11 +109,11 @@ sound='''<figure class="art" aria-label="Interactive steel instrument"><div clas
 from build_blog import build_blog
 articles=build_blog(ROOT,shell,write,markdown)
 body=(ROOT/"templates/home.html").read_text().replace("{{ARTICLES}}",articles).replace("{{CAREER_ROWS}}","".join(case_rows)).replace("{{CATALOG_ROWS}}",rows).replace("{{SOUND}}",sound).replace("{{CV_PDF}}",CV_PDF)
-write("index.html",shell("Forward deployed engineering & applied AI","Harbans Singh Grewal, Technical Lead and Solutions Architect. Software Delivery Intelligence at Wallenius Wilhelmsen, airline modernisation at Widerøe, and working Studio and Port Call demos.",body,script='<link rel="stylesheet" href="home.css?v=9"><script type="module" src="music.mjs?v=7"></script>',cls="portfolio-home"))
+write("index.html",shell("Forward deployed engineering & agentic AI","Harbans Singh Grewal, Technical Lead and Solutions Architect. End-to-end Software Delivery Intelligence at Wallenius Wilhelmsen, airline modernisation at Widerøe, Studio and Port Call.",body,script='<link rel="stylesheet" href="home.css?v=9"><script type="module" src="music.mjs?v=7"></script>',cls="portfolio-home"))
 
 cv=(ROOT/"content/cv.md").read_text()
-body=f'''<section class="wrap case-top cv-top"><p class="eyebrow">Applied AI systems · Forward deployed engineering</p><h1>Harbans Singh Grewal</h1><p class="case-role">Technical Lead &amp; Solutions Architect</p><div class="actions"><a class="button" href="../{CV_PDF}">Download the two-page CV</a><a class="text-link" href="../ai-engineering/">Inspect the AI engineering</a></div></section>
-<div class="wrap cv-layout"><aside><p class="eyebrow">Explore the evidence</p><nav aria-label="CV evidence"><a href="../workspace/#/demo">Run Timbre Studio</a><a href="../port-call/">Try the port planning demo</a><a href="../lab/">Compare AI decisions</a><a href="../ai-engineering/#architecture">Software Delivery Intelligence architecture</a><a href="../ai-engineering/#delivery-case">A verified enterprise change</a><a href="../ai-engineering/#evaluation">Recorded model evaluation</a><a href="../#work">Full client case studies</a></nav><p>Oslo area, Norway · Open to on-site delivery and international travel.</p><a href="mailto:harbans_grewal@hotmail.com">Email Harbans</a></aside><article class="cv-content">{markdown(cv[cv.index("## Profile"):])}</article></div>'''
+body=f'''<section class="wrap case-top cv-top"><p class="eyebrow">Applied AI systems · Forward deployed engineering</p><h1>Harbans Singh Grewal</h1><p class="case-role">Technical Lead &amp; Solutions Architect</p><p class="case-lead">Forward deployed engineering · Agentic AI · Product &amp; delivery</p><div class="actions"><a class="button" href="../{CV_PDF}">Download the two-page CV</a><a class="text-link" href="../ai-engineering/">Explore Software Delivery Intelligence</a></div></section>
+<div class="wrap cv-layout"><aside><p class="eyebrow">Explore the evidence</p><nav aria-label="CV evidence"><a href="../workspace/#/demo">Run Timbre Studio</a><a href="../studio-ai/">Spring AI console and traces</a><a href="../port-call/">Try the port planning demo</a><a href="../lab/">Compare AI decisions</a><a href="../ai-engineering/#architecture">Software Delivery Intelligence architecture</a><a href="../ai-engineering/#delivery-case">A verified enterprise change</a><a href="../ai-engineering/#evaluation">Recorded model evaluation</a><a href="../#work">Full client case studies</a></nav><p>Oslo area, Norway · Open to on-site delivery and international travel.</p><a href="mailto:harbans_grewal@hotmail.com">Email Harbans</a></aside><article class="cv-content">{markdown(cv[cv.index("## Profile"):])}</article></div>'''
 write("cv/index.html",shell("CV",data["profile"]["summary"],body,depth=1,path="cv/"))
 
 body=(ROOT/"templates/timbre.html").read_text()
@@ -128,3 +128,6 @@ for slug,title,desc in [
     body=(ROOT/f"templates/{slug}.html").read_text()
     write(f"{slug}/index.html",shell(title,desc,body,depth=1,path=slug+'/',cls="learning",
         script='<link rel="stylesheet" href="../learning.css"><script type="module" src="./app.mjs"></script>'))
+
+from build_studio import studio
+write("studio-ai/index.html",shell("Timbre · Inference traces","Inspect a Spring AI booking decision, compare English and Norwegian model traces and run a private authenticated studio.",studio(ROOT),depth=1,path="studio-ai/",script='<link rel="stylesheet" href="style.css"><script type="module" src="traces.mjs"></script>'))

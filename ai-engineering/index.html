@@ -8,14 +8,15 @@
   <meta name="description" content="How Harbans Grewal architected the AI engineering system he uses for Wallenius Wilhelmsen EMS delivery, and how he evaluates changes and model-assisted intake.">
   <link rel="canonical" href="https://simplyharbans.github.io/ai-engineering/">
   <meta property="og:title" content="AI engineering · Harbans Singh Grewal">
-  <meta property="og:description" content="Enterprise agent architecture, a regression-backed change and a recorded English/Norwegian model evaluation.">
+  <meta property="og:description" content="End-to-end enterprise software delivery, from the business rule and agent implementation to human release approval and runtime verification.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://simplyharbans.github.io/ai-engineering/">
   <link rel="icon" href="../assets/branding/mandala.png" type="image/png">
   <link rel="stylesheet" href="../assets/branding/brand.css?v=7">
   <link rel="stylesheet" href="../profile.css?v=8">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script type="module" src="app.mjs?v=2"></script>
+  <script type="module" src="release.mjs"></script>
 </head>
 <body class="ai-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -26,19 +27,33 @@
   </div></header>
   <main id="main">
     <section class="wrap ai-intro" id="sdi" aria-labelledby="ai-title">
-      <p class="eyebrow">Applied AI · Wallenius Wilhelmsen engagement</p>
+      <p class="eyebrow">Wallenius Wilhelmsen · Enterprise delivery · Agentic AI</p>
       <div class="ai-intro-grid">
         <div><h1 id="ai-title">Software Delivery<br><em>Intelligence.</em></h1>
-          <p class="ai-lead">I architected and built the AI engineering orchestration system I use to deliver Wallenius Wilhelmsen’s Equipment Management System. It keeps project knowledge, task state and authority available across working sessions.</p>
+          <p class="ai-lead">I architected and built an end-to-end multi-agent system for my delivery work on Wallenius Wilhelmsen’s Equipment Management System. It connects business requirements, engineering work and release decisions across repositories, Azure DevOps, SQL and the running application.</p>
         </div>
         <div class="ai-ownership">
-          <p class="eyebrow">My responsibility</p>
-          <h2>What I decide before release.</h2>
-          <p>I direct AI-assisted implementation and set the evidence required for acceptance. Coordinators, builders and independent reviewers work within explicit scopes. I own the engineering and release decisions. I’ve used the workflow from pull request through deployment to the test environment. QA retains test sign-off.</p>
-          <a href="../work/wallenius-wilhelmsen/">Read the full client engagement</a><p><a href="../port-call/">Try the planner demo</a> · <a href="../lab/">Run AI experiments</a></p>
+          <p class="eyebrow">Technical Lead &amp; Solutions Architect</p>
+          <h2>My responsibility spans the full delivery cycle.</h2>
+          <p>I work with planners to define the business rule. I set the architecture, direct implementation and decide what evidence earns approval. I own hotfix and recovery decisions. QA retains test sign-off.</p>
+          <a href="../work/wallenius-wilhelmsen/">Explore my work on EMS ↗</a>
         </div>
       </div>
-      <nav class="ai-sections" aria-label="AI engineering evidence"><a href="#sdi"><span>01</span> Enterprise delivery system</a><a href="#evaluation"><span>02</span> Recorded model evaluation</a></nav>
+      <nav class="ai-sections" aria-label="AI engineering evidence"><a href="#lifecycle"><span>01</span> Delivery cycle</a><a href="#architecture"><span>02</span> Agent architecture</a><a href="#release-check"><span>03</span> Try a release decision</a><a href="#delivery-case"><span>04</span> Voyage regression</a><a href="#evaluation"><span>05</span> Model evaluation</a></nav>
+    </section>
+    <section class="wrap delivery-cycle" id="lifecycle" aria-labelledby="cycle-title">
+      <p class="eyebrow">Software Delivery Intelligence · End to end</p>
+      <h2 id="cycle-title">What travels with a change?</h2>
+      <p class="cycle-copy">A developer needs the reason behind a requirement. A reviewer needs the exact change. A release owner needs to know what actually reached the environment. I built SDI to carry that information through the handoffs.</p>
+      <ol>
+        <li><small>01 / Product</small><h3>Agree the rule</h3><p>I work through forecasting workbooks with planners. We identify when equipment counts as available and turn the decision into a data contract and acceptance criteria.</p><b>Business rule · Azure DevOps story</b></li>
+        <li><small>02 / Investigation</small><h3>Recover context</h3><p>Persistent project knowledge, task checkpoints and a code graph let an agent reconstruct the work. I check stale sources and open questions before assigning a change.</p><b>Decisions · Dependencies · Open issues</b></li>
+        <li><small>03 / Implementation</small><h3>Delegate a change</h3><p>The coordinator scopes a builder’s task. Structured tools and MCP connect repositories, work items and pipelines. I define the allowed changes and when to stop.</p><b>Scoped task · Patch · Test results</b></li>
+        <li><small>04 / Assurance</small><h3>Challenge the patch</h3><p>An independent reviewer checks the assumptions. A clean replay verifies file hashes. Regression tests, SQL comparisons and browser checks test the behaviour.</p><b>Reproducible candidate · Review findings</b></li>
+        <li><small>05 / Release</small><h3>Authorise one build</h3><p>I set the standard for protected reviews, build validation and promotion. Human approval applies to a specific candidate and recovery plan. A changed patch needs a fresh decision.</p><b>Approved artefact · Recovery decision</b></li>
+        <li><small>06 / Operations</small><h3>Check what landed</h3><p>Runtime read-back checks the receiving system against the approved candidate. I reconcile the result with the delivery record and carry unresolved work into the next checkpoint.</p><b>Observed version · Next action</b></li>
+      </ol>
+      <p class="ai-architecture-note">These are responsibilities and mechanisms across my EMS work. The examples come from different changes. I have used the workflow from pull request through test deployment. Client source, production records and internal tools remain private.</p>
     </section>
 
     <section class="ai-architecture" id="architecture" aria-labelledby="architecture-title">
@@ -66,7 +81,7 @@
             </dl>
           </article>
         </div>
-        <p class="ai-architecture-note">SDI supports my delivery work on EMS. The client implementation remains private. The walkthrough below illustrates one use of the system. Broader system acceptance remains in progress.</p>
+        <p class="ai-architecture-note">I designed the coordinator, builder and reviewer roles to work across sessions. The project record carries the decisions forward when a model or agent changes.</p>
         <div class="ai-work-choice">
           <h3>How I divide the work.</h3>
           <dl>
@@ -79,6 +94,28 @@
       </div>
     </section>
 
+    <section id="release-check" class="wrap release-check">
+      <div>
+        <p class="eyebrow">Interactive exercise · Synthetic release</p>
+        <h2>Would you ship this build?</h2>
+        <p>Review signed off on version 42. A late patch creates version 43. The tests are green. Change the scenario and see which checks still count.</p>
+        <label for="gate-example">Release scenario</label>
+        <select id="gate-example">
+          <option value="patch">Patch changed after review</option>
+          <option value="regression">Regression fails</option>
+          <option value="recovery">Rollback breaks the new schema</option>
+          <option value="approval">Human approval missing</option>
+          <option value="runtime">Different build at runtime</option>
+          <option value="ready">All evidence matches</option>
+        </select>
+        <p class="ai-small">This browser exercise illustrates the release rules with fictional build IDs. It has no client connection. <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/ai-engineering/release.mjs">Inspect the decision code ↗</a></p>
+      </div>
+      <div class="gate-card" aria-live="polite">
+        <p id="gate-id"></p><h3 id="gate-outcome">Hold release</h3><p id="gate-reason">The proposed build differs from the reviewed one.</p>
+        <ul id="gate-status"></ul><p id="gate-target"></p>
+      </div>
+    </section>
+
     <section class="wrap ai-case" id="delivery-case" aria-labelledby="case-title">
       <div class="ai-heading">
         <div><p class="eyebrow">Example from EMS delivery · Voyage schedules</p><h2 id="case-title">Correct source data.<br>A stale arrival time.</h2></div>
@@ -88,7 +125,7 @@
         <div class="ai-case-account">
           <h3>The important boundary was inside the transaction.</h3>
           <p>JPA held a pending update. A merge through JdbcTemplate read the table before Hibernate flushed it. Earlier rows were flushed by the next lookup; the last row had no next lookup. One explicit flush before the merge corrected this path.</p>
-          <p>The agents investigated, reproduced and implemented the correction under my direction. I reviewed the failing-before/passing-after regression and SQL Server comparison, approved the change and submitted the pull request the team merged.</p>
+          <p>I directed the agents to reproduce the failure and implement the correction. I reviewed the failing-before/passing-after regression and SQL Server comparison, approved the change and submitted the pull request the team merged.</p>
           <dl class="ai-case-proof"><div><dt>Problem ownership</dt><dd>Investigate a customer-visible data defect.</dd></div><div><dt>Engineering judgment</dt><dd>Trace persistence order across Java and SQL.</dd></div><div><dt>Acceptance</dt><dd>Before/after regression, database comparison, merged change.</dd></div></dl>
         </div>
         <div class="ai-sequence">
@@ -116,6 +153,7 @@
           <div><p class="ai-eval-label">Qwen2.5 1.5B + application checks</p><p class="ai-score">5<span>/ 6</span></p><p>Clear requests produced correct drafts.</p><p class="ai-withheld">5 / 5 unsuitable requests withheld</p></div>
           <div class="ai-eval-decision"><p class="eyebrow">My decision</p><h3>Retain rules and staff review.</h3><p>I retained rules as the default. The larger model is the better candidate for a supervised trial, but both models missed a clear Norwegian request. Evaluate fresh messages before expanding its role.</p></div>
         </div>
+        <p class="ai-scope"><a href="../studio-ai/">Inspect the two-pass Spring AI service ↗</a> &nbsp; Follow 16 recorded traces or run a private instance with live inference.</p>
         <p class="ai-scope">Recorded evaluation: 11 authored messages, including six clear requests and five unsuitable ones. Results include deterministic application checks and a scripted review/export step. This is a small regression set, not a production-accuracy or time-savings claim.</p>
 
         <div class="ai-recorded-view" id="recorded-view">
@@ -148,6 +186,6 @@
     </section>
     <section class="wrap ai-next"><div><p class="eyebrow">The wider engineering record</p><h2>AI work, backed by<br>enterprise ownership.</h2><p>Airline modernisation, cloud integration, banking architecture and production delivery are part of the same career.</p></div><div class="actions"><a class="button" href="../cv/">Read the complete CV</a><a class="text-link" href="../#work">Explore the engagements</a></div></section>
   </main>
-  <footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Available for international delivery</span></div><div class="footer-links"><a href="../Harbans-Grewal-CV.pdf?v=20261214-r7">CV PDF</a><a href="https://github.com/SimplyHarbans">GitHub</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
+  <footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Available for international delivery</span></div><div class="footer-links"><a href="../Harbans-Grewal-CV.pdf?v=20261214-057eb18e">CV PDF</a><a href="https://github.com/SimplyHarbans">GitHub</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
 </body>
 </html>

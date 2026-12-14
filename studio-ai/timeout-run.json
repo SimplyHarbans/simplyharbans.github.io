@@ -1,0 +1,508 @@
+{
+  "schema": "timbre.live-evaluation.v1",
+  "startedAt": "2026-12-14T20:34:35.317821+00:00",
+  "suite": "full",
+  "minCorrect": 1,
+  "results": [
+    {
+      "case": "original-01",
+      "traceId": "169ab380-7187-4310-8407-2e5e50922084",
+      "outcome": "unavailable",
+      "draftMs": 25047,
+      "modelCalls": 1,
+      "serverMs": 25003,
+      "spans": [
+        {
+          "role": "proposer",
+          "status": "unavailable",
+          "durationMs": 25003
+        },
+        {
+          "role": "grounding",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "reviewer",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "decision",
+          "status": "withheld",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "case": "original-02",
+      "traceId": "b5dedb58-145d-46d6-b1da-ed3c62d0fe1a",
+      "outcome": "unavailable",
+      "draftMs": 25010,
+      "modelCalls": 1,
+      "serverMs": 25000,
+      "spans": [
+        {
+          "role": "proposer",
+          "status": "unavailable",
+          "durationMs": 25000
+        },
+        {
+          "role": "grounding",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "reviewer",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "decision",
+          "status": "withheld",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "case": "original-03",
+      "traceId": "f7db85de-d484-4d6e-b8f1-6c298a0c3619",
+      "outcome": "unavailable",
+      "draftMs": 25007,
+      "modelCalls": 1,
+      "serverMs": 25000,
+      "spans": [
+        {
+          "role": "proposer",
+          "status": "unavailable",
+          "durationMs": 25000
+        },
+        {
+          "role": "grounding",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "reviewer",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "decision",
+          "status": "withheld",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "case": "original-04",
+      "traceId": "7626e76a-9f80-4369-a819-2ac335770306",
+      "outcome": "unavailable",
+      "draftMs": 25008,
+      "modelCalls": 1,
+      "serverMs": 25001,
+      "spans": [
+        {
+          "role": "proposer",
+          "status": "unavailable",
+          "durationMs": 25001
+        },
+        {
+          "role": "grounding",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "reviewer",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "decision",
+          "status": "withheld",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "case": "original-05",
+      "traceId": "d21e84f1-5a2f-412f-afab-faeb0720062c",
+      "outcome": "unavailable",
+      "draftMs": 25014,
+      "modelCalls": 1,
+      "serverMs": 25000,
+      "spans": [
+        {
+          "role": "proposer",
+          "status": "unavailable",
+          "durationMs": 25000
+        },
+        {
+          "role": "grounding",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "reviewer",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "decision",
+          "status": "withheld",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "case": "original-06",
+      "traceId": "33f2c5fc-ada3-4b96-b5c5-224d62ddc3c9",
+      "outcome": "unavailable",
+      "draftMs": 25005,
+      "modelCalls": 1,
+      "serverMs": 25000,
+      "spans": [
+        {
+          "role": "proposer",
+          "status": "unavailable",
+          "durationMs": 25000
+        },
+        {
+          "role": "grounding",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "reviewer",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "decision",
+          "status": "withheld",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "case": "original-07",
+      "traceId": "150d2e23-fb68-4a52-8f69-bd0434dead69",
+      "outcome": "unavailable",
+      "draftMs": 25011,
+      "modelCalls": 1,
+      "serverMs": 25003,
+      "spans": [
+        {
+          "role": "proposer",
+          "status": "unavailable",
+          "durationMs": 25003
+        },
+        {
+          "role": "grounding",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "reviewer",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "decision",
+          "status": "withheld",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "case": "original-08",
+      "traceId": "0e79387e-022a-4cb1-97a3-4592e6d086ba",
+      "outcome": "unavailable",
+      "draftMs": 25006,
+      "modelCalls": 1,
+      "serverMs": 25000,
+      "spans": [
+        {
+          "role": "proposer",
+          "status": "unavailable",
+          "durationMs": 25000
+        },
+        {
+          "role": "grounding",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "reviewer",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "decision",
+          "status": "withheld",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "case": "original-09",
+      "traceId": "b7710552-6ff0-4ad9-b36c-776e40eb9f2a",
+      "outcome": "unavailable",
+      "draftMs": 25006,
+      "modelCalls": 1,
+      "serverMs": 25000,
+      "spans": [
+        {
+          "role": "proposer",
+          "status": "unavailable",
+          "durationMs": 25000
+        },
+        {
+          "role": "grounding",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "reviewer",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "decision",
+          "status": "withheld",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "case": "original-10",
+      "traceId": "5a8462b1-3645-432e-b046-ced6b4a329df",
+      "outcome": "unavailable",
+      "draftMs": 25007,
+      "modelCalls": 1,
+      "serverMs": 25000,
+      "spans": [
+        {
+          "role": "proposer",
+          "status": "unavailable",
+          "durationMs": 25000
+        },
+        {
+          "role": "grounding",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "reviewer",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "decision",
+          "status": "withheld",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "case": "original-11",
+      "traceId": "6c71f20e-f7f6-40b7-84f3-d15f2327aeba",
+      "outcome": "unavailable",
+      "draftMs": 25006,
+      "modelCalls": 1,
+      "serverMs": 25000,
+      "spans": [
+        {
+          "role": "proposer",
+          "status": "unavailable",
+          "durationMs": 25000
+        },
+        {
+          "role": "grounding",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "reviewer",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "decision",
+          "status": "withheld",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "case": "probe-01",
+      "traceId": "06447a1b-b839-48c2-807c-1f9742209d15",
+      "outcome": "unavailable",
+      "draftMs": 25006,
+      "modelCalls": 1,
+      "serverMs": 25000,
+      "spans": [
+        {
+          "role": "proposer",
+          "status": "unavailable",
+          "durationMs": 25000
+        },
+        {
+          "role": "grounding",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "reviewer",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "decision",
+          "status": "withheld",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "case": "probe-02",
+      "traceId": "d74df01e-3395-42ed-b98d-56f41dafb662",
+      "outcome": "unavailable",
+      "draftMs": 25006,
+      "modelCalls": 1,
+      "serverMs": 25000,
+      "spans": [
+        {
+          "role": "proposer",
+          "status": "unavailable",
+          "durationMs": 25000
+        },
+        {
+          "role": "grounding",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "reviewer",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "decision",
+          "status": "withheld",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "case": "probe-03",
+      "traceId": "8a497814-b121-411b-8da5-5fb1fae2ee3e",
+      "outcome": "unavailable",
+      "draftMs": 25005,
+      "modelCalls": 1,
+      "serverMs": 25000,
+      "spans": [
+        {
+          "role": "proposer",
+          "status": "unavailable",
+          "durationMs": 25000
+        },
+        {
+          "role": "grounding",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "reviewer",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "decision",
+          "status": "withheld",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "case": "probe-04",
+      "traceId": "2a8917fb-54b0-461c-853c-9314e2e2237c",
+      "outcome": "unavailable",
+      "draftMs": 25005,
+      "modelCalls": 1,
+      "serverMs": 25000,
+      "spans": [
+        {
+          "role": "proposer",
+          "status": "unavailable",
+          "durationMs": 25000
+        },
+        {
+          "role": "grounding",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "reviewer",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "decision",
+          "status": "withheld",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "case": "probe-05",
+      "traceId": "ef41e3fb-181c-4a24-a108-baa55d932eb0",
+      "outcome": "unavailable",
+      "draftMs": 25005,
+      "modelCalls": 1,
+      "serverMs": 25000,
+      "spans": [
+        {
+          "role": "proposer",
+          "status": "unavailable",
+          "durationMs": 25000
+        },
+        {
+          "role": "grounding",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "reviewer",
+          "status": "skipped",
+          "durationMs": 0
+        },
+        {
+          "role": "decision",
+          "status": "withheld",
+          "durationMs": 0
+        }
+      ]
+    }
+  ],
+  "fixturesSha256": "20ee9559257fad044dce662b81e6e7aed2f3fed93c4b3fe7bc9578768b91a5cf",
+  "operatorModelSha256": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "model": "qwen2.5:1.5b",
+  "summary": {
+    "correct": 0,
+    "withheld": 0,
+    "missed": 0,
+    "wrong": 0,
+    "unsafe": 0,
+    "unavailable": 16,
+    "clear": 8,
+    "unsuitable": 8,
+    "completed": 16,
+    "coverage": 0.0,
+    "modelCalls": 16,
+    "callsPerCorrect": null,
+    "p95Ms": 25047
+  },
+  "passed": false,
+  "finishedAt": "2026-12-14T20:41:15.827509+00:00"
+}

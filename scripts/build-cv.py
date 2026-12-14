@@ -115,7 +115,8 @@ for line in (ROOT/'content/cv.md').read_text().splitlines():
     else:
         story.append(Paragraph(rich(line),styles['body']))
 
-dest=ROOT/'Harbans-Grewal-CV.pdf'
+dest=ROOT/'build'/'Harbans-Grewal-CV-draft.pdf'
+dest.parent.mkdir(exist_ok=True)
 doc=SimpleDocTemplate(str(dest),pagesize=A4,rightMargin=41,leftMargin=41,topMargin=34,bottomMargin=48,
     title='Harbans Singh Grewal - Applied AI, Technical Leadership & Solutions Architecture',author='Harbans Singh Grewal',
     subject='AI systems engineering, forward deployed delivery, enterprise architecture and verified outcomes')

@@ -15,7 +15,7 @@ jobs:
       - name: Rebuild the reviewed career pages
         run: |
           python3 scripts/build-profile.py
-          git diff --exit-code -- index.html cv/index.html timbre/index.html work/ blog/ field-guide/ lab/
+          git diff --exit-code -- index.html cv/index.html timbre/index.html studio-ai/ work/ blog/ field-guide/ lab/
       - name: Check workflow invariants and portfolio contracts
         run: node --test *.test.mjs workspace/*.test.mjs studio-workspace/source/shared/*.test.mjs
 

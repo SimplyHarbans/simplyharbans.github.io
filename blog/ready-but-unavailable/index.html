@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The health check passed. All 16 requests timed out. · Harbans Singh Grewal</title>
+<meta name="description" content="A slow studio booking request exposed a packaging mistake in my CPU inference container."><meta name="theme-color" content="#0a1018">
+<link rel="canonical" href="https://simplyharbans.github.io/blog/ready-but-unavailable/"><meta property="og:title" content="The health check passed. All 16 requests timed out. · Harbans Singh Grewal">
+<meta property="og:description" content="A slow studio booking request exposed a packaging mistake in my CPU inference container."><meta property="og:type" content="website"><meta property="og:url" content="https://simplyharbans.github.io/blog/ready-but-unavailable/">
+<link rel="icon" href="../../assets/branding/mandala.png" type="image/png"><link rel="stylesheet" href="../../profile.css?v=9"><link rel="stylesheet" href="../../assets/branding/brand.css?v=7">
+<script type="module" src="../../profile.mjs?v=3"></script>
+</head><body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap bar"><a class="brand" href="../../"><img class="brand-mark" src="../../assets/branding/mandala.png" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
+<nav aria-label="Main"><a href="../../ai-engineering/">AI</a><a href="../../#work">Work</a><a href="../../workspace/#/demo">Studio</a><a href="../../port-call/">Port Call</a><a href="../../blog/">Blog</a><a href="../../field-guide/">Guide</a><a href="../../#sound">Sound</a><a href="../../cv/">CV</a></nav><a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
+<main id="main"><article class="wrap essay"><a href="../">← All field notes</a>
+<h1>The health check passed. All 16 requests timed out.</h1><p class="byline">Harbans Singh Grewal · Operating Spring AI · 2 min read</p>
+<p>The first request was easy. Four musicians wanted a room at ten with step-free access. Twenty-five seconds later the coordinator had a blank form to fill in by hand.</p>
+<p>That fallback was useful. It also made it possible to miss a complete outage. Spring Boot was serving pages, the staff login worked and Ollama had loaded the model. Even the cancellation example produced the outcome a casual observer would expect. No booking appeared.</p>
+<h2>A refusal needs evidence</h2>
+<p>I wanted to know whether the model recognised a cancellation. The trace showed one attempt at the proposal stage. It hit the deadline. The evidence check and second reading never ran.</p>
+<p>The <a href="../../studio-ai/timeout-run.json">first evaluation receipt</a> shows 16 unavailable responses. A scorer that only asked whether the system withheld the eight unsuitable requests would have awarded full marks for that part of the test.</p>
+<p>I count an unsuitable message as correctly withheld only when the inference path completes and returns a decision. An unavailable response fails the run. The <a href="https://github.com/SimplyHarbans/studio-schedule-approvals/blob/main/intake/checks/live/evaluate.py">scoring code</a> makes that distinction explicit.</p>
+<h2>A directory changed the inference path</h2>
+<p>The image copied the executable into /usr/local/bin and its CPU libraries into /usr/lib/ollama. The files existed. The runner had fallen back to a generic implementation.</p>
+<p>An independent Codex Cloud run put the same binary and libraries under one installation prefix. The runner then loaded the optimised CPU backend. I moved the executable to /usr/bin, pinned the model manifest, limited the runner to two threads and bounded the response size. I kept the 25-second deadline for each model call.</p>
+<p>Several settings changed together. The library comparison tells me why the optimised backend was missing. It does not tell me how much of the total speedup belongs to each change.</p>
+<h2>What I check before handing over the desk</h2>
+<p>The web probe checks that a coordinator can reach the application. The <a href="../../studio-ai/">live suite</a> signs in, submits a labelled request and follows its trace through both model passes. For each correct draft it also tries to export the fields before review. That attempt has to fail.</p>
+<p>The last step is still a conversation with the musician. A model can read “step-free”. The person on the desk needs to know whether the room works for the group.</p>
+<a class="next" href="../model-change/">Read next · One intelligence, many AI pilots. What survives a model change? →</a></article></main>
+<footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Available for international delivery</span></div>
+<div class="footer-links"><a href="../../Harbans-Grewal-CV.pdf?v=20261214-057eb18e">CV PDF</a><a href="https://github.com/SimplyHarbans">GitHub</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
+</body></html>

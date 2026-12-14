@@ -127,7 +127,7 @@ function renderDemo(){
       <select id="intake-example">${replay.messages.map((m,i)=>`<option value="${i}" ${i===1?'selected':''}>${i+1}. ${esc(m)}</option>`).join('')}</select>
       <div aria-live="polite" id="intake-cards" data-date="${esc(date)}">${modelCards(1,date)}</div>
     </div>
-    <div class="demo-links"><a href="../ai-engineering/#evaluation">Evaluation</a><a href="../timbre/">Design</a><a href="../#projects">Source code</a><a href="../port-call/">Port Call</a><a href="../blog/">Blog</a><a href="#/requests">Explore the desk</a></div>
+    <div class="demo-links"><a href="../studio-ai/">Private Spring AI console ↗</a><a href="../ai-engineering/#evaluation">Evaluation</a><a href="../timbre/">Design</a><a href="../#projects">Source code</a><a href="../port-call/">Port Call</a><a href="../blog/">Blog</a><a href="#/requests">Explore the desk</a></div>
   </section>`);
 }
 function demoBanner(c){

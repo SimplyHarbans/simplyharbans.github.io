@@ -2,7 +2,7 @@
 
 Technical Lead & Solutions Architect · Oslo, Norway · AI systems and enterprise delivery
 
-[Portfolio](https://simplyharbans.github.io/) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261214-r8) · [Port call](https://simplyharbans.github.io/port-call/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
+[Portfolio](https://simplyharbans.github.io/) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261214-057eb18e) · [Port call](https://simplyharbans.github.io/port-call/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
 
 ## Start with a failure
 
@@ -10,6 +10,7 @@ Technical Lead & Solutions Architect · Oslo, Norway · AI systems and enterpris
 
 | Question | Run it | Inspect the implementation |
 | --- | --- | --- |
+| Did the model decline or did it time out? | [Inspect 16 traces and launch the private service](https://simplyharbans.github.io/studio-ai/) | [Failed run](studio-ai/timeout-run.json) · [Release run](studio-ai/live-evaluation.json) · [Spring AI orchestration](https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake) |
 | Can a draft become a booking without staff review? | [Compare Studio drafts](https://simplyharbans.github.io/workspace/#/demo) | [Recorded model adapter](workspace/intake-replay.mjs) · [Authenticated Java service](https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake) |
 | Can two matching amounts still be wrong? | [Complete a rehearsal](https://simplyharbans.github.io/workspace/#/demo) | [Playwright export](workspace/evidence/guided-browser.cjs) · [Independent Python checker](https://github.com/SimplyHarbans/timbre-acceptance/tree/3a0ddaf4552f820bcaa41f482f4176347c78068a/workspace-review) |
 | Does filling the ship serve the most customers? | [Disrupt a voyage](https://simplyharbans.github.io/port-call/) | [Dynamic programming](port-call/dispatch.mjs) · [Exhaustive oracle](dispatch.test.mjs) |
@@ -85,7 +86,7 @@ node --test *.test.mjs workspace/*.test.mjs
 
 For the guided Timbre browser check, see the [local command and evidence](workspace/README.md#automated-browser-acceptance).
 
-`content/career.json` supplies the detailed engagements. `templates/home.html` and `templates/timbre.html` define the main visitor journey. `content/cv.md` supplies both the web CV and PDF. `scripts/build-cv.py` builds the PDF with ReportLab and Inter fonts. Use Inter 4.1 from the [official release](https://github.com/rsms/inter/releases/tag/v4.1) and ReportLab 4.4.9 to reproduce the reviewed PDF. Extract `extras/ttf/Inter-Regular.ttf` and `extras/ttf/Inter-Bold.ttf` into a scratch directory as `Inter_400Regular.ttf` and `Inter_700Bold.ttf`, then run `CV_FONT_DIR=/path/to/fonts python3 scripts/build-cv.py`. Inspect both rendered pages after a substantive CV edit. The [brand asset record](assets/branding/README.md) documents the current mark, printed and web variants, and the original JPEG. The AI case page reuses the checked-in `desk/inference.mjs` observations; its controls explain and replay evidence without making model calls.
+`content/career.json` supplies the detailed engagements. `templates/home.html` and `templates/timbre.html` define the main visitor journey. `content/cv.md` supplies the web CV. The published [two-page CV](Harbans-Grewal-CV.pdf) is the original supplied PDF. Its SHA-256 is checked by the portfolio tests. The optional ReportLab script writes a separate local draft under `build/`. The [brand asset record](assets/branding/README.md) documents the current mark, printed and web variants, and the original JPEG. The AI case page reuses the checked-in `desk/inference.mjs` observations; its controls explain and replay evidence without making model calls.
 
 The legacy invoice checker is generated from [reconcile.ts](https://github.com/SimplyHarbans/timbre-invoice-review/blob/bbfaf6371ae6f5a90f348952c841be46e2863776/reconcile.ts). With Node24, run `node sync-check.mjs ../timbre-invoice-review/reconcile.ts --check` to compare it. Report tests use the recorded pilot export.
 

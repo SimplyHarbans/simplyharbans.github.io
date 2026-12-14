@@ -106,3 +106,27 @@
   .ai-result-draft{color:var(--ink)}
   .ai-recorded-view{background:white}
 }
+
+/* Enterprise delivery cycle and local release exercise */
+.ai-sections{flex-wrap:wrap;gap:4px 26px}
+.delivery-cycle{padding-bottom:clamp(46px,6vw,85px)}
+.delivery-cycle h2,.release-check h2{margin:12px 0 20px;font-size:clamp(2rem,4.1vw,3.8rem)}
+.cycle-copy,.release-check p:not(.eyebrow){color:var(--copy);max-width:72ch}
+.delivery-cycle ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin:36px 0 0;padding:0}
+.delivery-cycle li{display:flex;flex-direction:column;border-top:1px solid var(--control);padding:24px 0 34px}
+.delivery-cycle small,.gate-card #gate-id,.gate-card #gate-target{color:var(--gold);font:.8rem/1.6 var(--mono);overflow-wrap:anywhere}
+.delivery-cycle h3,.gate-card h3{margin:10px 0;font-size:1.65rem}
+.delivery-cycle li p{color:var(--copy);font-size:.96rem;margin-bottom:20px}
+.delivery-cycle li b{margin-top:auto;color:#99d5c9;font-size:.84rem;font-weight:500}
+.release-check{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,95px);padding-block:clamp(44px,6vw,92px);border-bottom:1px solid var(--line)}
+.release-check>div{min-width:0}
+.release-check label{display:block;margin:25px 0 7px;color:var(--gold)}
+.release-check select{width:100%;background:var(--white);border:1px solid var(--control);padding:12px 8px;border-radius:6px;margin-bottom:15px;font-size:.94rem}
+.gate-card{padding:clamp(18px,2.5vw,32px);background:var(--white);border:1px solid var(--line);border-radius:14px}
+.gate-card ul{padding:0;list-style:none;margin:20px 0}
+.gate-card li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0;font-size:.9rem}
+.gate-card strong{color:var(--muted);font-weight:500}
+.gate-card [data-state=Passed]{color:#99d5c9}
+.gate-card [data-state=Hold]{color:var(--gold)}
+@media(max-width:890px){.delivery-cycle ol{grid-template-columns:repeat(2,minmax(0,1fr))}.release-check{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:590px){.delivery-cycle ol{grid-template-columns:minmax(0,1fr)}.delivery-cycle li{padding:19px 0}.delivery-cycle li p{margin-bottom:10px}.ai-sections{gap:0}.release-check select{font-size:.85rem}}

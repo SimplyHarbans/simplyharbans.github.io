@@ -2,15 +2,15 @@
   "profile": {
     "name": "Harbans Singh Grewal",
     "headline": "Technical Lead & Solutions Architect",
-    "summary": "Technical Lead and Solutions Architect building AI-assisted delivery systems with scoped agent work, durable context, enterprise integration and evidence-bound release decisions. Twelve-plus years of customer-facing engineering."
+    "summary": "Technical Lead and Solutions Architect with 12+ years of enterprise engineering. Architect of Software Delivery Intelligence, an end-to-end multi-agent delivery system."
   },
   "engagements": [
     {
       "slug": "wallenius-wilhelmsen",
       "client": "Wallenius Wilhelmsen",
-      "role": "Technical Lead · Equipment management",
+      "role": "Technical Lead & Solutions Architect · Equipment Management System",
       "context": "Current engagement through Cognizant Norge, where I have worked since 2021. My formal designation is Senior Software Engineer. On EMS I perform Technical Lead, Solutions Architect, Product Owner and Scrum Master responsibilities.",
-      "lead": "An equipment-management platform connects planning, availability, maintenance, bookings and voyage schedules. My responsibility is to make the business rules, application behavior and delivery decisions agree, working with business owners, engineers and QA through production release.",
+      "lead": "I lead client delivery across planning, availability, maintenance, bookings and voyage schedules. I also architected and built Software Delivery Intelligence, the multi-agent system I use to carry delivery decisions from business requirements through engineering, release and runtime verification.",
       "stack": [
         "Java 17",
         "Spring Boot 3",
@@ -27,21 +27,21 @@
       ],
       "sections": [
         {
+          "heading": "Software Delivery Intelligence · End-to-end architecture",
+          "paragraphs": [
+            "I own the architecture, engineering direction and acceptance standards for Software Delivery Intelligence. I designed it to preserve the reasoning behind a business decision as work passes between people, agents, source repositories and deployment environments.",
+            "Canonical project knowledge is kept separate from operational worklogs. Durable task state, session reconstruction and a code graph retain decisions and relationships across services. Staleness flags help distinguish current retrieval evidence from context that needs rechecking.",
+            "I connected repositories, Azure DevOps work items and pipelines, database evidence and browser checks through structured tools and MCP. A coordinator assigns an outcome, permitted changes and stop conditions. A builder returns the implementation and its evidence. A separate reviewer challenges the change before I accept it.",
+            "The candidate verification workflow replays a staged patch against its recorded source state in a clean workspace. Starting-state and file integrity checks identify what was reviewed. I bind the release decision to the reviewed candidate and use read-back from the receiving system or runtime to observe the result.",
+            "[Follow the system from customer requirement to runtime verification](../../ai-engineering/#lifecycle)."
+          ]
+        },
+        {
           "heading": "Turn the planning problem into an agreed contract",
           "paragraphs": [
             "I work directly with planners and business owners to define forecasting and availability rules. I challenged a rule that could count equipment as available too early, then brought the timing and eligibility questions back to their owners before implementation. The resulting work connects business decisions to a shared data contract, features, stories and testable acceptance criteria.",
             "Excel analysis, business workbooks, solution decks and demonstrations support those decisions. I manage the Azure DevOps backlog and dependencies and lead refinement, planning, reviews and retrospectives. My product responsibilities include keeping unresolved rules visible while structuring the forecast work into phased UI and API changes.",
             "A partner asked to accept bookings wherever the ship stopped. I recommended separating early customer interest from permission to load at a discharge-only call. [Try that decision with synthetic voyage data](../../port-call/)."
-          ]
-        },
-        {
-          "heading": "Build intelligence around the delivery lifecycle",
-          "paragraphs": [
-            "I architected and built Software Delivery Intelligence, the enterprise AI engineering orchestration system I use to deliver EMS. I direct its AI-assisted implementation and set the operating boundaries and evidence required to accept a candidate.",
-            "Canonical project knowledge is kept separate from operational worklogs. Durable task state, session reconstruction and a code graph retain decisions and relationships across services. Staleness flags help distinguish current retrieval evidence from context that needs rechecking.",
-            "Coordinator, builder and reviewer roles exchange scoped task packets: intended outcome, locked decisions, permitted reads and writes, stop conditions and a return contract. Tool policy examines the resolved operation and target before execution. The workflow makes delegated work and its authority explicit.",
-            "The candidate verification workflow replays a staged patch against its recorded source state in a clean workspace. Starting-state and file integrity checks identify what was reviewed. I bind the release decision to the reviewed candidate and use read-back from the receiving system or runtime to observe the result.",
-            "[Explore the architecture, the delivery case and the public model evaluation](../../ai-engineering/)."
           ]
         },
         {

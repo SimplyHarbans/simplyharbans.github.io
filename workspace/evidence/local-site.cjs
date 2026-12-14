@@ -4,6 +4,7 @@ const { createServer } = require('node:http');
 const { extname, join, resolve, sep } = require('node:path');
 
 const contentTypes = {
+  '.pdf': 'application/pdf',
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',

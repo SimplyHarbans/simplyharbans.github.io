@@ -122,7 +122,22 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await page.evaluate(()=>document.fonts.ready);
   await noOverflow(page,width);
   await page.screenshot({path:join(evidence,'archive-'+width+'.jpg'),quality:80});
+  await page.goto(root+'cv/');
+  const download=await page.getByRole('link',{name:'Download the two-page CV'}).getAttribute('href');
+  const pdf=await page.request.get(new URL(download,page.url()).href);
+  assert.equal(pdf.status(),200);
+  assert.equal(require('node:crypto').createHash('sha256').update(await pdf.body()).digest('hex'),'057eb18ed99d07c993214081fa1237c0aba6a7269790765a13dce1f7ff20a24d');
+  await noOverflow(page,width);
   await page.goto(root+'ai-engineering/');
+  assert.equal(await page.locator('#lifecycle li').count(),6);
+  await page.locator('#gate-status li').first().waitFor();
+  for(const [value,outcome] of [['patch','Hold release'],['recovery','Hold release'],['runtime','Deployment unverified'],['ready','Release verified']]){
+    await page.selectOption('#gate-example',value);
+    assert.equal(await page.locator('#gate-outcome').innerText(),outcome);
+    await noOverflow(page,width);
+  }
+  await page.locator('#lifecycle').screenshot({path:join(evidence,'delivery-'+width+'.jpg'),quality:88});
+  await page.locator('#release-check').screenshot({path:join(evidence,'release-'+width+'.jpg'),quality:88});
   await noOverflow(page,width);
   await page.goto(root);
   await page.evaluate(()=>document.fonts.ready);
@@ -311,9 +326,23 @@ async function guidedJourney(page, site, result, errors, evidence) {
   assert.deepEqual([replayed.people,replayed.stepFree,replayed.start],[4,true,'10:00']);
   assert.equal(replayed.source,'spring-ai');
   assert.match(replayed.events[0].detail,/recorded Spring AI/);
+  result.phase = 'signed-in service evidence and private launch';
+  await page.goto(root+'studio-ai/');
+  await page.locator('#trace-id').filter({hasText:'Trace '}).waitFor();
+  assert.equal(await page.locator('#fixture option').count(),16);
+  for (const key of ['original-01','original-07','original-10','probe-03']) {
+    await page.locator('[data-key="'+key+'"]').click();
+    assert.equal(await page.locator('#fixture').inputValue(),key);
+    assert.equal(await page.locator('#spans li').count(),4);
+    await noOverflow(page,width);
+  }
+  await page.locator('#fixture').selectOption('original-01');
+  await page.locator('.inspector').screenshot({path:join(evidence,'traces-'+width+'.jpg'),quality:88});
+  await page.locator('[href="#launch"]').click();
+  await page.locator('#launch a[href^="https://codespaces.new/"]').waitFor();
   await page.goto(root+'blog/');
   const links=await page.locator('.posts a').evaluateAll(items=>items.map(a=>a.href));
-  assert.equal(links.length,3);
+  assert.equal(links.length,4);
   for(const link of links){
     await page.goto(link);
     await page.locator('article h1').waitFor();

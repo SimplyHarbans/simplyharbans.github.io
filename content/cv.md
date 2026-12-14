@@ -9,7 +9,7 @@ Oslo, Norway · Open to on-site work and international travel
 
 ## Profile
 
-I lead equipment management delivery at **Wallenius Wilhelmsen** and built Software Delivery Intelligence to investigate defects and verify changes. At **Widerøe**, I led the move from Java 8 to 21. I bring **12+ years** of hands-on delivery across logistics, aviation, insurance and banking.
+I architected and built **[Software Delivery Intelligence](../ai-engineering/)**, the end-to-end multi-agent system I use to deliver enterprise software at **Wallenius Wilhelmsen**. I lead solution architecture, work directly with business owners and take responsibility for delivery through production. My 12+ years in enterprise engineering span logistics, aviation, insurance and banking.
 
 **Applied AI** · Multi-agent orchestration, Model Context Protocol (MCP), code retrieval, evaluation and runtime verification.
 **Engineering** · Java, Spring Boot, Python, TypeScript, Angular, React, SQL, enterprise APIs and messaging.
@@ -17,7 +17,7 @@ I lead equipment management delivery at **Wallenius Wilhelmsen** and built Softw
 
 ### Cognizant Norge | 2021–Present
 
-Senior Software Engineer. Lead client delivery, design solutions and contribute to proposals and technical hiring.
+Senior Software Engineer. Technical Lead and Solutions Architect on EMS. I also contribute to RFPs and interview engineers.
 
 ## Highlighted Projects
 
@@ -29,19 +29,22 @@ Work directly with planners, product owners, engineering and QA on equipment ava
 
 Java 17 · Spring Boot 3 · Angular 17 · Azure Container Apps · Azure SQL · Key Vault · Azure DevOps
 
-#### Software Delivery Intelligence | From investigation to a verified change
+#### Software Delivery Intelligence · Architecture and engineering ownership
 
-- **Designed and built the AI system I use to deliver EMS.** Separated persistent project knowledge from task state so agents can resume work across sessions. Defined what the coordinator, builder and independent reviewer can change and what each must prove.
-- **Connected engineering tools.** Integrated code-graph retrieval, Git, Azure DevOps, pipelines, SQL and browser checks through MCP and structured tools. Tied review evidence to the exact change awaiting human approval.
-- **Resolved a delayed voyage update.** Directed agents to reproduce a stale arrival time and correct the order of database writes. The regression test failed on the original code and passed on the fix. Reviewed the SQL Server comparison and raised the pull request that was merged.
+- **Product requirements through release.** I designed the multi-agent workflow and its acceptance standards. I turn business decisions into scoped tasks, direct AI-assisted implementation, review the resulting change and decide which candidate can advance.
+- **Persistent project knowledge.** I designed durable task state, code-graph retrieval and session reconstruction. A coordinator delegates work to builders and independent reviewers with explicit boundaries, checkpoints and evidence requirements.
+- **Enterprise integration.** I connected repositories, Azure DevOps, pipelines, database evidence and browser checks through structured tools and MCP. The system can reconstruct a staged patch against the recorded source and verify the exact files under review.
+- **Release control.** I linked human approval to an identified candidate and added runtime checks to confirm what landed. I have used the workflow from pull request through deployment to the test environment. QA owns test sign-off.
+- **A change the team merged.** I traced a stale voyage arrival to the ordering of an ORM write and a SQL merge. I directed the correction, reviewed the failing and passing regression and SQL Server comparison, then submitted the pull request.
 
-- **Delivery through test.** Used the workflow from pull request through deployment to the test environment, keeping QA responsible for test sign-off.
+[Follow the end-to-end delivery workflow](../ai-engineering/#lifecycle) · [Inspect the transaction failure](../ai-engineering/#delivery-case)
 
 #### Customer discovery, product leadership and production decisions
 
 - **Forecasting.** Led planners and engineers through a shared Excel data contract. Spotted a rule that could count equipment too early and took it back to business owners before implementation.
 - **Booking policy.** A partner wanted bookings wherever a ship stopped. Recommended capturing interest separately from permission to load, protecting discharge-only calls.
 - **Product delivery.** Turn decisions into stories and acceptance criteria. Manage backlog priorities and dependencies in Azure DevOps. Lead planning, refinement, demonstrations and retrospectives.
+- **CI/CD and production.** I defined and adopted the EMS delivery standard for protected reviews, build validation, artifact promotion and release verification. I own hotfix releases and recovery decisions.
 - **Architecture and recovery.** Lead Java, Angular and Azure design and security analysis. Identified a scheduled reload that could overwrite a new feed and defined the cutover condition. Chose a forward fix when a schema change made rollback unsafe.
 
 ### Widerøe / Norwegian
@@ -76,7 +79,7 @@ Led modernisation of booking, middleware, profile and payment services, aligning
 ### Independent engineering
 
 - **[Port call](https://simplyharbans.github.io/port-call/) and [AI experiments](https://simplyharbans.github.io/lab/).** Built a cargo optimiser with permission checks and retry-safe booking. Tested answer reuse, retrieval controls and model judgments against explicit rules.
-- **[Timbre Studio](https://simplyharbans.github.io/timbre/).** Compared two Qwen configurations through Spring AI on 11 English and Norwegian requests. Both missed a clear Norwegian enquiry. Kept staff review and a rules-based default.
+- **[Timbre Studio](https://simplyharbans.github.io/timbre/).** Built an authenticated Java 21 service with Spring Security, Spring AI, local inference, a separate reviewer pass, trace inspection and a 16-case evaluation. [Inspect the traces and run the service](../studio-ai/).
 
 ### Freelance and earlier projects
 
