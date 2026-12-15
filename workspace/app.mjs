@@ -1,11 +1,12 @@
 import {makeAdapter,WorkspaceError,catalog} from './adapter.mjs?v=8';
+import {readBilling, needsComparison, differences} from './billing.mjs';
 const mode=document.querySelector('meta[name=runtime]')?.content==='guest'?'guest':'server';
 const {demoCue,demoDate,demoRequest}=mode==='guest'?await import('./demo.mjs'):{};
 const brandMark=mode==='guest'
   ? '<img class="brand-mark" src="../assets/branding/mandala.png?v=royal1" width="128" height="128" alt="">'
   : '<img src="./mark.svg" width="36" height="36" alt="">';
 const api=makeAdapter(mode),app=document.getElementById('app');
-const root='https://simplyharbans.github.io/';
+const root=mode==='guest'?'../':'https://simplyharbans.github.io/';
 const source='https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>v===null||v===undefined?'Not reviewed':new Intl.NumberFormat('en-GB',{style:'currency',currency:'NOK',minimumFractionDigits:v%100?2:0,maximumFractionDigits:2}).format(v/100);
@@ -24,8 +25,14 @@ const demoKey='timbre.workspace.guided-case.v1';
 function pendingKey(){return 'timbre.workspace.pending.'+mode+'.'+(session?.staff||'guest');}
 function pendingMap(){try{return JSON.parse(localStorage.getItem(pendingKey())||'{}');}catch{return {};}}
 function pendingFor(id){return pendingMap()[id];}
-function rememberPending(id,value){
-  try{const all=pendingMap();if(value)all[id]=value;else delete all[id];localStorage.setItem(pendingKey(),JSON.stringify(all));}
+function rememberPending(id,value,completedId){
+  try{
+    const all=pendingMap();
+    if(value)all[id]=value;
+    else if(all[id]?.operationId===completedId)delete all[id];
+    else return;
+    localStorage.setItem(pendingKey(),JSON.stringify(all));
+  }
   catch{throw new WorkspaceError('Enable browser storage before booking so the recovery reference survives a reload.',503,'storage');}
 }
 function path(){const parts=location.hash.replace(/^#\/?/,'').split('/');return {page:(['requests','calendar','guide','new','case'].includes(parts[0])||mode==='guest'&&parts[0]==='demo')?parts[0]:'requests',id:parts[1]};}
@@ -35,10 +42,14 @@ function banner(){return alert?`<div class="alert ${alert.good?'success':''}" ro
 function flash(message,good=false,signin=false){alert={message,good,signin};const n=document.getElementById('banner');if(n)n.innerHTML=banner();announce(message);}
 function nav(){return `<aside class="sidebar"><div class="sidebar-top"><a class="brand" href="#/requests">${brandMark}Timbre</a><p class="studio-label">Studio workspace</p></div><nav class="nav" aria-label="Workspace">${[['requests','queue','Requests'],['calendar','calendar','Schedule'],['guide','guide','Studio guide'],...(mode==='guest'?[['demo','guide','Two-minute demo']]:[])].map(([id,icon,name])=>`<a href="#/${id}" ${id==='demo'&&guided||route===id||id==='requests'&&!guided&&['new','case'].includes(route)?'aria-current="page"':''}>${svg(icon)}${name}${id==='requests'?`<span class="count">${workspace.cases.filter(c=>!['CLOSED','CANCELLED'].includes(c.status)).length}</span>`:''}</a>`).join('')}</nav><div class="side-bottom"><strong>Built around the rehearsal</strong>One agreement, one booking and a price the studio can account for.<a href="${root}">Harbans Grewal · Portfolio</a></div></aside>`;}
 function shell(content){
-  app.innerHTML=`<div class="layout">${nav()}<div class="workspace"><header class="topbar"><p class="top-context"><b>Oslo studio</b> <span aria-hidden="true">/</span> ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</p><div class="account"><span class="mode-tag">${mode==='guest'?'Guest demonstration':'Signed-in workspace'}</span><span class="avatar" aria-hidden="true">${initial(session?.staff||'Guest')}</span><span class="identity">${esc(session?.staff)}</span>${mode==='server'?'<button type="button" class="plain" data-action="logout">Sign out</button>':''}</div></header><main id="main" class="content" tabindex="-1"><div id="banner">${banner()}</div>${content}<footer class="view-foot"><span>${mode==='guest'?'Saved in this browser on this device':'Saved to your staff workspace'} · Fictional studio, no real charges</span><a href="${source}">Project &amp; source</a></footer></main></div></div>`;
+  const context=mode==='guest'
+    ? '<nav class="top-context portfolio-links" aria-label="Portfolio"><a href="../">Portfolio</a><a href="../#demos">Demos</a></nav>'
+    : `<p class="top-context"><b>Oslo studio</b> <span aria-hidden="true">/</span> ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</p>`;
+  const more=mode==='guest'?'<a href="../port-call/">Port Call</a><a href="../banking/">Clearing Desk</a>':'';
+  app.innerHTML=`<div class="layout">${nav()}<div class="workspace"><header class="topbar">${context}<div class="account"><span class="mode-tag">${mode==='guest'?'Guest demonstration':'Signed-in workspace'}</span><span class="avatar" aria-hidden="true">${initial(session?.staff||'Guest')}</span><span class="identity">${esc(session?.staff)}</span>${mode==='server'?'<button type="button" class="plain" data-action="logout">Sign out</button>':''}</div></header><main id="main" class="content" tabindex="-1"><div id="banner">${banner()}</div>${content}<footer class="view-foot"><span>${mode==='guest'?'Saved in this browser on this device':'Saved to your staff workspace'} · Fictional studio, no real charges</span><nav aria-label="Related work">${more}<a href="${source}">Project &amp; source</a></nav></footer></main></div></div>`;
 }
 function head(title,sub,action=true){return `<div class="view-head"><div><p class="eyebrow">Studio operations</p><h1>${title}</h1>${sub?`<p class="lede">${sub}</p>`:''}</div>${action?`<a class="button" href="#/new">${svg('plus')}New request</a>`:''}</div>`;}
-function welcome(){return `<section class="welcome-card" aria-labelledby="welcome-title"><div><p class="eyebrow welcome-eyebrow">Welcome to the desk</p><h2 id="welcome-title">Make room for the music.</h2><p>Start with two fictional enquiries, or bring your own example. You’ll choose a room, record the group’s decision and check the final invoice.</p><div class="actions">${button('start-samples','Open a demo workspace')}${button('start-blank','Start with a blank desk','secondary')}</div><small>This guest version saves on your device. Enter fictional details only.</small></div><ol class="welcome-steps"><li><div><strong>Understand the request</strong><span>People, access, date and duration.</span></div></li><li><div><strong>Agree the right room</strong><span>A changed offer needs fresh approval.</span></div></li><li><div><strong>Close with confidence</strong><span>Recover a lost reply and check the price.</span></div></li></ol></section>`;}
+function welcome(){return `<section class="welcome-card" aria-labelledby="welcome-title"><div><p class="eyebrow welcome-eyebrow">Welcome to the desk</p><h2 id="welcome-title">Make room for the music</h2><p>Start with two fictional enquiries, or bring your own example. You’ll choose a room, record the group’s decision and check the final invoice.</p><div class="actions">${button('start-samples','Open a demo workspace')}${button('start-blank','Start with a blank desk','secondary')}</div><small>This guest version saves on your device. Enter fictional details only.</small></div><ol class="welcome-steps"><li><div><strong>Understand the request</strong><span>People, access, date and duration.</span></div></li><li><div><strong>Agree the right room</strong><span>A changed offer needs fresh approval.</span></div></li><li><div><strong>Close with confidence</strong><span>Recover a lost reply and check the price.</span></div></li></ol></section>`;}
 function metrics(){const c=workspace.cases;return `<section class="metric-strip" aria-label="Workspace summary">${[
   ['Open requests',c.filter(c=>!['CLOSED','CANCELLED'].includes(c.status)).length,'From enquiry to sign-off'],
   ['Awaiting approval',c.filter(c=>c.status==='QUOTED'&&!pendingFor(c.id)).length,'An offer is ready to discuss'],
@@ -50,16 +61,16 @@ function queueRows(){
   return `<ul class="queue-list">${cases.map(c=>`<li><a class="queue-row" href="#/case/${esc(c.id)}"><span class="initials" aria-hidden="true">${esc(initial(c.musician))}</span><div><h3>${esc(c.title)}</h3><p class="details">${esc(c.musician)} · ${dateLabel(c.date,true)}, ${esc(c.start)}</p></div><div class="row-end">${status(c)}<small>${c.people} people · ${duration(c.durationMinutes)}</small></div></a></li>`).join('')}</ul>`;
 }
 function bookings(){return workspace.cases.filter(c=>c.booking&&!pendingFor(c.id)&&c.status!=='CANCELLED').sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));}
-function upcoming(){const list=bookings().slice(0,4);return `<section class="panel"><div class="panel-head"><h2>On the calendar</h2><a href="#/calendar" class="quiet">View all</a></div>${list.length?`<ul class="schedule-list">${list.map(c=>{const d=new Date(c.date+'T12:00:00');return `<li class="schedule-row"><div class="day"><span>${d.toLocaleDateString('en-GB',{month:'short'})}</span><strong>${d.getDate()}</strong></div><div><h3><a href="#/case/${esc(c.id)}">${esc(c.musician)}</a></h3><p>${esc(c.start)} · ${esc(c.booking.roomName)}</p><p>${duration(c.durationMinutes)} · ${money(c.booking.amountOre)}</p></div></li>`;}).join('')}</ul>`:`<p class="quiet">A room appears here once its approved offer is booked.</p>`}</section><section class="helper-note"><h3>Every changed offer needs a decision.</h3><p>If the room or price changes, check with the musician again. The desk keeps the agreed price through booking and billing.</p><a href="#/guide">How the studio desk works</a></section>`;}
+function upcoming(){const list=bookings().slice(0,4);return `<section class="panel"><div class="panel-head"><h2>On the calendar</h2><a href="#/calendar" class="quiet">View all</a></div>${list.length?`<ul class="schedule-list">${list.map(c=>{const d=new Date(c.date+'T12:00:00');return `<li class="schedule-row"><div class="day"><span>${d.toLocaleDateString('en-GB',{month:'short'})}</span><strong>${d.getDate()}</strong></div><div><h3><a href="#/case/${esc(c.id)}">${esc(c.musician)}</a></h3><p>${esc(c.start)} · ${esc(c.booking.roomName)}</p><p>${duration(c.durationMinutes)} · ${money(c.booking.amountOre)}</p></div></li>`;}).join('')}</ul>`:`<p class="quiet">A room appears here once its approved offer is booked.</p>`}</section><section class="helper-note"><h3>Every changed offer needs a decision</h3><p>If the room or price changes, check with the musician again. The desk keeps the agreed price through booking and billing.</p><a href="#/guide">How the studio desk works</a></section>`;}
 function renderRequests(){shell(`${head('Your rehearsal desk','Keep requests moving, from the first message to the final invoice.')}${mode==='guest'&&!workspace.started?welcome():''}${metrics()}<div class="columns"><section class="queue" aria-label="Rehearsal requests"><div class="filterline"><div class="filters" aria-label="Request filter">${[['open','Open'],['closed','Closed'],['all','All requests']].map(([k,n])=>`<button type="button" data-filter="${k}" aria-pressed="${filter===k}">${n}</button>`).join('')}</div><label class="search"><span class="sr">Search by group or booking reference</span>${svg('search')}<input type="search" id="search" placeholder="Search requests" value="${esc(search)}"></label></div><div id="queue-body">${queueRows()}</div></section><aside class="aside-grid">${upcoming()}</aside></div>`);}
-function renderCalendar(){const list=bookings(),days=[...new Set(list.map(c=>c.date))];shell(`${head('The rehearsal schedule','Confirmed rooms, with the agreement behind each booking.')}${days.length?days.map(day=>`<section class="calendar-group"><h2>${dateLabel(day)}</h2><ul class="calendar-entries">${list.filter(c=>c.date===day).map(c=>`<li><a href="#/case/${c.id}" class="calendar-entry"><strong>${esc(c.start)}</strong><div><h3>${esc(c.musician)}</h3><p>${esc(c.booking.roomName)} · ${duration(c.durationMinutes)} · ${money(c.booking.amountOre)}</p></div>${status(c)}</a></li>`).join('')}</ul></section>`).join(''):`<section class="panel empty">${svg('calendar')}<h3>There’s space to make music.</h3><p>Your confirmed rehearsal bookings will appear here. Start with a request and an approved offer.</p>${link('#/requests','Go to requests','')}</section>`}`);}
+function renderCalendar(){const list=bookings(),days=[...new Set(list.map(c=>c.date))];shell(`${head('The rehearsal schedule','Confirmed rooms, with the agreement behind each booking.')}${days.length?days.map(day=>`<section class="calendar-group"><h2>${dateLabel(day)}</h2><ul class="calendar-entries">${list.filter(c=>c.date===day).map(c=>`<li><a href="#/case/${c.id}" class="calendar-entry"><strong>${esc(c.start)}</strong><div><h3>${esc(c.musician)}</h3><p>${esc(c.booking.roomName)} · ${duration(c.durationMinutes)} · ${money(c.booking.amountOre)}</p></div>${status(c)}</a></li>`).join('')}</ul></section>`).join(''):`<section class="panel empty">${svg('calendar')}<h3>There’s space to make music</h3><p>Your confirmed rehearsal bookings will appear here. Start with a request and an approved offer.</p>${link('#/requests','Go to requests','')}</section>`}`);}
 function formValues(){const f=document.getElementById('request-form');if(!f)return newValues;const d=Object.fromEntries(new FormData(f));return {...d,reviewed:d.reviewed==='on'};}
 function tomorrow(){const d=new Date();d.setDate(d.getDate()+1);return d.toLocaleDateString('en-CA');}
 function times(selected){return Array.from({length:30},(_,i)=>`${String(8+Math.floor(i/2)).padStart(2,'0')}:${i%2?'30':'00'}`).map(v=>`<option value="${v}" ${v===selected?'selected':''}>${v}</option>`).join('');}
 function renderNew(){
   const v={title:'',musician:'',message:'',date:tomorrow(),start:'10:00',durationMinutes:'120',people:'4',stepFree:'',reviewed:false,...newValues};
   const suggest=draft?.candidate;
-  shell(`${head('A new rehearsal','Capture the request, then make an offer that fits.',false)}<div class="case-main"><section class="panel task-panel"><form id="request-form" class="form-stack"><div class="form-grid"><label class="field">Rehearsal title<input name="title" maxlength="120" minlength="2" required autocomplete="off" placeholder="e.g. Northbound rehearsal" value="${esc(v.title)}"></label><label class="field">Musician or group<input name="musician" maxlength="100" minlength="2" required autocomplete="off" placeholder="Who is the room for?" value="${esc(v.musician)}"></label><div class="field full"><label for="musician-message">Their message</label><textarea id="musician-message" aria-describedby="message-note" name="message" maxlength="500" required placeholder="Add the musician’s request. English or Norwegian is fine.">${esc(v.message)}</textarea><small id="message-note">Use fictional messages in this demonstration.</small></div></div>${mode==='server'&&session.modelEnabled?`<div class="actions">${button('draft','Suggest details from this message','secondary')}<span class="quiet">You review every suggestion.</span></div>`:''}${draft?`<div class="notice ${suggest?'':'warning'} suggestion" role="status"><strong>${suggest?'Review the suggested details':'The message needs your review'}</strong>${suggest?`The draft below follows these phrases in the request.<q>${esc(suggest.groupQuote)}</q><q>${esc(suggest.timeQuote)}</q><q>${esc(suggest.accessQuote)}</q>`:draft.status==='unavailable'?'The model did not return a usable draft. You can enter the confirmed details yourself.':'Check the missing or ambiguous details with the musician before continuing.'}</div>`:''}<div class="form-grid"><label class="field">Rehearsal date<input type="date" name="date" required value="${esc(v.date)}"></label><label class="field">Start time<select name="start" required>${times(v.start)}</select></label><label class="field">Length<select name="durationMinutes">${[60,90,120,180].map(n=>`<option value="${n}" ${String(n)===String(v.durationMinutes)?'selected':''}>${duration(n)}</option>`).join('')}</select></label><label class="field">People<input type="number" name="people" min="1" max="8" step="1" required value="${esc(v.people)}"></label><label class="field full">Step-free access<select name="stepFree" required><option value="">Confirm with the musician</option><option value="true" ${v.stepFree==='true'?'selected':''}>Required</option><option value="false" ${v.stepFree==='false'?'selected':''}>Stairs are fine</option></select></label></div><label class="checkbox"><input type="checkbox" name="reviewed" required ${v.reviewed?'checked':''}>I checked the date, time, group size and access needs against the request.</label><div class="form-actions"><button type="submit" class="button">Save &amp; find a room</button><a class="button secondary" href="#/requests">Back to requests</a></div></form></section><aside><section class="panel"><div class="panel-head"><h2>The studio rooms</h2></div>${catalog.map(r=>`<div class="schedule-row"><span class="day" aria-hidden="true"><strong>${r.capacity}</strong><span>places</span></span><div><h3>${r.name}</h3><p>${r.stepFree?'Step-free access':'Stairs to room'}</p><p>${money(r.hourlyOre)} per hour</p></div></div>`).join('')}</section><section class="helper-note"><h3>A useful brief comes first.</h3><p>The desk checks capacity, access needs and overlapping bookings. Selecting a room creates an offer. A reservation follows the musician’s approval.</p></section></aside></div>`);
+  shell(`${head('A new rehearsal','Capture the request, then make an offer that fits.',false)}<div class="case-main"><section class="panel task-panel"><form id="request-form" class="form-stack"><div class="form-grid"><label class="field">Rehearsal title<input name="title" maxlength="120" minlength="2" required autocomplete="off" placeholder="e.g. Northbound rehearsal" value="${esc(v.title)}"></label><label class="field">Musician or group<input name="musician" maxlength="100" minlength="2" required autocomplete="off" placeholder="Who is the room for?" value="${esc(v.musician)}"></label><div class="field full"><label for="musician-message">Their message</label><textarea id="musician-message" aria-describedby="message-note" name="message" maxlength="500" required placeholder="Add the musician’s request. English or Norwegian is fine.">${esc(v.message)}</textarea><small id="message-note">Use fictional messages in this demonstration.</small></div></div>${mode==='server'&&session.modelEnabled?`<div class="actions">${button('draft','Suggest details from this message','secondary')}<span class="quiet">You review every suggestion.</span></div>`:''}${draft?`<div class="notice ${suggest?'':'warning'} suggestion" role="status"><strong>${suggest?'Review the suggested details':'The message needs your review'}</strong>${suggest?`The draft below follows these phrases in the request.<q>${esc(suggest.groupQuote)}</q><q>${esc(suggest.timeQuote)}</q><q>${esc(suggest.accessQuote)}</q>`:draft.status==='unavailable'?'The model did not return a usable draft. You can enter the confirmed details yourself.':'Check the missing or ambiguous details with the musician before continuing.'}</div>`:''}<div class="form-grid"><label class="field">Rehearsal date<input type="date" name="date" required value="${esc(v.date)}"></label><label class="field">Start time<select name="start" required>${times(v.start)}</select></label><label class="field">Length<select name="durationMinutes">${[60,90,120,180].map(n=>`<option value="${n}" ${String(n)===String(v.durationMinutes)?'selected':''}>${duration(n)}</option>`).join('')}</select></label><label class="field">People<input type="number" name="people" min="1" max="8" step="1" required value="${esc(v.people)}"></label><label class="field full">Step-free access<select name="stepFree" required><option value="">Confirm with the musician</option><option value="true" ${v.stepFree==='true'?'selected':''}>Required</option><option value="false" ${v.stepFree==='false'?'selected':''}>Stairs are fine</option></select></label></div><label class="checkbox"><input type="checkbox" name="reviewed" required ${v.reviewed?'checked':''}>I checked the date, time, group size and access needs against the request.</label><div class="form-actions"><button type="submit" class="button">Save &amp; find a room</button><a class="button secondary" href="#/requests">Back to requests</a></div></form></section><aside><section class="panel"><div class="panel-head"><h2>The studio rooms</h2></div>${catalog.map(r=>`<div class="schedule-row"><span class="day" aria-hidden="true"><strong>${r.capacity}</strong><span>places</span></span><div><h3>${r.name}</h3><p>${r.stepFree?'Step-free access':'Stairs to room'}</p><p>${money(r.hourlyOre)} per hour</p></div></div>`).join('')}</section><section class="helper-note"><h3>A useful brief comes first</h3><p>The desk checks capacity, access needs and overlapping bookings. Selecting a room creates an offer. A reservation follows the musician’s approval.</p></section></aside></div>`);
 }
 function progress(c){const stage={REQUESTED:0,QUOTED:1,APPROVED:2,BOOKED:3,BILLING_HOLD:3,READY:3,CLOSED:4,CANCELLED:4}[pendingFor(c.id)?'APPROVED':c.status]??0;return `<ol class="progress" aria-label="Rehearsal progress">${['Request','Agreement','Booking','Invoice','Complete'].map((label,i)=>`<li class="${i<stage?'complete':''}" ${i===stage?'aria-current="step"':''}>${label}</li>`).join('')}</ol>`;}
 function facts(c){return `<dl class="facts"><div><dt>Date</dt><dd>${dateLabel(c.date,true)}</dd></div><div><dt>Start &amp; length</dt><dd>${esc(c.start)} · ${duration(c.durationMinutes)}</dd></div><div><dt>Group</dt><dd>${c.people} people</dd></div><div><dt>Access</dt><dd>${c.stepFree?'Step-free required':'Stairs are fine'}</dd></div><div><dt>Reviewed by</dt><dd>${esc(session.staff)}</dd></div></dl>`;}
@@ -80,9 +91,28 @@ function uncertain(c){const operation=pendingFor(c.id);return `<h2>Did the booki
 function billingForm(c){const b=c.billing;return `<form id="billing-form"><div class="form-grid"><label class="field">Amount in the studio register<input type="number" name="register" min="0" max="999999.99" step=".01" required inputmode="decimal" value="${b.registerOre==null?'':(b.registerOre/100).toFixed(2)}" placeholder="NOK"></label><label class="field">Amount on the invoice<input type="number" name="invoice" min="0" max="999999.99" step=".01" required inputmode="decimal" value="${b.invoiceOre==null?'':(b.invoiceOre/100).toFixed(2)}" placeholder="NOK"></label></div><div class="form-actions"><button type="submit" class="button">Compare with the agreement</button>${button('fill-agreed','Fill with the agreed amount','secondary')}</div><p class="help-text">These are synthetic finance records. Neither action issues an invoice or charges a musician.</p></form>`;}
 function handoff(c){const b=c.booking,f=c.billing;if(!b||!f)return '';const payload={schema:'timbre.handoff.v2',bookingId:b.id,room:b.roomName,start:b.start,approvedOre:b.amountOre,recordedOre:f.registerOre,invoiceOre:f.invoiceOre,invoiceId:f.invoiceId,date:b.date,durationMinutes:b.durationMinutes};const viewer=mode==='guest'?'../studio-workspace/index.html':'../comparison/index.html';return viewer+'?desk=1#handoff='+btoa(JSON.stringify(payload)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');}
 function compareLink(c){const url=handoff(c);return url?`<a href="${esc(url)}" class="button secondary" target="_blank" rel="noopener noreferrer">Compare in React &amp; Angular</a>`:'';}
-function invoiceLines(c){const b=c.billing;return `<div class="invoice-lines"><div class="invoice-line first"><div>Accepted agreement<small>${esc(c.booking.roomName)} · ${esc(c.start)} · ${duration(c.durationMinutes)}</small></div><strong>${money(c.booking.amountOre)}</strong></div><div class="invoice-line"><span>Studio register</span><strong>${money(b.registerOre)}</strong></div><div class="invoice-line"><span>Invoice</span><strong>${money(b.invoiceOre)}</strong></div>${b.decision==='hold'?`<div class="invoice-line diff"><span>${b.invoiceOre===b.approvedOre?'Register differs from the agreement':'Invoice difference'}</span><strong>${money(Math.abs(b.invoiceOre===b.approvedOre?b.registerOre-b.approvedOre:b.deltaOre))}${b.deltaOre!==0?b.deltaOre<0?' too low':' too high':''}</strong></div>`:''}</div>`;}
-function finance(c){if(c.status==='BOOKED')return `<h2>The room is confirmed</h2><p class="intro">Match both finance records to the musician’s accepted agreement before signing off.</p><div class="completed-reference"><strong>${esc(c.booking.id)}</strong><span>${esc(c.booking.roomName)} · ${money(c.booking.amountOre)}</span></div>${guided?`<div class="actions grow">${button('wrong-price','Compare two matching but wrong amounts')}</div>`:`<div class="finance-entry">${billingForm(c)}</div><div class="actions grow comparison-link">${compareLink(c)}</div>${testControl(c)}`}`;const hold=c.status==='BILLING_HOLD';return `<h2>${hold?'Hold this invoice':'Ready for final sign-off'}</h2><p class="intro">${hold?'Check both finance records against the last accepted price. Agreement between two records alone is insufficient.':'The accepted booking, studio register and invoice agree. Close the request when your review is complete.'}</p>${invoiceLines(c)}${hold?`<div class="notice warning">${c.billing.registerOre===c.billing.invoiceOre?'Both finance records agree with each other, but use a different price from the accepted offer.':'The finance records do not both match the accepted offer.'}</div><div class="actions grow">${button('correct','Correct both to '+money(c.booking.amountOre))}${compareLink(c)}</div>`:`<div class="actions grow">${button('close','Sign off & close')}${compareLink(c)}</div>`}<details class="edit-inline"><summary>Review the entered amounts</summary>${billingForm(c)}</details>${guided?'':testControl(c)}`;}
-function complete(c){if(c.status==='CANCELLED')return `<h2>Request closed</h2><p class="intro">This rehearsal ended without a booking. The reason and decisions remain in the history.</p><div class="actions grow">${button('export',svg('export')+'Export case','secondary')}${link('#/requests','Back to requests')}</div>`;return `<div class="completed-icon" aria-hidden="true">${svg('check')}</div><h2>A rehearsal, fully accounted for.</h2><p class="intro">The room is booked and both finance records match the agreement. Your decisions remain available for the next shift.</p><div class="completed-reference"><strong>${esc(c.booking.id)}</strong><span>Signed off</span></div>${invoiceLines(c)}<div class="actions grow">${button('export',svg('export')+'Export case')}${compareLink(c)}${link('#/requests','Back to requests')}</div><p class="help-text">The export includes the booking, recorded approval, financial comparison and decision history. <a href="https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review">Check an exported case independently</a>.</p>`;}
+function invoiceLines(c){
+  const b=c.billing;
+  const deltas=differences(b).map(({label,deltaOre})=>
+    `<div class="invoice-line diff"><span>${label}</span><strong>${money(Math.abs(deltaOre))} ${deltaOre<0?'too low':'too high'}</strong></div>`
+  ).join('');
+  return `<div class="invoice-lines"><div class="invoice-line first"><div>Accepted agreement<small>${esc(c.booking.roomName)} · ${esc(c.start)} · ${duration(c.durationMinutes)}</small></div><strong>${money(c.booking.amountOre)}</strong></div><div class="invoice-line"><span>Studio register</span><strong>${money(b.registerOre)}</strong></div><div class="invoice-line"><span>Invoice</span><strong>${money(b.invoiceOre)}</strong></div>${deltas}</div>`;}
+function finance(c){if(c.status==='BOOKED')return `<h2>The room is confirmed</h2><p class="intro">Match both finance records to the musician’s accepted agreement before signing off.</p><div class="completed-reference"><strong>${esc(c.booking.id)}</strong><span>${esc(c.booking.roomName)} · ${money(c.booking.amountOre)}</span></div>${guided?`<div class="actions grow">${button('wrong-price','Compare two matching but wrong amounts')}</div>`:`<div class="finance-entry">${billingForm(c)}</div><div class="actions grow comparison-link">${compareLink(c)}</div>${testControl(c)}`}`;const hold=c.status==='BILLING_HOLD';return `<h2>${hold?'Hold this invoice':'Ready for final sign-off'}</h2><p class="intro">${hold?'Check both finance records against the last accepted price. Agreement between two records alone is insufficient.':'The accepted booking, studio register and invoice agree. Close the request when your review is complete.'}</p>${invoiceLines(c)}${hold?`<div class="notice warning">${c.billing.registerOre===c.billing.invoiceOre?'Both finance records agree with each other, but use a different price from the accepted offer.':'The finance records do not both match the accepted offer.'}</div><div class="actions grow">${button('correct','Correct both to '+money(c.booking.amountOre))}${compareLink(c)}</div>`:`<div class="actions grow">${button('close','Sign off & close')}${compareLink(c)}</div>`}<div class="notice warning" id="billing-edits" role="status" hidden>These edits haven’t been compared. Compare both amounts or discard your edits before continuing.<div>${button('discard-billing','Discard edits','secondary')}</div></div><details class="edit-inline"><summary>Review the entered amounts</summary>${billingForm(c)}</details>${guided?'':testControl(c)}`;}
+// A saved READY decision covers only the values last compared. Keep that
+// decision intact while editing, and never close over unreviewed changes.
+function updateBillingReview(){
+  const warning=document.getElementById('billing-edits');
+  if(!warning)return false;
+  const form=document.getElementById('billing-form');
+  const edited=needsComparison(active.billing,Object.fromEntries(new FormData(form)));
+  warning.hidden=!edited;
+  for(const control of app.querySelectorAll('[data-action="close"], [data-action="correct"], [data-action="wrong-price"]')){
+    control.dataset.keepDisabled=String(edited);
+    control.disabled=edited||busy;
+  }
+  return edited;
+}
+function complete(c){if(c.status==='CANCELLED')return `<h2>Request closed</h2><p class="intro">This rehearsal ended without a booking. The reason and decisions remain in the history.</p><div class="actions grow">${button('export',svg('export')+'Export case','secondary')}${link('#/requests','Back to requests')}</div>`;return `<div class="completed-icon" aria-hidden="true">${svg('check')}</div><h2>A rehearsal, fully accounted for</h2><p class="intro">The room is booked and both finance records match the agreement. Your decisions remain available for the next shift.</p><div class="completed-reference"><strong>${esc(c.booking.id)}</strong><span>Signed off</span></div>${invoiceLines(c)}<div class="actions grow">${button('export',svg('export')+'Export case')}${compareLink(c)}${link('#/requests','Back to requests')}</div><p class="help-text">The export includes the booking, recorded approval, financial comparison and decision history. <a href="https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review">Check an exported case independently</a>.</p>`;}
 function latestDemo(){
   try{return localStorage.getItem(demoKey);}catch{return null;}
 }
@@ -127,7 +157,7 @@ function renderDemo(){
       <select id="intake-example">${replay.messages.map((m,i)=>`<option value="${i}" ${i===1?'selected':''}>${i+1}. ${esc(m)}</option>`).join('')}</select>
       <div aria-live="polite" id="intake-cards" data-date="${esc(date)}">${modelCards(1,date)}</div>
     </div>
-    <div class="demo-links"><a href="../studio-ai/">Private Spring AI console ↗</a><a href="../ai-engineering/#evaluation">Evaluation</a><a href="../timbre/">Design</a><a href="../#projects">Source code</a><a href="../ai-engineering/#walkthrough">Delivery simulation</a><a href="../port-call/">Port Call</a><a href="../blog/">Blog</a><a href="#/requests">Explore the desk</a></div>
+    <div class="demo-links"><a href="../studio-ai/">Private Spring AI console ↗</a><a href="../ai-engineering/#evaluation">Evaluation</a><a href="../timbre/">Design</a><a href="../#projects">Source code</a><a href="../ai-engineering/#walkthrough">Delivery simulation</a><a href="../blog/">Blog</a><a href="#/requests">Explore the desk</a></div>
   </section>`);
 }
 function demoBanner(c){
@@ -200,11 +230,11 @@ async function operate(type,fields={}){
   setBusy(true);alert=null;
   try{
     const updated=await api.action(c.id,{revision:c.revision,type,...fields});
-    if(type==='book')rememberPending(c.id,null);
+    if(type==='book')rememberPending(c.id,null,fields.operationId);
     await refresh();
     showResult(updated,{quote:'Offer prepared. Record the musician’s decision when they accept.',approve:'Approval recorded for this offer.',book:'Booking confirmed. Review the invoice when it arrives.',reconcile:updated.status==='BILLING_HOLD'?'Invoice held for review.':'The finance records match the agreement.',correct:'Both finance records now match the approved price.',close:'Rehearsal signed off and saved.',cancel:'Request closed without a booking.','simulate-conflict':'The room was taken. Choose a replacement and record a new approval.'}[type]||'Saved.',true);
   }catch(e){
-    if(type==='book'&&e.status>=400&&e.status<500)rememberPending(c.id,null);
+    if(type==='book'&&e.status>=400&&e.status<500)rememberPending(c.id,null,fields.operationId);
     if(type==='book'&&(e.status>=500||e instanceof TypeError)){
       let latest;
       try{latest=await api.getCase(c.id);await refresh();}catch{}
@@ -222,19 +252,31 @@ async function operate(type,fields={}){
 }
 async function reserve(lost=false,retry=false){
   if(!active||busy)return;
-  const existing=pendingFor(active.id);const operation=retry?existing:{operationId:crypto.randomUUID(),quoteId:active.quote.id,revision:active.revision};
-  if(!operation){flash('The recovery reference is missing. Reload the request to inspect the saved result.');return;}
-  try{rememberPending(active.id,operation);}catch(e){flash(e.message);return;}
+  const existing=pendingFor(active.id);
+  // A stale tab may still be showing the approval after another tab booked.
+  // Never replace that tab's recovery reference with a new attempt.
+  if(existing&&!retry){
+    renderCase();
+    flash('Another tab started a booking for this request. Check the original attempt before continuing.');
+    focusDemo();
+    return;
+  }
+  if(retry&&!existing)return routeChanged();
+  const operation=existing??{operationId:crypto.randomUUID(),quoteId:active.quote.id,revision:active.revision};
+  if(!existing){
+    try{rememberPending(active.id,operation);}catch(e){flash(e.message);return;}
+  }
   await operate('book',{quoteId:operation.quoteId,operationId:operation.operationId,loseReply:lost});
 }
 async function recover(){
   if(busy||!active)return;
   const id=active.id,version=navigation,operation=pendingFor(id);
+  if(!operation)return routeChanged();
   setBusy(true);
   try{
     const saved=await api.getCase(id);
-    const found=operation&&saved.booking?.operationId===operation.operationId;
-    if(found){rememberPending(id,null);await refresh();}
+    const found=saved.booking?.operationId===operation.operationId;
+    if(found){rememberPending(id,null,operation.operationId);await refresh();}
     if(version!==navigation)return;
     active=saved;render();
     flash(found?'Recovered '+saved.booking.id+'. The original reservation is saved.':
@@ -262,7 +304,15 @@ app.addEventListener('click',async event=>{
   if(action==='lost')return reserve(true);
   if(action==='retry')return reserve(false,true);
   if(action==='recover')return recover();
-  if(action==='fill-agreed'){const form=document.getElementById('billing-form');if(!form||!active?.booking)return;const amount=(active.booking.amountOre/100).toFixed(2);form.elements.register.value=amount;form.elements.invoice.value=amount;flash('Both fields are filled with the accepted price. Compare with the agreement to record your review.',true);form.elements.register.focus();return;}
+  if(action==='fill-agreed'){const form=document.getElementById('billing-form');if(!form||!active?.booking)return;const amount=(active.booking.amountOre/100).toFixed(2);form.elements.register.value=amount;form.elements.invoice.value=amount;updateBillingReview();flash('Both fields are filled with the accepted price. Compare with the agreement to record your review.',true);form.elements.register.focus();return;}
+  if(action==='discard-billing'){
+    document.getElementById('billing-form').reset();
+    updateBillingReview();
+    app.querySelector('[data-action="close"], [data-action="correct"]').focus();
+    announce('Restored the last compared amounts.');
+    return;
+  }
+  if(['correct','close','wrong-price'].includes(action)&&updateBillingReview())return;
   if(action==='correct')return operate('correct');
   if(action==='close')return operate('close');
   if(action==='wrong-price'){const amount=active.booking.amountOre===33000?54000:33000;return operate('reconcile',{registerOre:amount,invoiceOre:amount});}
@@ -274,6 +324,7 @@ app.addEventListener('click',async event=>{
   }
 });
 app.addEventListener('input',event=>{
+  if(event.target.closest('#billing-form')){updateBillingReview();return;}
   if(event.target.id==='search'){search=event.target.value;document.getElementById('queue-body').innerHTML=queueRows();return;}
   const form=event.target.closest('#request-form');if(form&&event.target.name!=='reviewed'){form.elements.reviewed.checked=false;if(event.target.name==='message')draft=null;}
 });
@@ -287,13 +338,13 @@ app.addEventListener('submit',async event=>{
   if(form.id==='approve-form')return operate('approve',{quoteId:active.quote.id,acceptedBy:d.acceptedBy.trim()});
   if(form.id==='cancel-form')return operate('cancel',{reason:d.reason.trim()});
   if(form.id==='billing-form'){
-    const register=Number(d.register),invoice=Number(d.invoice);
-    if(![register,invoice].every(n=>Number.isFinite(n)&&n>=0&&Math.abs(n*100-Math.round(n*100))<1e-7)){flash('Use amounts with no more than two decimal places.');return;}
-    return operate('reconcile',{registerOre:Math.round(register*100),invoiceOre:Math.round(invoice*100)});
+    const amounts=readBilling(d);
+    if(amounts.registerOre===null||amounts.invoiceOre===null){flash('Enter both amounts between NOK 0 and 999,999.99, with up to two decimal places.');return;}
+    return operate('reconcile',amounts);
   }
 });
 document.querySelector('.skip')?.addEventListener('click',event=>{event.preventDefault();document.getElementById('main')?.focus();document.getElementById('main')?.scrollIntoView();});
 window.addEventListener('hashchange',routeChanged);
-window.addEventListener('storage',async e=>{if(mode==='guest'&&e.key==='timbre.workspace.guest.v2'&&!busy){try{await refresh();if(route!=='case'&&route!=='new')render();}catch{}}});
+window.addEventListener('storage',async e=>{if(mode==='guest'&&(e.key==='timbre.workspace.guest.v2'||e.key===pendingKey())&&!busy){try{await refresh();if(route!=='case'&&route!=='new')render();}catch{}}});
 try{session=await api.session();await refresh();await routeChanged();}
-catch(e){app.innerHTML=`<main class="loading"><span class="wordmark">Timbre</span><h1>Let’s reopen your desk.</h1><p role="alert">${esc(e.message)}</p><div class="actions">${e.status===401?link('/login','Sign in to continue',''):link('./','Try again','')}${link(root,'Back to the portfolio')}</div></main>`;}
+catch(e){app.innerHTML=`<main class="loading"><span class="wordmark">Timbre</span><h1>Let’s reopen your desk</h1><p role="alert">${esc(e.message)}</p><div class="actions">${e.status===401?link('/login','Sign in to continue',''):link('./','Try again','')}${link(root,'Back to the portfolio')}</div></main>`;}

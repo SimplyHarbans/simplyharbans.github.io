@@ -150,7 +150,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
     banking: await firstScreen(bankingLink, viewport, 48),
     arc: await firstScreen(arcLink, viewport),
     cv: await firstScreen(cv, viewport, 48),
-    sdiHeading: await firstScreen(page.getByRole('heading', {name:'Software Delivery Intelligence.'}), viewport),
+    sdiHeading: await firstScreen(page.getByRole('heading', {name:'Software Delivery Intelligence',exact:true}), viewport),
   };
   const selectedWork = page.locator('.clients');
   const clients = selectedWork.getByRole('link');
@@ -258,6 +258,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
   assert.equal(require('node:crypto').createHash('sha256').update(await pdf.body()).digest('hex'),'1b0643ac7ed4905ccb1bfe6c3343e537e1a166f1955335555249bdff5bd6e1f3');
   await noOverflow(page,width);
   await page.goto(root+'ai-engineering/');
+  await page.getByRole('heading',{level:1,name:'Software Delivery Intelligence',exact:true}).waitFor();
   await page.screenshot({path:join(evidence,'sdi-'+width+'.jpg'),quality:87});
   assert.equal(await page.locator('#lifecycle li').count(),6);
   const verdict=page.locator('#verdict');
@@ -302,6 +303,29 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await bankingLink.click();
   await page.waitForURL(root + 'banking/', { waitUntil: 'load' });
   await checkBanking(page, result, evidence);
+  result.phase = 'banking corrections, review and closure';
+  await page.locator('#scenario').selectOption('offset');
+  const close = page.locator('#close-day');
+  for (let i=0; i<2; i++) {
+    await page.locator('#request-correction').click();
+    assert.equal(await page.locator('#decision').innerText(), 'HOLD');
+    assert.ok(await close.isDisabled());
+  }
+  await page.locator('#receive-snapshot').click();
+  assert.equal(await page.locator('#decision').innerText(), 'READY');
+  for (let i=0; i<4; i++) {
+    assert.ok(await close.isDisabled());
+    assert.equal(await page.locator('#count').innerText(),i+'/4 reviewed');
+    await page.locator('#confirm-match').click();
+  }
+  await close.click();
+  assert.equal(await page.locator('#count').innerText(), 'Closed');
+  await page.locator('#audit').click();
+  await page.locator('#audit-log').waitFor();
+  await noOverflow(page,width);
+  await page.locator('#reset').click();
+  assert.equal(await page.locator('#decision').innerText(),'HOLD');
+  assert.ok(await close.isDisabled());
   await page.goto(root);
   await page.evaluate(()=>document.fonts.ready);
   result.phase = 'planning, recovery and AI experiments';
@@ -355,7 +379,8 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await page.locator('#BE12[open]').waitFor();
   await page.locator('#practice').click();
   await page.locator('#query').fill('idempotency');
-  await page.locator('#BE12 summary').click();
+  assert.ok(await page.locator('#BE12[open]').isVisible(),'Practice keeps the selected topic open');
+  assert.ok(await page.locator('#BE12 .answer').isHidden());
   await page.locator('#BE12 button').click();
   assert.ok(await page.locator('#BE12 p').last().isVisible());
   await noOverflow(page,width);
@@ -499,6 +524,16 @@ async function guidedJourney(page, site, result, errors, evidence) {
     assert.equal(await page.locator('#spans li').count(),4);
     await noOverflow(page,width);
   }
+  await page.goto(root+'studio-ai/?case=original-07&run=timeout-run#traces');
+  await page.locator('#outcome[data-status=unavailable]').waitFor();
+  assert.equal(await page.locator('#outcome').innerText(),'Provider unavailable');
+  await page.locator('[data-run=live-evaluation]').click();
+  assert.equal(await page.locator('#outcome').innerText(),'Correctly withheld');
+  await page.locator('[data-key=probe-02]').click();
+  await page.locator('[data-run=first-review]').click();
+  assert.equal(await page.locator('#outcome').innerText(),'Clear request missed');
+  await page.locator('[data-run=live-evaluation]').click();
+  assert.equal(await page.locator('#outcome').innerText(),'Ready for staff review');
   await page.locator('#fixture').selectOption('original-01');
   await page.locator('.inspector').screenshot({path:join(evidence,'traces-'+width+'.jpg'),quality:88});
   await page.locator('[href="#launch"]').click();

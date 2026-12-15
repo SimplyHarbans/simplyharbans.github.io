@@ -1,4 +1,4 @@
-# The model changes. The project keeps delivering.
+# The model changes. The project keeps delivering
 Software delivery
 How I would judge a handover when an invoice and a register agree on the wrong price.
 
@@ -10,7 +10,7 @@ If I ask a second agent to read the same two records, I can easily end up with t
 
 ## Give the reviewer a way to disagree
 
-I built a separate [Python case checker](https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review) for the rehearsal workflow. It owns a small tariff table. Cedar costs NOK 270 per hour. For two hours it expects NOK 540. It checks the selected room, the accepted quote, the booking and the recorded decisions before accepting closure.
+I built a separate [Python case checker](https://github.com/SimplyHarbans/timbre-acceptance/tree/3a0ddaf4552f820bcaa41f482f4176347c78068a/workspace-review) for the rehearsal workflow. It owns a small tariff table. Cedar costs NOK 270 per hour. For two hours it expects NOK 540. It checks the selected room, the accepted quote, the booking and the recorded decisions before accepting closure.
 
 There is a cost to carrying a second tariff table. When prices change, I have to decide which version applies and update the reference deliberately. For this synthetic exercise the tariff is fixed. In an operating studio I would need dated terms and a way to honour agreements made under the previous price.
 
@@ -22,4 +22,4 @@ Take a fictional trial costing NOK 100 in inference and NOK 400 in staff time. T
 
 That is the comparison I want when someone tells me the new model is faster.
 
-[Run the Studio rehearsal](../../workspace/#/demo), interrupt the reply and submit two matching wrong amounts. After correction, export the case. The checker can establish internal consistency. A file on its own cannot prove who approved it or whether a real payment took place.
+[Run the Studio rehearsal](../../workspace/#/demo), interrupt the reply and submit two matching wrong amounts. After correction, export the case. You can also [repeat the check on a saved browser export](https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/workspace/evidence/acceptance) and see why changing all three billing amounts still fails. The checker can establish internal consistency. A file on its own cannot prove who approved it or whether a real payment took place.

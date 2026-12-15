@@ -45,7 +45,7 @@ def build_blog(root, shell, write, markdown):
     desc = 'I write about building AI systems, testing the decisions they make and the people who live with the results.'
     nav = ''.join(f'<a href="#{key}">{name}</a>' for key, (name, _) in groups.items())
     page = f"""<div class="wrap journal"><header><p class="eyebrow">Engineering blog · {len(posts)} articles</p>
-<h1>Field notes.</h1><p>{desc}</p><nav aria-label="Browse articles">{nav}</nav></header>"""
+<h1>Field notes</h1><p>{desc}</p><nav aria-label="Browse articles">{nav}</nav></header>"""
     for key, (heading, slugs) in groups.items():
         page += f'<section id="{key}"><h2>{heading}</h2>'
         if key == 'delivery':

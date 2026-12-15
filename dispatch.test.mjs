@@ -15,7 +15,8 @@ for (const incident of ['clear','withdraw','conflict','late']) {
       if(sum(1)>(incident==='withdraw'?0:20)||sum(2)>({late:18,conflict:0}[incident]??30))continue;
       feasible.set(ports.join(),{orders:ports.filter(p=>p>0).length,volume:sum(1)+sum(2)});
     }
-    const {plan,first}=dispatch(incident,goal);
+    const {plan,first,loadable}=dispatch(incident,goal);
+    assert.deepEqual(loadable,[0,incident==='withdraw'?0:20,{late:18,conflict:0}[incident]??30]);
     for(const candidate of [plan,first]){
       const {assignment,...metrics}=candidate;
       assert.deepEqual(feasible.get(assignment.join()),metrics);

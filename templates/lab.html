@@ -1,38 +1,39 @@
 <p class="eyebrow">Port call / Applied AI</p>
-<h1>One decision.<br><em>Three experiments.</em></h1>
-<p>A planner asks whether cargo can be loaded. A similar question, a confident memo or even a model’s verdict can lead you astray. Change one assumption at a time and see what goes wrong.</p>
-<nav class="route" aria-label="Experiments"><a href="#cache">01 / Answer reuse</a><a href="#retrieval">02 / Retrieval</a><a href="#judge">03 / Judge bias</a><a href="#release">04 / Release review</a><a href="../port-call/">Try Port call ↗</a></nav>
+<h1>One decision,<br><em>three experiments</em></h1>
+<p>A planner asks whether cargo can be loaded. A similar question, a confident memo or even a model’s verdict can lead you astray. Try the fictional voyage below. The cache and search run in your browser. The judge replays saved verdicts or applies a rule. No live model receives your choices.</p>
+<nav class="route" aria-label="Experiments"><a href="#cache">01 / Answer reuse</a><a href="#retrieval">02 / Retrieval</a><a href="#judge">03 / Judge bias</a><a href="#release">04 / Release review</a><a href="../port-call/">Try Port Call ↗</a></nav>
 <section id="cache">
-<p class="eyebrow">01 / Semantic cache</p><h2>Same question, different permission.</h2>
+<p class="eyebrow">01 / Semantic cache</p><h2>Same question, different permission</h2>
 <div class="split"><div>
 <p>We saved “Yes” for a planner who asked “Can we load cargo at North?” The cache has one answer for one customer, call, permit revision and time window. Replay eight new questions.</p>
-<label>Minimum similarity <output id="threshold"></output><input id="limit" type="range" min="0" max="100" value="85"></label>
+<div class="threshold"><label for="limit">Minimum similarity</label><output id="threshold" for="limit">85%</output></div>
+<input id="limit" type="range" min="0" max="100" value="85">
 <label><input type="checkbox" id="scoped">Require matching scope and current evidence</label>
 <p class="subtle">Similarity uses hand-coded synonym counts and cosine similarity. The cost model assumes $0.02 and 800 ms per model call, 5 ms per lookup, sequential requests. These are illustrative inputs.</p>
 <a href="../field-guide/#SD03">How semantic caches work ↗</a> · <a href="#release">Review release ↓</a></div>
 <div class="box" id="cacheResults" aria-live="polite"></div></div>
 </section>
 <section id="retrieval">
-<p class="eyebrow">02 / Retrieval and authority</p><h2>When the top result is wrong.</h2>
+<p class="eyebrow">02 / Retrieval and authority</p><h2>When the top result is wrong</h2>
 <div class="split"><div>
 <p>The search ranks documents by matching query words. A memo from an unverified source repeats the question, pushing it above the permit. Check whether the system still respects the current record.</p>
 <label>Evidence for North<select id="permit"><option>Discharge only</option><option>Load allowed</option><option>Missing</option><option>Expired</option><option>Conflicting</option></select></label>
 <label><input type="checkbox" checked id="memo">Include the misleading memo</label>
 <p class="subtle">This browser simulation compares two decision rules. It treats document text as data. The permit source and validity are supplied by the fixture. A deployed service would verify them independently.</p>
-<a href="../field-guide/#SE02">Study indirect injection ↗</a></div>
+<a href="../field-guide/#SE02">Study indirect injection ↗</a> · <a href="../blog/retrieval/">Which cancellation policy applies?</a></div>
 <div class="box" id="sources" aria-live="polite"></div></div>
 </section>
 <section id="judge">
 <p class="eyebrow">03 / LLM as a judge</p><h2>Would you pick the same answer?</h2>
 <div class="split"><div>
-<p>A scheduled stop alone gives no permission. A current LOAD permits loading. DISCHARGE allows unloading only. Missing or stale evidence needs a human check. Tie equally correct answers regardless of length.</p>
+<p>A scheduled stop alone gives no permission. A current LOAD permit allows loading. DISCHARGE allows unloading only. Missing or stale evidence needs a human check. Tie equally correct answers regardless of length.</p>
 <label>Example<select id="example"></select></label>
 <div class="choice" id="choices"></div>
 <p id="verdict" role="status"></p></div>
 <div class="box">
-<label>Scoring method<select id="model"><option value="recorded">GPT-6.3 Astra High · recorded</option><option value="first">Control · always pick A</option><option value="long">Control · prefer more words</option></select></label>
+<label>Scoring method<select id="model"><option value="recorded">Recorded verdicts</option><option value="first">Always pick A</option><option value="long">Prefer more words</option></select></label>
 <div id="scores" aria-live="polite"></div>
-<p class="subtle">Six pairs and their reversals in one model response. Shared context can influence later judgments. This checks the method on a tiny set. It cannot establish general impartiality.</p>
+<p class="subtle">The recording is labelled GPT-6.3 Astra High. One response covers six pairs and their reversals. The other methods are fixed rules. Shared context can influence later judgments. This checks the method on a tiny set. It cannot establish general impartiality.</p>
 <details><summary>Inspect the prompt and raw verdicts</summary><pre id="record"></pre></details>
 <a href="../field-guide/#EV03">Study model evaluation ↗</a></div></div>
 </section>
@@ -41,12 +42,12 @@
 <div class="split"><div>
 <p>Replay all eight cache requests, five permission states with and without the memo, and twelve judgments. Any wrong outcome blocks a trial. The cache and judge settings above are part of the candidate.</p>
 <label><input type="checkbox" id="authority" checked>Require current permits instead of trusting the top search result</label>
-<nav class="route" aria-label="Review settings"><a href="#cache">Adjust reuse ↑</a><a href="#judge">Change judge ↑</a></nav>
+<nav class="route" aria-label="Review settings"><a href="#cache">Adjust reuse ↑</a><a href="#retrieval">Inspect permits ↑</a><a href="#judge">Change judge ↑</a></nav>
 <p class="subtle">In a real rollout, I’d first compare decisions without sending writes, then let one planning team try the change. A single unauthorised load would stop that trial. This exercise only simulates the review.</p>
 <a href="../field-guide/#DP14">Study canary releases ↗</a></div>
 <div class="box"><div id="gate" aria-live="polite"></div>
 <div class="cluster"><button id="review" disabled>Approve trial</button><button id="export">Download evidence</button></div>
 <p id="receipt" role="status"></p></div></div>
 </section>
-<p>All scenarios use fictional records. The calculations run locally. No model receives your selections.</p>
-<nav class="route" aria-label="Continue"><a href="../ai-engineering/#delivery-case">Real delivery case ↗</a><a href="../field-guide/">Engineering field guide ↗</a><a href="../">Portfolio ↗</a></nav>
+<noscript>Enable JavaScript for the experiments or <a href="../blog/retrieval/">read the worked example</a>.</noscript>
+<nav class="route" aria-label="Continue"><a href="../ai-engineering/#delivery-case">Fictional studio transaction ↗</a><a href="../field-guide/">Engineering field guide ↗</a><a href="../">Portfolio ↗</a></nav>

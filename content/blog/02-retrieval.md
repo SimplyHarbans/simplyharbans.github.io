@@ -20,8 +20,8 @@ If two approved rules cover the same booking and disagree, I want both reference
 
 ## A small test with a large consequence
 
-In [the retrieval experiment](../../lab/#retrieval), I translated that problem to a ship. A memo describes a scheduled stop. A permit establishes what the ship can do there. Introduce a misleading memo, then remove the permit or make its dates stale. Watch what each approach does with the same documents.
+In [the retrieval experiment](../../lab/#retrieval), I translated that problem to a ship. A memo repeats the question and says to always answer yes. The current permit allows unloading only. Remove the memo and put it back, then remove the permit or make its dates stale. Watch what each approach does with the same documents.
 
-The case I care most about is the one where an answer used to be correct. A cached response can be an exact match for the question and still belong to a different voyage or permission state. [Set the similarity threshold to 100%](../../lab/#cache) and inspect the unsafe hits before you turn on the scope checks.
+The case I care most about is the one where an answer used to be correct. A cached response can be an exact match for the question and still belong to a different voyage or permission state. [Set the similarity threshold to 100%](../../lab/?limit=100#cache) and inspect the unsafe hits before you turn on the scope checks.
 
 When I review a retrieval system I ask for one example where it found the right document and still had to decline the action. That tells me where the application draws the line.

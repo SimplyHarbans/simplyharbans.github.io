@@ -10,27 +10,49 @@
   <meta property="og:title" content="AI engineering · Harbans Singh Grewal">
   <meta property="og:description" content="End-to-end enterprise software delivery, from the business rule and agent implementation to human release approval and runtime verification.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://simplyharbans.github.io/assets/branding/harbans-grewal.jpg">
+  <meta property="og:image:alt" content="Harbans Singh Grewal">
   <meta property="og:url" content="https://simplyharbans.github.io/ai-engineering/">
   <link rel="icon" href="../assets/branding/mandala.png?v=royal1" type="image/png">
   <link rel="stylesheet" href="../assets/branding/brand.css?v=7">
-  <link rel="stylesheet" href="../profile.css?v=12">
+  <link rel="stylesheet" href="../profile.css?v=16">
   <link rel="stylesheet" href="styles.css?v=12">
-  <script type="module" src="app.mjs?v=3"></script>
+  <script type="module" src="app.mjs?v=4"></script>
   <link rel="stylesheet" href="walk.css?v=1">
-  <script type="module" src="walk.mjs?v=2"></script>
+  <script type="module" src="walk.mjs?v=3"></script>
 </head>
 <body class="ai-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head"><div class="wrap bar">
-    <a class="brand" href="../"><img class="brand-mark" src="../assets/branding/mandala.png?v=royal1" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
-    <nav aria-label="Main"><a href="./" aria-current="page">AI</a><a href="../#work">Work</a><a href="../workspace/#/demo">Studio</a><a href="../port-call/">Port Call</a><a href="../blog/">Blog</a><a href="../field-guide/">Guide</a><a href="../#sound">Sound</a><a href="../cv/">CV</a></nav>
-    <a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a>
-  </div></header>
+<div class="masthead">
+ <a class="brand" href="../"><img class="brand-mark" src="../assets/branding/mandala.png?v=royal1" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
+ <a class="arc-link" href="../#sound" aria-label="The Arc of Remembering" title="The Arc of Remembering · Music">
+  <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+   <path d="M1 9v2 M5 6v8 M9 2v16 M13 7v6 M17 4v12 M21 7v6 M25 9v2"/>
+  </svg>The Arc
+ </a>
+</div>
+<nav aria-label="Main">
+ <div class="site-links">
+  <a href="../ai-engineering/" aria-label="AI engineering" aria-current="page">AI</a>
+  <a href="../#work">Work</a>
+  <a href="../blog/">Blog</a>
+  <a href="../field-guide/" aria-label="Guide to engineering">Guide</a>
+  <a href="../cv/">CV</a>
+ </div>
+ <div class="demo-links">
+  <a href="../#demos" aria-label="Demos overview">Demos</a>
+  <a href="../workspace/#/demo" aria-label="Studio demo">Studio</a>
+  <a href="../port-call/" aria-label="Port Call demo">Port Call</a>
+  <a href="../banking/" aria-label="Banking demo · Clearing Desk">Banking</a>
+ </div>
+</nav>
+<a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
   <main id="main">
     <section class="wrap ai-intro" id="sdi" aria-labelledby="ai-title">
       <p class="eyebrow">Enterprise delivery · Agentic AI</p>
       <div class="ai-intro-grid">
-        <div><h1 id="ai-title">Software Delivery<br><em>Intelligence.</em></h1>
+        <div><h1 id="ai-title">Software Delivery<br><em>Intelligence</em></h1>
           <p class="ai-lead">I architected and built a system that coordinates AI agents across software delivery. One agent traces a customer request to the code. Another makes the change. A separate reviewer checks the result. I decide whether to release it and verify what actually runs.</p>
           <div class="actions"><a class="button" href="#walkthrough">Try a planning decision ↓</a><a href="#delivery-case">Trace a studio example</a></div>
         </div>
@@ -46,11 +68,11 @@
     <section class="wrap walkthrough" id="walkthrough" aria-labelledby="walk-title">
       <p class="eyebrow">Interactive case · Synthetic equipment events</p>
       <h2 id="walk-title">Can we promise the second unit?</h2>
-      <p class="walk-lead">The planner needs two units. Both came back. Unit B passed inspection, then maintenance put it on hold. Its older clearance arrived last. One wrong count becomes a promise the depot cannot keep.</p>
+      <p class="walk-lead">The planner needs two units. Both came back. Unit A passed inspection. Unit B also passed, then maintenance put it on hold. What happens if the older clearance arrives last?</p>
       <div class="walk-layout">
         <div class="scenario">
           <p class="eyebrow">01 &nbsp; / &nbsp; Replay the feed</p>
-          <div id="sequence" aria-label="Messages in arrival order"></div>
+          <div id="sequence" role="group" aria-label="Messages in arrival order"></div>
           <form id="inputs">
             <label>Event delivery<select name="events"><option value="ordered">In sequence</option><option value="delayed" selected>Late clearance</option><option value="duplicate">Duplicate clearance</option><option value="gap">Missing event</option></select></label>
             <label>Forecast logic<select name="logic"><option value="arrival">Last arrival wins</option><option value="return">Count returns before inspection</option><option value="version">Highest version per unit</option></select></label>
@@ -66,14 +88,14 @@
         <div class="decision-panel">
           <p class="eyebrow">02 &nbsp; / &nbsp; Release decision</p>
           <div id="decision-state" role="status" aria-atomic="true"><h3 id="verdict">Checking evidence…</h3><p id="remedy"></p></div>
-          <dl class="scoreboard"><div><dt>Forecast</dt><dd id="forecast"></dd></div><div><dt>Eligible</dt><dd>1 unit</dd></div><div><dt>Tests</dt><dd id="passes"></dd></div></dl>
+          <dl class="scoreboard"><div><dt>Forecast</dt><dd id="forecast"></dd></div><div><dt>Expected</dt><dd>1 unit</dd></div><div><dt>Tests</dt><dd id="passes"></dd></div></dl>
           <ol id="checks"></ol>
           <details><summary>See the five regression cases</summary><ul id="examples"></ul></details>
           <div class="walk-actions"><button type="button" id="export">Download trace</button><a id="permalink" href="#walkthrough">Link to this run</a></div>
         </div>
       </div>
       <p class="walk-note">Open any check to see the reasoning and a related system design question. The preview runs locally even when a gate blocks promotion. The approved rule requires inspection clearance and no active hold. The synthetic canary allows zero false promises and a p95 of at most 250 ms across 20 reads. This exercise uses deterministic code and fictional thresholds. It has no connection to client systems.</p>
-      <div class="walk-links"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/ai-engineering">Reproduce this trace ↗</a><a href="../blog/availability/">Read the design decisions</a><a href="../studio-ai/">Inspect real model calls</a></div>
+      <div class="walk-links"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/ai-engineering">Reproduce this trace ↗</a><a href="../blog/availability/">Read the design decisions</a><a href="../studio-ai/">Inspect recorded model calls</a></div>
       <noscript>Enable JavaScript for the replay or follow the design article above.</noscript>
     </section>
     <section class="wrap delivery-cycle" id="lifecycle" aria-labelledby="cycle-title">
@@ -94,7 +116,7 @@
     <section class="ai-architecture" id="architecture" aria-labelledby="architecture-title">
       <div class="wrap">
         <div class="ai-heading">
-          <div><p class="eyebrow">The architecture</p><h2 id="architecture-title">Put delivery rules<br>outside the model.</h2></div>
+          <div><p class="eyebrow">The architecture</p><h2 id="architecture-title">Put delivery rules<br>outside the model</h2></div>
           <p>Enterprise context is spread across code, work items, SQL and conversations. SDI retains what the next session needs, controls how tools can be used, and ties review evidence to a specific candidate.</p>
         </div>
         <div class="ai-explorer">
@@ -107,7 +129,7 @@
           </div>
           <article class="ai-stage-detail" id="architecture-detail" aria-live="polite" aria-atomic="true">
             <p class="ai-detail-number" id="stage-number">01 / CONTEXT &amp; RETRIEVAL</p>
-            <h3 id="stage-title">Separate meaning from work in progress.</h3>
+            <h3 id="stage-title">Separate meaning from work in progress</h3>
             <p class="ai-stage-question" id="stage-question">Which source owns a fact—and what must survive the next session?</p>
             <dl>
               <div><dt>Design choice</dt><dd id="stage-choice">Canonical owners hold domain knowledge, decisions and open questions. An operational worklog holds append-only checkpoints and task state. Generated summaries are derived views. A code graph helps locate dependencies and marks stale indexes.</dd></div>
@@ -118,14 +140,14 @@
         </div>
         <p class="ai-architecture-note">I designed the coordinator, builder and reviewer roles to work across sessions. The project record carries the decisions forward when a model or agent changes.</p>
         <div class="ai-work-choice">
-          <h3>How I divide the work.</h3>
+          <h3>How I divide the work</h3>
           <dl>
             <div><dt>Agents</dt><dd>Investigate across systems, coordinate parallel work and bring a fresh reviewer to an uncertain change.</dd></div>
             <div><dt>Deterministic code</dt><dd>Compare exact values, validate task contracts, classify permitted operations and verify artifact hashes.</dd></div>
             <div><dt>People</dt><dd>Resolve unsettled business meaning, own the acceptance standard and release protected changes.</dd></div>
           </dl>
         </div>
-        <noscript><p class="ai-architecture-note">Enable JavaScript to explore each architecture decision. The enterprise case and evaluation summary below remain readable.</p></noscript>
+        <noscript><p class="ai-architecture-note">Enable JavaScript to explore each architecture decision. The studio example and evaluation summary below remain readable.</p></noscript>
       </div>
     </section>
 
@@ -133,7 +155,7 @@
       <div>
         <p class="eyebrow">Interactive exercise · Synthetic release</p>
         <h2>Would you ship this build?</h2>
-        <p>Review signed off on version 42. A late patch creates version 43. The tests are green. Change the scenario and see which checks still count.</p>
+        <p>Start with a late patch. Reviewers signed off on version 42 and a new change creates version 43. Does the earlier approval still count? Change the scenario to test a different release decision.</p>
         <label for="gate-example">Release scenario</label>
         <select id="gate-example">
           <option value="patch">Patch changed after review</option>
@@ -153,7 +175,7 @@
 
     <section class="wrap ai-case" id="delivery-case" aria-labelledby="case-title">
       <div class="ai-heading">
-        <div><p class="eyebrow">Fictional studio · Java and SQL</p><h2 id="case-title">A new credit.<br>An old name in the export.</h2></div>
+        <div><p class="eyebrow">Fictional studio · Java and SQL</p><h2 id="case-title">Why does the export<br>still show the old name?</h2></div>
         <p>A musician corrects the name on a recording. The editor shows the new credit. The track list for the printer still has the old one. Where would you check first?</p>
       </div>
       <div class="ai-case-grid">
@@ -180,16 +202,16 @@
     <section class="ai-evaluation" id="evaluation" aria-labelledby="evaluation-title">
       <div class="wrap">
         <div class="ai-heading">
-          <div><p class="eyebrow">Public evidence · Timbre</p><h2 id="evaluation-title">Would I put this model<br>in the operator’s workflow?</h2></div>
+          <div><p class="eyebrow">Timbre · Earlier model comparison</p><h2 id="evaluation-title">Would I put this model<br>in the operator’s workflow?</h2></div>
           <p>I evaluated two local models through Spring AI on the same English and Norwegian requests. The useful question was which requests produced a correct, reviewable draft—and what happened to the rest.</p>
         </div>
         <div class="ai-eval-summary">
           <div><p class="ai-eval-label">Qwen2.5 0.5B + application checks</p><p class="ai-score">2<span>/ 6</span></p><p>Clear requests produced correct drafts.</p><p class="ai-withheld">5 / 5 unsuitable requests withheld</p></div>
           <div><p class="ai-eval-label">Qwen2.5 1.5B + application checks</p><p class="ai-score">5<span>/ 6</span></p><p>Clear requests produced correct drafts.</p><p class="ai-withheld">5 / 5 unsuitable requests withheld</p></div>
-          <div class="ai-eval-decision"><p class="eyebrow">My decision</p><h3>Retain rules and staff review.</h3><p>I retained rules as the default. The larger model is the better candidate for a supervised trial, but both models missed a clear Norwegian request. Evaluate fresh messages before expanding its role.</p></div>
+          <div class="ai-eval-decision"><p class="eyebrow">My decision</p><h3>Retain rules and staff review</h3><p>I retained rules as the default. The larger model is the better candidate for a supervised trial, but both models missed a clear Norwegian request. Evaluate fresh messages before expanding its role.</p></div>
         </div>
-        <p class="ai-scope"><a href="../studio-ai/">Inspect the two-pass Spring AI service ↗</a> &nbsp; Follow 16 recorded traces or run a private instance with live inference.</p>
-        <p class="ai-scope">Recorded evaluation: 11 authored messages, including six clear requests and five unsuitable ones. Results include deterministic application checks and a scripted review/export step. This is a small regression set, not a production-accuracy or time-savings claim.</p>
+        <p class="ai-scope">A later <a href="../studio-ai/">two-pass evaluation</a> added five probes to these 11 requests. With a revised reviewer prompt, it matched 6 of 8 clear requests and withheld all 8 unsuitable ones. Compare the saved traces or run a private instance with live inference.</p>
+        <p class="ai-scope">The comparison below uses 11 authored messages, six clear and five unsuitable. It includes application checks and a scripted review and export. Measuring accuracy or time saved in practice would require fresh messages and staff observations.</p>
 
         <div class="ai-recorded-view" id="recorded-view">
           <div class="ai-request-column">
@@ -209,17 +231,18 @@
             <div class="ai-grounding" id="evaluation-grounding"><h4>Supporting phrases · 1.5B result</h4><dl><div><dt>Group size</dt><dd>4 <q lang="no">4 musikere</q></dd></div><div><dt>Time</dt><dd>10:00 <q>10:00</q></dd></div><div><dt>Access</dt><dd>Step-free required <q lang="no">trinnfri adkomst</q></dd></div></dl></div>
           </div>
         </div>
+        <p class="ai-small"><a id="follow-recording" href="../studio-ai/?case=original-02#traces">Follow this request through the later two-pass evaluation ↗</a> · <a href="../blog/review-time/">What does review cost?</a></p>
         <p class="ai-small ai-runtime-note">Spring AI 2.1.0 · Spring Boot 4.2.0 · Ollama 0.9.6 · CPU · Q4_K_M · temperature 0. Timings are single observations of the authenticated endpoint after a short warm-up; they are not a performance benchmark.</p>
 
         <div class="ai-eval-changes">
-          <div><p class="eyebrow">What testing changed</p><h3>Ground the fields in the message.</h3><p>Early outputs sometimes invented supporting quotations. The service checks proposed values against phrases found in the original message. Cancellation and policy questions also need intent checks even when they contain a group size and time.</p></div>
-          <div><p class="eyebrow">Where authority belongs</p><h3>Review first. Execute in application code.</h3><p>The model proposes fields. Staff review them. The application enforces identity, prices, approval and booking rules. A plausible draft cannot approve its own offer or reserve a room.</p></div>
+          <div><p class="eyebrow">What testing changed</p><h3>Ground the fields in the message</h3><p>Early outputs sometimes invented supporting quotations. The service checks proposed values against phrases found in the original message. Cancellation and policy questions also need intent checks even when they contain a group size and time.</p></div>
+          <div><p class="eyebrow">Where authority belongs</p><h3>Who can reserve the room?</h3><p>The model proposes fields. Staff review them. The application enforces identity, prices, approval and booking rules. A plausible draft cannot approve its own offer or reserve a room.</p></div>
         </div>
         <div class="ai-eval-links"><a class="button" href="../workspace/#/demo">Run the Studio demo</a><a class="text-link" href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/bd7e4a8b67e4da1a3def1c099ec1634096564944/intake/checks/eval">Reproduce the evaluation</a></div>
         <p class="ai-small">The public workspace is a guest demonstration. The repository contains the authenticated Spring implementation. Client delivery and this independent synthetic evaluation are different evidence sources.</p>
       </div>
     </section>
-    <section class="wrap ai-next"><div><p class="eyebrow">The wider engineering record</p><h2>AI work, backed by<br>enterprise ownership.</h2><p>Airline modernisation, cloud integration, banking architecture and production delivery are part of the same career.</p></div><div class="actions"><a class="button" href="../cv/">Read the complete CV</a><a class="text-link" href="../#work">Explore the engagements</a><a class="text-link" href="../blog/availability/">Read the planning case</a><a class="text-link" href="../blog/#delivery">Explore the delivery series</a></div></section>
+    <section class="wrap ai-next"><div><p class="eyebrow">The wider engineering record</p><h2>More engineering work</h2><p>Airline modernisation, cloud integration, banking architecture and production delivery are part of the same career.</p></div><div class="actions"><a class="button" href="../cv/">Read the complete CV</a><a class="text-link" href="../#work">Explore the engagements</a><a class="text-link" href="../blog/availability/">Read the planning case</a><a class="text-link" href="../blog/#delivery">Explore the delivery series</a></div></section>
   </main>
   <footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Short client visits and business trips · No relocation</span></div><div class="footer-links"><a href="../Harbans-Grewal-CV.pdf?v=20261215-1b0643ac">CV PDF</a><a href="https://github.com/SimplyHarbans">GitHub</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
 </body>

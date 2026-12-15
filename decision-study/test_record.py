@@ -1,19 +1,45 @@
-"""Usage: python3 -B decision-study/test_record.py unpacked/Timbre"""
+"""Run with unittest discovery or python3 -B decision-study/test_record.py [unpacked/Timbre]."""
+from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
+from zipfile import ZipFile
 
 import record
 
 
+TIMBRE_SHA256 = "aaaf91c202a24ac357734b85aca8de9c011210a23b51f40165e8c1739bbf723b"
+
+
+def bundled_inputs(directory):
+    # Both checkers execute local code. Verify the same bytes that we unpack.
+    data = (record.HERE.parent / "Timbre.zip").read_bytes()
+    if sha256(data).hexdigest() != TIMBRE_SHA256:
+        raise ValueError("Timbre.zip failed SHA-256 verification")
+    with ZipFile(BytesIO(data)) as archive:
+        archive.extract("Timbre/SOURCES.json", directory)
+        for project, filenames in record.INPUTS.items():
+            for filename in filenames:
+                archive.extract(f"Timbre/{project}/{filename}", directory)
+    return Path(directory) / "Timbre"
+
+
 class Study(unittest.TestCase):
+    extracted = None
+
     @classmethod
     def setUpClass(cls):
-        cls.commits, cls.rows = record.record(ROOT)
+        cls.root = cls.extracted
+        if cls.root is None:
+            directory = cls.enterClassContext(TemporaryDirectory(prefix="timbre-study-"))
+            cls.root = bundled_inputs(directory)
+        cls.commits, cls.rows = record.record(cls.root)
 
     def test_inputs(self):
-        sample = json.loads((ROOT / record.ACCEPT / "sample-pilot.json").read_bytes())
+        sample = json.loads((self.root / record.ACCEPT / "sample-pilot.json").read_bytes())
         for key, case in record.variants(sample).items():
             for part in ("bookings", "invoices"):
                 case[part][0]["amount_minor"] = 54000
@@ -40,5 +66,6 @@ class Study(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    ROOT = Path(sys.argv.pop(1))
+    if len(sys.argv) > 1 and not sys.argv[1].startswith("-"):
+        Study.extracted = Path(sys.argv.pop(1))
     unittest.main()

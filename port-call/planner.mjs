@@ -160,3 +160,13 @@ export function forecast(state) {
   const rows = calls.map(c => ({ ...c, count: c.base + (c.id === acknowledged?.port ? acknowledged.quantity : 0) }));
   return { rows, total: rows.reduce((n, c) => n + c.count, 0), receipt: acknowledged };
 }
+
+// Export only an acknowledged receipt, never the hidden result of a lost reply.
+export function bookingReceipt(state) {
+  const {receipt, total} = forecast(state);
+  if (!receipt) throw new Error('Confirm the allocation before exporting.');
+  return {
+    schema: 'port-call.receipt.v1', synthetic: true, receipt,
+    forecastBefore: baseline, forecastAfter: total, retries: state.retries
+  };
+}

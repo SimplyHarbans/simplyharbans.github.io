@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Two records, one wrong price · Timbre</title>
-<meta name="description" content="Watch a studio coordinator turn a Norwegian message into a booking, recover a lost reply and catch a NOK 210 error. A working Spring AI demonstration by Harbans Grewal.">
+<title>Staff booking video · Timbre Studio · Harbans Singh Grewal</title>
+<meta name="description" content="In this 55-second recording of the signed-in Spring AI app, a studio coordinator reviews a Norwegian request, recovers a booking and catches a NOK 210 error.">
+<link rel="canonical" href="https://simplyharbans.github.io/desk/staff/">
 <meta name="theme-color" content="#103e34">
 <link rel="icon" href="../../assets/branding/mandala.png?v=royal1" type="image/png">
 <link rel="stylesheet" href="../../assets/branding/brand.css?v=7">
@@ -29,35 +30,36 @@ ol{padding-left:1.4em}li{margin-bottom:12px}li::marker{color:var(--warm)}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the recording</a>
 <header><div class="wrap head"><a class="brand" href="../"><img class="brand-mark" src="../../assets/branding/mandala.png?v=royal1" width="128" height="128" alt="">Timbre</a><a href="../../">Harbans Grewal</a></div></header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 <div class="story">
 <section>
-<p class="eyebrow">Staff walkthrough · Oslo</p>
-<h1>Two records.<br> <em>One wrong price.</em></h1>
-<p class="intro">The register and the invoice both say NOK 330. The band approved NOK 540. Follow a coordinator from a Norwegian request to the decision that catches the difference.</p>
+<p class="eyebrow">Staff recording · 55 seconds</p>
+<h1>Why hold<br> <em>this invoice?</em></h1>
+<p class="intro">The register and invoice both show NOK 330. The band agreed to NOK 540. Watch a coordinator catch the difference in the signed-in Timbre Studio app.</p>
 </section>
-<div class="actions"><a class="btn" href="../">Try the case</a><a class="btn lite" href="../#ai">Inspect AI results</a></div>
+<div class="actions"><a class="btn" href="../">Try the guest demo</a><a class="btn lite" href="../#ai">Compare AI drafts</a></div>
 <details><summary>Read the walkthrough</summary>
 <ol>
-<li>Sign in to the local staff app. Ask a local Qwen2.5 model to read a Norwegian request for four musicians at 10:00 with step-free access.</li>
-<li>Check the proposed details against the message before sending them to the desk. The model cannot reserve a room.</li>
+<li>The coordinator signs in and asks a local Qwen2.5 model to read a Norwegian request for four musicians at 10:00 with step-free access.</li>
+<li>The coordinator checks the draft against the message before sending it to the desk. Only staff can book the room.</li>
 <li>The band accepts Birch at NOK 330. Another group takes it. Cedar costs NOK 210 more, so the desk asks for a new decision.</li>
-<li>Book Cedar and simulate a lost reply. Reload, recover the confirmation and retry. The booking ID stays the same.</li>
-<li>Both billing records still show Birch’s price. The desk holds the invoice against Cedar’s approved price. Correct the records to NOK 540, sign off and export the case.</li>
-<li>Review the trial log and sign out. No payment or external reservation takes place.</li>
+<li>The coordinator books Cedar and simulates a lost reply. After reloading, the coordinator recovers the confirmation and retries. The booking ID stays the same.</li>
+<li>Both billing records still show Birch’s price. The desk holds the invoice. The coordinator corrects both records to the approved NOK 540, signs off and exports the case.</li>
+<li>The coordinator reviews the trial log and signs out. The exercise uses fictional reservations and payments.</li>
 </ol>
 </details>
 </div>
 <div class="heading">
 <figure>
 <video controls playsinline preload="metadata" aria-label="Silent, captioned demonstration of the authenticated Spring application" src="../Timbre.webm"><a href="../Timbre.webm">Open the WebM recording</a></video>
-<figcaption>Recorded locally with Spring Security, Spring AI and Ollama. The staff app runs real inference. The band, calendar and billing records are simulated.</figcaption>
+<figcaption>I recorded this earlier version of the staff app running locally with Spring Security, Spring AI and Ollama. The model processed a fictional request. The interactive guest demo runs separately in your browser.</figcaption>
 </figure>
 <div class="moments" aria-label="Video chapters" role="group" hidden>
 <button data-time="0"><time datetime="PT0S">0:00</time>Sign in</button>
 <button data-time="6"><time datetime="PT6S">0:06</time>AI draft</button>
-<button data-time="21"><time datetime="PT21S">0:21</time>Requote</button>
+<button data-time="21"><time datetime="PT21S">0:21</time>New quote</button>
 <button data-time="26"><time datetime="PT26S">0:26</time>Recover</button>
 <button data-time="34"><time datetime="PT34S">0:34</time>Invoice hold</button>
 </div>
@@ -74,6 +76,6 @@ chapters.addEventListener('click', event => {
 chapters.hidden = false
 </script>
 </main>
-<footer class="wrap"><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake">Run the Spring app</a><a href="../#field">Read the field brief</a><a href="../Timbre.webm" download>Download video (WebM)</a></footer>
+<footer class="wrap"><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake">Spring app setup guide</a><a href="../#field">Read the field brief</a><a href="../Timbre.webm" download>Download video (WebM)</a></footer>
 </body>
 </html>

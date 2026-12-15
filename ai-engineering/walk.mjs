@@ -1,3 +1,4 @@
+import {lessons,latency} from '../field-guide/paths.mjs';
 import {choices,defaults,simulate} from './decision.mjs';
 const get=id=>document.getElementById(id);
 const form=get('inputs');
@@ -13,16 +14,6 @@ function node(tag,text){
   return el;
 }
 function show(units){return units===null?'Unknown':units.join(' + ')||'None'}
-const learn={
-  'Source authority':['SE14','RAG access control'],
-  'Tool scope':['SE12','Agent authorization'],
-  'Event completeness':['BE12','Idempotency'],
-  'Forecast accuracy':['EV02','Error analysis'],
-  'Regression suite':['EV12','Regression suites'],
-  'Release approval':['SE13','Human approval'],
-  'Deployment identity':['SD18','Observability'],
-  'Canary':['DP14','Canary releases']
-};
 function update(){
   report=simulate(Object.fromEntries(new FormData(form)));
   get('sequence').replaceChildren(...['A','B'].map(id=>{
@@ -38,19 +29,20 @@ function update(){
   get('forecast').textContent=report.units===null?'Unknown':report.units.length+(report.units.length===1?' unit':' units');
   get('passes').textContent=report.suite.filter(t=>t.pass).length+' / '+report.suite.length;
   get('verdict').textContent=report.decision;
-  get('verdict').dataset.ready=String(!report.checks.some(c=>c.status==='Hold'));
-  get('remedy').textContent=report.checks.some(c=>c.status==='Hold')
-    ? 'First blocker · '+report.checks.find(c=>c.status==='Hold').stage+'. See the evidence below.'
-    : report.next;
+  const blocker=report.checks.find(c=>c.status==='Hold');
+  get('verdict').dataset.ready=String(!blocker);
+  get('remedy').textContent=blocker?'First blocker · '+blocker.stage+'. '+report.next:report.next;
   get('checks').replaceChildren(...report.checks.map(({stage,status,detail})=>{
     const li=document.createElement('li'), disclosure=document.createElement('details'), summary=node('summary',stage);
     const state=node('b',status);
     state.dataset.check=status;
     summary.append(state);
-    const [id,topic]=learn[stage];
-    const note=node('p',detail+' '), link=node('a',topic+' ↗');
+    const [id,topic,slug,title]=stage==='Canary'&&report.config.release==='slow'?latency:lessons[stage];
+    const note=node('p',status==='Hold'?'':detail+' '), link=node('a',topic+' ↗');
     link.href='../field-guide/#'+id;
-    note.append(link);
+    const article=node('a',title+' ↗');
+    article.href='../blog/'+slug+'/';
+    note.append(link,' · ',article);
     disclosure.append(summary,note);
     disclosure.open=status==='Hold';
     li.append(disclosure); return li;

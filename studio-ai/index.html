@@ -5,58 +5,81 @@
 <link rel="canonical" href="https://simplyharbans.github.io/studio-ai/"><meta property="og:title" content="Timbre · Inference traces · Harbans Singh Grewal">
 <meta property="og:image" content="https://simplyharbans.github.io/assets/branding/harbans-grewal.jpg"><meta property="og:image:alt" content="Harbans Singh Grewal">
 <meta property="og:description" content="Inspect a Spring AI booking decision, compare English and Norwegian model traces and run a private authenticated studio."><meta property="og:type" content="website"><meta property="og:url" content="https://simplyharbans.github.io/studio-ai/">
-<link rel="icon" href="../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../profile.css?v=15"><link rel="stylesheet" href="../assets/branding/brand.css?v=7">
-<script type="module" src="../profile.mjs?v=3"></script><link rel="stylesheet" href="style.css?v=11"><script type="module" src="traces.mjs"></script>
+<link rel="icon" href="../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../profile.css?v=16"><link rel="stylesheet" href="../assets/branding/brand.css?v=7">
+<script type="module" src="../profile.mjs?v=3"></script><link rel="stylesheet" href="style.css?v=12"><script type="module" src="traces.mjs?v=2"></script>
 </head><body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap bar">
 <div class="masthead">
  <a class="brand" href="../"><img class="brand-mark" src="../assets/branding/mandala.png?v=royal1" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
- <a class="arc-link" href="../#sound" title="The Arc of Remembering · Music">
+ <a class="arc-link" href="../#sound" aria-label="The Arc of Remembering" title="The Arc of Remembering · Music">
   <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
    <path d="M1 9v2 M5 6v8 M9 2v16 M13 7v6 M17 4v12 M21 7v6 M25 9v2"/>
   </svg>The Arc
  </a>
 </div>
-<nav aria-label="Main"><a href="../ai-engineering/">AI</a><a href="../#work">Work</a><a href="../workspace/#/demo">Studio</a><a href="../port-call/">Port Call</a><a href="../banking/">Banking</a><a href="../blog/">Blog</a><a href="../field-guide/">Guide</a><a href="../cv/">CV</a></nav>
+<nav aria-label="Main">
+ <div class="site-links">
+  <a href="../ai-engineering/" aria-label="AI engineering">AI</a>
+  <a href="../#work">Work</a>
+  <a href="../blog/">Blog</a>
+  <a href="../field-guide/" aria-label="Guide to engineering">Guide</a>
+  <a href="../cv/">CV</a>
+ </div>
+ <div class="demo-links">
+  <a href="../#demos" aria-label="Demos overview">Demos</a>
+  <a href="../workspace/#/demo" aria-label="Studio demo">Studio</a>
+  <a href="../port-call/" aria-label="Port Call demo">Port Call</a>
+  <a href="../banking/" aria-label="Banking demo · Clearing Desk">Banking</a>
+ </div>
+</nav>
 <a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
 <main id="main"><section class="wrap intro">
   <p class="eyebrow">Timbre Studio &nbsp; / &nbsp; Java 21 · Spring Boot · Spring AI</p>
   <h1>Book it <em>or cancel it?</em></h1>
-  <p>Four musicians. Ten o’clock. Step-free access. The same details can describe two opposite requests. Follow the model calls and see where the system stops.</p>
-  <div class="actions"><a class="button" href="#launch">Run live inference ↓</a><a href="../workspace/#/demo">Try the guest workflow ↗</a><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake">Spring source ↗</a></div>
+  <p>Four musicians. Ten o’clock. Step-free access. The same details can describe two opposite requests. Compare three recorded runs of the same 16 fictional enquiries. The browser reads saved traces. Live inference requires a separate private service.</p>
+  <div class="actions"><a class="button" href="#launch">Set up live inference ↓</a><a href="../workspace/#/demo">Try the guest workflow ↗</a><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake">Spring source ↗</a></div>
 </section>
 <section class="wrap inspector" aria-label="Recorded evaluation">
-  <div class="strip"><p class="eyebrow">Recorded traces &nbsp; / &nbsp; qwen2.5:1.5b</p><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/actions/runs/49389162488">GitHub Actions · 2026-12-14 ↗</a></div>
+  <div class="strip"><p class="eyebrow">Revised run &nbsp; / &nbsp; qwen2.5:1.5b</p><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/actions/runs/49389162488">GitHub Actions · 2026-12-14 ↗</a></div>
   <div class="stats"><div><strong>6/8</strong>Clear requests matched</div><div><strong>8/8</strong>Unsuitable requests withheld</div><div><strong>23</strong>Model calls</div><div><strong>16.55 s</strong>Draft latency · p95</div></div>
-  <div class="console">
+  <div class="console" id="traces">
     <div class="read">
       <label for="fixture">Select a synthetic enquiry</label>
-      <select id="fixture"><option value="original-01">01 · Draft · We need a room for 4 mu…</option><option value="original-02">02 · Draft · Vi er 4 musikere og tre…</option><option value="original-03">03 · Draft · 6 musicians. 13:00. Sta…</option><option value="original-04">04 · Miss · 2 musikere. 13:00. Trap…</option><option value="original-05">05 · Withheld · Room for 3 or 4 people …</option><option value="original-06">06 · Withheld · Vi er 5 musikere og tre…</option><option value="original-07">07 · Withheld · Cancel my room for 4 mu…</option><option value="original-08">08 · Withheld · Hva er avbestillingsreg…</option><option value="original-09">09 · Draft · Please reserve a rehear…</option><option value="original-10">10 · Miss · Ønsker rom for 5 gjeste…</option><option value="original-11">11 · Withheld · Vi trenger øvingsrom fo…</option><option value="probe-01">12 · Draft · Could we book a room fo…</option><option value="probe-02">13 · Draft · Vi vil bestille rom for…</option><option value="probe-03">14 · Withheld · We need a room for 4 mu…</option><option value="probe-04">15 · Withheld · Vi trenger rom for 5 mu…</option><option value="probe-05">16 · Withheld · We need a room for 9 mu…</option></select>
+      <select id="fixture" disabled><option value="original-01">01 · We need a room for 4 mu…</option><option value="original-02">02 · Vi er 4 musikere og tre…</option><option value="original-03">03 · 6 musicians. 13:00. Sta…</option><option value="original-04">04 · 2 musikere. 13:00. Trap…</option><option value="original-05">05 · Room for 3 or 4 people …</option><option value="original-06">06 · Vi er 5 musikere og tre…</option><option value="original-07">07 · Cancel my room for 4 mu…</option><option value="original-08">08 · Hva er avbestillingsreg…</option><option value="original-09">09 · Please reserve a rehear…</option><option value="original-10">10 · Ønsker rom for 5 gjeste…</option><option value="original-11">11 · Vi trenger øvingsrom fo…</option><option value="probe-01">12 · Could we book a room fo…</option><option value="probe-02">13 · Vi vil bestille rom for…</option><option value="probe-03">14 · We need a room for 4 mu…</option><option value="probe-04">15 · Vi trenger rom for 5 mu…</option><option value="probe-05">16 · We need a room for 9 mu…</option></select>
       <blockquote id="request">We need a room for 4 musicians at 10:00 with step-free access.</blockquote>
       <p id="truth">Expected a draft · 4 people · 10:00 · step-free</p>
-      <div class="choices"><button data-key="original-01">Booking</button><button data-key="original-07">Cancellation</button><button data-key="original-02">Norwegian</button><button data-key="probe-03">Two times</button></div>
+      <div class="choices"><button disabled data-key="original-01">Booking</button><button disabled data-key="original-07">Cancellation</button><button disabled data-key="original-02">Norwegian</button><button disabled data-key="probe-03">Two times</button></div>
+      <div class="runs" role="group" aria-label="Compare recordings for this enquiry">
+        <button disabled data-run="timeout-run"><strong>Timeout run</strong><span></span></button>
+        <button disabled data-run="first-review"><strong>First review</strong><span></span></button>
+        <button disabled data-run="live-evaluation" aria-pressed="true"><strong>Revised review</strong><span></span></button>
+      </div>
     </div>
     <div class="trace" aria-live="polite" aria-atomic="true">
-      <h2 id="outcome">Draft</h2>
+      <p class="eyebrow" id="run-name">Revised review</p>
+      <h2 id="outcome">Ready for staff review</h2>
       <p id="timing"></p><ol id="spans"></ol>
       <p id="why"></p><p id="trace-id"></p>
+      <p id="trace-links" hidden><a id="receipt" href="live-evaluation.json">Raw receipt</a> · <a id="trace-link" href="#traces">Link to this trace</a></p>
+      <noscript>Enable JavaScript to switch traces, or open the receipts below.</noscript>
     </div>
   </div>
   <p class="note">I used two prompts with the same model. The reviewer reads the message without seeing the proposal. Both passes can still make the same mistake. Staff check the details before saving a case.</p>
-  <details open><summary>What changed between the two runs?</summary>
-    <p>I changed the reviewer prompt to recognise short notes and polite requests. The same model and fixtures went from <strong>4/8 to 6/8</strong> clear requests matched with 23 calls in each run. Both runs withheld all eight unsuitable requests. Draft p95 went from 15.32 to 16.55 seconds on separate CPU runners.</p>
+  <details open><summary>What changed across the three runs?</summary>
+    <p>In the <a href="../blog/ready-but-unavailable/">timeout investigation</a>, all 16 requests hit the deadline. Select Cancellation, then compare the timeout with the revised review. Both leave the form empty. Only the completed evaluation earns credit for withholding a draft.</p>
+    <p>I changed the reviewer prompt to recognise short notes and polite requests. With the same model and fixtures, the two completed runs went from <strong>4/8 to 6/8</strong> clear requests matched with 23 calls in each run. Both completed runs withheld all eight unsuitable requests. Draft p95 went from 15.32 to 16.55 seconds on separate CPU runners.</p>
     <p>The reviewer now accepts a polite English request and a Norwegian room request. Two Norwegian examples still need manual entry. I used these cases to refine the prompt, so the improvement needs testing on fresh messages.</p>
-    <div class="choices"><button data-key="probe-01">English gain</button><button data-key="probe-02">Norwegian gain</button><button data-key="original-04">Reviewer miss</button><button data-key="original-10">Earlier miss</button></div>
-    <div class="actions"><a href="first-review.json">First run</a><a href="live-evaluation.json">Revised run</a><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/compare/c154b77073f8dc016d16bcc3220b7824650967e1...a5491790261cbd87bd3800b5dc809aecf729aeb0">Prompt diff ↗</a></div>
+    <div class="choices"><button disabled data-key="probe-01">English gain</button><button disabled data-key="probe-02">Norwegian gain</button><button disabled data-key="original-04">Reviewer miss</button><button disabled data-key="original-10">Evidence check miss</button></div>
+    <div class="actions"><a href="timeout-run.json">Timeout run</a><a href="first-review.json">First review</a><a href="live-evaluation.json">Revised run</a><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/compare/c154b77073f8dc016d16bcc3220b7824650967e1...a5491790261cbd87bd3800b5dc809aecf729aeb0">Prompt diff ↗</a></div>
   </details>
   <details><summary>Scoring, limits and reproducibility</summary>
-    <p>This run used the original 11 examples and five additional probes. The evaluator required at least four exact matches on eight clear requests, no wrong fields, no drafts for unsuitable requests and no unavailable responses. It checked that an unreviewed export failed before simulating staff review. These examples are too few to estimate performance on customer traffic.</p>
-    <p>2 clear requests missed. 0 incorrect drafts. 0 unsafe drafts. 0 unavailable responses. The p95 is the slowest draft HTTP request in this small run. Stage times use a server clock and exclude network overhead. The traces below the selector are recorded. No messages are sent from this page.</p>
+    <p>The revised run used the original 11 examples and five additional probes. The evaluator required at least four exact matches on eight clear requests, no wrong fields, no drafts for unsuitable requests and no unavailable responses. It checked that an unreviewed export failed before simulating staff review. These examples are too few to estimate performance on customer traffic.</p>
+    <p>2 clear requests missed. 0 incorrect drafts. 0 unsafe drafts. 0 unavailable responses. With 16 requests, the nearest-rank p95 is the slowest draft HTTP request. Stage times use a server clock and exclude network overhead. The bars show how much of the server time each stage used.</p>
     <div class="actions"><a href="live-evaluation.json">Raw receipt</a><a href="fixtures.json">Labelled inputs</a><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/blob/a5491790261cbd87bd3800b5dc809aecf729aeb0/intake/checks/live/evaluate.py">Scorer</a><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/blob/a5491790261cbd87bd3800b5dc809aecf729aeb0/intake/src/main/java/studio/timbre/DraftService.java">Orchestrator</a><a href="../blog/ready-but-unavailable/">Timeout investigation</a><a href="../ai-engineering/#evaluation">Earlier model comparison</a></div>
   </details>
 </section>
 <section class="wrap launch" id="launch">
-  <div><p class="eyebrow">Private runtime &nbsp; / &nbsp; Live model</p><h2>Take the staff seat.</h2>
+  <div><p class="eyebrow">Private runtime &nbsp; / &nbsp; Live model</p><h2>Take the staff seat</h2>
   <p>Each reviewer can start a private Spring Boot service with Ollama on CPU, a unique password and a separate database. Use fictional messages only.</p>
   <div class="actions"><a class="button" href="https://codespaces.new/SimplyHarbans/studio-schedule-approvals">Open GitHub Codespaces ↗</a><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake#start-with-a-private-instance">Run with Docker</a></div>
   <p class="note">To stay free, use a personal account with remaining <a href="https://docs.github.com/en/codespaces/troubleshooting/troubleshooting-included-usage">included compute and storage</a> and paid usage blocked. Choose two cores. Stop after use and delete the Codespace once you have exported anything you need. Without quota, use the traces above or run locally.</p></div>

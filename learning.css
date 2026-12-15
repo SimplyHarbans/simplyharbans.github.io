@@ -9,8 +9,12 @@
 .learning section{border-top:1px solid var(--line);padding:42px 0}
 .learning main button,.learning main input,.learning main select{min-height:45px;padding:8px 14px;background:var(--raised);border:1px solid var(--control);border-radius:8px;max-width:100%}
 .learning main button:hover,.learning main button[aria-pressed=true]{background:var(--gold);color:var(--paper)}
-.learning main label{display:grid;gap:6px;margin:14px 0}
+.learning main label{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:6px;margin:14px 0}
+.learning .split>*,.learning main input,.learning main select{min-width:0}
+.learning main input[type=search],.learning main select{width:100%}
 .learning main label:has([type=checkbox]){display:flex;align-items:center}
+.learning .threshold{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.learning main input[type=range]{display:block;width:100%;padding-inline:0}
 .learning main input[type=checkbox]{width:21px;flex-shrink:0;margin:0 6px 0 0}
 .learning .box{padding:clamp(16px,2.5vw,30px);background:var(--white);border-radius:14px;border:1px solid var(--line);overflow-wrap:anywhere}
 .learning .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,55px)}
@@ -38,4 +42,5 @@
 .learning :target{scroll-margin-top:14px}
 .learning pre{white-space:pre-wrap;font-size:.86rem;overflow-wrap:anywhere}
 @media(max-width:770px){.learning .split{grid-template-columns:minmax(0,1fr)}.learning section{padding:30px 0}.learning .route{gap:4px 16px}.learning main{width:91%}}
+@media(max-width:380px){.learning main select,.learning main input[type=search]{padding-inline:8px}}
 .learning main button:disabled{background:var(--white);color:var(--muted);border-color:var(--line);cursor:not-allowed}

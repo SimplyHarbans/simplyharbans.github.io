@@ -14,6 +14,8 @@ export function dispatch(incident='clear', objective='volume') {
   if(incident==='conflict') state.settings.DKAAR.evidence='conflict';
   const capacity=calls.map(c=>c.limit-c.base);
   if(incident==='late') capacity[2]-=12;
+  // Physical space at a discharge-only or disputed stop cannot take a load.
+  const loadable=calls.map((call,p)=>decision({...state,quantity:1},call.id).eligible?capacity[p]:0);
   const checks=lots.map(lot=>calls.map((call,p)=>{
     if(!lot.ports.includes(p)) return 'Outside pickup agreement';
     const d=decision({...state,quantity:lot.units},call.id);
@@ -42,6 +44,6 @@ export function dispatch(incident='clear', objective='volume') {
     cache.set(key,best);
     return best;
   }
-  const first=solve(0,capacity,true), plan=solve(0,capacity);
-  return {incident,objective,capacity,checks,first,plan,states:cache.size};
+  const first=solve(0,loadable,true), plan=solve(0,loadable);
+  return {incident,objective,capacity,loadable,checks,first,plan,states:cache.size};
 }

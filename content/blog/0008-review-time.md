@@ -20,7 +20,7 @@ Those are invented timings. They help me decide what to measure when I’m sitti
 
 I would try a smaller change before switching models. Put the previous time, proposed time and the relevant words from the student together. Let the coordinator open the original agreement. Leave the decision open when two messages disagree.
 
-In the [recorded booking traces](../../studio-ai/) you can see what I ask a model to give back with a proposed booking. Pick a request and compare the extracted details with the original words. Now imagine doing that twenty times. Which part would you still have to look up?
+In the [recorded model comparison](../../ai-engineering/#recorded-view), look at the clear Norwegian request. The larger model puts “4 musikere”, “10:00” and “trinnfri adkomst” beside the proposed fields. Compare those phrases with the original message. Now imagine doing that twenty times. Which part would you still have to look up?
 
 For a trial, I’d give each reviewer comparable batches in both formats, vary which format they see first and include a few ambiguous requests. I’d count wrong approvals and unnecessary returns alongside completion time. A reviewer who signs everything in thirty seconds can make a very attractive chart.
 

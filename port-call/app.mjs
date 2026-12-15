@@ -1,4 +1,5 @@
-import { calls, voyage, baseline, edition, rules, scenarios, decision, alternative, forecast, initial } from './planner.mjs';
+import { calls, voyage, baseline, edition, rules, scenarios, decision, alternative, forecast, bookingReceipt, initial } from './planner.mjs';
+import { saveJSON } from './download.mjs';
 import { transact } from './store.mjs';
 
 const planner = document.querySelector('#planner');
@@ -80,7 +81,7 @@ function panel(d, editing) {
       return headline('Confirmed · One allocation', `${cargo} added once`, summary, 'allowed')
         + `<p class="hint">${plan.retries ? 'The retry returned the saved receipt. The count stayed at ' + (baseline + quantity) + '.' : 'The forecast now includes this shipment.'} ${place} went from ${d.call.base} to ${d.call.base + quantity}. Other calls stayed the same.</p>
         <p class="receipt">Receipt ${escape(order.id.slice(0, 8))} · ${plan.retries} ${plan.retries === 1 ? 'retry' : 'retries'}</p>
-        <div class="choices">${button('retry', 'Retry same request', true)}${button('again', 'Start over')}</div>`;
+        <div class="choices">${button('retry', 'Retry same request', true)}${button('save-receipt', 'Download receipt JSON', true)}${button('again', 'Start over')}</div>`;
     default:
       throw new Error('Unknown saved plan.');
   }
@@ -191,6 +192,8 @@ planner.addEventListener('click', event => {
   const type = control.id;
   if (type === 'reset' || type === 'again') {
     if (confirm('Reset this synthetic voyage? Its allocation, rules and history will be cleared in this browser.')) run({ type: 'reset' }, '#reset');
+  } else if (type === 'save-receipt') {
+    saveJSON(bookingReceipt(plan), voyage + '-' + plan.receipt.id + '.json');
   } else if (type === 'discard') {
     render('#decision');
   } else if (type === 'alternative') {

@@ -1,41 +1,50 @@
 <section class="wrap intro">
   <p class="eyebrow">Timbre Studio &nbsp; / &nbsp; Java 21 · Spring Boot · Spring AI</p>
   <h1>Book it <em>or cancel it?</em></h1>
-  <p>Four musicians. Ten o’clock. Step-free access. The same details can describe two opposite requests. Follow the model calls and see where the system stops.</p>
-  <div class="actions"><a class="button" href="#launch">Run live inference ↓</a><a href="../workspace/#/demo">Try the guest workflow ↗</a><a href="{{repo}}/tree/main/intake">Spring source ↗</a></div>
+  <p>Four musicians. Ten o’clock. Step-free access. The same details can describe two opposite requests. Compare three recorded runs of the same 16 fictional enquiries. The browser reads saved traces. Live inference requires a separate private service.</p>
+  <div class="actions"><a class="button" href="#launch">Set up live inference ↓</a><a href="../workspace/#/demo">Try the guest workflow ↗</a><a href="{{repo}}/tree/main/intake">Spring source ↗</a></div>
 </section>
 <section class="wrap inspector" aria-label="Recorded evaluation">
-  <div class="strip"><p class="eyebrow">Recorded traces &nbsp; / &nbsp; {{model}}</p><a href="{{run}}">GitHub Actions · {{date}} ↗</a></div>
+  <div class="strip"><p class="eyebrow">Revised run &nbsp; / &nbsp; {{model}}</p><a href="{{run}}">GitHub Actions · {{date}} ↗</a></div>
   <div class="stats">{{stats}}</div>
-  <div class="console">
+  <div class="console" id="traces">
     <div class="read">
       <label for="fixture">Select a synthetic enquiry</label>
-      <select id="fixture">{{options}}</select>
+      <select id="fixture" disabled>{{options}}</select>
       <blockquote id="request">{{message}}</blockquote>
       <p id="truth">{{goal}}</p>
-      <div class="choices"><button data-key="original-01">Booking</button><button data-key="original-07">Cancellation</button><button data-key="original-02">Norwegian</button><button data-key="probe-03">Two times</button></div>
+      <div class="choices"><button disabled data-key="original-01">Booking</button><button disabled data-key="original-07">Cancellation</button><button disabled data-key="original-02">Norwegian</button><button disabled data-key="probe-03">Two times</button></div>
+      <div class="runs" role="group" aria-label="Compare recordings for this enquiry">
+        <button disabled data-run="timeout-run"><strong>Timeout run</strong><span></span></button>
+        <button disabled data-run="first-review"><strong>First review</strong><span></span></button>
+        <button disabled data-run="live-evaluation" aria-pressed="true"><strong>Revised review</strong><span></span></button>
+      </div>
     </div>
     <div class="trace" aria-live="polite" aria-atomic="true">
+      <p class="eyebrow" id="run-name">Revised review</p>
       <h2 id="outcome">{{outcome}}</h2>
       <p id="timing"></p><ol id="spans"></ol>
       <p id="why"></p><p id="trace-id"></p>
+      <p id="trace-links" hidden><a id="receipt" href="live-evaluation.json">Raw receipt</a> · <a id="trace-link" href="#traces">Link to this trace</a></p>
+      <noscript>Enable JavaScript to switch traces, or open the receipts below.</noscript>
     </div>
   </div>
   <p class="note">I used two prompts with the same model. The reviewer reads the message without seeing the proposal. Both passes can still make the same mistake. Staff check the details before saving a case.</p>
-  <details open><summary>What changed between the two runs?</summary>
-    <p>I changed the reviewer prompt to recognise short notes and polite requests. The same model and fixtures went from <strong>4/8 to 6/8</strong> clear requests matched with 23 calls in each run. Both runs withheld all eight unsuitable requests. Draft p95 went from 15.32 to 16.55 seconds on separate CPU runners.</p>
+  <details open><summary>What changed across the three runs?</summary>
+    <p>In the <a href="../blog/ready-but-unavailable/">timeout investigation</a>, all 16 requests hit the deadline. Select Cancellation, then compare the timeout with the revised review. Both leave the form empty. Only the completed evaluation earns credit for withholding a draft.</p>
+    <p>I changed the reviewer prompt to recognise short notes and polite requests. With the same model and fixtures, the two completed runs went from <strong>{{comparison}}</strong> clear requests matched with {{calls}} calls in each run. Both completed runs withheld all eight unsuitable requests. Draft p95 went from {{firstP95}} to {{revisedP95}} seconds on separate CPU runners.</p>
     <p>The reviewer now accepts a polite English request and a Norwegian room request. Two Norwegian examples still need manual entry. I used these cases to refine the prompt, so the improvement needs testing on fresh messages.</p>
-    <div class="choices"><button data-key="probe-01">English gain</button><button data-key="probe-02">Norwegian gain</button><button data-key="original-04">Reviewer miss</button><button data-key="original-10">Earlier miss</button></div>
-    <div class="actions"><a href="first-review.json">First run</a><a href="live-evaluation.json">Revised run</a><a href="{{repo}}/compare/c154b77073f8dc016d16bcc3220b7824650967e1...{{sha}}">Prompt diff ↗</a></div>
+    <div class="choices"><button disabled data-key="probe-01">English gain</button><button disabled data-key="probe-02">Norwegian gain</button><button disabled data-key="original-04">Reviewer miss</button><button disabled data-key="original-10">Evidence check miss</button></div>
+    <div class="actions"><a href="timeout-run.json">Timeout run</a><a href="first-review.json">First review</a><a href="live-evaluation.json">Revised run</a><a href="{{repo}}/compare/c154b77073f8dc016d16bcc3220b7824650967e1...{{sha}}">Prompt diff ↗</a></div>
   </details>
   <details><summary>Scoring, limits and reproducibility</summary>
-    <p>This run used the original 11 examples and five additional probes. The evaluator required at least four exact matches on eight clear requests, no wrong fields, no drafts for unsuitable requests and no unavailable responses. It checked that an unreviewed export failed before simulating staff review. These examples are too few to estimate performance on customer traffic.</p>
-    <p>{{details}} The p95 is the slowest draft HTTP request in this small run. Stage times use a server clock and exclude network overhead. The traces below the selector are recorded. No messages are sent from this page.</p>
+    <p>The revised run used the original 11 examples and five additional probes. The evaluator required at least four exact matches on eight clear requests, no wrong fields, no drafts for unsuitable requests and no unavailable responses. It checked that an unreviewed export failed before simulating staff review. These examples are too few to estimate performance on customer traffic.</p>
+    <p>{{details}} With 16 requests, the nearest-rank p95 is the slowest draft HTTP request. Stage times use a server clock and exclude network overhead. The bars show how much of the server time each stage used.</p>
     <div class="actions"><a href="live-evaluation.json">Raw receipt</a><a href="fixtures.json">Labelled inputs</a><a href="{{repo}}/blob/{{sha}}/intake/checks/live/evaluate.py">Scorer</a><a href="{{repo}}/blob/{{sha}}/intake/src/main/java/studio/timbre/DraftService.java">Orchestrator</a><a href="../blog/ready-but-unavailable/">Timeout investigation</a><a href="../ai-engineering/#evaluation">Earlier model comparison</a></div>
   </details>
 </section>
 <section class="wrap launch" id="launch">
-  <div><p class="eyebrow">Private runtime &nbsp; / &nbsp; Live model</p><h2>Take the staff seat.</h2>
+  <div><p class="eyebrow">Private runtime &nbsp; / &nbsp; Live model</p><h2>Take the staff seat</h2>
   <p>Each reviewer can start a private Spring Boot service with Ollama on CPU, a unique password and a separate database. Use fictional messages only.</p>
   <div class="actions"><a class="button" href="https://codespaces.new/SimplyHarbans/studio-schedule-approvals">Open GitHub Codespaces ↗</a><a href="{{repo}}/tree/main/intake#start-with-a-private-instance">Run with Docker</a></div>
   <p class="note">To stay free, use a personal account with remaining <a href="https://docs.github.com/en/codespaces/troubleshooting/troubleshooting-included-usage">included compute and storage</a> and paid usage blocked. Choose two cores. Stop after use and delete the Codespace once you have exported anything you need. Without quota, use the traces above or run locally.</p></div>

@@ -566,3 +566,8 @@ input,textarea,select{accent-color:var(--gold)}
 .model-grid p{color:var(--muted);font-size:.94rem;margin-bottom:15px}
 .demo-start .demo-links{flex-wrap:wrap;gap:10px 20px}
 @media(max-width:610px){.model-grid{grid-template-columns:1fr}.demo-track{gap:4px}.demo-track span{font-size:clamp(.62rem,2.7vw,.78rem);letter-spacing:-.03em}}
+
+.portfolio-links,.view-foot nav{display:flex;gap:0 16px;flex-wrap:wrap}
+.portfolio-links a,.view-foot a{display:inline-flex;align-items:center;min-height:44px}
+.view-foot{align-items:center;row-gap:4px}
+.button:disabled[data-keep-disabled=true]{cursor:not-allowed;opacity:.55}

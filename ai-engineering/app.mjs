@@ -3,35 +3,35 @@ import {small, large} from '../desk/inference.mjs';
 // An explanation of the documented architecture. These controls do not run agents.
 export const architecture = {
   context: {
-    number:'01 / CONTEXT & RETRIEVAL', title:'Separate meaning from work in progress.',
+    number:'01 / CONTEXT & RETRIEVAL', title:'Separate meaning from work in progress',
     question:'Which source owns a fact—and what must survive the next session?',
     choice:'Canonical owners hold domain knowledge, decisions and open questions. An operational worklog holds append-only checkpoints and task state. Generated summaries are derived views. A code graph helps locate dependencies and marks stale indexes.',
     purpose:'A startup contract reads the relevant owners and current checkpoint. A summary can be rebuilt without becoming a competing source of truth.',
     review:'The task’s source context, unresolved business decisions and current evidence. Continuity still needs verification when a session or provider changes.'
   },
   agents: {
-    number:'02 / SCOPED COLLABORATION', title:'Give every agent a bounded job.',
+    number:'02 / SCOPED COLLABORATION', title:'Give every agent a bounded job',
     question:'What should the delegate change, what must it preserve, and what should it return?',
     choice:'Typed delegation packets carry locked decisions, permitted reads, write scope, stop conditions and an expected return. Coordinator, builder and independent reviewer have separate responsibilities.',
     purpose:'A worker starting without the conversation receives the task contract. Checkpoints and evidence come back to the coordinator for reconciliation.',
     review:'Check the returned candidate, findings and unanswered questions against the declared scope and evidence contract. An independent reviewer can challenge assumptions in the builder’s work.'
   },
   tools: {
-    number:'03 / ENTERPRISE TOOLS', title:'Work across the delivery environment.',
+    number:'03 / ENTERPRISE TOOLS', title:'Work across the delivery environment',
     question:'Which system can establish the fact or perform the step this task needs?',
     choice:'Structured tools and MCP connect repositories, Azure DevOps, pipelines, database evidence and browser checks. Deterministic policy checks evaluate supported tool actions using the resolved operation and target, with a fail-closed default.',
     purpose:'An agent can gather evidence within its task scope. Protected changes require human authorization, and scoped access constrains investigation on enterprise systems.',
     review:'The actual operation, its authority and the receiving system’s read-back. When an upload service rewrites a document, structured content comparison can verify what the recipient sees.'
   },
   verification: {
-    number:'04 / CANDIDATE VERIFICATION', title:'Test the change being considered.',
+    number:'04 / CANDIDATE VERIFICATION', title:'Test the change being considered',
     question:'Does the evidence establish the effect of this specific candidate?',
     choice:'A candidate is staged as a unified diff against a recorded preimage, replayed in a fresh directory and checked against SHA-256 hashes of the resulting files. Independent review examines the candidate and its premises.',
     purpose:'Hash verification establishes which bytes would land. Regression, database and browser checks establish bounded facts about their behaviour; review challenges what the tests missed.',
     review:'The reviewed patch and its starting state, the integrity checks and the evidence for its behavior. Record unresolved checks for the release decision.'
   },
   release: {
-    number:'05 / RELEASE JUDGMENT', title:'Keep acceptance accountable.',
+    number:'05 / RELEASE JUDGMENT', title:'Keep acceptance accountable',
     question:'Should this candidate advance, and what happens if recovery is needed?',
     choice:'The release workflow binds a human decision to a specific candidate. Execution rechecks the bound facts, and read-back checks what the runtime or receiving system actually observed.',
     purpose:'Approval applies to the reviewed artifact and its recovery assumptions. Changed bytes or changed release facts require a fresh decision.',
@@ -61,7 +61,8 @@ const cases=[
 export function recordedCase(index){
   if(!Number.isInteger(index)||index<0||index>=cases.length)throw RangeError('Choose one of the recorded requests.');
   if(small[index].text!==large[index].text)throw Error('Recorded model inputs do not match.');
-  return {...cases[index],message:large[index].text,small:small[index],large:large[index]};
+  const fixtureId='original-'+String(index+1).padStart(2,'0');
+  return {...cases[index],message:large[index].text,small:small[index],large:large[index],fixtureId};
 }
 
 export function evaluationSummary(){
@@ -79,6 +80,7 @@ function renderModel(container,label,row){
 
 function renderRecorded(index){
   const record=recordedCase(index);
+  document.getElementById('follow-recording').href='../studio-ai/?case='+record.fixtureId+'#traces';
   const message=document.getElementById('evaluation-message');message.textContent=record.message;message.lang=record.language;
   document.getElementById('evaluation-expected').textContent=record.draft?'Expected: a draft for staff review.':'Expected: withhold; clarify the request or its intent.';
   document.getElementById('evaluation-explanation').textContent=record.explanation;

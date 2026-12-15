@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { alternative, assess, calls, decision, forecast, initial, transition } from './port-call/planner.mjs';
+import { alternative, assess, bookingReceipt, calls, decision, forecast, initial, transition } from './port-call/planner.mjs';
 
 const step = (state, type, extra = {}) =>
   transition(state, state.version, { type, ...extra }, crypto.randomUUID());
@@ -108,4 +108,20 @@ test('a mismatched receipt cannot silently change the displayed total', () => {
   saved.receipt.quantity++;
   assert.throws(() => forecast(saved));
   assert.throws(() => step(saved, 'retry', { id: saved.order.id }));
+});
+
+test('receipt downloads require acknowledgement and preserve the allocation across retries', () => {
+  const proposal = reviewed();
+  const pending = commit(proposal, true);
+  for (const plan of [first(), proposal, pending]) assert.throws(() => bookingReceipt(plan));
+  const normal = bookingReceipt(commit(proposal));
+  assert.equal(normal.synthetic, true);
+  assert.deepEqual([normal.forecastBefore, normal.forecastAfter, normal.retries], [80, 92, 0]);
+  const recovered = step(pending, 'retry', {id: proposal.order.id});
+  assert.deepEqual(bookingReceipt(recovered), {...normal, retries: 1});
+  const repeated = step(recovered, 'retry', {id: proposal.order.id});
+  assert.deepEqual(bookingReceipt(repeated), {...normal, retries: 2});
+  assert.throws(() => bookingReceipt(step(repeated, 'reset')));
+  repeated.receipt.quantity++;
+  assert.throws(() => bookingReceipt(repeated));
 });

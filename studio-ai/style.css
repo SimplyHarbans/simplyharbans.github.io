@@ -43,3 +43,9 @@ details p,.launch p{margin-top:14px}
 .launch code{display:block;overflow-wrap:anywhere;font-size:.84rem;margin-top:8px;background:var(--raised);padding:10px 12px}
 @media(max-width:800px){.console,.launch,.strip{grid-template-columns:minmax(0,1fr)}.strip{gap:5px}.stats{grid-template-columns:1fr 1fr}.trace{padding-top:22px;border-top:1px solid var(--line)}.choices button{flex:auto}.launch ol{margin:0}}
 @media(max-width:380px){#spans li{font-size:.8rem;gap:4px}.intro h1{font-size:2.6rem}}
+.runs{display:grid;gap:6px;margin-top:24px}
+.runs button{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;text-align:left;font-size:.88rem}
+.runs span{font-variant-numeric:tabular-nums}
+.runs [aria-pressed=true]{box-shadow:inset 3px 0 var(--gold)}
+#run-name{margin-bottom:6px}
+#trace-links{margin-top:14px;font-size:.88rem}

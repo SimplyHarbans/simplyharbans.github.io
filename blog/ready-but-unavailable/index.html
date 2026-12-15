@@ -1,31 +1,46 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The health check passed. All 16 requests timed out. · Harbans Singh Grewal</title>
+<title>The health check passed. All 16 requests timed out · Harbans Singh Grewal</title>
 <meta name="description" content="A slow studio booking request exposed a packaging mistake in my CPU inference container."><meta name="theme-color" content="#f8faf8">
-<link rel="canonical" href="https://simplyharbans.github.io/blog/ready-but-unavailable/"><meta property="og:title" content="The health check passed. All 16 requests timed out. · Harbans Singh Grewal">
+<link rel="canonical" href="https://simplyharbans.github.io/blog/ready-but-unavailable/"><meta property="og:title" content="The health check passed. All 16 requests timed out · Harbans Singh Grewal">
 <meta property="og:image" content="https://simplyharbans.github.io/assets/branding/harbans-grewal.jpg"><meta property="og:image:alt" content="Harbans Singh Grewal">
 <meta property="og:description" content="A slow studio booking request exposed a packaging mistake in my CPU inference container."><meta property="og:type" content="article"><meta property="og:url" content="https://simplyharbans.github.io/blog/ready-but-unavailable/">
-<link rel="icon" href="../../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../../profile.css?v=15"><link rel="stylesheet" href="../../assets/branding/brand.css?v=7">
+<link rel="icon" href="../../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../../profile.css?v=16"><link rel="stylesheet" href="../../assets/branding/brand.css?v=7">
 <script type="module" src="../../profile.mjs?v=3"></script><link rel="stylesheet" href="../notes.css?v=1">
 </head><body class="field-article"><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap bar">
 <div class="masthead">
  <a class="brand" href="../../"><img class="brand-mark" src="../../assets/branding/mandala.png?v=royal1" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
- <a class="arc-link" href="../../#sound" title="The Arc of Remembering · Music">
+ <a class="arc-link" href="../../#sound" aria-label="The Arc of Remembering" title="The Arc of Remembering · Music">
   <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
    <path d="M1 9v2 M5 6v8 M9 2v16 M13 7v6 M17 4v12 M21 7v6 M25 9v2"/>
   </svg>The Arc
  </a>
 </div>
-<nav aria-label="Main"><a href="../../ai-engineering/">AI</a><a href="../../#work">Work</a><a href="../../workspace/#/demo">Studio</a><a href="../../port-call/">Port Call</a><a href="../../banking/">Banking</a><a href="../../blog/">Blog</a><a href="../../field-guide/">Guide</a><a href="../../cv/">CV</a></nav>
+<nav aria-label="Main">
+ <div class="site-links">
+  <a href="../../ai-engineering/" aria-label="AI engineering">AI</a>
+  <a href="../../#work">Work</a>
+  <a href="../../blog/" aria-current="true">Blog</a>
+  <a href="../../field-guide/" aria-label="Guide to engineering">Guide</a>
+  <a href="../../cv/">CV</a>
+ </div>
+ <div class="demo-links">
+  <a href="../../#demos" aria-label="Demos overview">Demos</a>
+  <a href="../../workspace/#/demo" aria-label="Studio demo">Studio</a>
+  <a href="../../port-call/" aria-label="Port Call demo">Port Call</a>
+  <a href="../../banking/" aria-label="Banking demo · Clearing Desk">Banking</a>
+ </div>
+</nav>
 <a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
 <main id="main"><article class="wrap essay"><a href="../#experiments">← Engineering experiments</a>
-<h1>The health check passed. All 16 requests timed out.</h1><p class="byline">Harbans Singh Grewal · Operating Spring AI · 3 min read</p>
+<h1>The health check passed. All 16 requests timed out</h1><p class="byline">Harbans Singh Grewal · Operating Spring AI · 3 min read</p>
 <p>The first request was easy. Four musicians wanted a room at ten with step-free access. Twenty-five seconds later the coordinator had a blank form to fill in by hand.</p>
 <p>That fallback was useful. It also made it possible to miss a complete outage. Spring Boot was serving pages, the staff login worked and Ollama had loaded the model. Even the cancellation example produced the outcome a casual observer would expect. No booking appeared.</p>
 <h2>A refusal needs evidence</h2>
-<p>I wanted to know whether the model recognised a cancellation. The trace showed one attempt at the proposal stage. It hit the deadline. The evidence check and second reading never ran.</p>
+<p>I wanted to know whether the model recognised a cancellation. The <a href="../../studio-ai/?case=original-07&amp;run=timeout-run#traces">recorded cancellation</a> showed one attempt at the proposal stage. It hit the deadline. The evidence check and second reading never ran.</p>
 <p>The <a href="../../studio-ai/timeout-run.json">first evaluation receipt</a> shows 16 unavailable responses. A scorer that only asked whether the system withheld the eight unsuitable requests would have awarded full marks for that part of the test.</p>
+<p>Select <strong>Revised review</strong> on that same cancellation. The proposer now withholds the draft. The screen stays empty in both runs. Only one of them evaluated the request.</p>
 <p>I count an unsuitable message as correctly withheld only when the inference path completes and returns a decision. An unavailable response fails the run. The <a href="https://github.com/SimplyHarbans/studio-schedule-approvals/blob/main/intake/checks/live/evaluate.py">scoring code</a> makes that distinction explicit.</p>
 <h2>A directory changed the inference path</h2>
 <p>The image copied the executable into /usr/local/bin and its CPU libraries into /usr/lib/ollama. The files existed. The runner had fallen back to a generic implementation.</p>
@@ -33,10 +48,10 @@
 <p>Several settings changed together. The library comparison tells me why the optimised backend was missing. It does not tell me how much of the total speedup belongs to each change.</p>
 <h2>An available model can still miss the booking</h2>
 <p>The <a href="../../studio-ai/first-review.json">first working run</a> returned four correct drafts from eight clear requests. In three misses the second reading disagreed with a proposal that had already passed the source checks.</p>
-<p>I changed only the review prompt. I made it explicit that a short note or a polite question can be a booking request. The <a href="../../studio-ai/live-evaluation.json">next run</a> recovered two cases. Both runs made 23 model calls and withheld all eight unsuitable requests. The slowest draft took 16.55 seconds on the second runner, up from 15.32 seconds on the first.</p>
+<p>I changed only the review prompt. I made it explicit that a short note or a polite question can be a booking request. The <a href="../../studio-ai/live-evaluation.json">next run</a> recovered two cases. Compare the <a href="../../studio-ai/?case=probe-02&amp;run=first-review#traces">Norwegian room request</a> across the two reviews. The first reading and evidence check pass both times. The reviewer’s decision changes. Both runs made 23 model calls and withheld all eight unsuitable requests. The slowest draft took 16.55 seconds on the second runner, up from 15.32 seconds on the first.</p>
 <p>I would keep manual entry available. Two Norwegian requests still needed it. I would also collect fresh phrasing before making a claim about accuracy. These examples had just helped me write the new prompt.</p>
 <h2>What I check before handing over the desk</h2>
-<p>The web probe checks that a coordinator can reach the application. The <a href="../../studio-ai/">live suite</a> signs in, submits a labelled request and follows its trace through both model passes. For each correct draft it also tries to export the fields before review. That attempt has to fail.</p>
+<p>The web probe checks that a coordinator can reach the application. The <a href="https://github.com/SimplyHarbans/studio-schedule-approvals/blob/a5491790261cbd87bd3800b5dc809aecf729aeb0/intake/checks/live/evaluate.py">live suite</a> signs in, submits a labelled request and follows its trace through both model passes. For each correct draft it also tries to export the fields before review. That attempt has to fail.</p>
 <p>The last step is still a conversation with the musician. A model can read “step-free”. The person on the desk needs to know whether the room works for the group.</p>
 <a class="next" href="../model-change/">Read next · One intelligence, many AI pilots. What survives a model change? →</a>
 <a href="../">All 13 field notes</a></article></main>

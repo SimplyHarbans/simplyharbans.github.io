@@ -8,32 +8,53 @@
   <meta name="description" content="Find a port that can load your cargo, protect the forecast and recover a lost reply in a synthetic voyage.">
   <link rel="icon" href="../assets/branding/mandala.png?v=royal1">
   <link rel="stylesheet" href="../assets/branding/brand.css?v=7">
-  <link rel="stylesheet" href="../profile.css?v=12">
-  <link rel="stylesheet" href="./port.css?v=11">
+  <link rel="stylesheet" href="../profile.css?v=16">
+  <link rel="stylesheet" href="./port.css?v=12">
   <script type="module" src="./app.mjs"></script>
   <script type="module" src="./board.mjs"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to planner</a>
   <header class="site-head"><div class="wrap bar">
-    <a class="brand" href="../"><img class="brand-mark" src="../assets/branding/mandala.png?v=royal1" width="128" height="128" alt="">Harbans Grewal</a>
-    <nav aria-label="Main"><a href="../">Portfolio</a><a href="../workspace/#/demo">Studio</a><a href="../blog/">Blog</a><a href="../field-guide/">Field guide</a><a href="../cv/">CV</a></nav>
-  </div></header>
+<div class="masthead">
+ <a class="brand" href="../"><img class="brand-mark" src="../assets/branding/mandala.png?v=royal1" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
+ <a class="arc-link" href="../#sound" aria-label="The Arc of Remembering" title="The Arc of Remembering · Music">
+  <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+   <path d="M1 9v2 M5 6v8 M9 2v16 M13 7v6 M17 4v12 M21 7v6 M25 9v2"/>
+  </svg>The Arc
+ </a>
+</div>
+<nav aria-label="Main">
+ <div class="site-links">
+  <a href="../ai-engineering/" aria-label="AI engineering">AI</a>
+  <a href="../#work">Work</a>
+  <a href="../blog/">Blog</a>
+  <a href="../field-guide/" aria-label="Guide to engineering">Guide</a>
+  <a href="../cv/">CV</a>
+ </div>
+ <div class="demo-links">
+  <a href="../#demos" aria-label="Demos overview">Demos</a>
+  <a href="../workspace/#/demo" aria-label="Studio demo">Studio</a>
+  <a href="../port-call/" aria-label="Port Call demo" aria-current="page">Port Call</a>
+  <a href="../banking/" aria-label="Banking demo · Clearing Desk">Banking</a>
+ </div>
+</nav>
+<a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
   <main id="main">
     <div class="harbour"><div class="wrap">
       <p class="eyebrow">Synthetic voyage · Local demo</p>
-      <h1>Port Call<span>.</span></h1>
-      <p>Six shipments. Fifty places. <br>Fill the ship or serve more customers? <br><a href="#planner">Skip to booking recovery ↓</a></p>
+      <h1>Port Call</h1>
+      <p>Six shipments. Up to 50 spaces. <br>Fill the ship or serve more customers? <br><a href="#planner">Skip to booking recovery ↓</a></p>
     </div></div>
     <div class="wrap">
       <section id="dispatch">
         <p class="eyebrow">01 / Compare manifests · NS-204</p>
         <h2>Which shipments sail?</h2>
-        <p>Oslo can only unload. Gothenburg has 20 spaces and Aarhus has 30. Each shipment must travel together. Change the goal or disrupt the voyage.</p>
+        <p>Oslo can only unload. The original schedule offers 20 spaces in Gothenburg and 30 in Aarhus. Each shipment must travel together. Change the goal or disrupt the voyage.</p>
         <div class="inputs"><label>Planning goal<select id="goal"><option value="volume">Most containers</option><option value="orders">Most shipments</option></select></label>
         <label>Port conditions<select id="incident"><option value="clear">As scheduled</option><option value="withdraw">Gothenburg closes to loads</option><option value="conflict">Aarhus notices disagree</option><option value="late">12 Aarhus spaces taken</option></select></label></div>
         <div id="manifest" aria-live="polite"></div>
-        <button class="button secondary" id="export-plan">Download scenario JSON</button>
+        <div class="choices"><button class="button secondary" id="export-plan">Download scenario JSON</button><button id="reset-plan">Reset scenario</button></div>
         <a href="../blog/retrieval/">Which notice has authority?</a> · <a href="../ai-engineering/#walkthrough">Test a planning rule</a>
       </section>
       <div class="single"><p class="eyebrow">02 / Single booking · Separate simulation</p>
@@ -48,7 +69,7 @@
         <p>Retrieval can find a port notice. Reusing an answer after the voyage or permissions change could put cargo on the wrong ship. Explore both risks in the lab.</p></div>
         <a class="button secondary" href="../lab/">Explore AI experiments <span aria-hidden="true">↗</span></a>
       </aside>
-      <p class="limits">Synthetic voyage · Saved only in this browser. Rule checks run locally. No live schedules, AI calls or shipping instructions.</p>
+      <p class="limits">Synthetic voyage · The single booking is saved only in this browser. Rule checks run locally. No live schedules, AI calls or shipping instructions.</p>
     </div>
   </main>
   <footer class="wrap footer"><strong>Harbans Singh Grewal</strong><div class="footer-links"><a href="../">Portfolio</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/port-call/dispatch.mjs">Planner source</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/dispatch.test.mjs">Exhaustive tests</a><a href="../field-guide/">Field guide</a><a href="../cv/">CV</a></div></footer>

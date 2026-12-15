@@ -1,51 +1,59 @@
 #overview {
   display: grid;
-  grid-template-columns: 2fr 3fr;
-  gap: 2rem 8%;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 1.5rem 6%;
   padding-block: clamp(2.5rem, 5vw, 4.5rem);
-  border-bottom: 1px solid var(--line);
+  border-block: 1px solid var(--line);
   overflow-wrap: anywhere;
 }
 
 #overview h2 {
-  font-size: clamp(2.15rem, 4vw, 3.65rem);
+  font-size: clamp(2.15rem, 3.65vw, 3.5rem);
   letter-spacing: -.046em;
 }
 
-#overview p { color: var(--copy) }
-#overview h2 + p { max-width: 38ch; margin-top: 1.25rem; font-size: 1.125rem }
-#overview h3 { font-size: 1.25rem }
-#overview h3 a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold) }
-#overview article + article { margin-top: 1.125rem; padding-top: .875rem; border-top: 1px solid var(--line) }
+.overview-intro > p:first-of-type {
+  margin-top: 1rem;
+  font-size: 1.08rem;
+  color: var(--copy);
+}
 
-#overview .overview-result {
-  grid-column: 1 / -1;
+#overview .availability { font-size: .95rem }
+#overview .actions { margin-top: .75rem }
+
+/* The headings are also the direct links to all four engagements. */
+#overview .clients {
   display: grid;
-  grid-template-columns: subgrid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 6%;
+}
+
+#overview article {
+  border-top: 1px solid var(--line);
+  padding-top: .875rem;
+}
+
+#overview .eyebrow { color: var(--muted) }
+#overview h3 { font-size: clamp(1.15rem, 1.65vw, 1.35rem) }
+#overview h3 a {
+  display: inline-flex;
   align-items: center;
-  padding-top: 1.5rem;
-  border-top: 2px solid var(--gold);
+  min-height: 44px;
+  color: var(--gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+#overview h3 + p { color: var(--copy); line-height: 1.55 }
+
+@media (max-width: 62rem) {
+  #overview { grid-template-columns: 1fr; row-gap: 1rem }
+  .overview-intro > p:first-of-type { margin-top: .75rem; font-size: 1rem }
+  #overview .availability { max-width: none; margin-top: .75rem }
+  #overview .actions { margin-top: .375rem }
 }
 
-#overview .overview-time {
-  grid-area: 1 / 1;
-  font-weight: 500;
-}
-
-#overview strong {
-  display: block;
-  font: 560 clamp(3rem, 5.1vw, 4.75rem)/1.12 var(--sans);
-  letter-spacing: -.045em;
-  color: var(--ink);
-}
-
-#overview strong span { font-size: .42em; letter-spacing: -.025em }
-
-@media (max-width: 50rem) {
-  #overview { grid-template-columns: 1fr; row-gap: 1.25rem }
-  #overview h2 + p { max-width: none; margin-top: .875rem }
-  #overview .actions { margin-top: .625rem }
-  #overview .overview-result { padding-top: .875rem; row-gap: 1rem }
-  #overview .overview-time { grid-area: auto }
-  #overview strong { font-size: clamp(3rem, 14vw, 4rem) }
+@media (max-width: 40rem) {
+  #overview { padding-block: 2rem }
+  #overview .clients { grid-template-columns: 1fr; row-gap: 1rem }
+  #overview h3 + p { font-size: .96rem }
 }

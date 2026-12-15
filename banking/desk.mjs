@@ -98,7 +98,10 @@ function explain(line) {
     case 'UNEXPECTED': return 'The ledger has an entry with no supporting statement record.';
     case 'CURRENCY': return 'The ledger says EUR. The statement says NOK. No conversion is assumed.';
     case 'DUPLICATE': return 'The two ledger IDs identify separate postings against the same reference.';
-    case 'MATCH': return 'The reference, currency and amount agree. Confirm your review.';
+    case 'MATCH':
+      if (desk.canReceive) return 'This reference matches. Receive the corrected snapshot to review all references again.';
+      if (desk.snapshot.exceptions.length) return 'This reference matches. A new snapshot will require a fresh review of every reference.';
+      return 'The reference, currency and amount agree. Confirm your review.';
   }
 }
 

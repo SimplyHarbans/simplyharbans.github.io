@@ -3,7 +3,6 @@
 .harbour{border-bottom:1px solid var(--line);background:url(harbour.svg) no-repeat calc(50% + 250px) center / auto 100%}
 .harbour .wrap{padding-block:42px}
 h1{font-size:clamp(4rem,6.2vw,5.9rem);margin:8px 0 14px;letter-spacing:-.066em}
-h1 span{color:var(--gold)}
 .harbour p:last-child{font-size:1.05rem;line-height:1.55;color:var(--copy);letter-spacing:-.012em}
 button,summary,a{touch-action:manipulation}
 button,summary{min-height:44px}
@@ -180,7 +179,8 @@ select,#quantity{width:100%;min-width:0;border:1px solid var(--control);border-r
 #manifest th,#manifest td{border-bottom:1px solid var(--line);padding:10px 4px;font-weight:450}
 #manifest th small{display:block}
 #manifest .explain{display:block;font-size:1rem;color:var(--copy);margin:0}
-#export-plan{margin:18px 20px 12px 0}
+#dispatch .choices{margin:18px 0 12px}
+#reset-plan{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 #dispatch>a,.harbour a{color:var(--gold);font-size:.94rem}
 .harbour a{display:inline-block;padding-top:9px}
 @media(max-width:660px){

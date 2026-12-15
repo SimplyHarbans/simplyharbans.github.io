@@ -1,29 +1,43 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Storebrand / SPP Technology · Harbans Singh Grewal</title>
-<meta name="description" content="I led the migration of an insurance data integration from IBM Integration Bus and MQ to Azure Data Factory, from design through production testing. I also built the Java service that carried messages between IBM and Azure and automated the migration of software packages to GitHub Packages."><meta name="theme-color" content="#f8faf8">
+<meta name="description" content="I led the migration of an insurance data integration from IBM Integration Bus and MQ to Azure Data Factory through production testing. I also built a separate Java service for messages between IBM MQ and Azure Service Bus."><meta name="theme-color" content="#f8faf8">
 <link rel="canonical" href="https://simplyharbans.github.io/work/storebrand-spp/"><meta property="og:title" content="Storebrand / SPP Technology · Harbans Singh Grewal">
 <meta property="og:image" content="https://simplyharbans.github.io/assets/branding/harbans-grewal.jpg"><meta property="og:image:alt" content="Harbans Singh Grewal">
-<meta property="og:description" content="I led the migration of an insurance data integration from IBM Integration Bus and MQ to Azure Data Factory, from design through production testing. I also built the Java service that carried messages between IBM and Azure and automated the migration of software packages to GitHub Packages."><meta property="og:type" content="website"><meta property="og:url" content="https://simplyharbans.github.io/work/storebrand-spp/">
-<link rel="icon" href="../../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../../profile.css?v=15"><link rel="stylesheet" href="../../assets/branding/brand.css?v=7">
+<meta property="og:description" content="I led the migration of an insurance data integration from IBM Integration Bus and MQ to Azure Data Factory through production testing. I also built a separate Java service for messages between IBM MQ and Azure Service Bus."><meta property="og:type" content="website"><meta property="og:url" content="https://simplyharbans.github.io/work/storebrand-spp/">
+<link rel="icon" href="../../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../../profile.css?v=16"><link rel="stylesheet" href="../../assets/branding/brand.css?v=7">
 <script type="module" src="../../profile.mjs?v=3"></script><script type="module" src="../../migration.mjs"></script>
 </head><body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap bar">
 <div class="masthead">
  <a class="brand" href="../../"><img class="brand-mark" src="../../assets/branding/mandala.png?v=royal1" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
- <a class="arc-link" href="../../#sound" title="The Arc of Remembering · Music">
+ <a class="arc-link" href="../../#sound" aria-label="The Arc of Remembering" title="The Arc of Remembering · Music">
   <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
    <path d="M1 9v2 M5 6v8 M9 2v16 M13 7v6 M17 4v12 M21 7v6 M25 9v2"/>
   </svg>The Arc
  </a>
 </div>
-<nav aria-label="Main"><a href="../../ai-engineering/">AI</a><a href="../../#work">Work</a><a href="../../workspace/#/demo">Studio</a><a href="../../port-call/">Port Call</a><a href="../../banking/">Banking</a><a href="../../blog/">Blog</a><a href="../../field-guide/">Guide</a><a href="../../cv/">CV</a></nav>
+<nav aria-label="Main">
+ <div class="site-links">
+  <a href="../../ai-engineering/" aria-label="AI engineering">AI</a>
+  <a href="../../#work" aria-current="true">Work</a>
+  <a href="../../blog/">Blog</a>
+  <a href="../../field-guide/" aria-label="Guide to engineering">Guide</a>
+  <a href="../../cv/">CV</a>
+ </div>
+ <div class="demo-links">
+  <a href="../../#demos" aria-label="Demos overview">Demos</a>
+  <a href="../../workspace/#/demo" aria-label="Studio demo">Studio</a>
+  <a href="../../port-call/" aria-label="Port Call demo">Port Call</a>
+  <a href="../../banking/" aria-label="Banking demo · Clearing Desk">Banking</a>
+ </div>
+</nav>
 <a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
 <main id="main"><div class="wrap case-top"><a class="back" href="../../#work">All work</a><p class="eyebrow">Insurance · Cognizant Norge</p>
-<h1>Storebrand / SPP Technology</h1><p class="case-role">Backend Java Lead · Cloud migration and integration</p><p class="case-lead">I led the migration of an insurance data integration from IBM Integration Bus and MQ to Azure Data Factory, from design through production testing. I also built the Java service that carried messages between IBM and Azure and automated the migration of software packages to GitHub Packages.</p></div>
-<div class="wrap case-layout"><aside class="case-index"><p class="eyebrow">On this page</p><nav aria-label="On this page"><a href="#section-0">Migrating data flows from IBM to Azure</a><a href="#section-1">Keeping existing and new systems connected</a><a href="#section-2">Moving Maven packages to GitHub Packages</a></nav>
+<h1>Storebrand / SPP Technology</h1><p class="case-role">Backend Java Lead · Cloud migration and integration</p><p class="case-lead">I led the migration of an insurance data integration from IBM Integration Bus and MQ to Azure Data Factory through production testing. I also built a separate Java service for messages between IBM MQ and Azure Service Bus.</p></div>
+<div class="wrap case-layout"><aside class="case-index"><p class="eyebrow">On this page</p><nav aria-label="On this page"><a href="#section-0">Moving an insurance data flow to Azure</a><a href="#section-1">Connecting two messaging systems</a><a href="#section-2">Moving Maven packages to GitHub Packages</a><a href="#migration-plan">Plan a Maven package migration</a></nav>
 <h3>Technology in context</h3><p class="stack-text">Java · Spring Boot · Python · Azure Data Factory · IBM MQ · Azure Service Bus · Azure Key Vault · GitHub Actions · Maven · SSL / TLS · IBM Integration Bus · GitHub Packages</p><a href="../../Harbans-Grewal-CV.pdf?v=20261215-1b0643ac">Download the CV</a></aside>
-<article><section id="section-0" class="case-section"><h2>Migrating data flows from IBM to Azure</h2><p>I started with what the receiving application expected. That defined which records we needed to collect, how to transform them and what the new pipeline had to deliver. I designed the Azure Data Factory flow and led implementation and production testing.</p><p>A successful transfer only tells me that data arrived. My acceptance question is whether the receiving application can still use it. That is why I work backwards from the destination when planning a migration.</p></section><section id="section-1" class="case-section"><h2>Keeping existing and new systems connected</h2><p>The data migration and the messaging service solved different problems. Azure Data Factory handled data ingestion and transformation. For applications exchanging messages, I built a Java service that relayed them from IBM MQ to Azure Service Bus.</p><p>I also built the GitHub Actions deployment workflow, wrote Java libraries for Azure Key Vault and automated management of the SSL/TLS certificates the service used.</p></section><section id="section-2" class="case-section"><h2>Moving Maven packages to GitHub Packages</h2><p>A team cannot use a package if a parent it depends on is still missing. Uploading every package in sequence would also make unrelated teams wait. I wrote a Python migration tool that resolves Maven dependencies, moves independent packages in parallel and retries failed uploads.</p><p>I also authored shared GitHub Actions workflows so teams could use the same migration, build and deployment process across projects.</p><p><a href="#migration-plan">Try the migration order exercise</a> with a missing dependency or a failed upload.</p></section><p class="evidence-note">The interactive example uses fictional packages and browser code to illustrate the dependency problem. The original migration tool was written in Python.</p><section class="case-section identity-check" id="migration-plan" aria-labelledby="migration-title">
+<article><section id="section-0" class="case-section"><h2>Moving an insurance data flow to Azure</h2><p>I started with the application that would receive the data. What records did it need, and in what form? The answers determined which records to collect and how to transform them.</p><p>I designed the Azure Data Factory pipeline and led implementation and production testing. The acceptance question was whether the receiving application could use the records once they arrived.</p></section><section id="section-1" class="case-section"><h2>Connecting two messaging systems</h2><p>For applications exchanging messages, I built a Java service that relayed messages from IBM MQ to Azure Service Bus. I set up deployment with GitHub Actions, wrote Java libraries for Azure Key Vault and automated the management of SSL/TLS certificates.</p></section><section id="section-2" class="case-section"><h2>Moving Maven packages to GitHub Packages</h2><p>Teams needed their shared libraries in place before they could build projects that depended on them. I wrote a Python tool that worked out the dependency order, uploaded independent packages in parallel and retried failed uploads.</p><p>I created shared GitHub Actions workflows for migration, builds and deployment. <a href="#migration-plan">Try a failed upload</a> to see which teams can keep working.</p></section><p class="evidence-note">The browser exercise uses fictional packages to demonstrate dependency order and retries. I wrote the original migration tool in Python.</p><section class="case-section identity-check" id="migration-plan" aria-labelledby="migration-title">
  <p class="eyebrow">Independent exercise · Fictional studio software</p>
  <h2 id="migration-title">One upload fails. Which teams can keep moving?</h2>
  <p>The booking and invoice tools both need the studio library. The audio team can publish its tuner independently. A release needs all four packages.</p>
@@ -44,7 +58,7 @@
  <p><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/migration.mjs">Planning code ↗</a> · <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/migration.test.mjs">Tests ↗</a></p>
 </section>
 
-<section class="case-section"><h2>Related public work</h2><p>These independent examples use synthetic data.</p><p><a href="../../ai-engineering/?events=delayed#walkthrough">Replay out-of-order messages ↗</a></p><p><a href="../../blog/partial-pickup/">When a rollback can lose new work ↗</a></p></section></article></div>
+<section class="case-section"><h2>Related public work</h2><p>These independent examples use synthetic data.</p><p><a href="#migration-plan">Plan a Maven package migration ↗</a></p><p><a href="../../blog/partial-pickup/">When a rollback can lose new work ↗</a></p></section></article></div>
 <section class="wrap next-case"><p class="eyebrow">Continue through the work</p><h2><a href="../jpmorgan-chase/"><span>JPMorgan Chase</span><span class="next-arrow" aria-hidden="true">↗</span></a></h2><a class="button secondary" href="../../ai-engineering/">Explore AI engineering</a></section></main>
 <footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Short client visits and business trips · No relocation</span></div>
 <div class="footer-links"><a href="../../Harbans-Grewal-CV.pdf?v=20261215-1b0643ac">CV PDF</a><a href="https://github.com/SimplyHarbans">GitHub</a><a href="../../ai-engineering/#walkthrough">Delivery simulator</a><a href="../../#projects">Source code</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>

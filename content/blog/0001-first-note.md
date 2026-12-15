@@ -12,6 +12,8 @@ Overnight the guitarist sends take seven. The studio saves it under the same fil
 
 The next agent applies the cut. The duration test passes.
 
+Listen to the original and the edit on take seven, then try take six. The preview zooms in on the two seconds from 1.5 to 3.5 so you can hear what happens at the cut.
+
 ## What belongs in the project
 
 I want the producer to decide where a preview starts. I would make that a rule of the exporter. Each edit needs an approved start point for the exact recording it uses. The software can suggest a cut, and a person can listen for a quiet pickup that the software might miss.

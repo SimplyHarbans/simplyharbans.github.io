@@ -39,7 +39,7 @@
   <main id="main" class="wrap">
     <div class="intro">
       <div>
-        <h1>Clearing Desk<span>.</span></h1>
+        <h1>Clearing Desk</h1>
         <p>You lead bank operations. Match every reference before closing this simulated batch.</p>
       </div>
       <div class="chooser">
@@ -83,7 +83,7 @@
     <div class="workspace">
       <section class="panel comparison" aria-labelledby="comparison-title">
         <div class="panel-head">
-          <h2 id="comparison-title">Reference check</h2>
+          <h2 id="comparison-title" tabindex="-1">Reference check</h2>
           <span id="units"></span><span id="snapshot"></span>
           <a href="#detail" class="jump">Review ↓</a>
         </div>
@@ -115,6 +115,7 @@
           <button class="primary" id="continue" hidden></button>
           <p class="done" id="finished" hidden></p>
         </div>
+        <a class="jump return" href="#comparison-title">Back to references ↑</a>
       </section>
     </div>
     <div class="panel controls">
@@ -122,7 +123,7 @@
         <svg aria-hidden="true"><use href="#chevron"/></svg>Audit trail <span id="entries"></span>
       </button>
       <div class="actions">
-        <button id="export"><svg aria-hidden="true"><use href="#download"/></svg>Export JSON</button>
+        <button id="export" aria-describedby="export-note"><svg aria-hidden="true"><use href="#download"/></svg>Export JSON</button>
         <button id="close-day" class="primary" disabled aria-describedby="progress">
           <svg aria-hidden="true"><use id="close-icon" href="#lock"/></svg><span id="close-label">Close batch</span>
         </button>
@@ -130,6 +131,7 @@
       <ol id="audit-log" aria-label="Session audit trail" hidden></ol>
     </div>
     <p id="progress"></p>
+    <p id="export-note">Export JSON saves the current snapshot and decision. The audit trail and sign-off last until you reload. <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/banking#evidence-and-checks">Verify a snapshot with Python</a></p>
     <div class="sr" id="status" role="status" aria-atomic="true"></div>
     <footer>
       <span>Simulation only · Fictional records · No transfers</span>
