@@ -29,9 +29,9 @@
         {
           "heading": "Catching failures before customers report them",
           "paragraphs": [
-            "A service can respond to every health check while the work a customer needs never reaches the next system. I investigate those gaps by following a business transaction from the incoming message through the application to the saved record.",
-            "On one integration, I traced a break in that chain and identified the change needed. The team released the correction. I then checked that new records were reaching their destination. I tracked other message types separately because the same check could not prove they had recovered.",
-            "I use the same approach when a report looks plausible. I traced an overstated total to records counted more than once, led the correction and checked the result on the live planning screen."
+            "Two systems can both look healthy while records go missing between them. I check what the first system sent against what the second actually saved.",
+            "That comparison helped me catch an integration failure before a customer reported it. I traced the missing records across services and identified the correction. After the team released it, I verified that new records arrived. I kept the investigation open for other message types until we could check them independently.",
+            "In a separate investigation, a planning report showed a plausible but inflated total. I traced it to records counted more than once, led the correction and verified the new total on the screen planners use."
           ]
         },
         {

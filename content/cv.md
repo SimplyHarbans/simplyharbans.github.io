@@ -44,7 +44,7 @@ Java 17 · Spring Boot 3 · Angular 17 · Azure Container Apps · Azure SQL · K
 - **Agent design.** I built a coordinator that assigns work to separate builder and reviewer agents. A code graph, recorded decisions and task checkpoints help each agent pick up a change across sessions.
 - **Enterprise integration.** I connected repositories, Azure DevOps work items, pipelines, database checks and browser tests through structured tools and MCP.
 - **Release checks.** I tied human approval to a specific build. The system replays the proposed change against the original source and checks file hashes. QA owns test sign-off. My team retains release authority.
-- **Proactive integration checks.** I found a break in a data flow before a customer reported it. I traced the failure across services and checked that new records arrived after the team released the correction.
+- **Proactive integration checks.** I caught missing records before a customer reported the problem. I traced the failure across services, identified the correction and checked that new records arrived after the team released the fix.
 - **Reliable planning figures.** I led a correction to a report that counted records more than once. I checked the underlying data and verified the new total on the live planning screen.
 - **Database consistency.** I led the investigation into a schedule update that left an old value in place. Sending the pending Java update to SQL Server before the next operation corrected the result. I verified it with a repeatable test and direct database checks.
 

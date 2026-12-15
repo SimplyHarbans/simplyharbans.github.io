@@ -2,15 +2,15 @@
 
 Technical Lead & Solutions Architect · Oslo, Norway
 
-I’ve spent 12+ years building enterprise software. I lead delivery with customers, investigate faults before users raise them and verify fixes against the work people need to complete.
+I’ve spent 12+ years building enterprise software. I work directly with customers and lead engineering teams from the first design decision through release and recovery.
 
 Available for short client visits and business trips. No relocation.
 
-[Portfolio](https://simplyharbans.github.io/) · [One-minute overview](https://simplyharbans.github.io/#overview) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261215-1b0643ac) · [Engineering stack](https://simplyharbans.github.io/#stack) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
+[Portfolio](https://simplyharbans.github.io/) · [One-minute overview](https://simplyharbans.github.io/#overview) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261215-062a1522) · [Engineering stack](https://simplyharbans.github.io/#stack) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
 
 ## When a service is healthy but the work is missing
 
-I designed and built **[Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/)** to help my team trace problems across services, review the correction and check what actually runs. In one investigation I identified where a flow broke and checked new records after the team released the fix. In another, I traced an inflated total to double counting and verified the corrected result on the live screen.
+I designed and built **[Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/)** to help my team trace problems across services, review the correction and check what actually runs. I found records missing between two systems before a customer reported the problem. After the team released the fix, I checked that new records arrived. In a separate investigation, I traced an inflated total to double counting and verified the corrected result on the live screen.
 
 [Investigate six studio bookings](https://simplyharbans.github.io/ai-engineering/#integration) · [Matching and recovery code](ai-engineering/integration.mjs) · [Tests](integration.test.mjs) · [Why totals mislead](https://simplyharbans.github.io/blog/receipt-gap/)
 

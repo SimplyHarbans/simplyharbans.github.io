@@ -272,7 +272,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
   const download=await page.getByRole('link',{name:'Download the two-page CV'}).getAttribute('href');
   const pdf=await page.request.get(new URL(download,page.url()).href);
   assert.equal(pdf.status(),200);
-  assert.equal(require('node:crypto').createHash('sha256').update(await pdf.body()).digest('hex'),'1b0643ac7ed4905ccb1bfe6c3343e537e1a166f1955335555249bdff5bd6e1f3');
+  assert.equal(require('node:crypto').createHash('sha256').update(await pdf.body()).digest('hex'),'062a1522531bed8fb236b40a4867839e170bda2e0d61a12c1591c19f51b4cd9c');
   await noOverflow(page,width);
   result.phase = 'integration investigation';
   await page.goto(root);
