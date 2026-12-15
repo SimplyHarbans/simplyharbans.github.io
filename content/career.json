@@ -48,7 +48,7 @@
           "paragraphs": [
             "A schedule update could leave the previous time in the database. A planner relying on that value could be working from an outdated schedule.",
             "I led the investigation across Java and SQL Server. Java held the update in memory while the next database operation read the previous value. The fix sent the pending change to the database before that operation ran.",
-            "I checked the affected records directly in SQL Server and reviewed a test that reproduced the old result before the change and returned the correct time afterwards. I submitted the correction and the team merged it."
+            "I checked the affected records directly in SQL Server and reviewed a test that reproduced the old result before the change and returned the correct time afterwards. I submitted the correction and the team merged it. [Compare the original, corrected and rolled-back results in an independent Java example](../../ai-engineering/#delivery-case)."
           ]
         },
         {

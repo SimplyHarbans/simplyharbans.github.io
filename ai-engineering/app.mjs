@@ -49,9 +49,25 @@ export const architecture = {
   }
 };
 
-const sequences={
-  before:{rows:[['Java persistence','Update remains pending'],['Export query','Reads the previous table value'],['Observed result','Old credit appears in the export']],result:'Here the export query runs while the new credit is still in memory.'},
-  after:{rows:[['Java persistence','Flush the pending update'],['Export query','Read the updated table value'],['Verification','New credit appears in the export']],result:'The update reaches the database before the export reads it. The transaction is still open.'}
+const sequences = {
+  before: {
+    rows: [['Queue the move','Java holds the 13:00 update in a batch'],
+           ['Copy the schedule','SQL reads 10:00 for the front desk'],
+           ['Run the batch and commit','Schedule 13:00 · Desk 10:00']],
+    result: 'The transaction succeeded. The desk still has the old time because the copy ran first.'
+  },
+  after: {
+    rows: [['Queue the move','Java holds the 13:00 update in a batch'],
+           ['Run the batch, then copy','SQL reads 13:00 on the same connection'],
+           ['Commit both changes','Schedule 13:00 · Desk 13:00']],
+    result: 'A second connection sees 10:00 until commit. It then reads 13:00 from both tables.'
+  },
+  rollback: {
+    rows: [['Run the batch','The writer sees the new time of 13:00'],
+           ['Update the desk copy','Both changes are still uncommitted'],
+           ['Roll back the transaction','Schedule 10:00 · Desk 10:00']],
+    result: 'The second connection sees 10:00 throughout. An external notification would need a separate delivery step after commit.'
+  }
 };
 
 const cases=[

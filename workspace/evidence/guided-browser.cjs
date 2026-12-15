@@ -329,6 +329,14 @@ async function guidedJourney(page, site, result, errors, evidence) {
     await page.locator('[data-stage="'+name+'"]').click();
     assert.ok((await page.locator('#stage-example').getAttribute('href')).includes(param));
   }
+  const sequences = {before:'Schedule 13:00 · Desk 10:00', after:'Schedule 13:00 · Desk 13:00',
+    rollback:'Schedule 10:00 · Desk 10:00'};
+  for (const [key,expected] of Object.entries(sequences)) {
+    await page.locator('[data-sequence="'+key+'"]').click();
+    assert.equal(await page.locator('#sequence-steps li:last-child strong').innerText(),expected);
+    assert.equal(await page.locator('[data-sequence][aria-pressed="true"]').count(),1);
+  }
+  await page.locator('#delivery-case').screenshot({path:join(evidence,'schedule-'+width+'.jpg'),quality:90});
   await page.locator('#architecture').screenshot({path:join(evidence,'agents-'+width+'.jpg'),quality:90});
   await noOverflow(page,width);
   const verdict=page.locator('#verdict');

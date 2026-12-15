@@ -6,7 +6,7 @@ A coordinator-facing workflow for a fictional rehearsal studio: a request queue,
 
 ## Two runtimes, one rehearsal workflow
 
-`index.html` selects the adapter using its runtime meta element. The packaged Spring desk uses `spring`. The public portfolio desk uses `guest`. They share the adapter design and rehearsal workflow for requests, offers, explicit approval, booking recovery and billing review. The public presentation has moved ahead of the Spring package. Its app, styles and branding differ, and `demo.mjs` and the guided route are guest-only.
+`index.html` selects the adapter using its runtime meta element. The packaged Spring desk uses `spring`. The public portfolio desk uses `guest`. They share the adapter design and rehearsal workflow for requests, offers, explicit approval, booking recovery and billing review. The public edition has its own interface, a guided demonstration and a recorded AI comparison. The signed-in service can run local inference.
 
 | Capability | Spring workspace | Public guest demonstration |
 | --- | --- | --- |
@@ -47,13 +47,13 @@ The test uses fresh in-memory browser storage and verifies an independently spec
 
 This test exercises the guest adapter’s decisions and persisted state. It is not a browser layout or server durability test. The Spring API and restart checks are maintained in the intake application.
 
-## Review record — 14 December 2026
+## What can go wrong at sign-off?
 
-The independent portfolio reviewer completed the actual browser guest journey: open the demonstration, open Northbound, offer Birch at NOK 330, record approval, confirm the booking, enter NOK 330 in both finance records, compare, sign off and inspect the history. That normal journey passed. The desktop presentation was independently reviewed in the managed preview.
+I found a shortcut that tried to correct an invoice before the coordinator had compared the two records. Filling the form now changes only the draft. The coordinator has to run the comparison and can correct a discrepancy only after the case goes on hold.
 
-The child UI agent attempted an automated Playwright run, but the container’s Chromium executable was absent; that attempt is not counted as a browser pass. The checked-in adapter test passed. The independent reviewer also measured the 320px frame with its visible scrollbar: both body width and scroll width were 305px, with no horizontal overflow. The narrow Alder case at 13:00 for 90 minutes preserved BOOKED when the two finance inputs were filled with 180.00, then became READY only after Compare. Its link opened the actual React and Angular builds with matching booking identifiers, the date 17 December 2026, the 90-minute duration and NOK 180 matched. Authenticated server browser acceptance is recorded by the coordinating reviewer separately. No screenshots or synthetic usage metrics are claimed by this document.
+The [case test](adapter-journey.test.mjs) rejects a correction before comparison. The [billing tests](billing.test.mjs) check that editing either price requires a new comparison. The [browser journey](evidence/guided-browser.cjs) also changes an amount after a successful comparison and opens a competing edit in another tab. In either case the desk must block sign-off on stale information.
 
-An independent review found the initial finance shortcut incorrectly called the correction action before comparison. That was corrected: the shortcut now only fills the two inputs, the Compare action remains required, and guest correction uses the same hold-only rule as the Java service. The checked-in business test covers both the normal comparison and held-invoice correction paths.
+The [Java service tests](https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake/src/test/java/studio/timbre) exercise staff authentication, persistence and concurrency separately. The [independent checker](https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review) recalculates the price without importing the application code.
 
 ## Shared case export contract
 
@@ -61,7 +61,7 @@ New guest cases use the same typed lifecycle vocabulary as the Java workspace: `
 
 Each accepted action advances one revision. A deliberate interrupted-reply marker belongs to its booking action; recovery reads and exact booking retries change neither revision nor history. Current quote, approval and booking timestamps belong to their corresponding decision events. The case update time contains the final event. A replacement quote is labelled revised based on prior quote history even when a simulated conflict cleared the current quote.
 
-The independent Python workspace reviewer passed fresh exports from the actual guest adapter for both a normal 90-minute Alder case (six events, six revisions, NOK 180) and a replacement/lost-reply Cedar case (11 events, 10 revisions, NOK 540). This proves internal consistency under the independent tariff; it does not authenticate identity, musician consent or payment.
+The Python verifier accepts two examples from the guest adapter. Alder has six events and six revisions for a 90-minute booking at NOK 180. Cedar has 11 events and 10 revisions after a lost reply at NOK 540. This checks the tariff and event history. The demo cannot authenticate a musician or prove payment.
 
 To generate fresh exports while running the checked-in test:
 
@@ -83,7 +83,7 @@ From the repository root with Node 24 and standard Chromium system libraries:
 npm ci --ignore-scripts && npm exec --offline -- playwright install chromium --only-shell && npm run test:guided
 ```
 
-The check starts its own loopback server on an available port. Chromium uses a fresh browser context for each viewport, blocks non-local requests, and closes along with the server after the run. It uses Tab and Enter with reduced motion at 320 × 740, 390 × 844 and 1440 × 1000. The first screen must contain the enterprise AI statement, full SDI heading, Studio, Logistics and CV links, with no horizontal overflow and buttons at least 48 px high.
+The check starts its own loopback server on an available port. Chromium uses a fresh browser context for each viewport, blocks non-local requests, and closes along with the server after the run. It uses Tab and Enter with reduced motion at 320 × 740, 390 × 844 and 1440 × 1000. The first screen must contain the enterprise AI statement, full SDI heading, Studio, Logistics, Banking and CV links, with no horizontal overflow and buttons at least 48 px high.
 
 The suite checks the fictional request and NOK 540 Cedar offer, the pending case across reload, history, schedule and search, then recovery or same-attempt retry. It compares the full booking, approval, revision and events before and after recovery. It exercises the NOK 330 billing hold, correction, closure, Back, a stale edit from another tab, and restart without changing the prior closed case or an unrelated request.
 

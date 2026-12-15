@@ -152,7 +152,7 @@ for n,r in enumerate(eng):
     companion = ""
     if r["slug"]=="wallenius-wilhelmsen":
         companion = ('<p><a href="../../ai-engineering/#integration">Find a missing booking in a fictional studio ↗</a></p>'
-                     '<p><a href="../../ai-engineering/#delivery-case">See why the database can read an older value ↗</a></p>')
+                     '<p><a href="../../ai-engineering/#delivery-case">Reproduce a stale schedule with Java and SQL ↗</a></p>')
     nextcase=eng[(n+1)%len(eng)]
     body=f'''<div class="wrap case-top"><a class="back" href="../../#work">All work</a><p class="eyebrow">{e(contexts[r["slug"]])}</p>
 <h1>{e(r["client"])}</h1><p class="case-role">{e(r["role"])}</p><p class="case-lead">{e(r["lead"])}</p>{outcomes}<a class="case-try" href="{explore}">Public exercise · {primary[1]} ↗</a></div>
@@ -209,7 +209,7 @@ body = ((ROOT/"templates/home.html").read_text()
 write("index.html", shell("Forward deployed engineering · Technical Lead & Solutions Architect",
     "Technical Lead and Solutions Architect in Oslo. 12+ years in enterprise software. Explore forward deployed engineering through integration investigations, release decisions and three working demos.",
     body, cls="portfolio-home",
-    script='<link rel="stylesheet" href="home.css?v=18"><link rel="stylesheet" href="arc.css?v=1">'
+    script='<link rel="stylesheet" href="home.css?v=19"><link rel="stylesheet" href="arc.css?v=1">'
            '<link rel="stylesheet" href="overview.css?v=2"><script type="module" src="music.mjs?v=12"></script>'))
 
 cv=(ROOT/"content/cv.md").read_text()

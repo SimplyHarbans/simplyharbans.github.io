@@ -88,3 +88,9 @@
 .hours details p {margin:12px 0}
 @media(max-width:800px){.hours-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:440px){.hours-grid th,.hours-grid td{padding:9px 3px}.hours-grid table{font-size:.89rem}}
+
+#delivery-case .ai-sequence-toggle {display:grid;grid-template-columns:1fr .8fr 1.1fr;gap:4px}
+#delivery-case .ai-sequence-toggle button {padding:8px 3px}
+#delivery-case .inspect-jump {margin-right:16px}
+@media(max-width:365px){#delivery-case .ai-sequence{padding:15px}#delivery-case .ai-sequence-toggle button{font-size:.8rem}}
+@media print{#delivery-case .ai-sequence-toggle{display:none}}

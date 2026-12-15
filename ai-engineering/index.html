@@ -18,8 +18,8 @@
   <link rel="stylesheet" href="../profile.css?v=17">
   <link rel="stylesheet" href="styles.css?v=12">
   <script type="module" src="investigate.mjs?v=3"></script>
-  <script type="module" src="app.mjs?v=5"></script>
-  <link rel="stylesheet" href="walk.css?v=3">
+  <script type="module" src="app.mjs?v=6"></script>
+  <link rel="stylesheet" href="walk.css?v=4">
   <script type="module" src="walk.mjs?v=5"></script>
 </head>
 <body class="ai-page">
@@ -64,7 +64,7 @@
           <a href="../work/wallenius-wilhelmsen/">Read the customer project ↗</a>
         </div>
       </div>
-      <nav class="ai-sections" aria-label="AI engineering evidence"><a href="#lifecycle"><span>01</span> Delivery cycle</a><a href="#architecture"><span>02</span> Agent architecture</a><a href="#release-check"><span>03</span> Try a release decision</a><a href="#delivery-case"><span>04</span> Transaction example</a><a href="#evaluation"><span>05</span> Model evaluation</a></nav>
+      <nav class="ai-sections" aria-label="AI engineering evidence"><a href="#lifecycle"><span>01</span> Delivery cycle</a><a href="#architecture"><span>02</span> Agent architecture</a><a href="#release-check"><span>03</span> Try a release decision</a><a href="#delivery-case"><span>04</span> Schedule error</a><a href="#evaluation"><span>05</span> Model evaluation</a></nav>
     </section>
     <section class="wrap investigation" id="integration" aria-labelledby="investigation-title">
       <p class="eyebrow">Integration investigation · Fictional studio</p>
@@ -105,7 +105,7 @@
       <article class="hours" id="room-hours" aria-labelledby="hours-title">
         <p class="eyebrow">Reporting error · Same six bookings</p>
         <h3 id="hours-title">How many hours did the studio sell?</h3>
-        <p>The studio sold six one-hour sessions. Its report counts every receipt as another hour. Compare that figure with the calendar, then check which bookings actually match.</p>
+        <p>The studio sold six one-hour sessions. Its faulty report counts every receipt as another hour. Compare that figure with the calendar, then check which bookings actually match.</p>
         <div id="report-live" hidden>
           <div class="hours-grid">
             <div>
@@ -222,9 +222,9 @@
         <div class="ai-work-choice">
           <h3>How I divide the work</h3>
           <dl>
-            <div><dt>Agents</dt><dd>Investigate across systems, coordinate parallel work and bring a fresh reviewer to an uncertain change.</dd></div>
-            <div><dt>Deterministic code</dt><dd>Compare exact values, validate task contracts, classify permitted operations and verify artifact hashes.</dd></div>
-            <div><dt>People</dt><dd>Resolve unsettled business meaning, own the acceptance standard and release protected changes.</dd></div>
+            <div><dt>Agents</dt><dd>Trace a failure across systems, propose a change and have a separate agent challenge it.</dd></div>
+            <div><dt>Deterministic code</dt><dd>Compare records, check tool permissions and verify build hashes.</dd></div>
+            <div><dt>People</dt><dd>Agree the business rules, define acceptance criteria and approve the release.</dd></div>
           </dl>
         </div>
         <noscript><p class="ai-architecture-note">Enable JavaScript to explore each architecture decision. The studio example and evaluation summary below remain readable.</p></noscript>
@@ -255,26 +255,34 @@
 
     <section class="wrap ai-case" id="delivery-case" aria-labelledby="case-title">
       <div class="ai-heading">
-        <div><p class="eyebrow">Fictional studio · Java and SQL</p><h2 id="case-title">Why does the export<br>still show the old name?</h2></div>
-        <p>A musician corrects the name on a recording. The editor shows the new credit. The track list for the printer still has the old one. Where would you check first?</p>
+        <div><p class="eyebrow">Fictional studio · Java and SQL</p><h2 id="case-title">Why is the desk expecting the band three hours early?</h2></div>
+        <p>The band moved its rehearsal from 10:00 to 13:00. The schedule shows 13:00. The front desk still expects the musicians at 10:00 and could offer their new slot to someone else.</p>
       </div>
       <div class="ai-case-grid">
         <div class="ai-case-account">
-          <h3>When does the database see the change?</h3>
-          <p>Suppose the editor updates a managed Java object. A separate JDBC statement on the same connection builds the export from the database. If the ORM still has the update in memory, the query can read the previous credit.</p>
-          <p>I would record the statements in order, then flush the pending update before the export query and repeat the test. A flush sends changes to the database. The transaction can still roll back. I would check both the exported name and what happens on cancellation.</p>
-          <dl class="ai-case-proof"><div><dt>Expected result</dt><dd>The printed credit matches the approved name.</dd></div><div><dt>Engineering judgment</dt><dd>Trace persistence order across Java and SQL.</dd></div><div><dt>Acceptance</dt><dd>Compare the export with the approved credit and exercise rollback.</dd></div></dl>
+          <h3>What did the query see?</h3>
+          <p>I wrote a Java test that reproduces the failure. The application queues the new time in a JDBC batch. A second statement copies the current schedule into the front desk’s table. If the copy runs first, both statements can succeed and leave the two tables out of sync.</p>
+          <p>I ran the batch before taking the snapshot. Then I used a second database connection to check which time another reader could see before and after commit.</p>
+          <dl class="ai-case-proof">
+            <div><dt>What the test proves</dt><dd>Statement order changes the saved result. Rolling back the transaction restores both tables to 10:00.</dd></div>
+            <div><dt>Where this came from</dt><dd>I led a <a href="../work/wallenius-wilhelmsen/#section-2">schedule investigation across Java and SQL Server</a>. This independent example uses JDBC batching and H2 to illustrate a deferred write. The client implementation stays private.</dd></div>
+          </dl>
         </div>
         <div class="ai-sequence">
-          <p class="eyebrow">Explain the failure</p>
+          <p class="eyebrow">Compare three test cases</p>
           <div class="ai-sequence-toggle" role="group" aria-label="Compare the persistence sequence">
-            <button type="button" data-sequence="before" aria-pressed="true" aria-controls="sequence-detail">Before correction</button><button type="button" data-sequence="after" aria-pressed="false" aria-controls="sequence-detail">After correction</button>
+            <button type="button" data-sequence="before" aria-pressed="true" aria-controls="sequence-detail">Original</button>
+            <button type="button" data-sequence="after" aria-pressed="false" aria-controls="sequence-detail">Fixed</button>
+            <button type="button" data-sequence="rollback" aria-pressed="false" aria-controls="sequence-detail">Rollback</button>
           </div>
           <div id="sequence-detail" aria-live="polite" aria-atomic="true">
-            <ol id="sequence-steps"><li><span>Java persistence</span><strong>Update remains pending</strong></li><li><span>Export query</span><strong>Reads the previous table value</strong></li><li><span>Observed result</span><strong>Old credit appears in the export</strong></li></ol>
-            <p id="sequence-result">Here the export query runs while the new credit is still in memory.</p>
+            <ol id="sequence-steps"><li><span>Queue the move</span><strong>Java holds the 13:00 update in a batch</strong></li><li><span>Copy the schedule</span><strong>SQL reads 10:00 for the front desk</strong></li><li><span>Run the batch and commit</span><strong>Schedule 13:00 · Desk 10:00</strong></li></ol>
+            <p id="sequence-result">The transaction succeeded. The desk still has the old time because the copy ran first.</p>
           </div>
-          <p class="ai-small">This illustration assumes a deferred write and a separate JDBC query. Actual flush behaviour depends on the provider, query path and configuration.</p>
+          <p class="ai-small">This walkthrough illustrates the test. The database runs in the Java suite.</p>
+          <a class="inspect-jump" href="https://github.com/SimplyHarbans/studio-schedule-approvals/blob/main/intake/src/test/java/studio/timbre/ScheduleExportTest.java">Inspect the three JDBC tests ↗</a>
+          <a class="inspect-jump" href="https://github.com/SimplyHarbans/studio-schedule-approvals#can-a-successful-transaction-leave-the-wrong-time-on-screen">Run the example ↗</a>
+          <a class="inspect-jump" href="https://github.com/SimplyHarbans/studio-schedule-approvals/actions/runs/49462585782">View the test run ↗</a>
         </div>
       </div>
     </section>

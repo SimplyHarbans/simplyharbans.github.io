@@ -283,3 +283,8 @@
  .snapshot {font-size:.78rem}
  .trial-links {gap:0 10px}
 }
+
+@media(max-width:680px){
+ .stage .decision-links{display:grid;grid-template-columns:1fr 1.18fr;gap:0 6px;max-width:365px}
+ .stage .decision-links a:nth-child(even){justify-self:end}
+}
