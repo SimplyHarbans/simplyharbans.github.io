@@ -31,14 +31,14 @@ function update(){
   get('verdict').textContent=report.decision;
   const blocker=report.checks.find(c=>c.status==='Hold');
   get('verdict').dataset.ready=String(!blocker);
-  get('remedy').textContent=blocker?'First blocker · '+blocker.stage+'. '+report.next:report.next;
+  get('remedy').textContent=blocker?'First blocker · '+blocker.stage:report.next;
   get('checks').replaceChildren(...report.checks.map(({stage,status,detail})=>{
     const li=document.createElement('li'), disclosure=document.createElement('details'), summary=node('summary',stage);
     const state=node('b',status);
     state.dataset.check=status;
     summary.append(state);
     const [id,topic,slug,title]=stage==='Canary'&&report.config.release==='slow'?latency:lessons[stage];
-    const note=node('p',status==='Hold'?'':detail+' '), link=node('a',topic+' ↗');
+    const note=node('p',detail+' '), link=node('a',topic+' ↗');
     link.href='../field-guide/#'+id;
     const article=node('a',title+' ↗');
     article.href='../blog/'+slug+'/';

@@ -41,6 +41,7 @@ test('Published pages render without broken resources or horizontal page overflo
     });
     for (path of paths) {
       await page.goto(site.origin + path);
+      await page.locator('h1').first().waitFor();
       await page.evaluate(() => document.fonts.ready);
       const info = await page.evaluate(() => {
         const all = selector => Array.from(document.querySelectorAll(selector));
@@ -62,7 +63,7 @@ test('Published pages render without broken resources or horizontal page overflo
         };
       });
       report.pages.push({ path, width, ...info });
-      if (!info.title || info.duplicates.length || info.overflow > 0 || info.images.length)
+      if (!info.title || info.headings.length !== 1 || info.duplicates.length || info.overflow > 0 || info.images.length)
         annotate(JSON.stringify(info));
       if (featured.has(path) || info.overflow || info.clipped.length) {
         const slug = path.split('/').filter(Boolean).join('-') || 'home';

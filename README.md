@@ -122,11 +122,10 @@ The portfolio and guest workspace use static HTML, CSS and JavaScript. Serve the
 
 ```sh
 python3 scripts/build-profile.py
-node --test *.test.mjs workspace/*.test.mjs studio-workspace/source/shared/*.test.mjs
-python3 -m unittest discover -s banking
+npm test
 ```
 
-The profile build refreshes the shared navigation, including the headers in `ai-engineering/index.html` and `port-call/index.html`. It also inserts the instrument from `templates/arc.html` into `templates/home.html`. For the guided Timbre browser check, see the [local command and evidence](workspace/README.md#automated-browser-acceptance).
+The profile build refreshes the shared navigation, including the headers in `ai-engineering/index.html` and `port-call/index.html`. It also inserts the instrument from `templates/arc.html` into `templates/home.html`. The browser suite checks every published page at phone, tablet and desktop widths and follows the main workflows at 320, 390 and 1440 pixels. For screenshots, exported receipts and failure traces, see the [local command and evidence](workspace/README.md#automated-browser-acceptance).
 
 `content/career.json` supplies the detailed engagements. `templates/home.html` and `templates/timbre.html` define the main visitor journey. `content/cv.md` supplies the web CV. The published [two-page CV](Harbans-Grewal-CV.pdf) preserves the supplied layout and adds links to GitHub, the portfolio and the relevant case studies. Its SHA-256 is checked by the portfolio tests. The optional ReportLab script writes a separate local draft under `build/`. The [brand asset record](assets/branding/README.md) documents the current mark, printed and web variants, and the original JPEG. The AI case page replays recorded observations from `desk/inference.mjs` without making model calls.
 

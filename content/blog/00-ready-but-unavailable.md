@@ -28,7 +28,9 @@ Several settings changed together. The library comparison tells me why the optim
 
 The [first working run](../../studio-ai/first-review.json) returned four correct drafts from eight clear requests. In three misses the second reading disagreed with a proposal that had already passed the source checks.
 
-I changed only the review prompt. I made it explicit that a short note or a polite question can be a booking request. The [next run](../../studio-ai/live-evaluation.json) recovered two cases. Compare the [Norwegian room request](../../studio-ai/?case=probe-02&run=first-review#traces) across the two reviews. The first reading and evidence check pass both times. The reviewer’s decision changes. Both runs made 23 model calls and withheld all eight unsuitable requests. The slowest draft took 16.55 seconds on the second runner, up from 15.32 seconds on the first.
+I changed only the review prompt. I made it explicit that a short note or a polite question can be a booking request. The [next run](../../studio-ai/live-evaluation.json) recovered two cases. Compare the [Norwegian room request](../../studio-ai/?case=probe-02&run=first-review#traces) across the two reviews. The first reading and evidence check pass both times. The reviewer’s decision changes.
+
+Both runs made 23 model calls and withheld all eight unsuitable requests. The slowest draft took 16.55 seconds on the second runner, up from 15.32 seconds on the first.
 
 I would keep manual entry available. Two Norwegian requests still needed it. I would also collect fresh phrasing before making a claim about accuracy. These examples had just helped me write the new prompt.
 

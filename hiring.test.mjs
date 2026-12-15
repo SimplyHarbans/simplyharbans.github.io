@@ -30,7 +30,7 @@ test('technical leadership points to the complete project list and names a decis
   assert.ok(leadership);
   assert.match(leadership, /href="#work"/);
   assert.deepEqual(workLinks(leadership), []);
-  assert.deepEqual(workLinks(section('work')).filter((slug, i, all) => all.indexOf(slug) === i).slice(0, 4), cases);
+  assert.deepEqual([...new Set(workLinks(section('work')))].slice(0, 4), cases);
   assert.match(leadership, /decide when to release/);
   assert.doesNotMatch(leadership, /JPMorgan|45 to 10 minutes/i);
 });

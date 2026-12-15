@@ -81,7 +81,7 @@ function route(){
 // A repeated link to the current hash produces no hashchange event.
 document.querySelector('.route').addEventListener('click',event=>{
  const link=event.target.closest('a');
- if(link&&link.hash&&link.href===location.href){event.preventDefault();route()}
+ if(link&&link.hash&&link.href===location.href&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();route()}
 });
 $('query').oninput=$('area').onchange=draw;
 $('clear').onclick=()=>{history.replaceState(null,'',location.pathname);reset()};

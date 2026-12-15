@@ -11,7 +11,16 @@ GITHUB = "https://github.com/SimplyHarbans"
 BRAND_DIR = "assets/branding/"
 PROFILE_CSS = "profile.css?v=16"
 CV_PDF = "Harbans-Grewal-CV.pdf?v=20261215-" + sha256((ROOT/"Harbans-Grewal-CV.pdf").read_bytes()).hexdigest()[:8]
+
+# Keep the index scoped to public landing pages and this build’s reviewed writing.
+public_pages = {
+    "", "ai-engineering/", "banking/", "blog/", "cv/", "field-guide/", "lab/",
+    "port-call/", "studio-ai/", "timbre/", "workspace/",
+}
+
 def write(path, text):
+    if path.startswith(("blog/", "work/")) and path.endswith("/index.html"):
+        public_pages.add(path.removesuffix("index.html"))
     p = ROOT / path
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(text.rstrip()+"\n", encoding="utf-8")
@@ -210,3 +219,9 @@ for slug,title,desc in [
 
 from build_studio import studio
 write("studio-ai/index.html",shell("Timbre · Inference traces","Inspect a Spring AI booking decision, compare English and Norwegian model traces and run a private authenticated studio.",studio(ROOT),depth=1,path="studio-ai/",script='<link rel="stylesheet" href="style.css?v=12"><script type="module" src="traces.mjs?v=2"></script>'))
+
+entries = "\n".join(f"  <url><loc>{e(BASE + path)}</loc></url>" for path in sorted(public_pages))
+write("sitemap.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{entries}
+</urlset>''')

@@ -36,7 +36,7 @@
 <main id="main"><section class="wrap intro">
   <p class="eyebrow">Timbre Studio &nbsp; / &nbsp; Java 21 · Spring Boot · Spring AI</p>
   <h1>Book it <em>or cancel it?</em></h1>
-  <p>Four musicians. Ten o’clock. Step-free access. The same details can describe two opposite requests. Compare three recorded runs of the same 16 fictional enquiries. The browser reads saved traces. Live inference requires a separate private service.</p>
+  <p>Four musicians. Ten o’clock. Step-free access. The same details can describe two opposite requests. Compare three recorded runs of the same 16 fictional enquiries. This page reads saved traces. Live inference requires a separate private service.</p>
   <div class="actions"><a class="button" href="#launch">Set up live inference ↓</a><a href="../workspace/#/demo">Try the guest workflow ↗</a><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake">Spring source ↗</a></div>
 </section>
 <section class="wrap inspector" aria-label="Recorded evaluation">
@@ -67,8 +67,8 @@
   <p class="note">I used two prompts with the same model. The reviewer reads the message without seeing the proposal. Both passes can still make the same mistake. Staff check the details before saving a case.</p>
   <details open><summary>What changed across the three runs?</summary>
     <p>In the <a href="../blog/ready-but-unavailable/">timeout investigation</a>, all 16 requests hit the deadline. Select Cancellation, then compare the timeout with the revised review. Both leave the form empty. Only the completed evaluation earns credit for withholding a draft.</p>
-    <p>I changed the reviewer prompt to recognise short notes and polite requests. With the same model and fixtures, the two completed runs went from <strong>4/8 to 6/8</strong> clear requests matched with 23 calls in each run. Both completed runs withheld all eight unsuitable requests. Draft p95 went from 15.32 to 16.55 seconds on separate CPU runners.</p>
-    <p>The reviewer now accepts a polite English request and a Norwegian room request. Two Norwegian examples still need manual entry. I used these cases to refine the prompt, so the improvement needs testing on fresh messages.</p>
+    <p>I changed the reviewer prompt to recognise short notes and polite requests. With the same model and fixtures, the two completed runs went from <strong>4/8 to 6/8</strong> clear requests matched with 23 calls in each run. Both runs withheld all eight unsuitable requests. Draft p95 went from 15.32 to 16.55 seconds on separate CPU runners.</p>
+    <p>The revised prompt recovered a polite English request and a Norwegian room request. Two Norwegian examples still need manual entry. I used these cases to refine the prompt, so the improvement needs testing on fresh messages.</p>
     <div class="choices"><button disabled data-key="probe-01">English gain</button><button disabled data-key="probe-02">Norwegian gain</button><button disabled data-key="original-04">Reviewer miss</button><button disabled data-key="original-10">Evidence check miss</button></div>
     <div class="actions"><a href="timeout-run.json">Timeout run</a><a href="first-review.json">First review</a><a href="live-evaluation.json">Revised run</a><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/compare/c154b77073f8dc016d16bcc3220b7824650967e1...a5491790261cbd87bd3800b5dc809aecf729aeb0">Prompt diff ↗</a></div>
   </details>

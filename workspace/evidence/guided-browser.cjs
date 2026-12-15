@@ -266,8 +266,9 @@ async function guidedJourney(page, site, result, errors, evidence) {
   assert.equal(await verdict.innerText(),'Hold release');
   assert.equal(await page.locator('#forecast').innerText(),'2 units');
   await page.locator('#walkthrough').screenshot({path:join(evidence,'walk-'+width+'.jpg'),quality:88});
-  const guideLink = await page.locator('#checks details[open] a').getAttribute('href');
-  assert.equal(guideLink,'../field-guide/#EV02');
+  const lesson = page.locator('#checks details[open] a');
+  assert.deepEqual(await lesson.evaluateAll(links => links.map(a => a.getAttribute('href')).sort()),
+    ['../blog/availability/', '../field-guide/#EV02']);
   await page.locator('#fix').click();
   assert.equal(await verdict.innerText(),'Expand canary');
   await page.selectOption('[name=release]','drift');
@@ -464,6 +465,12 @@ async function guidedJourney(page, site, result, errors, evidence) {
   result.heldAmountsOre = [held.billing.registerOre, held.billing.invoiceOre, held.billing.approvedOre];
   await press(page,'button','Correct both to NOK 540');
   await heading(page,'Sign off and close');
+  await page.getByText('Review the entered amounts',{exact:true}).click();
+  await page.locator('#billing-form input[name="invoice"]').fill('539.99');
+  assert.ok(await page.locator('#billing-edits').isVisible());
+  assert.ok(await page.locator('[data-action="close"]').isDisabled());
+  await page.getByRole('button',{name:'Discard edits'}).click();
+  assert.equal(await page.locator('#billing-form input[name="invoice"]').inputValue(),'540.00');
   await press(page,'button','Sign off & close');
   await heading(page,'Demonstration complete');
   await noOverflow(page,width);

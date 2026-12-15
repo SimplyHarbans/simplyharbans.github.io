@@ -97,3 +97,53 @@ test('published stylesheets resolve local images, fonts and imported styles', ()
     }
   }
 });
+
+test('a broken link at any depth offers working recovery links without redirecting', () => {
+  const html = read('404.html');
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(html, /<script|http-equiv=["']refresh/i);
+  const actions = links(html);
+  for (const href of ['/', '/#overview', '/#demos', '/cv/']) assert.ok(actions.includes(href), href);
+  assert.ok(actions.some(href => href.startsWith('mailto:')));
+  for (const [, href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (href.startsWith('mailto:')) continue;
+    assert.match(href, /^\/(?!\/)/);
+    const url = new URL(href, new URL('old/page/missing', site));
+    const file = url.pathname.slice(1) + (url.pathname.endsWith('/') ? 'index.html' : '');
+    assert.ok(statSync(file).isFile(), href);
+    if (url.hash) assert.ok(read(file).includes('id="' + url.hash.slice(1) + '"'), href);
+  }
+});
+
+test('demo previews describe fictional work and share the canonical page without session state', () => {
+  for (const path of ['workspace/', 'port-call/', 'banking/']) {
+    const html = read(path + 'index.html');
+    const url = new URL(path, site).href;
+    const tags = [...html.matchAll(/<meta property="og:([^"]+)" content="([^"]+)">/g)];
+    const values = Object.fromEntries(tags.map(([, key, value]) => [key, value]));
+    assert.equal(tags.length, Object.keys(values).length, path + ' duplicate preview tags');
+    assert.equal(values.url, url);
+    assert.equal(values.type, 'website');
+    assert.equal(values.title, html.match(/<title>([^<]+)<\/title>/)[1]);
+    assert.equal(values.description, html.match(/<meta name="description" content="([^"]+)">/)[1]);
+    assert.match(values.description, /fictional|synthetic/i);
+    assert.equal(values.image, new URL('assets/branding/harbans-grewal.jpg', site).href);
+    assert.ok(values['image:alt']);
+  }
+});
+
+test('the sitemap lists only public landing pages, articles and cases, once in canonical order', () => {
+  const sitemap = read('sitemap.xml');
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  const expected = ['', 'ai-engineering/', 'banking/', 'blog/', 'cv/', 'field-guide/', 'lab/',
+    'port-call/', 'studio-ai/', 'timbre/', 'workspace/'];
+  for (const {file} of pages) {
+    if (/^(blog|work)\/[^/]+\/index\.html$/.test(file)) expected.push(file.replace(/index\.html$/, ''));
+  }
+  assert.deepEqual(urls, expected.map(path => new URL(path, site).href).sort());
+  for (const url of urls) {
+    const html = read(new URL(url).pathname.slice(1) + 'index.html');
+    const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
+    assert.deepEqual(canonical.map(m => m[1]), [url]);
+  }
+});

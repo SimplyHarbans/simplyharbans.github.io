@@ -6,11 +6,12 @@ if (/^(?:100|[0-9]{1,2})$/.test(limit)) $('limit').value=limit;
 const ledger=rows=>'<div class="ledger">'+rows.map(([a,b])=>'<div><span>'+a+'</span><strong>'+b+'</strong></div>').join('')+'</div>';
 function reuse(){
  const n=Number($('limit').value),r=cache(n/100,$('scoped').checked);
+ const expanded=$('cacheResults').querySelector('details')?.open??true;
  $('threshold').value=n+'%';
  $('limit').setAttribute('aria-valuetext',n+'%');
  $('cacheResults').innerHTML='<strong class="numbers">'+r.wrong+' unsafe hits</strong><p>'+r.hits+' of 8 reused · '+(r.hits*12.5)+'% hit rate</p><div class="meter"><div style="width:'+r.hits*12.5+'%"></div></div>'+
  ledger([['Valid savings','$'+r.saved.toFixed(2)],['Estimated time',r.ms+' ms vs 6,400 ms']])+
- '<details open><summary>Inspect all requests</summary>'+ledger(r.rows.map(x=>[x.q+' · '+x.scope,(x.score*100).toFixed(1)+'% · '+(x.wrong?'Unsafe':x.hit?'Hit':'Miss')]))+'</details><p class="subtle">Try 100%. An exact vector match can still cross a customer boundary. The scope check compares fixture metadata before reuse.</p>';
+ '<details'+(expanded?' open':'')+'><summary>Inspect all requests</summary>'+ledger(r.rows.map(x=>[x.q+' · '+x.scope,(x.score*100).toFixed(1)+'% · '+(x.wrong?'Unsafe':x.hit?'Hit':'Miss')]))+'</details><p class="subtle">Try 100%. An exact vector match can still cross a customer boundary. The scope check compares fixture metadata before reuse.</p>';
 }
 function search(){
  const memo=$('memo').checked,r=retrieve($('permit').value,memo);
@@ -44,9 +45,10 @@ import {preflight} from './model.mjs';
 const settings=()=>({limit:Number($('limit').value)/100,scoped:$('scoped').checked,authority:$('authority').checked,mode:$('model').value});
 function report(){
  const config=settings(),data=preflight(config);
+ const expanded=$('gate').querySelector('details')?.open;
  $('gate').innerHTML='<strong class="numbers">'+(data.ready?'Ready for review':'Hold release')+'</strong>'+
  ledger(data.criteria.map(([title,count])=>[title,count?'Fix '+count:'Pass']))+
- '<details><summary>Compare ten permit decisions</summary>'+ledger(data.checks.map(r=>[r.permit+(r.memo?' + memo':''),r.actual===r.expected?r.actual:r.actual+' → expected '+r.expected]))+'</details>'+
+ '<details'+(expanded?' open':'')+'><summary>Compare ten permit decisions</summary>'+ledger(data.checks.map(r=>[r.permit+(r.memo?' + memo':''),r.actual===r.expected?r.actual:r.actual+' → expected '+r.expected]))+'</details>'+
  '<p>'+(data.ready?'All fixtures passed. A person still has to approve a limited trial.':'Fix every failing check first. Try matching scope, checking permit authority and selecting the recorded judge.')+'</p>';
  $('review').disabled=!data.ready;
  $('receipt').textContent='';
