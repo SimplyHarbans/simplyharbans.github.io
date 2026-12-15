@@ -1,5 +1,5 @@
 import {lessons,latency,replayPath} from './paths.mjs';
-import {walkthroughs} from './walkthroughs.mjs';
+import {walkthroughs} from './walkthroughs.mjs?v=2';
 import {topics} from './topics.mjs';
 const $=id=>document.getElementById(id);
 const areas=[...new Set(topics.map(r=>r.area))];

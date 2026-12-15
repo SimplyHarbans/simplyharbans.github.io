@@ -178,6 +178,20 @@ async function guidedJourney(page, site, result, errors, evidence) {
     await page.locator('#'+id).screenshot({path:join(evidence,id+'-'+width+'.jpg'),quality:88});
   }
   await page.locator('#demos').screenshot({path:join(evidence,'demos-'+width+'.jpg'),quality:88});
+  await page.locator('#stack a[href="#projects"]').click();
+  const sourceList=page.locator('#projects[open]');
+  await sourceList.waitFor();
+  await sourceList.getByRole('button',{name:'Java',exact:true}).click();
+  const rows=sourceList.locator('li:visible');
+  assert.ok(await rows.count()>0);
+  for(const tech of await rows.evaluateAll(list => list.map(row=>row.dataset.technologies))){
+    assert.ok(tech.split('·').map(word=>word.trim()).includes('Java'));
+  }
+  await sourceList.getByRole('button',{name:'All',exact:true}).click();
+  assert.equal(await rows.count(),11);
+  await noOverflow(page,width);
+  await page.goto(root);
+  await page.evaluate(() => document.fonts.ready);
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
   result.phase = 'musical identity';
   const portrait=page.locator('.signature .portrait'), brand=page.locator('.brand-mark').first();

@@ -14,7 +14,8 @@ const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8'
 const paths = git('ls-files').split('\n')
   .filter(p => /(^|\/)index\.html$/.test(p) && !p.startsWith('studio-workspace/source/'))
   .map(p => '/' + p.slice(0, -'index.html'.length));
-const featured = new Set(['/', '/blog/', '/ai-engineering/', '/work/wallenius-wilhelmsen/',
+paths.push('/404.html');
+const featured = new Set(['/', '/404.html', '/blog/', '/ai-engineering/', '/work/wallenius-wilhelmsen/',
   '/studio-ai/', '/timbre/', '/workspace/', '/work/storebrand-spp/', '/banking/', '/port-call/', '/cv/']);
 
 test('Published pages render without broken resources or horizontal page overflow', async t => {
@@ -63,7 +64,9 @@ test('Published pages render without broken resources or horizontal page overflo
         };
       });
       report.pages.push({ path, width, ...info });
-      if (!info.title || info.headings.length !== 1 || info.duplicates.length || info.overflow > 0 || info.images.length)
+      if (!info.title || info.headings.length !== 1 || info.duplicates.length || info.overflow > 0 || info.images.length ||
+          info.smallNav.length || info.clipped.length ||
+          (!path.startsWith('/blog/') && info.headings.some(title => title.trim().endsWith('.'))))
         annotate(JSON.stringify(info));
       if (featured.has(path) || info.overflow || info.clipped.length) {
         const slug = path.split('/').filter(Boolean).join('-') || 'home';

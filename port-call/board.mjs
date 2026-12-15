@@ -1,5 +1,5 @@
-import { dispatch, lots } from './dispatch.mjs';
-import { calls, voyage } from './planner.mjs';
+import { dispatch, lots } from './dispatch.mjs?v=2';
+import { calls, voyage } from './planner.mjs?v=2';
 import { saveJSON } from './download.mjs';
 const byId=id=>document.getElementById(id);
 const place=p=>p<0?'Waitlist':calls[p].name;

@@ -1,6 +1,6 @@
-import { calls, voyage, baseline, edition, rules, scenarios, decision, alternative, forecast, bookingReceipt, initial } from './planner.mjs';
+import { calls, voyage, baseline, edition, rules, scenarios, decision, alternative, forecast, bookingReceipt, initial } from './planner.mjs?v=2';
 import { saveJSON } from './download.mjs';
-import { transact } from './store.mjs';
+import { transact } from './store.mjs?v=2';
 
 const planner = document.querySelector('#planner');
 const error = document.querySelector('#error');

@@ -1,4 +1,4 @@
-import { calls, initial, decision } from './planner.mjs';
+import { calls, initial, decision } from './planner.mjs?v=2';
 
 // Synthetic pickup alternatives agreed with the shipper. Never split a lot.
 export const lots = [

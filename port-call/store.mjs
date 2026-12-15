@@ -1,4 +1,4 @@
-import { initial, transition } from './planner.mjs';
+import { initial, transition } from './planner.mjs?v=2';
 
 const open = new Promise((resolve, reject) => {
   const request = indexedDB.open('port-call.planner.v1', 1);
