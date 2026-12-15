@@ -60,10 +60,49 @@ test('four key engagements lead, earlier client projects and freelance work stay
     assert.match(page,/SAP Customer Data Cloud/);
   }
 });
-test('the hero links to six stack areas with paths to the work',()=>{
+test('the hero links to eight stack areas with paths to the work',()=>{
   const html=readFileSync('index.html','utf8');
   assert.match(html,/<p class="mission">.*href="#stack"/);
   const stack=html.split('id="stack"')[1].split('</section>')[0];
-  assert.equal([...stack.matchAll(/<article>.*?<a href=/g)].length,6);
+  const areas=[...stack.matchAll(/<article>(.*?)<\/article>/gs)].map(m=>m[1]);
+  assert.equal(areas.length,8);
+  for(const area of areas)assert.match(area,/<a href=/);
   for(const tech of ['Spring AI','WebFlux','Kotlin','React','Azure','AWS','OpenTelemetry','Terraform','Playwright'])assert.ok(stack.includes(tech));
+});
+
+test('the introduction describes the system independently of the client example',()=>{
+  const home=readFileSync('index.html','utf8');
+  const ai=readFileSync('ai-engineering/index.html','utf8');
+  const cv=readFileSync('content/cv.md','utf8');
+  for (const intro of [home.split('class="clients"')[0], ai.split('class="ai-ownership"')[0], cv.split('## Key projects')[0]]){
+    assert.match(intro,/Software Delivery Intelligence/);
+    assert.doesNotMatch(intro,/WalWil|Wallenius|Wilhelmsen/i);
+  }
+  assert.match(home,/work\/wallenius-wilhelmsen\/">Wallenius Wilhelmsen/);
+});
+
+test('the engineering stack covers the full professional skill set in context',()=>{
+  const stack=readFileSync('index.html','utf8').split('id="stack"')[1].split('</section>')[0].toLowerCase();
+  const skills=[
+    'solution architecture','technical leadership','cloud-native','generative ai','enterprise architecture',
+    'platform engineering','distributed systems','manage distributed teams','mentor engineers','devops',
+    'intelligent data pipelines','microsoft azure','amazon web services','event-driven','maven',
+    'modular monolith','docker','kafka','kubernetes','full-stack development',
+    'java ee','microservices','spring cloud','spring boot','spring security',
+    'hibernate','redux','angular 2','react.js','javascript',
+    'web services','python','core java','typescript','jdbc',
+    'mongodb','sql','jenkins','jsp','bitbucket'
+  ];
+  assert.deepEqual(skills.filter(skill=>!stack.includes(skill)),[]);
+});
+
+test('the hiring pages specify short trips and rule out relocation',()=>{
+  const home=readFileSync('index.html','utf8');
+  for(const page of [home.split('id="overview"')[1].split('</section>')[0],readFileSync('cv/index.html','utf8').split('class="cv-layout"')[0],readFileSync('README.md','utf8')]){
+    assert.match(page,/Oslo, Norway/);
+    assert.match(page,/short client visits and business trips\. No relocation\./i);
+  }
+  for (const path of ['index.html','cv/index.html','ai-engineering/index.html','blog/index.html','field-guide/index.html']){
+    assert.doesNotMatch(readFileSync(path,'utf8'),/available for international delivery|international travel|open to on-site/i);
+  }
 });

@@ -381,3 +381,12 @@ button{cursor:pointer}
 .identity-check [role=status]{padding:18px;border-radius:9px;background:var(--raised);margin:0 0 22px}
 .identity-check [role=status] p{margin:7px 0 0}
 @media(max-width:740px){.more-work{grid-template-columns:1fr;gap:19px}.identity-check table{font-size:.88rem}.identity-check select{font-size:.91rem}}
+
+#overview .availability, .cv-top .availability {
+  margin-top: 1rem;
+  max-width: 48ch;
+  padding-inline-start: .9rem;
+  border-inline-start: 3px solid var(--gold);
+  line-height: 1.5;
+  color: var(--ink);
+}

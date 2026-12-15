@@ -4,15 +4,16 @@
 
 Target role · Senior Forward Deployed Engineer · Enterprise AI and integration
 
-Oslo, Norway · Open to on-site work and international travel
+Based in Oslo, Norway. Available for short client visits and business trips. No relocation.
 [harbans_grewal@hotmail.com](mailto:harbans_grewal@hotmail.com) · [LinkedIn](https://www.linkedin.com/in/harbans-singh-grewal-19081991/) · [Portfolio](https://simplyharbans.github.io/) · [AI case study](https://simplyharbans.github.io/ai-engineering/) · [Studio](https://simplyharbans.github.io/workspace/#/demo) · [Port Call](https://simplyharbans.github.io/port-call/)
 
 ## Profile
 
-I architected and built **[Software Delivery Intelligence](../ai-engineering/)**, the end-to-end multi-agent system I use to deliver enterprise software at **Wallenius Wilhelmsen**. I lead solution architecture, work directly with business owners and take responsibility for delivery through production. My 12+ years in enterprise engineering span logistics, aviation, insurance and banking.
+I architected and built **[Software Delivery Intelligence](../ai-engineering/)**, a system that coordinates AI agents to turn business rules into tested software and verify each release. I lead solution architecture, work directly with business owners and take responsibility for delivery through production. My 12+ years in enterprise engineering span logistics, aviation, insurance and banking.
 
+**Architecture and leadership** · Enterprise and solution architecture, cloud-native platforms, modular monoliths, microservices, team leadership, mentoring and release management.
 **Applied AI** · Multi-agent orchestration, Model Context Protocol (MCP), code retrieval, evaluation and runtime verification.
-**Engineering** · Java 8 to 21, Kotlin, Spring Boot, Spring Cloud, Spring Security, Hibernate, JDBC, Python, TypeScript, Angular, React, Redux, SQL, distributed services and event-driven systems.
+**Engineering** · Core Java 8 to 21, Java EE, Kotlin, Spring Boot 3, Spring Cloud Gateway, Spring Security, Hibernate, JDBC, web services, Python, TypeScript, JavaScript, Angular, React, Redux, JSP, SQL, MongoDB and event-driven systems.
 **Platforms and DevSecOps** · Azure, AWS, Docker, Kubernetes, Terraform, Kafka, Maven, Jenkins, Bitbucket, Azure DevOps, GitHub Actions, Playwright and OpenTelemetry. [Explore the stack by project](../#stack).
 
 ### Cognizant Norge | 2021–Present

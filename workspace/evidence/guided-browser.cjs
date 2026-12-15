@@ -83,7 +83,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
   assert.ok((await overview.innerText()).trim().split(/\s+/).length<=135);
   await overview.screenshot({path:join(evidence,'overview-'+width+'.jpg'),quality:92});
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
-  assert.match(ownership,/Wallenius Wilhelmsen/);
+  assert.doesNotMatch(ownership,/Wallenius|Wilhelmsen|WalWil/i);
   const cv=page.getByRole('link',{name:'Read my CV',exact:true});
   assert.equal(await cv.getAttribute('href'),'cv/');
   await page.evaluate(() => document.fonts.ready);
@@ -103,7 +103,8 @@ async function guidedJourney(page, site, result, errors, evidence) {
   assert.ok(await bank.isVisible());
   assert.equal(await bank.getAttribute('href'), 'work/jpmorgan-chase/');
   await selectedWork.screenshot({path:join(evidence,'selected-work-'+width+'.jpg'),quality:94});
-  await bank.click();
+  // The heading can render before the new document’s stylesheet is ready.
+  await Promise.all([page.waitForURL('**/work/jpmorgan-chase/',{waitUntil:'load'}),bank.click()]);
   await page.getByRole('heading', {name:'JPMorgan Chase', level:1, exact:true}).waitFor();
   await page.evaluate(()=>document.fonts.ready);
   const nextCase=page.locator('.next-case');
@@ -172,7 +173,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
   const download=await page.getByRole('link',{name:'Download the two-page CV'}).getAttribute('href');
   const pdf=await page.request.get(new URL(download,page.url()).href);
   assert.equal(pdf.status(),200);
-  assert.equal(require('node:crypto').createHash('sha256').update(await pdf.body()).digest('hex'),'2d9ce59118336f5537a13311bd9cf236f64b011b5815e280bd97bfaa18ddac1a');
+  assert.equal(require('node:crypto').createHash('sha256').update(await pdf.body()).digest('hex'),'1b0643ac7ed4905ccb1bfe6c3343e537e1a166f1955335555249bdff5bd6e1f3');
   await noOverflow(page,width);
   await page.goto(root+'ai-engineering/');
   await page.screenshot({path:join(evidence,'sdi-'+width+'.jpg'),quality:87});

@@ -2,11 +2,13 @@
 
 Technical Lead & Solutions Architect · Oslo, Norway · AI systems and enterprise delivery
 
-[Portfolio](https://simplyharbans.github.io/) · [One-minute overview](https://simplyharbans.github.io/#overview) · [Engineering stack](https://simplyharbans.github.io/#stack) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261215-2d9ce591) · [Port call](https://simplyharbans.github.io/port-call/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
+Available for short client visits and business trips. No relocation.
+
+[Portfolio](https://simplyharbans.github.io/) · [One-minute overview](https://simplyharbans.github.io/#overview) · [Engineering stack](https://simplyharbans.github.io/#stack) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261215-1b0643ac) · [Port call](https://simplyharbans.github.io/port-call/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
 
 ## Software Delivery Intelligence
 
-I architected and built a multi-agent system for end-to-end delivery on Wallenius Wilhelmsen EMS. [Follow the six stages](https://simplyharbans.github.io/ai-engineering/#lifecycle) from planning rules through implementation, review and runtime verification. Then [change the release conditions](https://simplyharbans.github.io/ai-engineering/#release-check) and inspect the [public exercise](ai-engineering/release.mjs). The enterprise implementation stays private.
+I architected and built Software Delivery Intelligence. It coordinates AI agents that turn customer requirements into code, test the result and check which version is running. [Follow the six stages](https://simplyharbans.github.io/ai-engineering/#lifecycle) from planning rules through implementation, review and runtime verification. Then [change the release conditions](https://simplyharbans.github.io/ai-engineering/#release-check) and inspect the [public exercise](ai-engineering/release.mjs). The enterprise implementation stays private.
 
 ### A runnable decision from discovery to rollout
 
