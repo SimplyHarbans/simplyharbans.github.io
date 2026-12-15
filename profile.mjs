@@ -22,3 +22,21 @@ if(section){
  select('All');
 }
 
+// Keep the desktop index expanded. Native disclosure and anchors work without JS.
+const contents = document.querySelector('.case-contents');
+if (contents) {
+  const compact = window.matchMedia('(max-width: 800px)');
+  if (!compact.matches) contents.open = true;
+  compact.addEventListener('change', () => {
+    if (!compact.matches || !contents.contains(document.activeElement)) {
+      contents.open = !compact.matches;
+    }
+  });
+  contents.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && contents.open) {
+      contents.open = false;
+      contents.querySelector('summary').focus();
+    }
+  });
+}
+

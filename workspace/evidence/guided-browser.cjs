@@ -124,9 +124,10 @@ async function guidedJourney(page, site, result, errors, evidence) {
   const headline=page.getByRole('heading',{level:1,name:author,exact:true});
   assert.equal(await headline.textContent(),author);
   assert.equal((await headline.innerText()).replace(/\s+/g,' '),author);
-  const demoLink=page.getByRole('link',{name:'Try Logistics',exact:true});
+  const demoLink=page.getByRole('link',{name:'Logistics demo · Cargo Planner',exact:true});
   assert.equal(await demoLink.count(),1);
-  const bankingLink = page.locator('.hero-copy').getByRole('link', { name: 'Try Banking', exact: true });
+  const bankingLink = page.locator('header').getByRole('link', { name: 'Banking demo · Clearing Desk', exact: true });
+  const studioLink=page.getByRole('link',{name:'Studio demo',exact:true});
   const arcLink = page.locator('header.site-head a.arc-link[href="#sound"]');
   const lead=page.locator('.hero-copy .hero-lead').first();
   const ownership=(await lead.innerText()).replace(/\s+/g,' ');
@@ -146,13 +147,16 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await noOverflow(page, width);
   result.homeBounds = {
     ownership: await firstScreen(lead, viewport),
-    studio: await firstScreen(page.getByRole('link',{name:'Try Studio',exact:true}), viewport, 48),
-    demo: await firstScreen(demoLink, viewport, 48),
-    banking: await firstScreen(bankingLink, viewport, 48),
+    studio: await firstScreen(studioLink, viewport, 44),
+    demo: await firstScreen(demoLink, viewport, 44),
+    banking: await firstScreen(bankingLink, viewport, 44),
+    ai: await firstScreen(page.getByRole('link',{name:'AI case study',exact:true}),viewport,48),
+    profile: await firstScreen(page.locator('.hero-copy a[href="https://github.com/SimplyHarbans"]'),viewport,48),
     arc: await firstScreen(arcLink, viewport),
     cv: await firstScreen(cv, viewport, 48),
     sdiHeading: await firstScreen(page.getByRole('heading', {name:'Software Delivery Intelligence',exact:true}), viewport),
   };
+  await page.locator('#investigation').screenshot({path:join(evidence,'results-'+width+'.jpg'),quality:90});
   const selectedWork = page.locator('.clients');
   const clients = selectedWork.getByRole('link');
   assert.deepEqual(await clients.allTextContents(), [
@@ -273,11 +277,11 @@ async function guidedJourney(page, site, result, errors, evidence) {
   const download=await page.getByRole('link',{name:'Download the two-page CV'}).getAttribute('href');
   const pdf=await page.request.get(new URL(download,page.url()).href);
   assert.equal(pdf.status(),200);
-  assert.equal(require('node:crypto').createHash('sha256').update(await pdf.body()).digest('hex'),'0b4a258e440f855c26f4c488a46b2c97f22bb72757cbafe3adb22725970bb9fc');
+  assert.equal(require('node:crypto').createHash('sha256').update(await pdf.body()).digest('hex'),'e064143acf8a69e92ab0bd5648eb580bc14ae0817b2823db94c03d97d053a187');
   await noOverflow(page,width);
   result.phase = 'Independent review of shared routes';
   await page.goto(root);
-  await page.getByRole('link',{name:'Try the review',exact:true}).click();
+  await page.getByRole('link',{name:'Test a route fix',exact:true}).click();
   await page.waitForURL(root+'ai-engineering/#route-review');
   const review = page.locator('#route-review');
   const score = review.locator('#route-score');
@@ -291,6 +295,21 @@ async function guidedJourney(page, site, result, errors, evidence) {
   assert.equal(await score.textContent(),'0 of 6 checks passed');
   await review.locator('label').filter({hasText:'Stop + route'}).click();
   assert.equal(await score.textContent(),'6 of 6 checks passed');
+  const recovery=page.locator('#route-recovery');
+  await recovery.waitFor();
+  assert.equal(await recovery.locator('#recovery-verdict').innerText(),'West disappears');
+  assert.deepEqual(await recovery.locator('#recovery-times strong').allTextContents(),['10:15','Lost']);
+  await recovery.locator('label').filter({hasText:'Fix forward'}).click();
+  assert.deepEqual(await recovery.locator('#recovery-times strong').allTextContents(),['10:15','11:00']);
+  await noOverflow(page,width);
+  const recoveryURL=await recovery.locator('#recovery-link').getAttribute('href');
+  assert.equal(recoveryURL,root+'ai-engineering/?key=route&first=west&writer=forward#route-recovery');
+  await page.goto(recoveryURL);
+  await page.reload();
+  assert.equal(await recovery.locator('#recovery-verdict').innerText(),'Both routes stay on the schedule');
+  assert.ok(await recovery.locator('input[value="forward"]').isChecked());
+  await recovery.screenshot({path:join(evidence,'recovery-'+width+'.jpg'),quality:90});
+  await recovery.locator('label').filter({hasText:'Roll back'}).click();
   const exampleRoute = await review.locator('#route-link').getAttribute('href');
   assert.equal(exampleRoute,root+'ai-engineering/?key=route&first=west#route-review');
   await page.reload();
@@ -300,12 +319,33 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await page.waitForURL(root+'work/wallenius-wilhelmsen/#section-3');
   assert.match(await page.locator('#section-3').innerText(),/both links/i);
   await page.locator('.case-top').screenshot({path:join(evidence,'work-proof-'+width+'.jpg'),quality:90});
+  const contents=page.locator('.case-contents');
+  assert.equal(await contents.evaluate(node=>node.open),width>800);
+  const summary=contents.locator('summary');
+  if(width<=800){
+    await summary.focus();
+    await summary.press('Enter');
+    await contents.locator('nav a').first().press('Escape');
+    assert.equal(await contents.evaluate(node=>node.open),false);
+    assert.ok(await summary.evaluate(node=>node===document.activeElement));
+    await summary.press('Space');
+  }
+  await contents.screenshot({path:join(evidence,'contents-'+width+'.jpg'),quality:90});
+  await contents.locator('a[href="#section-1"]').click();
+  await page.waitForURL(root+'work/wallenius-wilhelmsen/#section-1');
+  await page.locator('#section-1 a[href$="#independent-review"]').click();
+  await page.waitForURL(root+'ai-engineering/#independent-review');
+  assert.match(await page.locator('#independent-review').innerText(),/4,857 checks passed/);
+  await page.locator('#independent-review a[href*="gate=stale"]').click();
+  await page.waitForURL(root+'ai-engineering/?gate=stale#release-check');
+  await page.locator('#gate-status li').first().waitFor();
+  assert.equal(await page.locator('#gate-outcome').innerText(),'Outcome unverified');
   await page.goto(root+'ai-engineering/#fieldwork');
   await page.locator('#fieldwork').screenshot({path:join(evidence,'fieldwork-'+width+'.jpg'),quality:90});
   await noOverflow(page,width);
   result.phase = 'integration investigation';
   await page.goto(root);
-  await page.getByRole('link',{name:'Find the gap',exact:true}).click();
+  await page.getByRole('link',{name:'Find a missing booking',exact:true}).click();
   await page.waitForURL(root+'ai-engineering/#integration');
   const audit=page.locator('#investigate');
   await audit.waitFor();
@@ -404,11 +444,17 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await page.locator('#reset').click();
   assert.equal(await verdict.innerText(),'Hold release');
   await page.locator('#gate-status li').first().waitFor();
-  for(const [value,outcome] of [['patch','Hold release'],['recovery','Hold release'],['runtime','Deployment unverified'],['ready','Release verified']]){
+  for(const [value,outcome] of [['patch','Hold release'],['recovery','Hold release'],['runtime','Deployment unverified'],['review','Hold release'],['missing','Outcome unverified'],['stale','Outcome unverified'],['late','Outcome unverified'],['ready','Release verified'],['wrong','Pause rollout']]){
     await page.selectOption('#gate-example',value);
     assert.equal(await page.locator('#gate-outcome').innerText(),outcome);
+    assert.equal(await page.locator('#gate-link').getAttribute('href'),root+'ai-engineering/?gate='+value+'#release-check');
+    assert.equal(await page.locator('#gate-comparison').isVisible(),!['Hold release','Deployment unverified'].includes(outcome));
     await noOverflow(page,width);
   }
+  await page.reload();
+  await page.locator('#gate-status li').first().waitFor();
+  assert.equal(await page.locator('#gate-unit').innerText(),'B');
+  assert.equal(await page.locator('#gate-outcome').innerText(),'Pause rollout');
   await page.locator('#lifecycle').screenshot({path:join(evidence,'delivery-'+width+'.jpg'),quality:88});
   await page.locator('#release-check').screenshot({path:join(evidence,'release-'+width+'.jpg'),quality:88});
   await noOverflow(page,width);
@@ -443,7 +489,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await page.goto(root);
   await page.evaluate(()=>document.fonts.ready);
   result.phase = 'planning, recovery and AI experiments';
-  await press(page,'link','Try Logistics');
+  await press(page,'link','Logistics demo · Cargo Planner');
   await page.waitForURL(root+'port-call/');
   await page.locator('#alternative').waitFor();
   assert.equal(await page.locator('h1').innerText(),'Cargo Planner');
@@ -529,7 +575,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
     return api.createCase({title:'Unrelated rehearsal',musician:'Other group',message:'Two people at 13:00.',
       date:'2033-08-10',start:'13:00',durationMinutes:60,people:2,stepFree:false,reviewed:true,requestId:crypto.randomUUID()});
   });
-  await press(page,'link','Try Studio');
+  await press(page,'link','Studio demo');
   await page.waitForURL(guided);
   await heading(page,'One rehearsal in two minutes');
   await press(page,'button','Use these details and start');
@@ -658,6 +704,10 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await page.goto(root+'studio-ai/');
   await page.locator('#trace-id').filter({hasText:'Trace '}).waitFor();
   assert.equal(await page.locator('#fixture option').count(),16);
+  const comparison=page.locator('#language-results .run-comparison');
+  assert.match(await comparison.innerText(),/Norwegian/);
+  await noOverflow(page,width);
+  await page.locator('#language-results').screenshot({path:join(evidence,'languages-'+width+'.jpg'),quality:90});
   for (const key of ['original-01','original-07','original-10','probe-03']) {
     await page.locator('[data-key="'+key+'"]').click();
     assert.equal(await page.locator('#fixture').inputValue(),key);

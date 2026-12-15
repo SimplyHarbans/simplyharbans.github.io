@@ -6,13 +6,27 @@ I architected and built this system for my own delivery work. Its agents found a
 
 These public examples reproduce individual engineering decisions with fictional data. The enterprise implementation stays private.
 
+## A running build can still make the wrong promise
+
+I held a change to my delivery system after [4,857 checks passed](https://simplyharbans.github.io/ai-engineering/#independent-review). I adapted the two failure patterns into this independent forecast example. The planner can offer A. B is on hold. An answer counts only if it comes from the current page and build within two seconds.
+
+| Try a response | What a reviewer learns |
+| --- | --- |
+| [Right build, wrong unit](https://simplyharbans.github.io/ai-engineering/?gate=wrong#release-check) | A total of one looks right. The system returned B. Pause the rollout. |
+| [Earlier browser page](https://simplyharbans.github.io/ai-engineering/?gate=stale#release-check) | The response names A, but it belongs to an earlier page. The current outcome is unknown. |
+| [Late retry](https://simplyharbans.github.io/ai-engineering/?gate=late#release-check) | A arrives at 2,350 ms. The deadline has passed. Request fresh evidence. |
+| [Missing response](https://simplyharbans.github.io/ai-engineering/?gate=missing#release-check) | The version matches. No response establishes what a planner saw. |
+| [Complete result](https://simplyharbans.github.io/ai-engineering/?gate=ready#release-check) | The approved build returns only A on the current page within the deadline. |
+
+[Decision code](release.mjs) · [Boundary tests](../sdi.test.mjs) · [Compare twenty sample reads](https://simplyharbans.github.io/ai-engineering/?logic=version&release=drift#walkthrough)
+
 ## Why did the proposed fix pass the first test?
 
 [Try the review](https://simplyharbans.github.io/ai-engineering/#route-review) · [Storage keys](routes.mjs) · [Independent SQLite comparison](../routes.test.mjs)
 
 Two routes share Pier 7. A record per stop and operator preserves both routes when the operators differ. The independent reviewer tests one operator running both routes and the second update replaces the first. A record per stop and route survives the same test.
 
-Run `node --test routes.test.mjs` at the repository root on Node 24. The suite compares three keys, two arrival orders and six scenarios with an independent in-memory database implementation. All 36 comparisons check complete expected associations, including the operator. The exercise assumes one current assignment per route at a given stop and ordered updates within each route. It does not model concurrent transactions or older messages arriving late.
+Run `node --test routes.test.mjs` at the repository root on Node 24. The suite compares three keys, two arrival orders and six scenarios with an independent in-memory database implementation. All 36 comparisons check complete expected associations, including the operator. Four further comparisons run a delayed update after both routes are stored. [Roll back](https://simplyharbans.github.io/ai-engineering/?key=route&first=west&writer=rollback#route-recovery) and the old writer loses West. [Fix forward](https://simplyharbans.github.io/ai-engineering/?key=route&first=west&writer=forward#route-recovery) and both survive. The exercise assumes one current assignment per route at a given stop and ordered updates within each route. It does not model concurrent transactions or older messages arriving late.
 
 ## Investigating integration failures and testing releases
 

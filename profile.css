@@ -416,3 +416,32 @@ button{cursor:pointer}
   .case-layout aside,.cv-layout aside {order:1;width:100%;margin:0}
   .case-layout>article,.cv-layout>article {width:100%}
 }
+
+/* One native contents list, in reading order on every screen. */
+.case-contents > summary {
+  display:flex; align-items:center; gap:.75rem; min-height:44px;
+  cursor:pointer; list-style:none; overflow-wrap:anywhere;
+}
+.case-contents > summary::-webkit-details-marker {display:none}
+.case-contents > summary span {display:none}
+.case-contents > summary::after {
+  content:""; width:.5rem; height:.5rem; flex:none; margin:0 .25rem .2rem auto;
+  border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg);
+}
+.case-contents[open] > summary::after {transform:rotate(225deg); margin-block:.2rem 0}
+.case-contents > nav {margin-top:0}
+.case-contents > a {display:inline-flex; align-items:center; min-height:44px; color:var(--gold)}
+.case-contents nav a:is(:hover,:focus-visible) {color:var(--gold); text-decoration:underline}
+.case-contents :is(summary,a):focus-visible {outline:3px solid var(--gold); outline-offset:2px}
+@media screen and (max-width:800px) {
+  .case-layout > .case-index {order:0; padding:0; border:0}
+  .case-contents {background:var(--white); border:1px solid var(--line); border-radius:10px; padding:0 1rem}
+  .case-contents > summary {min-height:52px; font-size:.96rem; text-transform:none; letter-spacing:normal}
+  .case-contents > summary span {
+    display:block; margin-left:auto; color:var(--muted); font-size:.82rem; font-weight:500;
+  }
+  .case-contents > summary::after {margin-left:0}
+  .case-contents > nav {margin-top:0; border-top:1px solid var(--line)}
+  .case-contents .stack-text {margin-bottom:4px}
+  .case-contents > a {margin-bottom:8px}
+}

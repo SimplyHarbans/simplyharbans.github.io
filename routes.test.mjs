@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
-import {reviewRoutes} from './ai-engineering/routes.mjs';
+import {reviewRoutes, simulateRecovery} from './ai-engineering/routes.mjs';
 
 const both = ['North', 'West'];
 for (const [order, survivor] of [['north', 'West'], ['west', 'North']]) {
@@ -79,5 +79,60 @@ test('unknown settings cannot select a working key by accident', () => {
   }
   for (const order of ['NORTH', '', null, undefined, ['west']]) {
     assert.throws(() => reviewRoutes({key: 'route', order}), RangeError);
+  }
+});
+
+test('the next write after rollback erases an unrelated link, in either arrival order', () => {
+  const snapshot = rows => rows.map(row => [row.stop, row.route, row.operator, row.minute]);
+  const original = [['Pier 7', 'North', 'A', 600], ['Pier 7', 'West', 'A', 660]];
+  for (const [order, delayed, other, minute] of [
+    ['north', 'West', 'North', 675],
+    ['west', 'North', 'West', 615]
+  ]) {
+    const rollback = simulateRecovery({order, writer: 'rollback'});
+    const forward = simulateRecovery({order, writer: 'forward'});
+    assert.deepEqual(snapshot(rollback.before), original);
+    assert.deepEqual(snapshot(forward.before), original);
+    assert.deepEqual(rollback.update, forward.update);
+    assert.deepEqual(snapshot(rollback.after), [['Pier 7', delayed, 'A', minute]]);
+    assert.deepEqual(rollback.lost.map(row => row.route), [other]);
+    assert.deepEqual(snapshot(forward.after), original.map(row =>
+      row[1] === delayed ? ['Pier 7', delayed, 'A', minute] : row));
+    assert.deepEqual(forward.lost, []);
+  }
+});
+
+test('SQLite confirms the four recovery outcomes against the same committed rows', () => {
+  const db = new DatabaseSync(':memory:');
+  try {
+    db.exec(`CREATE TABLE schedule (
+      stop TEXT NOT NULL, route TEXT NOT NULL, minute INTEGER NOT NULL,
+      PRIMARY KEY (stop, route)
+    );
+    INSERT INTO schedule VALUES ('Pier 7', 'North', 600), ('Pier 7', 'West', 660);`);
+    const read = db.prepare('SELECT route, minute FROM schedule ORDER BY route');
+    const snapshot = () => read.all().map(({route, minute}) => [route, minute]);
+    for (const [order, route] of [['north', 'West'], ['west', 'North']]) {
+      for (const writer of ['rollback', 'forward']) {
+        db.exec('SAVEPOINT start');
+        const result = simulateRecovery({order, writer});
+        assert.deepEqual(result.before.map(row => [row.route, row.minute]), snapshot());
+        if (writer === 'rollback') {
+          db.prepare("DELETE FROM schedule WHERE stop = 'Pier 7' AND route <> ?").run(route);
+        }
+        db.prepare("UPDATE schedule SET minute = minute + 15 WHERE stop = 'Pier 7' AND route = ?").run(route);
+        assert.deepEqual(result.after.map(row => [row.route, row.minute]), snapshot());
+        db.exec('ROLLBACK TO start; RELEASE start');
+      }
+    }
+  } finally {
+    db.close();
+  }
+});
+
+test('invalid recovery choices cannot silently opt into the safe writer', () => {
+  for (const invalid of [null, undefined, false, 'all', ['forward']]) {
+    assert.throws(() => simulateRecovery({order: 'north', writer: invalid}), RangeError);
+    assert.throws(() => simulateRecovery({order: invalid, writer: 'forward'}), RangeError);
   }
 });

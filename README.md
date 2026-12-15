@@ -2,27 +2,46 @@
 
 Technical Lead & Solutions Architect · Forward Deployed Engineering · Oslo, Norway
 
-I work with customers to decide what their software must do. I lead the team that designs, builds and runs it. In 12+ years I’ve delivered systems for logistics, aviation, insurance and banking.
+I lead engineering teams from the first customer conversation through release and recovery. Over 12+ years I’ve delivered logistics, aviation, insurance and banking systems.
 
 Available for EU/UK client visits and business trips. No relocation.
 
-[Portfolio](https://simplyharbans.github.io/) · [One-minute overview](https://simplyharbans.github.io/#overview) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261215-0b4a258e) · [Engineering stack](https://simplyharbans.github.io/#stack) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
+[Portfolio](https://simplyharbans.github.io/) · [One-minute overview](https://simplyharbans.github.io/#overview) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261215-e064143a) · [Engineering stack](https://simplyharbans.github.io/#stack) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
 
 ## What failed while every service health check was green?
 
 I architected and built **[Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/)** for my work as a Technical Lead. Its AI agents found and resolved multiple integration failures. They examined 13 integration paths and checked what receiving applications actually saved. That exposed rejected bookings, gaps in schedules and missing tracking updates before customers reported them.
 
-- **Independent review.** A reviewer stopped a change to the system itself after 4,857 automated checks passed. It found two untested failure modes. I held the release until the correction passed a fresh review.
+- **[Independent AI review](https://simplyharbans.github.io/ai-engineering/#independent-review).** After 4,857 checks passed, a reviewer found that the system could still accept a browser response from a previous page or a retry past its deadline. I held the release until fresh reviewers verified both fixes.
 - **Production.** I authorised four changes across two hotfixes. The team preserved two voyages at a shared stop and corrected an inflated inventory count. I checked the results in production.
 - **Performance.** A regional forecast request fell from about two minutes to 2.9 seconds on Test data. All 69,888 weekly values matched the baseline. Separate database queries confirmed the two new totals.
 
 [Client case](https://simplyharbans.github.io/work/wallenius-wilhelmsen/) · [Architecture](https://simplyharbans.github.io/ai-engineering/#architecture) · [How a missed defect changed review](https://simplyharbans.github.io/ai-engineering/#fieldwork)
 
+### Review the engineering in five minutes
+
+Start with the [wrong equipment on the right build](https://simplyharbans.github.io/ai-engineering/?gate=wrong#release-check). Both the expected forecast and the actual response show one available unit. Only one identifies the equipment a planner can promise. Switch to [a stale response](https://simplyharbans.github.io/ai-engineering/?gate=stale#release-check) and then to [a verified result](https://simplyharbans.github.io/ai-engineering/?gate=ready#release-check).
+
+Run the same decisions from the repository root with Node.js 24 and Python 3.11 or newer. This focused suite needs no API keys, browser installation or running model.
+
+```sh
+npm run test:decisions
+```
+
+| Question | Implementation | Independent check |
+| --- | --- | --- |
+| Can we trust this observation? | [Release decision](ai-engineering/release.mjs) | [Stale, late, missing and incorrect results](sdi.test.mjs) |
+| Can the previous version still save this schedule? | [Two routes at one stop](ai-engineering/routes.mjs) | [SQLite comparison and recovery](routes.test.mjs) |
+| Did a prompt revision help both languages? | [Recorded results](https://simplyharbans.github.io/studio-ai/#language-results) | [Recomputed metrics and altered recordings](studio-ai.test.mjs) |
+| What if every billing field agrees on the wrong price? | [Booking and invoice](workspace/billing.mjs) | [Separate tariff and history checks in CI](workspace/evidence/acceptance/README.md) |
+
+[Full CI results](https://github.com/SimplyHarbans/simplyharbans.github.io/actions/workflows/portfolio.yml) · [Build and run locally](#build-and-check)
+
 ### Try the decisions with fictional data
 
 [Review a change to a shared stop](https://simplyharbans.github.io/ai-engineering/#route-review) · [Implementation](ai-engineering/routes.mjs) · [Independent SQLite tests](routes.test.mjs)
 
-Two routes share a stop. A proposed fix passes when different operators run the routes. What happens when one operator runs both? Change how each record is identified and reverse the updates. Six checks cover collisions, retries, withdrawal and reassignment.
+Two routes share a stop. A proposed fix passes when different operators run the routes. What happens when one operator runs both? Change how each record is identified and reverse the updates. Six checks cover collisions, retries, withdrawal and reassignment. Now [roll back the writer](https://simplyharbans.github.io/ai-engineering/?key=route&first=west&writer=rollback#route-recovery) and see what happens to the other route when one service runs late.
 
 [Investigate six studio bookings](https://simplyharbans.github.io/ai-engineering/#integration) · [Matching and recovery code](ai-engineering/integration.mjs) · [Tests](integration.test.mjs) · [Why totals mislead](https://simplyharbans.github.io/blog/receipt-gap/)
 

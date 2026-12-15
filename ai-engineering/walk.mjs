@@ -1,5 +1,5 @@
 import {lessons,latency} from '../field-guide/paths.mjs';
-import {choices,defaults,simulate} from './decision.mjs?v=3';
+import {choices,defaults,simulate} from './decision.mjs?v=4';
 const get=id=>document.getElementById(id);
 const form=get('inputs');
 const params=new URLSearchParams(location.search);

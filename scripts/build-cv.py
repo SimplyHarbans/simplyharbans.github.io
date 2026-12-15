@@ -185,8 +185,9 @@ def leadership(cv):
         "Two queries passed isolated tests but failed in the application. Our <b>new review check flagged both on "
         "replay</b>. Engineers now show the application run or disclose the remaining risk.")
     cv.point(
-        "An <b>independent AI reviewer</b> found two failure modes after <b>4,857 checks passed</b> on a change to my "
-        "delivery system. I held the release until the corrected version passed a fresh review.")
+        "After <b>4,857 checks passed</b>, an " + link("independent AI reviewer", "ai-engineering/#independent-review") +
+        " caught a stale browser response and a retry accepted after its deadline. "
+        "I held the release until a fresh review confirmed both fixes.")
     cv.y -= 3
     cv.paragraph("<b>Delivery outcomes and production decisions</b>", size=10.7, leading=14.4, gap=5, color=BLUE)
     cv.point(
@@ -263,7 +264,7 @@ def experience(cv):
                  "(lesson planning and notifications) and Vowels (orders, inventory and PayPal payments).", gap=8)
     cv.y -= 4
     cv.section("Independent engineering", "Public demonstrations with fictional data")
-    cv.paragraph(link("Timbre Studio", "studio-ai/") +
+    cv.paragraph(link("Timbre Studio", "studio-ai/#language-results") +
                  "  ·  I built a Java 21 booking service with Spring Security, Spring AI and local inference. "
                  "On 16 tuning examples, revising the review prompt improved correct drafts from 4/8 to 6/8. "
                  "Both runs withheld all eight unsuitable requests.")

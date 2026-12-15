@@ -33,6 +33,17 @@ button:hover,button[aria-pressed=true]{background:#d9eee9;color:var(--gold);bord
 .inspector .note,details{padding:19px var(--pad);border-top:1px solid var(--line)}
 summary{color:var(--gold);cursor:pointer}
 details p,.launch p{margin-top:14px}
+.review-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,72px)}
+.review-comparison strong{color:var(--ink)}
+.run-comparison{width:100%;margin-top:14px;border-collapse:collapse;table-layout:fixed;font-size:.91rem;line-height:1.45;font-variant-numeric:tabular-nums}
+.run-comparison caption{text-align:left;font-weight:600;padding-bottom:10px}
+.run-comparison :is(th,td){padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;overflow-wrap:anywhere}
+.run-comparison th:first-child{text-align:left;width:54%;font-weight:500}
+.run-comparison thead{background:var(--raised)}
+.run-comparison td:last-child{font-weight:650;color:#076758}
+#workload-note{font-size:.85rem;line-height:1.55}
+@media(max-width:850px){.review-comparison{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){.run-comparison{font-size:.83rem}.run-comparison :is(th,td){padding:8px 3px}.run-comparison th:first-child{width:51%}}
 .launch{margin-block:clamp(38px,6vw,96px)}
 .launch h2{margin:10px 0 18px}
 .launch p.note{font-size:.87rem;color:var(--muted)}

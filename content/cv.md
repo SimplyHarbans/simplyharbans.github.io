@@ -43,7 +43,7 @@ Java 17 · Spring Boot 3 · Angular 17 · Azure Container Apps · Azure SQL · K
 #### Software Delivery Intelligence in practice
 
 - **Architecture.** I connected work items, repositories, pipelines, database and browser checks through structured tools and MCP. A code graph helps agents trace impact. A separate reviewer tests assumptions against the customer’s rule.
-- **Independent challenge.** An AI reviewer rejected a change to my delivery system after 4,857 automated checks passed. It found two missing scenarios. I held release until the correction passed fresh review.
+- **Independent challenge.** An [independent AI reviewer](../ai-engineering/#independent-review) caught two defects after 4,857 checks passed. My delivery system could accept a response from an earlier browser page or a retry after its deadline. I held the release until fresh reviewers verified both fixes.
 - **Improving the review.** After two queries failed inside the application, we added a detector for changed queries. It flagged both on replay. Reviews now surface the scope tested through the application and any remaining risk.
 - **Delivery.** The agents traced a stale schedule to the order of Java and SQL operations and implemented the fix. I reviewed the failing and passing regression tests, checked the stored records and submitted the change. The team merged it and QA confirmed the fix.
 

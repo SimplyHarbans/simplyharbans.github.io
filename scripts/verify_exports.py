@@ -8,14 +8,52 @@ import sys
 import tempfile
 
 
-def run(checker, source, verdict):
+def run(checker, source, verdict, reason=None):
     result = subprocess.run([sys.executable, '-I', '-B', str(checker), str(source)],
                             capture_output=True, text=True, timeout=15)
     review = json.loads(result.stdout)
-    if (review.get('verdict') != verdict or result.returncode != {'PASS': 0, 'HOLD': 1}[verdict]
+    if (review.get('verdict') != verdict or result.returncode != {'PASS': 0, 'HOLD': 1, 'INCOMPLETE': 2}[verdict]
             or review.get('inputSha256') != hashlib.sha256(source.read_bytes()).hexdigest()):
         raise SystemExit(f'{source.name} expected {verdict}, got {review}')
-    print(source.name, verdict, review['inputSha256'])
+    if verdict == 'PASS':
+        if (review.get('room'), review.get('durationMinutes'), review.get('expectedOre')) != ('Cedar', 120, 54000):
+            raise SystemExit(f'{source.name} did not verify the two-hour Cedar tariff')
+    elif not any(message.startswith(reason) and (verdict != 'HOLD' or 'expected 54000' in message)
+                 for message in review['reasons']):
+        raise SystemExit(f'{source.name} returned {verdict} for an unexpected reason: {review["reasons"]}')
+    print(source.name, verdict, review['inputSha256'], review['reasons'][0])
+
+
+def check_booking(checker, source, tmp, width):
+    run(checker, source, 'PASS')
+    original = source.read_text(encoding='utf-8')
+
+    def control(name, doc, verdict, reason):
+        changed = tmp / f'{name}-{width}.json'
+        changed.write_text(json.dumps(doc), encoding='utf-8')
+        run(checker, changed, verdict, reason)
+
+    # Three matching billing numbers still contradict the saved booking.
+    doc = json.loads(original)
+    for field in ('approvedOre', 'registerOre', 'invoiceOre'):
+        doc['billing'][field] = 33000
+    control('wrong-price', doc, 'HOLD', 'billing.approvedOre')
+
+    # Now even the quote, booking and exported room price agree with the error.
+    # The reviewer has its own Cedar tariff and must reject the quote itself.
+    doc['quote']['amountOre'] = doc['booking']['amountOre'] = 33000
+    cedar, = (room for room in doc['rooms'] if room['id'] == 'cedar')
+    cedar.update(hourlyOre=16500, amountOre=33000)
+    for event in doc['events']:
+        if event['type'] in ('quote_created', 'quote_revised'):
+            event['detail'] = event['detail'].replace('NOK 540', 'NOK 330')
+    control('copied-tariff', doc, 'HOLD', 'quote.amountOre')
+
+    # Start again with correct prices. A CLOSED flag cannot establish sign-off.
+    doc = json.loads(original)
+    if doc['events'].pop()['type'] != 'case_closed':
+        raise SystemExit(f'{source.name} lacks a final closure event')
+    control('missing-signoff', doc, 'INCOMPLETE', 'History does not yet establish')
 
 
 if __name__ == '__main__':
@@ -34,10 +72,4 @@ if __name__ == '__main__':
                     raise SystemExit('Recorded export changed')
             else:
                 source, = Path('test-results/guided-demo').rglob(f'case-{width}.json')
-            run(checker, source, 'PASS')
-            doc = json.loads(source.read_text())
-            for field in ['approvedOre', 'registerOre', 'invoiceOre']:
-                doc['billing'][field] = 33000
-            changed = Path(tmp) / f'wrong-price-{width}.json'
-            changed.write_text(json.dumps(doc))
-            run(checker, changed, 'HOLD')
+            check_booking(checker, source, Path(tmp), width)

@@ -41,3 +41,27 @@ test('the stack distinguishes insurance data ingestion from messaging and packag
   assert.match(stack, /Java relay from IBM MQ to Azure Service Bus/);
   assert.match(stack, /Python[^<]*Maven packages to GitHub Packages/);
 });
+
+test('the opening gives reviewers direct paths from each claim to its evidence',()=>{
+  const results=section('investigation');
+  const ai=read('ai-engineering/index.html');
+  const engagement=read('work/wallenius-wilhelmsen/index.html');
+  const model=read('studio-ai/index.html');
+  assert.match(home,/<title>Harbans Singh Grewal · Forward Deployed Engineering/);
+  assert.match(home,/class="hero-copy"[\s\S]*?href="https:\/\/github.com\/SimplyHarbans"/);
+  assert.match(results,/4,857 checks passed/);
+  assert.ok(results.includes('href="ai-engineering/#independent-review"'));
+  assert.ok(engagement.includes('href="../../ai-engineering/#independent-review"'));
+  const review=ai.split('id="independent-review"')[1].split('</h2>')[1].split('</div>')[0];
+  assert.match(review,/browser response/);
+  assert.match(review,/retry.*deadline/);
+  assert.match(review,/gate=stale#release-check/);
+  assert.ok(results.includes('work/wallenius-wilhelmsen/#section-4'));
+  const benchmark=engagement.split('id="section-4"')[1].split('</section>')[0];
+  for(const text of [results,benchmark]) {
+    assert.match(text,/69,888/);
+    assert.match(text,/Test data/);
+  }
+  assert.ok(home.includes('studio-ai/#language-results'));
+  assert.match(model,/id="language-results"[\s\S]*class="run-comparison"/);
+});

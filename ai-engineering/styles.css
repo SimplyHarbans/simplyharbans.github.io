@@ -152,3 +152,15 @@
 .gate-card [data-state=Hold]{color:#934219}
 .gate-card,.ai-sequence{box-shadow:0 10px 28px #16343508}
 @media(max-width:760px){.ai-page .ai-intro h1{font-size:clamp(2rem,9.7vw,3.65rem);line-height:1.08}.ai-intro .ai-lead{margin-top:18px;font-size:1.035rem}.ai-ownership h2{font-size:1.5rem}}
+
+.ai-ownership p + p {margin-top:12px}
+#independent-review:target {border-color:var(--gold)}
+.release-check {align-items:start}
+.release-check .walk-links {margin-top:16px}
+.gate-card [data-state=Hold] {color:#93450c;font-weight:650}
+.gate-compare {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 0;background:#f1f5fc;padding:16px;border-radius:9px}
+.gate-compare dt {font-size:.85rem;color:var(--muted)}
+.gate-compare dd {margin:0;font-weight:640;font-variant-numeric:tabular-nums}
+.gate-compare div:last-child {grid-column:1/-1;border-top:1px solid #cbd9ee;padding-top:10px;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 8px}
+.gate-compare div:last-child dd {font-size:.9rem}
+@media(max-width:520px){.release-check select {font-size:1rem}.gate-card {padding:17px}}

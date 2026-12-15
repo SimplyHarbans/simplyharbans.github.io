@@ -9,7 +9,7 @@ BASE = "https://simplyharbans.github.io/"
 LINKEDIN = "https://www.linkedin.com/in/harbans-singh-grewal-19081991/"
 GITHUB = "https://github.com/SimplyHarbans"
 BRAND_DIR = "assets/branding/"
-PROFILE_CSS = "profile.css?v=17"
+PROFILE_CSS = "profile.css?v=18"
 CV_PDF = "Harbans-Grewal-CV.pdf?v=20261215-" + sha256((ROOT/"Harbans-Grewal-CV.pdf").read_bytes()).hexdigest()[:8]
 
 # Keep the index scoped to public landing pages and this build’s reviewed writing.
@@ -102,15 +102,16 @@ for path in ("ai-engineering/", "port-call/"):
 
 def shell(title, description, body, *, depth=0, path="", script="", cls=""):
     rel="../"*depth
+    display_title = f"{title} · Harbans Singh Grewal" if path else f"Harbans Singh Grewal · {title}"
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)} · Harbans Singh Grewal</title>
+<title>{e(display_title)}</title>
 <meta name="description" content="{e(description)}"><meta name="theme-color" content="#f8faf8">
-<link rel="canonical" href="{BASE+path}"><meta property="og:title" content="{e(title)} · Harbans Singh Grewal">
+<link rel="canonical" href="{BASE+path}"><meta property="og:title" content="{e(display_title)}">
 <meta property="og:image" content="{BASE}assets/branding/harbans-grewal.jpg"><meta property="og:image:alt" content="Harbans Singh Grewal">
 <meta property="og:description" content="{e(description)}"><meta property="og:type" content="{'article' if cls=='field-article' else 'website'}"><meta property="og:url" content="{BASE+path}">
 <link rel="icon" href="{rel}{BRAND_DIR}mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="{rel}{PROFILE_CSS}"><link rel="stylesheet" href="{rel}{BRAND_DIR}brand.css?v=7">
-<script type="module" src="{rel}profile.mjs?v=3"></script>{script}
+<script type="module" src="{rel}profile.mjs?v=4"></script>{script}
 </head><body class="{cls}"><a class="skip" href="#main">Skip to content</a>
 {site_header(path, rel)}
 <main id="main">{body}</main>
@@ -146,7 +147,9 @@ for n,r in enumerate(eng):
     for k,s in enumerate(r["sections"]):
         content="".join("<p>"+inline(p)+"</p>" for p in s.get("paragraphs",[]))
         if s.get("bullets"): content+="<ul>"+"".join("<li>"+inline(b)+"</li>" for b in s["bullets"])+"</ul>"
-        sections.append(f'<section id="section-{k}" class="case-section"><h2>{e(s["heading"])}</h2>{content}</section>')
+        sections.append(f'<section id="section-{k}" class="case-section" tabindex="-1"><h2>{e(s["heading"])}</h2>{content}</section>')
+    chapter_links = "".join(f'<a href="#section-{k}">{e(s["heading"])}</a>' for k,s in enumerate(r["sections"]))
+    link_count = len(sections) + int(bool(exercise_link))
     outcomes=""
     if r.get("outcomes"):
         outcomes='<div class="case-outcomes">'+"".join(f'<article><strong>{e(o["value"])}</strong><h3>{e(o["label"])}</h3><p>{e(o["detail"])}</p></article>' for o in r["outcomes"])+'</div>'
@@ -157,8 +160,10 @@ for n,r in enumerate(eng):
     nextcase=eng[(n+1)%len(eng)]
     body=f'''<div class="wrap case-top"><a class="back" href="../../#work">All work</a><p class="eyebrow">{e(contexts[r["slug"]])}</p>
 <h1>{e(r["client"])}</h1><p class="case-role">{e(r["role"])}</p><p class="case-lead">{e(r["lead"])}</p>{outcomes}<a class="case-try" href="{explore}">Public exercise · {primary[1]} ↗</a></div>
-<div class="wrap case-layout"><aside class="case-index"><p class="eyebrow">On this page</p><nav aria-label="On this page">{"".join(f'<a href="#section-{k}">{e(s["heading"])}</a>' for k,s in enumerate(r["sections"]))}{exercise_link}</nav>
-<h3>Technology in context</h3><p class="stack-text">{e(" · ".join(r["stack"]))}</p><a href="../../{CV_PDF}">Download the CV</a></aside>
+<div class="wrap case-layout"><aside class="case-index"><details class="case-contents">
+<summary class="eyebrow">On this page<span aria-hidden="true">{link_count} sections</span></summary>
+<nav aria-label="On this page">{chapter_links}{exercise_link}</nav>
+<h3>Technology in context</h3><p class="stack-text">{e(" · ".join(r["stack"]))}</p><a href="../../{CV_PDF}">Download the CV</a></details></aside>
 <article>{"".join(sections)}<p class="evidence-note">{e(r["boundary"])}</p>{exercise}
 <section class="case-section"><h2>Related public work</h2><p>These independent examples use synthetic data.</p><p><a href="{demo_url}">{action} ↗</a></p><p><a href="../../{article}">{label} ↗</a></p>{companion}</section></article></div>
 <section class="wrap next-case"><p class="eyebrow">Continue through the work</p><h2><a href="../{e(nextcase["slug"])}/"><span>{e(nextcase["client"])}</span><span class="next-arrow" aria-hidden="true">↗</span></a></h2><a class="button secondary" href="../../ai-engineering/">Explore AI engineering</a></section>'''
@@ -195,7 +200,7 @@ teasers={
 case_rows=[]
 for r in eng[:4]:
     title,desc=teasers[r["slug"]]
-    case_rows.append(f'''<article class="work-row"><div><p class="eyebrow">{e(contexts[r["slug"]])}</p><h3><a href="work/{r["slug"]}/">{e(r["client"])}</a></h3><p class="work-role">{e(title)}</p></div><div><p>{e(desc)}</p><a class="text-link" href="work/{r["slug"]}/" aria-label="Read about {e(r['client'])}">Read the case <span aria-hidden="true">↗</span></a></div></article>''')
+    case_rows.append(f'''<article class="work-row"><div><p class="eyebrow">{e(contexts[r["slug"]])}</p><h3><a href="work/{r["slug"]}/">{e(r["client"])}</a></h3><p class="work-role">{e(title)}</p></div><div><p>{e(desc)}</p><a class="text-link" href="work/{r["slug"]}/" aria-label="Read the case for {e(r['client'])}">Read the case <span aria-hidden="true">↗</span></a></div></article>''')
 sound='''<figure class="art" aria-label="Interactive steel instrument"><div class="instrument"><div class="plate" aria-hidden="true"></div><div id="pan" role="group" aria-label="Choose a note"><canvas id="steel" aria-hidden="true"></canvas></div></div><figcaption><button type="button" id="toggle" aria-pressed="false"><span id="playtext">Play piece</span></button><span id="tone" aria-live="polite">D Kurd</span></figcaption></figure>'''
 from build_blog import build_blog
 articles=build_blog(ROOT,shell,write,markdown)
@@ -208,10 +213,10 @@ body = ((ROOT/"templates/home.html").read_text()
         .replace("{{ARC}}", (ROOT/"templates/arc.html").read_text())
         .replace("{{SOUND}}", sound)
         .replace("{{CV_PDF}}", CV_PDF))
-write("index.html", shell("Forward deployed engineering · Technical Lead & Solutions Architect",
+write("index.html", shell("Forward Deployed Engineering & AI Systems",
     "Harbans Singh Grewal, Technical Lead and Solutions Architect in Oslo. I built Software Delivery Intelligence to detect and fix failures that service health checks miss.",
     body, cls="portfolio-home",
-    script='<link rel="stylesheet" href="home.css?v=20"><link rel="stylesheet" href="arc.css?v=1">'
+    script='<link rel="stylesheet" href="home.css?v=21"><link rel="stylesheet" href="arc.css?v=1">'
            '<link rel="stylesheet" href="overview.css?v=2"><script type="module" src="music.mjs?v=12"></script>'))
 
 cv=(ROOT/"content/cv.md").read_text()
@@ -233,7 +238,7 @@ for slug,title,desc in [
         script='<link rel="stylesheet" href="../learning.css?v=3"><script type="module" src="./app.mjs?v=4"></script>'))
 
 from build_studio import studio
-write("studio-ai/index.html",shell("Timbre · Inference traces","Inspect a Spring AI booking decision, compare English and Norwegian model traces and run a private authenticated studio.",studio(ROOT),depth=1,path="studio-ai/",script='<link rel="stylesheet" href="style.css?v=12"><script type="module" src="traces.mjs?v=3"></script>'))
+write("studio-ai/index.html",shell("Timbre · Inference traces","Inspect a Spring AI booking decision, compare English and Norwegian model traces and run a private authenticated studio.",studio(ROOT),depth=1,path="studio-ai/",script='<link rel="stylesheet" href="style.css?v=13"><script type="module" src="traces.mjs?v=3"></script>'))
 
 entries = "\n".join(f"  <url><loc>{e(BASE + path)}</loc></url>" for path in sorted(public_pages))
 write("sitemap.xml", f'''<?xml version="1.0" encoding="UTF-8"?>

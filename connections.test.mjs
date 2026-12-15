@@ -76,7 +76,9 @@ test('the introduction describes the system independently of the client example'
   const cv=readFileSync('content/cv.md','utf8');
   for (const intro of [home.split('class="clients"')[0], ai.split('class="ai-ownership"')[0], cv.split('## Highlighted projects')[0]]){
     assert.match(intro,/Software Delivery Intelligence/);
-    assert.doesNotMatch(intro,/WalWil|Wallenius|Wilhelmsen/i);
+    // The benchmark links to the named case, while the introduction describes
+    // the system across projects. Test the wording independently of the URL.
+    assert.doesNotMatch(intro.replaceAll('href="work/wallenius-wilhelmsen/#section-4"', ''),/WalWil|Wallenius|Wilhelmsen/i);
   }
   assert.match(home,/work\/wallenius-wilhelmsen\/">Wallenius Wilhelmsen/);
 });

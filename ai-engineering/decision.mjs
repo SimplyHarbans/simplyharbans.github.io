@@ -1,6 +1,6 @@
 // One synthetic tenant, a complete window and a monotonic sequence per unit.
 // Incomplete windows are a reconciliation problem, never an implicit release.
-import {reference,changes,assessRelease} from './release.mjs?v=2';
+import {deployment,changes,assessDeployment} from './release.mjs?v=3';
 
 export const choices = {
   source: ['approved','stale','conflict'],
@@ -80,8 +80,8 @@ export function simulate(input){
   const p95=sample.map(x=>x.latencyMs).sort((a,b)=>a-b)[Math.ceil(.95*sample.length)-1];
   const errors=sample.filter(x=>x.wrong).length;
   // A supplied build record and a passed forecast test are different facts.
-  const evidence={...reference,...changes[release],regression:suite.every(t=>t.pass)};
-  const review=assessRelease(evidence);
+  const evidence={...deployment,...changes[release],regression:suite.every(t=>t.pass)};
+  const review=assessDeployment(evidence);
   function check(stage,ok,detail,remedy){
     const status=checks.some(x=>x.status==='Hold')?'Pending':ok?'Pass':'Hold';
     checks.push({stage,status,detail:status==='Pending'?'Waiting for earlier evidence.':ok?detail:remedy});
@@ -95,7 +95,7 @@ export function simulate(input){
   const failure=suite.find(t=>!t.pass);
   check('Regression suite',!failure,'All five acceptance cases pass.',(failure?.name??'')+' failed. Keep the counterexample and correct the projection.');
   check('Release approval',review.outcome!=='Hold release','Review, recovery plan and human approval cover '+evidence.proposed+'.',review.reason);
-  check('Deployment identity',review.outcome==='Release verified','The target reports '+evidence.observed+'.',review.reason);
+  check('Deployment identity',review.outcome==='Build confirmed','The target reports '+evidence.observed+'.',review.reason);
   check('Canary',!errors && p95<=250,'20 sample reads, zero false promises and p95 '+p95+' ms.',
     errors?'One false promise in 20 reads. Stop expansion and reconcile the affected unit.':'p95 is '+p95+' ms against 250 ms. Pause expansion and investigate the slow path.');
   const stop=checks.find(x=>x.status==='Hold');

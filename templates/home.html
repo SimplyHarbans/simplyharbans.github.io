@@ -4,32 +4,41 @@
    <p class="discipline">Senior forward deployed engineering <span>Oslo, Norway · 12+ years in software</span></p>
    <h1 id="name">Harbans Singh <br>Grewal</h1>
    <p class="position">Technical Lead &amp; Solutions Architect</p>
-   <p class="hero-lead">I architected and built Software Delivery Intelligence. Its AI agents found and resolved multiple integration failures while every service health check was green. I lead the work from customer discovery through production release and recovery.</p>
+   <p class="hero-lead">I architected and built Software Delivery Intelligence. Its AI agents found and resolved multiple integration failures while every service health check was green. I lead engineering teams from customer discovery through production release and recovery.</p>
    <p class="mission"><a href="#overview" aria-label="One-minute overview">1-min overview</a><a href="#demos">Demos &amp; code</a><a href="#stack">Tech stack</a></p>
    <div class="actions">
-    <a class="button" href="cv/">Read my CV</a>
-    <a class="button secondary" href="workspace/#/demo">Try Studio</a>
-    <a class="button secondary" href="port-call/">Try Logistics</a>
-    <a class="button secondary" href="banking/">Try Banking</a>
+    <a class="button" href="ai-engineering/">AI case study</a>
+    <a class="button secondary" href="cv/">Read my CV</a>
+    <a class="button secondary" href="https://github.com/SimplyHarbans">GitHub <span aria-hidden="true">↗</span></a>
    </div>
   </div>
   <div class="signature">
    <img class="portrait" src="assets/branding/harbans-grewal.jpg" width="397" height="397" fetchpriority="high" alt="Harbans Singh Grewal">
    <a href="#sound" class="studio-link">Hear The Arc of Remembering ↓</a>
   </div>
-  <div class="selected-case" id="investigation">
-   <h2><a href="ai-engineering/">Software Delivery Intelligence <span aria-hidden="true">↗</span></a></h2>
-   <p>Across 13 integration paths, the system checked what customers could actually do. It caught rejected bookings, gaps in schedules and missing tracking updates.</p>
-   <div class="snapshot" role="group" aria-label="Regional forecast backend benchmark on Test data">
-    <span>Forecast on Test data</span><span><b>~2 min → 2.9 s</b></span><span><b>69,888</b> values unchanged</span>
+  <section class="selected-case" id="investigation" aria-labelledby="results-heading">
+   <div class="case-heading">
+    <h2 id="results-heading"><a href="ai-engineering/">Software Delivery Intelligence <span aria-hidden="true">↗</span></a></h2>
+    <div class="case-jumps"><a href="ai-engineering/#route-review">Test a route fix <span aria-hidden="true">↗</span></a><a href="ai-engineering/#architecture">Architecture <span aria-hidden="true">↗</span></a></div>
    </div>
-   <div class="decision-links">
-    <a href="ai-engineering/#fieldwork">Read the case <span aria-hidden="true">↗</span></a>
-    <a href="ai-engineering/#route-review">Try the review</a>
-    <a href="ai-engineering/#architecture">Architecture</a>
-    <a href="ai-engineering/#integration">Find the gap <span aria-hidden="true">↗</span></a>
+   <div class="case-findings">
+    <article>
+     <h3>13 integration paths</h3>
+     <p>Updates to existing bookings kept the dashboard busy while new bookings failed. My agents traced the gap before a customer reported it.</p>
+     <div><a href="ai-engineering/#fieldwork">Investigation</a><a href="ai-engineering/#integration">Find a missing booking</a></div>
+    </article>
+    <article>
+     <h3>4,857 checks passed</h3>
+     <p>I held the release when an independent AI reviewer caught a stale browser response and a retry that could succeed after its deadline.</p>
+     <div><a href="ai-engineering/#independent-review">Review findings</a><a href="ai-engineering/?gate=stale#release-check">Test a stale response</a></div>
+    </article>
+    <article>
+     <h3>~2 min <span aria-hidden="true">→</span><span class="time-word"> to </span> 2.9 s</h3>
+     <p>We removed repeated database reads from a regional forecast. On Test data, the faster API returned all 69,888 weekly values unchanged.</p>
+     <div><a href="work/wallenius-wilhelmsen/#section-4">How we verified the forecast</a></div>
+    </article>
    </div>
-  </div>
+  </section>
  </div>
 </section>
 
@@ -154,11 +163,12 @@
    <h2>Where would you let the model act?</h2>
    <p>I tested two Qwen models through Spring AI on 11 English and Norwegian enquiries. Both missed a clear Norwegian request. I kept staff approval mandatory.</p>
    <p>I then added five examples and a second review pass. Revising the reviewer prompt raised correct drafts from four to six out of eight clear requests. Both runs withheld all eight unsuitable requests. I used this set for tuning. Performance on new requests is still unknown.</p>
-   <a class="button" href="ai-engineering/#evaluation">Inspect model outputs ↗</a>
+   <a class="button" href="studio-ai/#language-results">Compare English and Norwegian results ↗</a>
   </div>
   <div class="routes">
    <p class="eyebrow"><a href="lab/">AI lab ↗</a></p>
-   <a href="studio-ai/"><strong>Book it or cancel it? ↗</strong><span>Inspect 16 traces, then run the authenticated Spring Boot app with a live model.</span></a>
+   <a href="studio-ai/#traces"><strong>Book it or cancel it? ↗</strong><span>Inspect the model’s responses to 16 enquiries across three runs.</span></a>
+   <a href="ai-engineering/#evaluation"><strong>Does a larger model help? ↗</strong><span>Compare the two models on the original 11 enquiries.</span></a>
    <a href="lab/#cache"><strong>Can we reuse yesterday’s answer? ↗</strong><span>Change the similarity threshold and count false hits.</span></a>
    <a href="lab/#retrieval"><strong>Which document has authority? ↗</strong><span>See what happens when a memo contradicts a permit.</span></a>
    <a href="lab/#judge"><strong>Would you trust the judge? ↗</strong><span>Score a pair and compare it with recorded model verdicts.</span></a>

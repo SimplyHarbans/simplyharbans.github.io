@@ -44,7 +44,7 @@
             "I connected Azure DevOps, Git, build pipelines, SQL and browser checks through structured tools and the Model Context Protocol (MCP). The system follows dependencies across repositories, coordinates parallel investigations and assigns a separate reviewer to challenge the implementation against the agreed business rule.",
             "**A review we had to improve.** Two forecast queries slipped through. The SQL ran in isolation and the service tests used a substitute for the database. The application handled parameters differently, and a failure only appeared when a user could see every location.",
             "We changed the review process. The system now flags affected queries and asks for an application run at the widest relevant scope, or an explicit account of the remaining risk. It caught both original changes on replay. On the next review, we checked a full-scope run through the application and verified the deployed Test build in the browser.",
-            "[See why I held a change to the delivery system itself after 4,857 automated checks passed](../../ai-engineering/#architecture)."
+            "[See why I held a change to the delivery system itself after 4,857 automated checks passed](../../ai-engineering/#independent-review)."
           ]
         },
         {

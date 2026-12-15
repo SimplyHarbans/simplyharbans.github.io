@@ -4,25 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8faf8">
-  <title>AI engineering · Software Delivery Intelligence · Harbans Singh Grewal</title>
+  <title>Software Delivery Intelligence · Harbans Singh Grewal</title>
   <meta name="description" content="Harbans Grewal built an AI system that found and resolved multiple integration failures while every service health check was green. Explore its architecture and try an independent review.">
   <link rel="canonical" href="https://simplyharbans.github.io/ai-engineering/">
-  <meta property="og:title" content="AI engineering · Harbans Singh Grewal">
-  <meta property="og:description" content="End-to-end enterprise software delivery, from the business rule and agent implementation to human release approval and runtime verification.">
+  <meta property="og:title" content="Software Delivery Intelligence · Harbans Singh Grewal">
+  <meta property="og:description" content="Harbans Grewal built an AI system that found and resolved multiple integration failures while every service health check was green. Explore its architecture and try an independent review.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://simplyharbans.github.io/assets/branding/harbans-grewal.jpg">
   <meta property="og:image:alt" content="Harbans Singh Grewal">
   <meta property="og:url" content="https://simplyharbans.github.io/ai-engineering/">
   <link rel="icon" href="../assets/branding/mandala.png?v=royal1" type="image/png">
   <link rel="stylesheet" href="../assets/branding/brand.css?v=7">
-  <link rel="stylesheet" href="../profile.css?v=17">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="../profile.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=13">
   <script type="module" src="investigate.mjs?v=4"></script>
   <script type="module" src="app.mjs?v=7"></script>
   <link rel="stylesheet" href="walk.css?v=5">
-  <script type="module" src="walk.mjs?v=5"></script>
-  <link rel="stylesheet" href="fieldwork.css?v=1">
-  <script type="module" src="route-review.mjs?v=1"></script>
+  <script type="module" src="release-panel.mjs?v=1"></script>
+  <script type="module" src="walk.mjs?v=6"></script>
+  <link rel="stylesheet" href="fieldwork.css?v=2">
+  <script type="module" src="route-review.mjs?v=2"></script>
 </head>
 <body class="ai-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -59,11 +60,12 @@
           <p class="ai-lead">I architected and built Software Delivery Intelligence to run engineering work from the first customer question through production verification. Its AI agents found and resolved multiple integration failures while every service health check was green. I own the release and recovery decisions.</p>
           <div class="actions"><a class="button" href="#fieldwork">See the results ↓</a><a href="#route-review">Try an independent review ↓</a><a href="#architecture">Explore the architecture ↓</a></div>
         </div>
-        <div class="ai-ownership">
+        <div class="ai-ownership" id="independent-review">
           <div class="author-lockup"><img src="../assets/branding/harbans-grewal.jpg" width="62" height="62" alt=""><div><strong>Harbans Singh Grewal</strong><p class="eyebrow">AI Systems Architect &amp; Delivery Lead</p></div></div>
           <h2>Why I held a release after 4,857 checks passed</h2>
-          <p>A proposed change to my own delivery system passed every automated check. Independent review found two scenarios the tests had missed. We corrected the change, reviewed it again and only then did I authorise release.</p>
-          <a href="#architecture">How independent review works ↗</a>
+          <p>An independent AI reviewer found two ways my delivery system could accept the wrong evidence. A browser response could arrive after the user had changed pages. A retry could succeed after its deadline.</p>
+          <p>I held the release until the team fixed both cases and fresh reviewers checked the changes.</p>
+          <a href="?gate=stale#release-check">Test a stale response ↗</a>
         </div>
       </div>
       <nav class="ai-sections" aria-label="AI engineering evidence">
@@ -130,8 +132,36 @@
             <a id="route-link" href="#route-review">Link to this result ↗</a>
           </div>
         </div>
+        <div id="route-recovery" class="route-demo route-recovery" hidden>
+          <div class="route-scenarios">
+            <p class="eyebrow">Fictional recovery test</p>
+            <h3>Is it safe to roll back?</h3>
+            <p id="recovery-change"></p>
+            <fieldset aria-describedby="recovery-change">
+              <legend>Which version handles the next update?</legend>
+              <div class="route-keys">
+                <label><input type="radio" name="route-writer" value="rollback" checked><span>Roll back</span></label>
+                <label><input type="radio" name="route-writer" value="forward"><span>Fix forward</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="route-result">
+            <dl id="recovery-times" aria-label="Pier 7 schedule before and after the update"></dl>
+            <template id="recovery-row">
+              <div>
+                <dt></dt>
+                <dd><span class="result-to">Before </span><time></time><span aria-hidden="true">→</span><span class="result-to"> After </span><strong></strong></dd>
+              </div>
+            </template>
+            <div role="status" aria-atomic="true">
+              <h3 id="recovery-verdict"></h3>
+              <p id="recovery-explanation"></p>
+            </div>
+            <a id="recovery-link" href="#route-recovery">Link to this recovery test <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
         <noscript><p>A single operator can run two routes. With a row per stop and operator, the second update overwrites the first. A row per stop and route preserves both.</p></noscript>
-        <p class="ai-small">This browser exercise runs deterministic code with fictional data. The independent test suite repeats all 36 combinations in SQLite. The real release also required a database migration and a recovery decision.</p>
+        <p class="ai-small">This browser exercise runs deterministic code with fictional data. Independent SQLite tests cover all 36 checks and four recovery outcomes. Pass all six checks to test a rollback. The real release also required a database migration and a recovery decision.</p>
         <div class="walk-links"><a href="../work/wallenius-wilhelmsen/#section-3">Read the production decision ↗</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/ai-engineering/routes.mjs">Review the code ↗</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/routes.test.mjs">SQLite cross-check ↗</a></div>
       </div>
     </section>
@@ -310,9 +340,14 @@
       <div>
         <p class="eyebrow">Interactive exercise · Synthetic release</p>
         <h2>Would you ship this build?</h2>
-        <p>Start with a late patch. Reviewers signed off on version 42 and a new change creates version 43. Does the earlier approval still count? Change the scenario to test a different release decision.</p>
+        <p>A planner can promise unit A. Unit B is on hold. Both forecasts show one available unit, but only one names the right equipment. Would you expand the rollout?</p>
         <label for="gate-example">Release scenario</label>
         <select id="gate-example">
+          <option value="wrong" selected>Right build, wrong unit</option>
+          <option value="stale">Reply from an earlier page</option>
+          <option value="late">Retry after the deadline</option>
+          <option value="missing">No forecast response</option>
+          <option value="review">Independent review missing</option>
           <option value="patch">Patch changed after review</option>
           <option value="regression">Regression fails</option>
           <option value="recovery">Rollback breaks the new schema</option>
@@ -320,10 +355,16 @@
           <option value="runtime">Different build at runtime</option>
           <option value="ready">All evidence matches</option>
         </select>
-        <p class="ai-small">This browser exercise illustrates the release rules with fictional build IDs. It has no client connection. <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/ai-engineering/release.mjs">Inspect the decision code ↗</a></p>
+        <p class="ai-small">The check requires a response from the current page (forecast-7) and the running build within two seconds. These fictional examples run in your browser. <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/ai-engineering/release.mjs">Inspect the decision code ↗</a></p>
+        <div class="walk-links"><a id="gate-link" href="#release-check">Link to this decision ↗</a><a href="#independent-review">Why I added these checks ↑</a></div>
       </div>
       <div class="gate-card" aria-live="polite">
-        <p id="gate-id"></p><h3 id="gate-outcome">Hold release</h3><p id="gate-reason">The proposed build differs from the reviewed one.</p>
+        <p id="gate-id"></p><h3 id="gate-outcome">Pause rollout</h3><p id="gate-reason">The approved build is running, but the forecast offers B instead of A.</p>
+        <dl id="gate-comparison" class="gate-compare" hidden>
+          <div><dt>Expected unit</dt><dd>A</dd></div>
+          <div><dt>Returned unit</dt><dd id="gate-unit"></dd></div>
+          <div><dt>Response</dt><dd id="gate-read"></dd></div>
+        </dl>
         <ul id="gate-status"></ul><p id="gate-target"></p>
       </div>
     </section>
@@ -407,6 +448,6 @@
     </section>
     <section class="wrap ai-next"><div><p class="eyebrow">The wider engineering record</p><h2>More engineering work</h2><p>Explore the <a href="../#demos">three working projects and their tests</a>, or follow the enterprise work behind the technical decisions.</p></div><div class="actions"><a class="button" href="../cv/">Read the complete CV</a><a class="text-link" href="../#work">Explore the engagements</a><a class="text-link" href="../blog/availability/">Read the planning case</a><a class="text-link" href="../blog/#delivery">Explore the delivery series</a></div></section>
   </main>
-  <footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · EU/UK client visits and business trips · No relocation</span></div><div class="footer-links"><a href="../Harbans-Grewal-CV.pdf?v=20261215-0b4a258e">CV PDF</a><a href="https://github.com/SimplyHarbans">GitHub</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
+  <footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · EU/UK client visits and business trips · No relocation</span></div><div class="footer-links"><a href="../Harbans-Grewal-CV.pdf?v=20261215-e064143a">CV PDF</a><a href="https://github.com/SimplyHarbans">GitHub</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
 </body>
 </html>
