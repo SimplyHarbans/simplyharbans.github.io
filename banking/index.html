@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c1c36">
+  <title>Clearing Desk · Bank reconciliation by Harbans Grewal</title>
+  <meta name="description" content="Lead a fictional bank close. Compare the statement with the ledger, investigate exceptions and review a corrected batch.">
+  <link rel="icon" href="../assets/branding/mandala.png?v=royal1">
+  <link rel="stylesheet" href="../assets/branding/brand.css?v=7">
+  <link rel="stylesheet" href="./desk.css">
+  <script type="module" src="./desk.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to Clearing Desk</a>
+  <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="bank" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5v1H2zM4 9v11m5-11v11m6-11v11m5-11v11M2 21h20"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="scale" viewBox="0 0 24 24"><path d="M12 2v19m-5 0h10M3 5h18M5 5l-4 9h8zm14 0-4 9h8zM1 14q4 6 8 0m6 0q4 6 8 0"/></symbol>
+    <symbol id="hold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 8v8m6-8v8"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3.5 3.5 6.5-7"/></symbol>
+    <symbol id="alert" viewBox="0 0 24 24"><path d="M10.6 3.8a1.6 1.6 0 0 1 2.8 0L22 19a1.5 1.5 0 0 1-1.3 2H3.3A1.5 1.5 0 0 1 2 19zM12 9v5m0 3v.1"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-10v.2"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M21 5v6h-6m6 0a9 9 0 1 0-2 7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  </svg>
+  <header class="wrap mast">
+    <a class="brand" href="../"><img class="brand-mark" alt="" width="40" height="40" src="../assets/branding/mandala.png?v=royal1">Harbans Grewal</a>
+    <nav aria-label="Portfolio">
+      <a href="../">Portfolio</a><a href="../#demos">Demos</a>
+      <a href="../workspace/#/demo">Studio</a><a href="../port-call/">Port Call</a>
+    </nav>
+    <a class="source" href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/banking">Source <svg aria-hidden="true"><use href="#external"/></svg></a>
+  </header>
+  <main id="main" class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Clearing Desk<span>.</span></h1>
+        <p>You lead bank operations. Match every reference before closing this simulated batch.</p>
+      </div>
+      <div class="chooser">
+        <label for="scenario">Scenario</label>
+        <div class="select-wrap">
+          <select id="scenario" autocomplete="off" aria-describedby="reset-hint">
+            <option value="offset">Offsetting errors</option>
+            <option value="replay">Retry · same event</option>
+            <option value="duplicate">Duplicate posting</option>
+            <option value="missing">Missing &amp; unexpected</option>
+            <option value="currency">Currency mismatch</option>
+            <option value="clean">Clean batch</option>
+          </select>
+          <svg class="down" aria-hidden="true"><use href="#chevron"/></svg>
+        </div>
+        <button class="square" id="reset" aria-label="Restart this scenario" title="Restart this scenario"><svg aria-hidden="true"><use href="#restart"/></svg></button>
+        <span class="sr" id="reset-hint">Changing or restarting a scenario starts a new review. Previous receipts stay in the audit trail.</span>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to review the fictional records and close this simulation.</noscript>
+    <section class="overview" aria-label="Reconciliation summary">
+      <svg viewBox="0 0 660 136" preserveAspectRatio="none" id="engraving" aria-hidden="true"></svg>
+      <div>
+        <svg aria-hidden="true"><use href="#bank"/></svg>
+        <div><span>Statement</span><strong id="statement-total"></strong></div>
+      </div>
+      <div>
+        <svg aria-hidden="true"><use href="#layers"/></svg>
+        <div><span>Ledger</span><strong id="ledger-total"></strong></div>
+      </div>
+      <div>
+        <svg aria-hidden="true"><use href="#scale"/></svg>
+        <div><span>Net difference</span><strong id="net"></strong></div>
+      </div>
+      <div id="verdict">
+        <svg aria-hidden="true"><use id="verdict-icon" href="#hold"/></svg>
+        <div><span>Batch decision</span><div class="outcome"><strong id="decision"></strong><span id="count"></span></div></div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel comparison" aria-labelledby="comparison-title">
+        <div class="panel-head">
+          <h2 id="comparison-title">Reference check</h2>
+          <span id="units"></span><span id="snapshot"></span>
+          <a href="#detail" class="jump">Review ↓</a>
+        </div>
+        <table role="table" aria-labelledby="comparison-title" aria-describedby="direction">
+          <thead role="rowgroup"><tr role="row">
+            <th role="columnheader" scope="col">Reference</th><th role="columnheader" scope="col">Statement</th>
+            <th role="columnheader" scope="col">Ledger</th><th role="columnheader" scope="col">Difference</th>
+            <th role="columnheader" scope="col">Result</th>
+          </tr></thead>
+          <tbody role="rowgroup" id="references"></tbody>
+        </table>
+        <p class="note" id="note"><svg aria-hidden="true"><use href="#info"/></svg><span id="insight"></span></p>
+      </section>
+
+      <section class="panel detail" id="detail" tabindex="-1" aria-labelledby="detail-title">
+        <div class="panel-head">
+          <h2 id="detail-title">Reference detail</h2>
+          <button class="square" id="previous" aria-label="Previous reference"><svg class="back" aria-hidden="true"><use href="#chevron"/></svg></button>
+          <button class="square" id="next" aria-label="Next reference"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+        </div>
+        <div class="selected"><h3 id="selected-ref"></h3><span id="result"></span></div>
+        <div id="events"></div>
+        <p id="explanation"></p>
+        <p id="review-state"></p>
+        <div class="next-step">
+          <button class="primary" id="request-correction" hidden>Request correction <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="primary" id="receive-snapshot" hidden>Receive new snapshot <svg aria-hidden="true"><use href="#download"/></svg></button>
+          <button class="primary" id="confirm-match" hidden>Confirm match <svg aria-hidden="true"><use href="#check"/></svg></button>
+          <button class="primary" id="continue" hidden></button>
+          <p class="done" id="finished" hidden></p>
+        </div>
+      </section>
+    </div>
+    <div class="panel controls">
+      <button id="audit" aria-expanded="false" aria-controls="audit-log">
+        <svg aria-hidden="true"><use href="#chevron"/></svg>Audit trail <span id="entries"></span>
+      </button>
+      <div class="actions">
+        <button id="export"><svg aria-hidden="true"><use href="#download"/></svg>Export JSON</button>
+        <button id="close-day" class="primary" disabled aria-describedby="progress">
+          <svg aria-hidden="true"><use id="close-icon" href="#lock"/></svg><span id="close-label">Close batch</span>
+        </button>
+      </div>
+      <ol id="audit-log" aria-label="Session audit trail" hidden></ol>
+    </div>
+    <p id="progress"></p>
+    <div class="sr" id="status" role="status" aria-atomic="true"></div>
+    <footer>
+      <span>Simulation only · Fictional records · No transfers</span>
+      <span id="direction">Difference = statement − ledger. Select a reference to inspect its records.</span>
+    </footer>
+  </main>
+</body>
+</html>
