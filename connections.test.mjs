@@ -106,3 +106,19 @@ test('the hiring pages specify short trips and rule out relocation',()=>{
     assert.doesNotMatch(readFileSync(path,'utf8'),/available for international delivery|international travel|open to on-site/i);
   }
 });
+
+test('the one-minute summary preserves ownership, both migrations and distinct business results',()=>{
+  const one=readFileSync('index.html','utf8').split('id="overview"')[1].split('</section>')[0];
+  const cases=[...one.matchAll(/<article[^>]*>([\s\S]*?)<\/article>/g)].map(m=>m[1]);
+  assert.equal(cases.length,4);
+  assert.match(cases[0],/lead architecture and delivery.*AI agents/);
+  assert.match(cases[1],/migrated Widerøe users to Norwegian/);
+  assert.match(cases[2],/led the migration.*IBM.*Azure Data Factory/);
+  assert.match(cases[3],/six teams.*three months to two weeks/);
+  for(const path of ['index.html','cv/index.html','work/storebrand-spp/index.html','README.md']){
+    const page=readFileSync(path,'utf8');
+    assert.match(page,/IBM Integration Bus and MQ to Azure Data Factory/);
+    assert.match(page,/Maven packages to GitHub Packages/);
+    assert.match(page,/#migration-plan/);
+  }
+});

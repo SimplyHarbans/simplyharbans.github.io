@@ -65,9 +65,9 @@ contexts={"wallenius-wilhelmsen":"Logistics · Cognizant Norge", "wideroe-norweg
 by={r["slug"]:r for r in eng}
 routes = {
     "wallenius-wilhelmsen": ("ai-engineering/#walkthrough", "Test an equipment availability rule", "blog/availability/", "Why a returned unit can still be unavailable"),
-    "wideroe-norwegian": ("studio-ai/", "Inspect inference latency and failures", "blog/ready-but-unavailable/", "Why a health check missed 16 timeouts"),
-    "storebrand-spp": ("ai-engineering/?events=delayed#walkthrough", "Replay out-of-order messages", "blog/retrieval/", "Which source owns a decision?"),
-    "jpmorgan-chase": ("port-call/", "Compare two allocation algorithms", "lab/#cache", "Test the cost of stale answers"),
+    "wideroe-norwegian": ("work/wideroe-norwegian/#identity-check", "Test an identity migration", "blog/counts-match/", "Why the same totals can hide the wrong account"),
+    "storebrand-spp": ("ai-engineering/?events=delayed#walkthrough", "Replay out-of-order messages", "blog/partial-pickup/", "When a rollback can lose new work"),
+    "jpmorgan-chase": ("port-call/", "Compare two allocation algorithms", "blog/printed-ticket/", "Which build produced a result?"),
     "products-and-earlier-work": ("port-call/", "Explore shipment planning", "blog/retrieval/", "Which port notice is authoritative?"),
     "freelance-products": ("workspace/#/demo", "Try the full-stack booking demo", "timbre/", "Trace a booking across the stack"),
 }
@@ -77,6 +77,9 @@ for n,r in enumerate(eng):
     is_airline=r["slug"]=="wideroe-norwegian"
     exercise=(ROOT/"templates/identity.html").read_text() if is_airline else ""
     extra='<script type="module" src="../../identity.mjs"></script>' if is_airline else ""
+    if r["slug"]=="storebrand-spp":
+        exercise=(ROOT/"templates/migration.html").read_text()
+        extra='<script type="module" src="../../migration.mjs"></script>'
     for k,s in enumerate(r["sections"]):
         content="".join("<p>"+inline(p)+"</p>" for p in s.get("paragraphs",[]))
         if s.get("bullets"): content+="<ul>"+"".join("<li>"+inline(b)+"</li>" for b in s["bullets"])+"</ul>"
@@ -110,10 +113,10 @@ catalog = [
 rows="".join(f'<li data-technologies="{e(tech)}"><a href="{GITHUB}/{url}"><span class="repo-type">{category}</span><h3>{e(name)}</h3><p>{e(desc)}</p><small>{e(tech)}</small></a></li>' for name,url,tech,desc,category in catalog)
 
 teasers={
-"wallenius-wilhelmsen":("Technical Lead & Solutions Architect · EMS","I work with planners to define when equipment can be promised to a customer. I built Software Delivery Intelligence to carry those decisions into implementation, independent review and release verification. I own the recovery decision when a release needs intervention."),
+"wallenius-wilhelmsen":("Technical Lead & Solutions Architect · EMS","I lead the design and delivery of equipment planning software on Azure. I work with planners to define when they can promise equipment, then lead the Java and Angular implementation. I use Software Delivery Intelligence to verify the results. I decide when to release a fix and how to recover if it fails."),
 "wideroe-norwegian":("Lead Java Architect · Customer identity and airline platforms","I migrated Widerøe users to Norwegian with the group team using SAP Customer Data Cloud. I led the Java 8 to 21 and Spring Boot 2 to 3 upgrades, moved the database to Aurora Serverless v2 and built reusable release pipelines. I connected traces and logs so engineers could follow a request across services."),
-"storebrand-spp":("Backend Java Lead · Integration and developer platforms","I led an IBM Integration Bus and MQ migration to Azure Data Factory through production testing. I built the Java relay to Azure Service Bus, automated certificate management and wrote a Python tool to migrate Maven artefacts in dependency order."),
-"jpmorgan-chase":("Senior Full-Stack Engineer · Corporate and Investment Banking","I secured approval for an infrastructure upgrade across six teams. Deployments fell from 45 to 10 minutes. I modularised reference-data services to cut onboarding from three months to two weeks and parallelised a 10,000-record workload from eight hours to two.")
+"storebrand-spp":("Backend Java Lead · Integration and developer platforms","I led the migration from IBM Integration Bus and MQ to Azure Data Factory through production testing. I built a Java service linking IBM MQ and Azure Service Bus, automated certificate management and wrote a Python tool to migrate Maven packages to GitHub Packages."),
+"jpmorgan-chase":("Senior Full-Stack Engineer · Corporate and Investment Banking","I secured approval for a six-team infrastructure migration that cut deployment time from 45 to 10 minutes. Making product setup configurable cut onboarding from three months to two weeks. On a separate service, parallel processing reduced an eight-hour job to two hours for 10,000 records.")
 }
 case_rows=[]
 for r in eng[:4]:

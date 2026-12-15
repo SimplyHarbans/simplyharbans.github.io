@@ -18,7 +18,7 @@ I architected and built **[Software Delivery Intelligence](../ai-engineering/)**
 
 ### Cognizant Norge | 2021–Present
 
-Senior Software Engineer. Technical Lead and Solutions Architect on EMS. I also contribute to RFPs and interview engineers.
+My formal title is Senior Software Engineer. I lead technical delivery and solution architecture on the Equipment Management System. I also contribute to client proposals and interview engineers.
 
 ## Key projects
 
@@ -56,7 +56,7 @@ I delivered the migration of Widerøe users to Norwegian with the Norwegian team
 
 - **Platform architecture.** Led the Java 8 to 21 and Spring Boot 2 to 3 upgrades, multi-module refactoring and Jakarta EE migration. Migrated from Zuul to Spring Cloud Gateway and WebFlux.
 - **Cloud and security.** Led the move to Aurora Serverless v2, introduced Terraform and replaced static AWS credentials with IAM roles.
-- **Release engineering.** Designed reusable Jenkins pipelines with CodeDeploy, SonarQube and Flyway for application and database releases across environments.
+- **Release engineering.** Designed reusable Jenkins pipelines with CodeDeploy, SonarQube and Flyway. Used Playwright to check complete customer journeys.
 - **Observability.** Migrated ELK 7 to Elastic 8. Connected tests to traces using OpenTelemetry and log correlation. Tuned database connection pools, build times and service startup.
 - **Team leadership.** Built tooling in Kotlin. Established runbooks and review standards and mentored developers, QA and DevOps colleagues.
 
@@ -64,9 +64,9 @@ I delivered the migration of Widerøe users to Norwegian with the Norwegian team
 
 **Backend Java Lead · Azure integration and platform engineering**
 
-- **Cloud migration.** Led the move from IBM Integration Bus and MQ to Azure Data Factory, including data ingestion, transformation and production testing.
+- **Cloud migration.** Led the migration of an insurance data integration from IBM Integration Bus and MQ to Azure Data Factory, including data ingestion, transformation and production testing.
 - **Integration ownership.** Built the Java relay between IBM MQ and Azure Service Bus, its GitHub Actions pipeline and Key Vault integration. Automated certificate management with Java libraries.
-- **Developer tools.** Built Python tooling to migrate Maven artefacts in dependency order with retries and parallel uploads. Created shared workflows for migration and deployment.
+- **Developer tools.** Wrote a Python tool to migrate Maven packages to GitHub Packages, resolving dependencies and retrying failed uploads. Created shared GitHub Actions workflows for migration and deployment. [Try the migration exercise](../work/storebrand-spp/#migration-plan).
 
 ### [JPMorgan Chase](../work/jpmorgan-chase/)
 

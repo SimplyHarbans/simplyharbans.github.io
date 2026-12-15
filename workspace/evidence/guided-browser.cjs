@@ -168,6 +168,14 @@ async function guidedJourney(page, site, result, errors, evidence) {
     await page.evaluate(()=>document.fonts.ready);
     await noOverflow(page,width);
   }
+  await page.goto(root+'work/storebrand-spp/#migration-plan');
+  await page.locator('#package-demo:not([hidden])').waitFor();
+  for(const [mode,resultText] of [['failed','Release on hold'],['retry','Ready to verify'],['clean','Ready to verify'],['missing','Plan incomplete'],['cycle','Dependency cycle']]){
+    await page.selectOption('#upload',mode);
+    assert.equal(await page.locator('#package-result').innerText(),resultText);
+    await noOverflow(page,width);
+    if(mode==='failed')await page.locator('#migration-plan').screenshot({path:join(evidence,'migration-'+width+'.jpg'),quality:90});
+  }
   await page.goto(root+'cv/');
   await page.screenshot({path:join(evidence,'cv-'+width+'.jpg'),quality:87});
   const download=await page.getByRole('link',{name:'Download the two-page CV'}).getAttribute('href');

@@ -10,7 +10,7 @@
       "client": "Wallenius Wilhelmsen",
       "role": "Technical Lead & Solutions Architect · Equipment Management System",
       "context": "Current engagement through Cognizant Norge, where I have worked since 2021. My formal designation is Senior Software Engineer. On EMS I perform Technical Lead, Solutions Architect, Product Owner and Scrum Master responsibilities.",
-      "lead": "I lead architecture and delivery for the Equipment Management System. I work with planners on forecasting rules, direct Java and Angular implementation on Azure and own hotfix and recovery decisions. I built Software Delivery Intelligence to carry those decisions across product, engineering, review and deployment.",
+      "lead": "I lead the design and delivery of software that helps planners decide when they can promise equipment to a customer. I agree the rules with business owners, direct Java and Angular development on Azure and own release and recovery decisions.",
       "stack": [
         "Java 17",
         "Spring Boot 3",
@@ -27,9 +27,9 @@
       ],
       "sections": [
         {
-          "heading": "Software Delivery Intelligence · End-to-end architecture",
+          "heading": "Software Delivery Intelligence in practice",
           "paragraphs": [
-            "I own the architecture, engineering direction and acceptance standards for Software Delivery Intelligence. I designed it to preserve the reasoning behind a business decision as work passes between people, agents, source repositories and deployment environments.",
+            "The challenge is keeping the original customer decision intact as work passes from a planning meeting to code review and release. I designed and built Software Delivery Intelligence to keep that decision available to each engineer and AI agent working on the change.",
             "Project decisions and task progress have different lifetimes. I keep durable decisions separate from operational checkpoints so the next session can resume a change without turning yesterday’s working assumption into policy. A code graph exposes dependencies and flags stale indexes.",
             "I connected repositories, Azure DevOps work items and pipelines, database evidence and browser checks through structured tools and MCP. A coordinator assigns an outcome, permitted changes and stop conditions. A builder returns the implementation and its evidence. A separate reviewer challenges the change before I accept it.",
             "I replay the patch against its recorded starting point in a clean workspace and compare file hashes. If a change lands after review, the approval no longer covers it. After deployment I compare the running version with the approved candidate.",
@@ -40,7 +40,7 @@
           "heading": "Turn the planning problem into an agreed contract",
           "paragraphs": [
             "I work directly with planners and business owners to define forecasting and availability rules. I ask what decision a number supports and which evidence would change it. I turn the answers into a shared data contract and acceptance criteria that engineering and QA can test.",
-            "Excel analysis, business workbooks, solution decks and demonstrations support those decisions. I manage the Azure DevOps backlog and dependencies and lead refinement, planning, reviews and retrospectives. My product responsibilities include keeping unresolved rules visible while structuring the forecast work into phased UI and API changes.",
+            "I use workbooks and demonstrations to resolve disagreements before implementation. I manage the backlog and dependencies in Azure DevOps, split the work into changes to the interface and underlying services, and lead planning, reviews and retrospectives.",
             "[Try the fictional Port Call exercise](../../port-call/). It shows how I separate a customer’s request from an operational commitment."
           ]
         },
@@ -59,14 +59,14 @@
           ]
         }
       ],
-      "boundary": "I built Software Delivery Intelligence for my delivery work. The public exercises use fictional scenarios and independent code."
+      "boundary": "My team retains release authority. I have used the agent workflow through deployment to a test environment. The public exercises below use independent code and fictional data."
     },
     {
       "slug": "wideroe-norwegian",
       "client": "Widerøe / Norwegian",
       "role": "Lead Java Architect · Customer identity and airline platforms",
       "context": "Widerøe user migration to Norwegian, airline middleware modernisation and operational ownership through Cognizant Norge.",
-      "lead": "I delivered the migration of Widerøe users to Norwegian with the Norwegian group team using SAP Customer Data Cloud (SAP CDC). As Lead Java Architect, I also led modernisation across booking, payments and customer profiles. I owned the middleware release pipelines and worked directly on the services, database and AWS infrastructure.",
+      "lead": "I delivered the migration of Widerøe users to Norwegian with the Norwegian team using SAP Customer Data Cloud. I led the modernisation of booking, payments and customer profiles, from Java services and AWS infrastructure to release automation and production monitoring.",
       "stack": [
         "SAP Customer Data Cloud",
         "Java 21",
@@ -85,14 +85,18 @@
         "Flyway",
         "Elastic 8",
         "OpenTelemetry",
-        "Kafka"
+        "Kafka",
+        "Spring Security",
+        "WebFlux",
+        "Playwright",
+        "HikariCP"
       ],
       "sections": [
         {
           "heading": "Migrating Widerøe users to Norwegian",
           "paragraphs": [
-            "The migration changed which system owned the customer identity. Booking and profile services still needed to recognise the right customer. I worked with the Norwegian team on the SAP CDC migration and on how the airline middleware would handle those identities.",
-            "I reviewed how each service should recognise an account after migration. For any identity migration, I want to know which records belong together, how conflicting matches are resolved and how to test access after the move.",
+            "Customers needed to sign in through Norwegian and still reach the correct Widerøe profile. I worked with Norwegian’s team on the identity migration and reviewed how booking and profile services would recognise each account after the move.",
+            "Matching the number of users on both sides cannot prove that the same person owns each account. My review starts with three questions. Who owns the destination account? Which matches need a person to resolve them? Can each customer sign in and see the right profile?",
             "For a public example of how I would review a migration batch, [inspect a synthetic account reconciliation](#identity-check)."
           ]
         },
@@ -113,7 +117,7 @@
         {
           "heading": "Making releases repeatable",
           "paragraphs": [
-            "I designed reusable Jenkins pipelines for multi-module builds. The same delivery workflow connected SonarQube checks, Flyway database changes and CodeDeploy releases across environments. I documented the deployment steps and the checks engineers needed to perform.",
+            "I designed reusable Jenkins pipelines for multi-module builds and took responsibility for release automation. I connected SonarQube checks, Flyway database changes and AWS CodeDeploy releases. I used Playwright for end-to-end regression testing and wrote the steps engineers could follow during a release.",
             "I migrated the observability stack from ELK 7 to Elastic 8. OpenTelemetry traces and MDC correlation let us follow a test request through middleware and find the corresponding application logs. I also built a Kotlin tool and mentored developers, QA and DevOps colleagues on code review and release practice."
           ]
         }
@@ -123,9 +127,9 @@
     {
       "slug": "storebrand-spp",
       "client": "Storebrand / SPP Technology",
-      "role": "Backend Java Lead · Azure integration",
+      "role": "Backend Java Lead · Cloud migration and integration",
       "context": "Enterprise integration and platform engineering across Java services, Azure data flows, messaging, credentials and delivery automation.",
-      "lead": "I led the migration of an IBM Integration Bus and MQ integration to Azure Data Factory. I also built the Java relay between IBM MQ and Azure Service Bus, its deployment pipeline and the Key Vault integration used to operate it.",
+      "lead": "I led the migration of an insurance data integration from IBM Integration Bus and MQ to Azure Data Factory, from design through production testing. I also built the Java service that carried messages between IBM and Azure and automated the migration of software packages to GitHub Packages.",
       "stack": [
         "Java",
         "Spring Boot",
@@ -136,37 +140,42 @@
         "Azure Key Vault",
         "GitHub Actions",
         "Maven",
-        "SSL / TLS"
+        "SSL / TLS",
+        "IBM Integration Bus",
+        "GitHub Packages"
       ],
       "sections": [
         {
-          "heading": "Taking an integration through production testing",
+          "heading": "Migrating data flows from IBM to Azure",
           "paragraphs": [
-            "I designed the move to Azure Data Factory around the source data, the transformations it needed and the contract expected at the destination. I led implementation through ingestion, transformation and production testing."
+            "I started with what the receiving application expected. That defined which records we needed to collect, how to transform them and what the new pipeline had to deliver. I designed the Azure Data Factory flow and led implementation and production testing.",
+            "A successful transfer only tells me that data arrived. My acceptance question is whether the receiving application can still use it. That is why I work backwards from the destination when planning a migration."
           ]
         },
         {
-          "heading": "Owning the relay and its credentials",
+          "heading": "Keeping existing and new systems connected",
           "paragraphs": [
-            "I built the Java relay between IBM MQ and Azure Service Bus and the GitHub Actions workflow that deployed it. I wrote custom Java libraries for Azure Key Vault and automated the SSL/TLS certificate lifecycle."
+            "The data migration and the messaging service solved different problems. Azure Data Factory handled data ingestion and transformation. For applications exchanging messages, I built a Java service that relayed them from IBM MQ to Azure Service Bus.",
+            "I also built the GitHub Actions deployment workflow, wrote Java libraries for Azure Key Vault and automated management of the SSL/TLS certificates the service used."
           ]
         },
         {
-          "heading": "Moving Maven artefacts in dependency order",
+          "heading": "Moving Maven packages to GitHub Packages",
           "paragraphs": [
-            "Parallel uploads can publish a child before its parent is available. A fully sequential migration leaves independent projects waiting. I built a Python tool that resolves dependencies, orders parent and child artefacts, runs independent uploads concurrently and retries failures.",
-            "I also authored shared GitHub Actions workflows so teams could use the same migration, build and deployment process across projects."
+            "A team cannot use a package if a parent it depends on is still missing. Uploading every package in sequence would also make unrelated teams wait. I wrote a Python migration tool that resolves Maven dependencies, moves independent packages in parallel and retries failed uploads.",
+            "I also authored shared GitHub Actions workflows so teams could use the same migration, build and deployment process across projects.",
+            "[Try the migration order exercise](#migration-plan) with a missing dependency or a failed upload."
           ]
         }
       ],
-      "boundary": "The messaging service and the Maven migration tool solved different parts of the platform transition."
+      "boundary": "The interactive example uses fictional packages and browser code to illustrate the dependency problem. The original migration tool was written in Python."
     },
     {
       "slug": "jpmorgan-chase",
       "client": "JPMorgan Chase",
       "role": "Senior Full-Stack Engineer · Account management and reference data",
       "context": "Earlier direct employment at JPMorgan Chase. Work in Corporate and Investment Banking covered account-related reference data, application modernization and production delivery.",
-      "lead": "I redesigned account reference-data services, parallelised a processing workload and secured approval for an infrastructure upgrade across six teams. Each change addressed a different bottleneck in Corporate and Investment Banking.",
+      "lead": "I redesigned banking services so teams could set up new products in two weeks instead of three months. I also led a six-team infrastructure migration and redesigned how a separate service processed large batches of records.",
       "stack": [
         "Java 8",
         "Spring Boot 2",
@@ -181,22 +190,22 @@
       ],
       "sections": [
         {
-          "heading": "Reducing the work to onboard a product",
+          "heading": "Making product setup configurable",
           "paragraphs": [
             "I refactored standing settlement instruction services into reusable components. Database configuration could express product differences that previously required service changes. New-product onboarding fell from three months to two weeks."
           ]
         },
         {
-          "heading": "Restructure processing and extract capabilities",
+          "heading": "Processing 10,000 records in two hours",
           "paragraphs": [
-            "I restructured the GC Direct microservice around an event store and parallel processing in Java 8. Processing 10,000 records went from eight hours to two.",
+            "I reorganised a Java service around an event store and parallel processing. A workload of 10,000 records that had taken eight hours finished in two.",
             "In separate collateral work, I extracted account-opening and maintenance logic from a monolith and implemented it as microservices. That capability was released in phases. I also worked on automation for securities-account maintenance and closure."
           ]
         },
         {
-          "heading": "Secure the decision and coordinate the migration",
+          "heading": "Securing approval for a six-team migration",
           "paragraphs": [
-            "I analyzed RAM and storage utilization, explored upgrade options with Infrastructure and built the cost case for hardware and SAN changes. I secured approval from architecture, operations and finance leaders and presented the proposal to technology heads.",
+            "I analysed memory and storage use with the infrastructure team, priced the upgrade options and presented the case to technology leadership. I secured approval from architecture, operations and finance.",
             "I coordinated the migration of three servers across six teams with more than 300 developers in total. I planned validation before and after the change. Deployment time fell from 45 minutes to 10."
           ]
         },
@@ -217,7 +226,7 @@
         {
           "value": "8 hours → 2 hours",
           "label": "Processing 10,000 records",
-          "detail": "A specific workload after restructuring the GC Direct microservice."
+          "detail": "A separate Java workload after the move to parallel processing."
         },
         {
           "value": "45 min → 10 min",
@@ -232,7 +241,7 @@
       "client": "SAS Cargo & TUI UK",
       "role": "Enterprise application development · Logistics and travel",
       "context": "Earlier professional engagements in cargo logistics and holiday booking.",
-      "lead": "At SAS Cargo I worked directly with the client on logistics requirements and built Angular and Spring workflows. At TUI UK I developed Java services shared across holiday booking websites.",
+      "lead": "I worked directly with SAS Cargo to turn planning, booking and pricing requirements into software. At TUI UK I built shared services for holiday bookings across multiple websites.",
       "stack": [
         "Angular",
         "Java",
@@ -247,7 +256,7 @@
           "heading": "SAS Cargo · Logistics Management System",
           "paragraphs": [
             "I worked with the client to refine high-level requirements into detailed designs and Angular/Spring logistics workflows. The product supported cargo planning, booking, rate quotes, flight schedules and shipment status.",
-            "My contribution included UI components, REST controllers, services, persistence, validation and exception handling, with JUnit, Mockito and Concordion testing, code review and post-production support."
+            "I built the screens, REST APIs and database access, including validation and error handling. I tested the workflows with JUnit, Mockito and Concordion, reviewed code and supported releases after launch."
           ]
         },
         {
@@ -264,7 +273,7 @@
       "client": "Characterdaily & Vowels",
       "role": "Freelance consultant · React and Spring Boot",
       "context": "Independent client products in education and commerce.",
-      "lead": "I delivered an educator and administrator application for Characterdaily and an inventory and payments system for Vowels Technology & Services.",
+      "lead": "I delivered two products from the user interface through deployment on AWS. Characterdaily helped educators schedule lessons and daily assignments. Vowels let staff manage stock, orders and payments in one application.",
       "stack": [
         "React",
         "Redux",
@@ -283,7 +292,7 @@
         {
           "heading": "Characterdaily · Educator and administrator workflows",
           "paragraphs": [
-            "I delivered an educator/admin application with lesson scheduling, notifications and personalization. The user journey included signup and profile information, classroom content and daily assignments within a year-long schedule. Administrators configured lessons, behaviors, quotes and monthly themes.",
+            "I built an application for teachers and administrators. Teachers could follow a year of lessons and daily assignments, while administrators scheduled classroom content and monthly themes. The application handled sign-up, profiles and notifications.",
             "The application used React/Redux, Spring Boot, Spring Security, MongoDB, Redis and AWS EKS, with services for user management, core content, notifications and personalization."
           ]
         },

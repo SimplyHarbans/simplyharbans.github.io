@@ -1,0 +1,20 @@
+<section class="case-section identity-check" id="migration-plan" aria-labelledby="migration-title">
+ <p class="eyebrow">Independent exercise · Fictional studio software</p>
+ <h2 id="migration-title">One upload fails. Which teams can keep moving?</h2>
+ <p>The booking and invoice tools both need the studio library. The audio team can publish its tuner independently. A release needs all four packages.</p>
+ <p>Only confirmed uploads count. If the library fails, the tuner can still ship. Once the library is available, the booking and invoice teams can publish together.</p>
+ <div id="package-demo" hidden>
+  <label for="upload">Studio migration</label>
+  <select id="upload">
+   <option value="failed">The library upload fails</option>
+   <option value="retry">Retry after the tuner succeeds</option>
+   <option value="clean">All uploads succeed</option>
+   <option value="missing">The library is missing from the plan</option>
+   <option value="cycle">Two packages depend on each other</option>
+  </select>
+  <table aria-label="Package upload order"><thead><tr><th scope="col">Step</th><th scope="col">Packages</th></tr></thead><tbody id="package-waves"></tbody></table>
+  <div role="status" aria-atomic="true"><strong id="package-result"></strong><p id="package-reason"></p></div>
+ </div>
+ <p>In a real migration I would also check the files at the destination and build a project against them. This exercise checks dependency order and retry behaviour only.</p>
+ <p><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/migration.mjs">Planning code ↗</a> · <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/migration.test.mjs">Tests ↗</a></p>
+</section>
