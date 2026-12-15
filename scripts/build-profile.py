@@ -49,11 +49,20 @@ def shell(title, description, body, *, depth=0, path="", script="", cls=""):
 <link rel="canonical" href="{BASE+path}"><meta property="og:title" content="{e(title)} · Harbans Singh Grewal">
 <meta property="og:image" content="{BASE}assets/branding/harbans-grewal.jpg"><meta property="og:image:alt" content="Harbans Singh Grewal">
 <meta property="og:description" content="{e(description)}"><meta property="og:type" content="{'article' if cls=='field-article' else 'website'}"><meta property="og:url" content="{BASE+path}">
-<link rel="icon" href="{rel}{BRAND_DIR}mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="{rel}profile.css?v=14"><link rel="stylesheet" href="{rel}{BRAND_DIR}brand.css?v=7">
+<link rel="icon" href="{rel}{BRAND_DIR}mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="{rel}profile.css?v=15"><link rel="stylesheet" href="{rel}{BRAND_DIR}brand.css?v=7">
 <script type="module" src="{rel}profile.mjs?v=3"></script>{script}
 </head><body class="{cls}"><a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><div class="wrap bar"><a class="brand" href="{rel or './'}"><img class="brand-mark" src="{rel}{BRAND_DIR}mandala.png?v=royal1" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
-<nav aria-label="Main"><a href="{rel}ai-engineering/">AI</a><a href="{rel}#work">Work</a><a href="{rel}workspace/#/demo">Studio</a><a href="{rel}port-call/">Port Call</a><a href="{rel}blog/">Blog</a><a href="{rel}field-guide/">Guide</a><a href="{rel}#sound">Sound</a><a href="{rel}cv/">CV</a></nav><a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
+<header class="site-head"><div class="wrap bar">
+<div class="masthead">
+ <a class="brand" href="{rel or './'}"><img class="brand-mark" src="{rel}{BRAND_DIR}mandala.png?v=royal1" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
+ <a class="arc-link" href="{rel}#sound" title="The Arc of Remembering · Music">
+  <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+   <path d="M1 9v2 M5 6v8 M9 2v16 M13 7v6 M17 4v12 M21 7v6 M25 9v2"/>
+  </svg>The Arc
+ </a>
+</div>
+<nav aria-label="Main"><a href="{rel}ai-engineering/">AI</a><a href="{rel}#work">Work</a><a href="{rel}workspace/#/demo">Studio</a><a href="{rel}port-call/">Port Call</a><a href="{rel}banking/">Banking</a><a href="{rel}blog/">Blog</a><a href="{rel}field-guide/">Guide</a><a href="{rel}cv/">CV</a></nav>
+<a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
 <main id="main">{body}</main>
 <footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Short client visits and business trips · No relocation</span></div>
 <div class="footer-links"><a href="{rel}{CV_PDF}">CV PDF</a><a href="{GITHUB}">GitHub</a><a href="{rel}ai-engineering/#walkthrough">Delivery simulator</a><a href="{rel}#projects">Source code</a><a href="{LINKEDIN}">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
@@ -80,6 +89,9 @@ for n,r in enumerate(eng):
     if r["slug"]=="storebrand-spp":
         exercise=(ROOT/"templates/migration.html").read_text()
         extra='<script type="module" src="../../migration.mjs"></script>'
+    related = ""
+    if r["slug"] == "jpmorgan-chase":
+        related = '<p><a href="../../banking/">Reconcile a batch in Clearing Desk ↗</a> · An independent public exercise with fictional banking records.</p>'
     for k,s in enumerate(r["sections"]):
         content="".join("<p>"+inline(p)+"</p>" for p in s.get("paragraphs",[]))
         if s.get("bullets"): content+="<ul>"+"".join("<li>"+inline(b)+"</li>" for b in s["bullets"])+"</ul>"
@@ -93,7 +105,7 @@ for n,r in enumerate(eng):
 <div class="wrap case-layout"><aside class="case-index"><p class="eyebrow">On this page</p><nav aria-label="On this page">{"".join(f'<a href="#section-{k}">{e(s["heading"])}</a>' for k,s in enumerate(r["sections"]))}</nav>
 <h3>Technology in context</h3><p class="stack-text">{e(" · ".join(r["stack"]))}</p><a href="../../{CV_PDF}">Download the CV</a></aside>
 <article>{"".join(sections)}<p class="evidence-note">{e(r["boundary"])}</p>{exercise}
-<section class="case-section"><h2>Related public work</h2><p>These independent examples use synthetic data.</p><p><a href="../../{demo}">{action} ↗</a></p><p><a href="../../{article}">{label} ↗</a></p></section></article></div>
+<section class="case-section"><h2>Related public work</h2><p>These independent examples use synthetic data.</p>{related}<p><a href="../../{demo}">{action} ↗</a></p><p><a href="../../{article}">{label} ↗</a></p></section></article></div>
 <section class="wrap next-case"><p class="eyebrow">Continue through the work</p><h2><a href="../{e(nextcase["slug"])}/"><span>{e(nextcase["client"])}</span><span class="next-arrow" aria-hidden="true">↗</span></a></h2><a class="button secondary" href="../../ai-engineering/">Explore AI engineering</a></section>'''
     write(f"work/{r['slug']}/index.html",shell(r["client"],r["lead"],body,depth=2,script=extra,path=f"work/{r['slug']}/"))
 
@@ -125,8 +137,19 @@ for r in eng[:4]:
 sound='''<figure class="art" aria-label="Interactive steel instrument"><div class="instrument"><div class="plate" aria-hidden="true"></div><div id="pan" role="group" aria-label="Choose a note"><canvas id="steel" aria-hidden="true"></canvas></div></div><figcaption><button type="button" id="toggle" aria-pressed="false"><span id="playtext">Play piece</span></button><span id="tone" aria-live="polite">D Kurd</span></figcaption></figure>'''
 from build_blog import build_blog
 articles=build_blog(ROOT,shell,write,markdown)
-body=(ROOT/"templates/home.html").read_text().replace("{{ARTICLES}}",articles).replace("{{OVERVIEW}}",(ROOT/"templates/overview.html").read_text()).replace("{{CAREER_ROWS}}","".join(case_rows)).replace("{{CATALOG_ROWS}}",rows).replace("{{SOUND}}",sound).replace("{{CV_PDF}}",CV_PDF)
-write("index.html",shell("Engineering portfolio","Technical Lead and Solutions Architect in Oslo. I build AI systems and lead customer projects from the first conversation through release. See four projects, live demos and my CV.",body,script='<link rel="stylesheet" href="home.css?v=15"><link rel="stylesheet" href="overview.css?v=1"><script type="module" src="music.mjs?v=11"></script>',cls="portfolio-home"))
+body = ((ROOT/"templates/home.html").read_text()
+        .replace("{{ARTICLES}}", articles)
+        .replace("{{OVERVIEW}}", (ROOT/"templates/overview.html").read_text())
+        .replace("{{CAREER_ROWS}}", "".join(case_rows))
+        .replace("{{CATALOG_ROWS}}", rows)
+        .replace("{{ARC}}", (ROOT/"templates/arc.html").read_text())
+        .replace("{{SOUND}}", sound)
+        .replace("{{CV_PDF}}", CV_PDF))
+write("index.html", shell("Engineering portfolio",
+    "Technical Lead and Solutions Architect in Oslo. I build AI systems and lead customer projects from the first conversation through release. See four projects, live demos and my CV.",
+    body, cls="portfolio-home",
+    script='<link rel="stylesheet" href="home.css?v=16"><link rel="stylesheet" href="arc.css?v=1">'
+           '<link rel="stylesheet" href="overview.css?v=1"><script type="module" src="music.mjs?v=12"></script>'))
 
 cv=(ROOT/"content/cv.md").read_text()
 body=f'''<section class="wrap case-top cv-top"><img width="397" height="397" class="cv-portrait" src="../assets/branding/harbans-grewal.jpg" alt="Harbans Singh Grewal"><p class="eyebrow">Applied AI systems · Forward deployed engineering</p><h1>Harbans Singh Grewal</h1><p class="case-role">Technical Lead &amp; Solutions Architect</p><p class="case-lead">Forward deployed engineering · Agentic AI · Product &amp; delivery</p><p class="availability">Based in Oslo, Norway. Available for short client visits and business trips. No relocation.</p><div class="actions"><a class="button" href="../{CV_PDF}">Download the two-page CV</a><a class="text-link" href="../ai-engineering/">Explore Software Delivery Intelligence</a></div></section>

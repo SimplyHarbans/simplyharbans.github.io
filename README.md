@@ -4,7 +4,21 @@ Technical Lead & Solutions Architect · Oslo, Norway · AI systems and enterpris
 
 Available for short client visits and business trips. No relocation.
 
-[Portfolio](https://simplyharbans.github.io/) · [One-minute overview](https://simplyharbans.github.io/#overview) · [Engineering stack](https://simplyharbans.github.io/#stack) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261215-1b0643ac) · [Port call](https://simplyharbans.github.io/port-call/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
+[Portfolio](https://simplyharbans.github.io/) · [One-minute overview](https://simplyharbans.github.io/#overview) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261215-1b0643ac) · [Engineering stack](https://simplyharbans.github.io/#stack) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
+
+## Three live demos
+
+Each [demo](https://simplyharbans.github.io/#demos) runs in your browser with fictional records.
+
+| Try it | Your decision |
+| --- | --- |
+| [Timbre Studio](https://simplyharbans.github.io/workspace/#/demo) | The register and invoice both say 330 kr. Should you sign off when the musician agreed to 540 kr? |
+| [Port Call](https://simplyharbans.github.io/port-call/) | Six shipments compete for space. Choose between filling the ship and serving more customers, then withdraw a permit. |
+| [Clearing Desk](https://simplyharbans.github.io/banking/) | The statement and ledger both total NOK 12,480. Find two opposite NOK 300 errors, hold the batch and try the corrected version. Download the decision and [check it independently in Python](https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/banking). |
+
+## Music
+
+[The Arc of Remembering](https://simplyharbans.github.io/#sound) is a piece in three movements for a steel instrument I built for the browser. Choose a movement, listen to the full arc or play along. The link takes you to the instrument. Sound starts when you play.
 
 ## Software Delivery Intelligence
 
@@ -106,10 +120,10 @@ The main site and new workspace are static HTML, CSS and JavaScript. Serve this 
 
 ```sh
 python3 scripts/build-profile.py
-node --test *.test.mjs workspace/*.test.mjs
+node --test *.test.mjs workspace/*.test.mjs studio-workspace/source/shared/*.test.mjs
 ```
 
-For the guided Timbre browser check, see the [local command and evidence](workspace/README.md#automated-browser-acceptance).
+The profile build inserts `templates/arc.html` into `templates/home.html` before adding the playable instrument. Clearing Desk lives separately in `banking/`. For the guided Timbre browser check, see the [local command and evidence](workspace/README.md#automated-browser-acceptance).
 
 `content/career.json` supplies the detailed engagements. `templates/home.html` and `templates/timbre.html` define the main visitor journey. `content/cv.md` supplies the web CV. The published [two-page CV](Harbans-Grewal-CV.pdf) preserves the supplied layout and adds links to GitHub, the portfolio and the relevant case studies. Its SHA-256 is checked by the portfolio tests. The optional ReportLab script writes a separate local draft under `build/`. The [brand asset record](assets/branding/README.md) documents the current mark, printed and web variants, and the original JPEG. The AI case page reuses the checked-in `desk/inference.mjs` observations; its controls explain and replay evidence without making model calls.
 

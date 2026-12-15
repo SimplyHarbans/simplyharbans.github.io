@@ -94,6 +94,7 @@ I delivered the migration of Widerøe users to Norwegian with the Norwegian team
 
 - **[Port call](https://simplyharbans.github.io/port-call/) and [AI experiments](https://simplyharbans.github.io/lab/).** Built a cargo optimiser with permission checks and retry-safe booking. Tested answer reuse, retrieval controls and model judgments against explicit rules.
 - **[Timbre Studio](https://simplyharbans.github.io/timbre/).** Built an authenticated Java 21 service with Spring Security, Spring AI, local inference, a separate reviewer pass, trace inspection and a 16-case evaluation. [Inspect the traces and run the service](../studio-ai/).
+- **[Clearing Desk](../banking/).** Built a fictional banking reconciliation app that catches offsetting errors even when the statement and ledger totals match. An independent Python checker verifies the downloaded decision against the individual entries.
 
 ## Employment history
 
