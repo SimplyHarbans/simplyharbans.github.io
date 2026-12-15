@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {dispatch} from './port-call/dispatch.mjs';
+import {dispatch, lots} from './port-call/dispatch.mjs';
+import {readFileSync} from 'node:fs';
 import {compare, rehearsal} from './workspace/intake-replay.mjs';
 
 // Independent brute-force oracle, no planner decisions or solver data imported.
@@ -39,6 +40,26 @@ for (const incident of ['clear','withdraw','conflict','late']) {
     assert.deepEqual(waitlist, alternatives);
   });
 }
+test('the article’s priority link reproduces all five changed assignments at equal totals', () => {
+  const html = readFileSync(new URL('blog/cargo-priority/index.html', import.meta.url), 'utf8');
+  const link = html.match(/href="([^"]+)">Give machinery priority</);
+  assert.ok(link);
+  const url = new URL(link[1].replaceAll('&amp;', '&'), 'https://simplyharbans.github.io/blog/cargo-priority/');
+  assert.equal(url.pathname + url.hash, '/port-call/#manifest');
+  const {plan, waitlist} = dispatch('clear', url.searchParams.get('goal'));
+  const id = url.searchParams.get('priority');
+  assert.equal(id, 'B2');
+  const {alternative} = waitlist.find(entry => entry.id === id);
+  for (const p of [plan, alternative]) assert.deepEqual([p.volume,p.orders],[48,4]);
+  const delta = lots.flatMap(({name},i) => plan.assignment[i] === alternative.assignment[i]
+    ? [] : [[name,plan.assignment[i],alternative.assignment[i]]]);
+  assert.deepEqual(delta, [
+    ['Paper',1,2], ['Machinery',-1,1], ['Glass',2,-1], ['Timber',1,-1], ['Textiles',-1,2]
+  ]);
+  assert.match(html,/Glass and timber both have to wait/);
+  assert.match(html,/Paper moves to Aarhus, where it joins ceramics and textiles/);
+});
+
 test('a recorded model can only propose supported fields, never approve',()=>{
   const counts=[0,0];
   for(let i=0;i<11;i++)compare(i).forEach((r,m)=>{

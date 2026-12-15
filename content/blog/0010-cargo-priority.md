@@ -16,9 +16,11 @@ Choose **Most shipments**. Paper and timber share Gothenburg. Glass and ceramics
 
 ## A planner needs to explain a decision
 
-What if the machinery has to sail? Choose it from the waiting list. The planner can keep four shipments and 48 containers by changing which goods travel. The glass now waits. A dashboard showing only the two totals would hide the consequence of that decision.
+[Give machinery priority](../../port-call/?goal=orders&priority=B2#manifest). Machinery fills Gothenburg. Paper moves to Aarhus, where it joins ceramics and textiles. Glass and timber both have to wait.
 
-I built the comparison to show the displaced shipment. The planner can take that concrete trade-off back to the customer. A loading restriction is a different matter. Close Gothenburg to loading and there is no permitted pickup for the machinery, whatever priority the planner chooses.
+The numbers still read **48 containers in four shipments**. Two customers who had space have lost it. Two others can now sail. The paper shipment has a different pickup port. I want the planner to see all five changes before promising space to anyone.
+
+The software can find both plans. The planner knows which commitments the team can change. A loading restriction is a different matter. Close Gothenburg to loading and there is no permitted pickup for the machinery, whatever priority the planner chooses.
 
 ## How I checked my optimiser
 

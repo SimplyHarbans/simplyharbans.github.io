@@ -27,12 +27,35 @@ function consequence({ waitlist, plan, checks }, id) {
       : checks[i][p]);
     return 'No agreed pickup can take this shipment. ' + reasons.join('. ') + '. Changing the planning goal cannot clear the hold.';
   }
+  const changes = lots.flatMap((item, j) => {
+    const before = plan.assignment[j], after = alternative.assignment[j];
+    if (before === after || after < 0 || j === i) return [];
+    return [before < 0
+      ? `${item.name} can also load in ${place(after)}.`
+      : `${item.name} moves from ${place(before)} to ${place(after)}.`];
+  });
   const displaced = lots.filter((_, j) => plan.assignment[j] >= 0 && alternative.assignment[j] < 0);
   const tied = alternative.volume === plan.volume && alternative.orders === plan.orders;
   const count = alternative.orders === 1 ? 'shipment' : 'shipments';
-  return `Load ${id} in ${place(alternative.assignment[i])}. This plan carries ${alternative.volume} containers in ${alternative.orders} ${count}. `
-    + `${displaced.map(l => l.name).join(' and ')} would have to wait.`
-    + (tied ? ' Both plans score equally. The original wins on shipment and port order.' : '');
+  return [
+    `Load ${id} (${lots[i].name}) in ${place(alternative.assignment[i])}.`,
+    ...changes,
+    `${displaced.map(l => l.name).join(' and ')} would have to wait.`,
+    `This plan carries ${alternative.volume} containers in ${alternative.orders} ${count}.`,
+    ...(tied ? ['Both totals stay the same. Shipment and port order break the tie.'] : [])
+  ].join(' ');
+}
+
+// A shared link describes only the fictional manifest. Never replay a booking.
+const options = new URLSearchParams(location.search);
+function keepScenario() {
+  const url = new URL(location.href);
+  for (const [id, fallback] of [['goal', 'volume'], ['incident', 'clear'], ['priority', null]]) {
+    const control = byId(id);
+    if (control.value === (fallback ?? control.options[0].value)) url.searchParams.delete(id);
+    else url.searchParams.set(id, control.value);
+  }
+  if (url.href !== location.href) history.replaceState(history.state, '', url);
 }
 
 function paint() {
@@ -40,7 +63,7 @@ function paint() {
   const { first, plan, checks, loadable, waitlist } = r;
   const spaces = loadable.reduce((sum, n) => sum + n, 0);
   const expanded = byId('manifest').querySelector('details')?.open;
-  const previous = byId('priority')?.value;
+  const previous = byId('priority')?.value ?? options.get('priority');
   const rows = lots.map(({ id, name, units }, i) => {
     const a = first.assignment[i], b = plan.assignment[i];
     return `<tr><th scope="row">${id} · ${name}<small>${units} containers</small></th><td>${place(a)}</td><td class="${b < 0 ? 'blocked' : 'allowed'}">${place(b)}${a === b ? '' : ' *'}</td></tr>`;
@@ -75,7 +98,7 @@ function paint() {
   byId('result-status').textContent = `Optimised plan uses ${plan.volume} of ${spaces} spaces for ${plan.orders} shipments. ${explain(r)}`;
   const priority = byId('priority');
   const showImpact = () => { byId('impact').textContent = consequence(r, priority.value); };
-  priority.onchange = showImpact;
+  priority.onchange = () => { showImpact(); keepScenario(); };
   showImpact();
   byId('export-plan').onclick = () => {
     const doc = {
@@ -91,7 +114,12 @@ byId('reset-plan').onclick = () => {
   byId('incident').value = 'clear';
   if (byId('priority')) byId('priority').selectedIndex = -1;
   paint();
+  keepScenario();
   byId('goal').focus();
 };
-byId('incident').onchange = byId('goal').onchange = paint;
+for (const id of ['incident', 'goal']) {
+  const control = byId(id);
+  if ([...control.options].some(item => item.value === options.get(id))) control.value = options.get(id);
+  control.onchange = () => { paint(); keepScenario(); };
+}
 paint();
