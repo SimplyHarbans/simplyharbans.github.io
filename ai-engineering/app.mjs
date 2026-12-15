@@ -5,7 +5,7 @@ export const architecture = {
   context: {
     number:'01 / CONTEXT & RETRIEVAL', title:"Which rule did the customer approve?",
     question:"A draft says equipment is available as soon as it returns. The approved rule requires inspection. Which one should the agent use?",
-    choice:"I keep approved business rules separate from work in progress. An agent resumes from the latest task checkpoint and checks the original sources. A code graph identifies affected services.",
+    choice:"I keep approved business rules separate from drafts. A checkpoint records which rule governed the last decision. A new session checks the current work item, then follows the code graph to the services that implement it.",
     purpose:"A recent draft can outrank the agreed rule in a search. Choosing it would let a planner promise equipment that still needs inspection.",
     review:"I check the source, revision and unresolved questions. If two approved rules conflict, the planner must settle the decision.",
     href:"?source=conflict&logic=version#walkthrough",
@@ -14,7 +14,7 @@ export const architecture = {
   agents: {
     number:'02 / SCOPED COLLABORATION', title:"Who checks the proposed fix?",
     question:"A builder changed the forecast and wrote a passing test. Who decided what that test should expect?",
-    choice:"I give the builder the approved rule, the files it can change and the conditions for stopping. A separate reviewer checks the patch and derives the expected result from the business rule.",
+    choice:"A coordinator gives the builder the approved rule and authority to change a specific area. A separate reviewer derives the expected result independently. I use different models where possible.",
     purpose:"If the builder misunderstands the rule, the code and the test can agree on the same wrong answer.",
     review:"I ask the reviewer for a case that would have failed before the change. I check the result and any concerns the reviewer leaves open.",
     href:"?tool=self&logic=version#walkthrough",
@@ -23,7 +23,7 @@ export const architecture = {
   tools: {
     number:'03 / ENTERPRISE TOOLS', title:"What may the agent change?",
     question:"An agent can read a failed build. Should it be able to change the running service?",
-    choice:"I connected repositories, Azure DevOps, SQL and browser tests through the Model Context Protocol (MCP). The workflow checks each requested operation and its target against the task permissions.",
+    choice:"I connected repositories, Azure DevOps, SQL and browser checks through structured tools and the Model Context Protocol (MCP). Code checks each operation and its target against the permissions for this task.",
     purpose:"An investigation can follow a record across systems while the builder has permission to change only the relevant code. Protected operations require human approval.",
     review:"I check which tool ran, what it touched and what the receiving system saved. A successful request alone cannot prove a booking arrived.",
     href:"?tool=write&logic=version#walkthrough",

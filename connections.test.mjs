@@ -74,7 +74,7 @@ test('the introduction describes the system independently of the client example'
   const home=readFileSync('index.html','utf8');
   const ai=readFileSync('ai-engineering/index.html','utf8');
   const cv=readFileSync('content/cv.md','utf8');
-  for (const intro of [home.split('class="clients"')[0], ai.split('class="ai-ownership"')[0], cv.split('## Key projects')[0]]){
+  for (const intro of [home.split('class="clients"')[0], ai.split('class="ai-ownership"')[0], cv.split('## Highlighted projects')[0]]){
     assert.match(intro,/Software Delivery Intelligence/);
     assert.doesNotMatch(intro,/WalWil|Wallenius|Wilhelmsen/i);
   }

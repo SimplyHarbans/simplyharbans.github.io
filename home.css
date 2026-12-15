@@ -268,7 +268,7 @@
 .mission a {text-underline-offset:.25em}
 .snapshot {display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-top:10px;font-size:.9rem;color:var(--copy)}
 .snapshot b {font-size:1.18em;color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
-.snapshot span:last-child,.snapshot span:last-child b {color:#8f460f}
+.snapshot span:last-child,.snapshot span:last-child b {color:#066251}
 .demo-intro {max-width:63ch;color:var(--copy);font-size:1.05rem;margin:0 0 28px}
 #demos-title {margin-bottom:12px}
 .demo-next {display:flex;align-items:center;gap:0 24px;flex-wrap:wrap;margin-top:16px}

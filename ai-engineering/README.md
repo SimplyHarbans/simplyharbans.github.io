@@ -1,4 +1,21 @@
-# Investigating integration failures and testing releases
+# Software Delivery Intelligence
+
+[Field results](https://simplyharbans.github.io/ai-engineering/#fieldwork) · [Architecture](https://simplyharbans.github.io/ai-engineering/#architecture) · [Delivery cycle](https://simplyharbans.github.io/ai-engineering/#lifecycle)
+
+I architected and built this system for my own delivery work. Its agents found and resolved multiple integration failures while every service health check was green. They reconcile source, API behaviour, database records and browser results with the accepted business rule. I own the decision to release and how we recover.
+
+These public examples reproduce individual engineering decisions with fictional data. The enterprise implementation stays private.
+
+## Why did the proposed fix pass the first test?
+
+[Try the review](https://simplyharbans.github.io/ai-engineering/#route-review) · [Storage keys](routes.mjs) · [Independent SQLite comparison](../routes.test.mjs)
+
+Two routes share Pier 7. A record per stop and operator preserves both routes when the operators differ. The independent reviewer tests one operator running both routes and the second update replaces the first. A record per stop and route survives the same test.
+
+Run `node --test routes.test.mjs` at the repository root on Node 24. The suite compares three keys, two arrival orders and six scenarios with an independent in-memory database implementation. All 36 comparisons check complete expected associations, including the operator. The exercise assumes one current assignment per route at a given stop and ordered updates within each route. It does not model concurrent transactions or older messages arriving late.
+
+## Investigating integration failures and testing releases
+
 
 [Investigate the studio calendar](https://simplyharbans.github.io/ai-engineering/#integration) · [Matching and replay](integration.mjs) · [Integration tests](../integration.test.mjs)
 

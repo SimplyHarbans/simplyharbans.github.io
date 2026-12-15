@@ -2,7 +2,7 @@
   "profile": {
     "name": "Harbans Singh Grewal",
     "headline": "Technical Lead & Solutions Architect",
-    "summary": "Technical Lead and Solutions Architect in Oslo with 12+ years in enterprise software. I lead customer projects, build AI-assisted engineering tools and find integration faults before customers report them."
+    "summary": "Technical Lead and Solutions Architect in Oslo. I built Software Delivery Intelligence, an AI system that found and resolved multiple integration failures while every service health check was green."
   },
   "engagements": [
     {
@@ -10,7 +10,7 @@
       "client": "Wallenius Wilhelmsen",
       "role": "Technical Lead & Solutions Architect · Equipment Management System",
       "context": "My formal title at Cognizant Norge is Senior Software Engineer. I lead technical delivery and solution architecture on the Equipment Management System (EMS).",
-      "lead": "I lead the team building equipment planning software for logistics planners. I caught a gap between two systems before a customer raised a ticket. In a separate investigation, I found why a planning report overstated the total and led the correction.",
+      "lead": "I lead architecture and delivery for the platform that planners use to manage equipment across ports and voyages. I architected and built Software Delivery Intelligence. Its AI agents found and resolved multiple integration failures while every service health check was green.",
       "stack": [
         "Java 17",
         "Spring Boot 3",
@@ -27,54 +27,87 @@
       ],
       "sections": [
         {
-          "heading": "Catching failures before customers report them",
+          "heading": "Every service was healthy. Where were the bookings?",
           "paragraphs": [
-            "I compared the records one service sent with what the receiving system saved. Both services could respond normally even when a record went missing. The comparison exposed a failure before a customer reported it.",
-            "I traced the missing records across services and identified the correction. After the team released the fix, I verified that fresh records arrived. That proved the fix for one message type. I kept the others open until we could check them separately.",
-            "A different problem surfaced in a planning report. The total looked plausible, but some records contributed more than once. I traced the double counting, led the correction and checked the new total on the screen planners use.",
-            "Two fictional studio exercises show how I approach these problems. [Find a missing booking](../../ai-engineering/#integration), then [check why six booked hours appear as eight](../../ai-engineering/?delivery=missing&replays=2#room-hours)."
+            "I asked Software Delivery Intelligence to check whether the business transactions actually reached their destinations. It examined 13 integration paths, comparing API traffic and logs with source code, stored records and what users saw.",
+            "**Bookings.** Operations could see activity on the dashboard. The intelligence separated new requests from amendments and retries. Updates to older bookings were getting through while the system rejected new ones. We isolated the failing handoff before a customer raised a ticket.",
+            "**Equipment tracking.** A feed could respond successfully yet miss changes in equipment movements. The integration was reading changes to the equipment record, which could remain unchanged when the equipment moved. A successful response gave us no way to tell which movements arrived.",
+            "**Schedules.** The system identified a second risk. An older reload could overwrite fresh schedules when we switched to the new feed. I defined the conditions for switching and briefed business and IT owners on what had to be true first.",
+            "I led the response with the teams responsible for each system. When a partner corrected the identifier used for bookings, the intelligence withdrew a local workaround it had already tested. We verified that new bookings matched the right voyages. Amendments and equipment status messages needed their own checks.",
+            "[Investigate missing, late and conflicting records in a fictional booking system](../../ai-engineering/#integration)."
           ]
         },
         {
-          "heading": "How I built Software Delivery Intelligence",
+          "heading": "What I built into Software Delivery Intelligence",
           "paragraphs": [
-            "I designed and built [Software Delivery Intelligence](../../ai-engineering/#architecture) so the next engineer can see what the customer agreed, which code implements that decision and what the last test actually proved.",
-            "A coordinator assigns a specific change to a builder. A separate AI reviewer challenges the assumptions and checks the tests. I connected the source repositories, Azure DevOps, database queries and browser tests through the Model Context Protocol (MCP). A map of code dependencies helps identify what else a change might affect.",
-            "I used this workflow from pull request through test deployment. A change after review needs fresh approval. I compare the approved build with the version actually running. QA signs off the tests and people decide whether to release."
+            "I designed [Software Delivery Intelligence](../../ai-engineering/) for my own work as an architect and delivery lead. The project retains the business rules, architecture, decisions and open risks across AI sessions. Before acting, each agent checks what has changed in the work item, source and running system.",
+            "I connected Azure DevOps, Git, build pipelines, SQL and browser checks through structured tools and the Model Context Protocol (MCP). The system follows dependencies across repositories, coordinates parallel investigations and assigns a separate reviewer to challenge the implementation against the agreed business rule.",
+            "**A review we had to improve.** Two forecast queries slipped through. The SQL ran in isolation and the service tests used a substitute for the database. The application handled parameters differently, and a failure only appeared when a user could see every location.",
+            "We changed the review process. The system now flags affected queries and asks for an application run at the widest relevant scope, or an explicit account of the remaining risk. It caught both original changes on replay. On the next review, we checked a full-scope run through the application and verified the deployed Test build in the browser.",
+            "[See why I held a change to the delivery system itself after 4,857 automated checks passed](../../ai-engineering/#architecture)."
           ]
         },
         {
-          "heading": "Why a schedule could keep the old time",
+          "heading": "Why the last stop kept yesterday’s time",
           "paragraphs": [
-            "A schedule update could leave the previous time in the database. A planner relying on that value could be working from an outdated schedule.",
-            "I led the investigation across Java and SQL Server. Java held the update in memory while the next database operation read the previous value. The fix sent the pending change to the database before that operation ran.",
-            "I checked the affected records directly in SQL Server and reviewed a test that reproduced the old result before the change and returned the correct time afterwards. I submitted the correction and the team merged it. [Compare the original, corrected and rolled-back results in an independent Java example](../../ai-engineering/#delivery-case)."
+            "The first schedule update could leave the last stop showing the old time. A second update could make it look fixed. A test that sent the message twice would miss the defect.",
+            "I led the investigation across Java and SQL Server. The AI agents traced the order of operations and implemented the correction. JPA held a pending write in memory. Earlier stops benefited from a subsequent lookup that flushed their changes. The final stop had no next lookup, so a direct SQL operation could read the old time.",
+            "I reviewed the regression that failed before the fix and passed after it, checked the stored records and submitted the change. The team merged it and QA confirmed the fix. [Compare first write, correction and rollback in a separate Java example](../../ai-engineering/#delivery-case)."
           ]
         },
         {
-          "heading": "Deciding when a release is safe",
+          "heading": "One port call can belong to two voyages",
           "paragraphs": [
-            "I own the technical release and recovery decisions. I check whether an older version can still read the data a new version writes. If it cannot, rolling back the code alone can leave the team with an application that cannot use its own records.",
-            "In one release, a database test stopped the first build. Independent review then exposed a flaw in the tool we used to check it. We corrected the tool before releasing to production and verified the running version afterwards."
+            "In a separate case, saving the second voyage could erase the first voyage’s link to the same stop. Adding the operator to the key looked promising until we considered two voyages run by the same operator. Both links had to survive, whichever update arrived first.",
+            "I led the application and database release. A regression against the Test database stopped the first build before staging. Independent review also found a flaw in the tool checking the database change. We corrected the tool and repeated the scenarios against the replacement build in Test.",
+            "**The recovery decision mattered.** Once the database held both links, the previous writer could no longer preserve them. I chose a forward fix as the recovery path and authorised the application and database changes separately.",
+            "After release, I checked the running version and compared incoming schedules with the records we stored. Both links survived. Restoring links lost before the release was a separate question that required current schedules from the sender.",
+            "In a separate investigation, the intelligence uncovered double counting before a defect was on the backlog. I led the hotfix and verified the corrected count on the planning screen. [Try the shared-stop review with fictional routes](../../ai-engineering/#route-review) or [follow the double count in a studio report](../../ai-engineering/?delivery=missing&replays=2#room-hours)."
           ]
         },
         {
-          "heading": "Turning a planning rule into working software",
+          "heading": "From a planner’s workbook to a faster forecast",
           "paragraphs": [
-            "I work through forecasts with planners using their workbooks and live demonstrations. We agree when equipment becomes available, when an enquiry becomes a firm booking and what a maintenance hold should change on screen.",
-            "I lead the Java, Angular and Azure design, including security reviews. With engineers and QA, I turn the rules into field definitions and acceptance tests. I also prioritise the backlog, manage dependencies in Azure DevOps and lead planning and reviews as part of my Product Owner and Scrum Master responsibilities.",
-            "My formal title at Cognizant Norge is Senior Software Engineer. On the Equipment Management System I lead technical delivery and solution architecture."
+            "I work directly with planners on examples from their workbooks. If we show an enquiry alongside a firm booking, which figure should reduce the stock available next week? I turned those decisions into a data contract for the API, the screen and QA. I planned delivery behind a feature flag so the UI and API teams could integrate the work in stages. The tests include a week crossing into a new year and regional totals built from individual ports.",
+            "When we added two figures to the forecast, the regional overview became too slow. The first change still took over a minute. Further investigation showed the database kept rereading the same booking and voyage data for each overdue booking. We changed it to read those sets once.",
+            "**Backend benchmark on Test data.** The regional request fell from about two minutes to 2.9 seconds. We compared 69,888 weekly values with the baseline and found no differences. Both new totals also matched independent database queries. This measurement covers the backend candidate. The larger staging workload and the full browser journey need separate measurement."
+          ]
+        },
+        {
+          "heading": "What I own as Technical Lead",
+          "paragraphs": [
+            "I lead the Java, Angular and Azure architecture and take on Product Owner and Scrum Master responsibilities. I work with business owners to resolve planning rules, set priorities and sequence delivery across UI and API teams. I lead refinement, sprint planning, demonstrations and retrospectives.",
+            "I defined the platform’s delivery standard, with trunk-based development, protected pull requests, independent approval, build validation and promotion of the same image across environments. I also assessed application and Azure security across services and assembled evidence for the disaster recovery plan, including recovery time and potential data loss.",
+            "The intelligence carries work through implementation, independent review, pull requests, CI/CD and verification. QA owns test sign-off. I own the production decision. For each change I review the exact build, the evidence and the recovery options. After release, the system checks the running version and the business result.",
+            "My formal title at Cognizant Norge is Senior Software Engineer. My role on the Equipment Management System is Technical Lead and Solutions Architect."
           ]
         }
       ],
-      "boundary": "The examples below use fictional records. They illustrate my engineering approach while keeping client data, systems and code private."
+      "boundary": "The public exercises use fictional records. Client code, data and internal tools stay private.",
+      "outcomes": [
+        {
+          "value": "13 paths",
+          "label": "Integration review",
+          "detail": "The system traced bookings, schedules and tracking updates across services. It exposed failures before customers reported them."
+        },
+        {
+          "value": "2.9 seconds",
+          "label": "Regional forecast on Test data",
+          "detail": "The backend request previously took about two minutes. All 69,888 weekly values matched the baseline."
+        },
+        {
+          "value": "2 hotfixes",
+          "label": "Verified in production",
+          "detail": "I authorised four production changes. New updates preserved both voyages at a shared stop, and a separate fix removed double counting."
+        }
+      ]
     },
     {
       "slug": "wideroe-norwegian",
       "client": "Widerøe / Norwegian",
       "role": "Lead Java Architect · Customer identity and airline platforms",
       "context": "Widerøe user migration to Norwegian, airline middleware modernisation and operational ownership through Cognizant Norge.",
-      "lead": "A customer signing in through Norwegian still needed to reach the right Widerøe profile. I worked with Norwegian’s team to migrate those accounts and led the modernisation of the services behind bookings, profiles and payments.",
+      "lead": "I led the modernisation of Widerøe’s booking, profile and payment services to meet Norwegian’s infrastructure and compliance standards. With Norwegian’s team, I migrated Widerøe users to the group sign-in platform while preserving the link to their customer profiles.",
       "stack": [
         "SAP Customer Data Cloud",
         "Java 21",
@@ -124,7 +157,7 @@
         {
           "heading": "Giving engineers a way to trace a failed booking",
           "paragraphs": [
-            "I built reusable Jenkins pipelines that combined SonarQube code checks, Flyway database changes and AWS CodeDeploy releases. Playwright exercised customer journeys. I wrote the release instructions and mentored engineers and QA staff on how to use them.",
+            "I built reusable Jenkins pipelines that combined SonarQube code checks, Flyway database changes and AWS CodeDeploy releases. I set up Playwright for customer journeys, documented the architecture and release procedures, and mentored developers, QA and DevOps engineers.",
             "I migrated monitoring from ELK 7 to Elastic 8 and connected OpenTelemetry traces to the logs. Starting with a failed test booking, engineers could follow the request across services and open the relevant log entries."
           ]
         }
@@ -136,7 +169,7 @@
       "client": "Storebrand / SPP Technology",
       "role": "Backend Java Lead · Cloud migration and integration",
       "context": "Enterprise integration and platform engineering across Java services, Azure data flows, messaging, credentials and delivery automation.",
-      "lead": "I led an insurance data migration from IBM Integration Bus and MQ to Azure Data Factory through production testing. I also built a separate Java messaging service and automated the migration of shared libraries used by development teams.",
+      "lead": "I led the migration from IBM Integration Bus and MQ to Azure Data Factory through production testing. I built a separate Java relay so existing applications could keep using MQ, and automated the move of shared libraries to GitHub Packages.",
       "stack": [
         "Java",
         "Spring Boot",
@@ -180,8 +213,8 @@
       "slug": "jpmorgan-chase",
       "client": "JPMorgan Chase",
       "role": "Senior Full-Stack Engineer · Account management and reference data",
-      "context": "I worked directly for JPMorgan Chase as a Senior Software Engineer in Corporate and Investment Banking from August 2017 to January 2019.",
-      "lead": "I made settlement rules configurable so teams could introduce a product in two weeks. I also rebuilt a batch service and secured approval for a six-team infrastructure migration.",
+      "context": "I worked directly for JPMorgan Chase in Corporate and Investment Banking.",
+      "lead": "I made settlement rules configurable, cutting product setup from three months to two weeks. I also secured approval for an infrastructure upgrade and coordinated the migration across six teams with more than 300 developers.",
       "stack": [
         "Java 8",
         "Spring Boot 2",
@@ -247,7 +280,7 @@
       "client": "SAS Cargo & TUI UK",
       "role": "Enterprise application development · Logistics and travel",
       "context": "Earlier professional engagements in cargo logistics and holiday booking.",
-      "lead": "At SAS Cargo I worked directly with the people planning and pricing shipments. At TUI UK I built order services shared by several holiday booking websites.",
+      "lead": "I took SAS Cargo workflows from discussions with pricing and booking staff through design, acceptance and production support. At TUI UK I built shared order services for several holiday booking websites.",
       "stack": [
         "Angular",
         "Java",

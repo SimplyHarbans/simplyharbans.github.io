@@ -96,6 +96,7 @@ for path in ("ai-engineering/", "port-call/"):
     html, count = re.subn(r'profile\.css\?v=\d+', PROFILE_CSS, html)
     if count != 1:
         raise ValueError(f"Expected one shared stylesheet in {page}")
+    html = re.sub(r'Harbans-Grewal-CV[.]pdf[?]v=[0-9]+-[0-9a-f]+', CV_PDF, html)
     write(path + "index.html", html)
 
 
@@ -140,7 +141,7 @@ for n,r in enumerate(eng):
         extra='<script type="module" src="../../migration.mjs"></script>'
     demo_url = demo if demo.startswith("#") else "../../" + demo
     exercise_link = f'<a href="{demo_url}">{action}</a>' if exercise else ""
-    primary = ("ai-engineering/#integration", "Investigate a missing booking") if n == 0 else (demo, action)
+    primary = ("ai-engineering/#route-review", "Review a proposed fix for two routes sharing a stop") if n == 0 else (demo, action)
     explore = primary[0] if primary[0].startswith("#") else "../../"+primary[0]
     for k,s in enumerate(r["sections"]):
         content="".join("<p>"+inline(p)+"</p>" for p in s.get("paragraphs",[]))
@@ -164,6 +165,7 @@ for n,r in enumerate(eng):
     write(f"work/{r['slug']}/index.html",shell(r["client"],r["lead"],body,depth=2,script=extra,path=f"work/{r['slug']}/"))
 
 catalog = [
+("Shared stop","simplyharbans.github.io/blob/main/ai-engineering/routes.mjs","JavaScript · SQLite","Challenge a proposed fix with two routes under the same operator. Cross-check all 36 outcomes in SQLite.","Independent review"),
 ("Integration checks","simplyharbans.github.io/blob/main/ai-engineering/integration.mjs","JavaScript","Match bookings to receipts and calendar entries before replaying a missed delivery.","Integration"),
 ("Booking hours","simplyharbans.github.io/blob/main/ai-engineering/report.sql","SQL","Check the hours sold against each receipt and calendar entry. Withhold the report when two bookings swap rooms.","Reporting"),
 ("Release decisions","simplyharbans.github.io/blob/main/ai-engineering/decision.mjs","JavaScript","Test how late events, conflicting approvals or one incorrect forecast change a rollout.","Applied AI"),
@@ -185,10 +187,10 @@ catalog = [
 rows="".join(f'<li data-technologies="{e(tech)}"><a href="{GITHUB}/{url}"><span class="repo-type">{category}</span><h3>{e(name)}</h3><p>{e(desc)}</p><small>{e(tech)}</small></a></li>' for name,url,tech,desc,category in catalog)
 
 teasers={
-"wallenius-wilhelmsen":("Technical Lead & Solutions Architect · EMS","I work with planners to decide when they can promise equipment to a customer. I turn those rules into software on Azure and lead releases and recovery. I caught missing records between services before customers reported the problem. I also traced an inflated planning total to double counting and led the correction."),
-"wideroe-norwegian":("Lead Java Architect · Customer identity and airline platforms","With Norwegian’s team, I migrated Widerøe users to Norwegian’s sign-in platform using SAP Customer Data Cloud. I led the Java 8 to 21 and Spring Boot 2 to 3 upgrades, moved the database to Aurora Serverless v2 and built reusable release pipelines. I connected traces and logs so engineers could follow a request across services."),
+"wallenius-wilhelmsen":("Technical Lead & Solutions Architect · EMS","I built Software Delivery Intelligence and led its use across planning, engineering and production. It found failures hidden by healthy services across bookings, tracking and schedules. I led two hotfix releases and verified the results against incoming records and the screen planners use."),
+"wideroe-norwegian":("Lead Java Architect · Customer identity and airline platforms","With Norwegian’s team, I migrated Widerøe users to Norwegian’s sign-in platform using SAP Customer Data Cloud. I led the Java 8 to 21 and Spring Boot 2 to 3 upgrades, moved the database to Aurora Serverless v2 and built reusable release pipelines. I traced a slow lookup to its query plan and fixed it with an index, avoiding a read replica."),
 "storebrand-spp":("Backend Java Lead · Integration and developer platforms","I designed an insurance data feed around the receiving application and led its migration from IBM Integration Bus and MQ to Azure Data Factory through production testing. I also built a Java relay from IBM MQ to Azure Service Bus, automated certificate management and wrote a Python tool to migrate Maven packages to GitHub Packages."),
-"jpmorgan-chase":("Senior Full-Stack Engineer · Corporate and Investment Banking","I secured approval for a six-team infrastructure migration that cut deployment time from 45 to 10 minutes. Making product setup configurable cut onboarding from three months to two weeks. On a separate service, parallel processing reduced an eight-hour job to two hours for 10,000 records.")
+"jpmorgan-chase":("Senior Full-Stack Engineer · Corporate and Investment Banking","I secured approval and coordinated a migration across six teams with more than 300 developers. Deployment time fell from 45 to 10 minutes. Making product setup configurable cut onboarding from three months to two weeks. On a separate service, parallel processing reduced an eight-hour job to two hours for 10,000 records.")
 }
 case_rows=[]
 for r in eng[:4]:
@@ -207,14 +209,14 @@ body = ((ROOT/"templates/home.html").read_text()
         .replace("{{SOUND}}", sound)
         .replace("{{CV_PDF}}", CV_PDF))
 write("index.html", shell("Forward deployed engineering · Technical Lead & Solutions Architect",
-    "Technical Lead and Solutions Architect in Oslo. 12+ years in enterprise software. Explore forward deployed engineering through integration investigations, release decisions and three working demos.",
+    "Harbans Singh Grewal, Technical Lead and Solutions Architect in Oslo. I built Software Delivery Intelligence to detect and fix failures that service health checks miss.",
     body, cls="portfolio-home",
-    script='<link rel="stylesheet" href="home.css?v=19"><link rel="stylesheet" href="arc.css?v=1">'
+    script='<link rel="stylesheet" href="home.css?v=20"><link rel="stylesheet" href="arc.css?v=1">'
            '<link rel="stylesheet" href="overview.css?v=2"><script type="module" src="music.mjs?v=12"></script>'))
 
 cv=(ROOT/"content/cv.md").read_text()
-body=f'''<section class="wrap case-top cv-top"><img width="397" height="397" class="cv-portrait" src="../assets/branding/harbans-grewal.jpg" alt="Harbans Singh Grewal"><p class="eyebrow">Target role · Senior Forward Deployed Engineer</p><h1>Harbans Singh Grewal</h1><p class="case-role">Technical Lead &amp; Solutions Architect</p><p class="case-lead">I lead engineering teams from the first customer discussion through production recovery. I built Software Delivery Intelligence to coordinate AI agents across code, tests and releases. I caught missing records before a customer reported the failure and verified the fix after release.</p><p class="availability">Based in Oslo, Norway. Available for short client visits and business trips. No relocation.</p><div class="actions"><a class="button" href="../{CV_PDF}">Download the two-page CV</a><a class="text-link" href="../ai-engineering/#integration">Investigate a missing booking</a><a class="text-link" href="#cv-evidence">Code and case studies ↓</a></div></section>
-<div class="wrap cv-layout"><aside id="cv-evidence"><p class="eyebrow">Explore the evidence</p><nav aria-label="CV evidence"><a href="../ai-engineering/#integration">Investigate an integration failure</a><a href="../#demos">Implementations and tests</a><a href="../#stack">Engineering stack by project</a><a href="../ai-engineering/#walkthrough">Test a delivery decision</a><a href="{GITHUB}">GitHub profile and writing</a><a href="../workspace/#/demo">Run Timbre Studio</a><a href="../port-call/">Compare shipments in Cargo Planner</a><a href="../banking/">Reconcile a batch in Clearing Desk</a><a href="../studio-ai/">Spring AI console and traces</a><a href="../lab/">Compare AI decisions</a><a href="../ai-engineering/#architecture">Software Delivery Intelligence architecture</a><a href="../ai-engineering/#delivery-case">Fictional Java and SQL example</a><a href="../ai-engineering/#evaluation">Recorded model evaluation</a><a href="../#work">Full client case studies</a></nav><a href="mailto:harbans_grewal@hotmail.com">Email Harbans</a></aside><article class="cv-content">{markdown(cv[cv.index("## Profile"):])}</article></div>'''
+body=f'''<section class="wrap case-top cv-top"><img width="397" height="397" class="cv-portrait" src="../assets/branding/harbans-grewal.jpg" alt="Harbans Singh Grewal"><p class="eyebrow">Target role · Senior Forward Deployed Engineer</p><h1>Harbans Singh Grewal</h1><p class="case-role">Technical Lead &amp; Solutions Architect</p><p class="case-lead">I architected and built Software Delivery Intelligence. Its AI agents found and resolved multiple integration failures while every service health check was green. I lead client delivery from business requirements and architecture through production releases and recovery.</p><p class="availability">Based in Oslo, Norway. Available for short client visits and business trips. No relocation.</p><div class="actions"><a class="button" href="../{CV_PDF}">Download the two-page CV</a><a class="text-link" href="../work/wallenius-wilhelmsen/">Read the logistics case</a><a class="text-link" href="#cv-evidence">Code and case studies ↓</a></div></section>
+<div class="wrap cv-layout"><aside id="cv-evidence"><p class="eyebrow">Explore the evidence</p><nav aria-label="CV evidence"><a href="../ai-engineering/#fieldwork">How I improved agent review</a><a href="../ai-engineering/#route-review">Test a shared stop</a><a href="../ai-engineering/#integration">Investigate an integration failure</a><a href="../#demos">Implementations and tests</a><a href="../#stack">Engineering stack by project</a><a href="../ai-engineering/#walkthrough">Test a delivery decision</a><a href="{GITHUB}">GitHub profile and writing</a><a href="../workspace/#/demo">Run Timbre Studio</a><a href="../port-call/">Compare shipments in Cargo Planner</a><a href="../banking/">Reconcile a batch in Clearing Desk</a><a href="../studio-ai/">Spring AI console and traces</a><a href="../lab/">Compare AI decisions</a><a href="../ai-engineering/#architecture">Software Delivery Intelligence architecture</a><a href="../ai-engineering/#delivery-case">Fictional Java and SQL example</a><a href="../ai-engineering/#evaluation">Recorded model evaluation</a><a href="../#work">Full client case studies</a></nav><a href="mailto:harbans_grewal@hotmail.com">Email Harbans</a></aside><article class="cv-content">{markdown(cv[cv.index("## Profile"):])}</article></div>'''
 write("cv/index.html",shell("CV",data["profile"]["summary"],body,depth=1,path="cv/"))
 
 body=(ROOT/"templates/timbre.html").read_text()

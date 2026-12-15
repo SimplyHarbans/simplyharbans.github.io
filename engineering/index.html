@@ -78,21 +78,21 @@
           <p class="over">Applied AI <span class="sep">/</span> Engineering practice</p>
           <h2 id="intelligence">Software Delivery<br><em>Intelligence</em></h2>
         </div>
-        <p class="lead">I designed and built a system that coordinates AI agents to trace a business rule to the code, make a change and review it. I used this workflow from pull request through deployment to a test environment. <a href="ai-engineering/#lifecycle">Follow the six stages ↗</a></p>
+        <p class="lead">I architected and built Software Delivery Intelligence. Its AI agents found and resolved multiple integration failures while every service health check was green. <a href="ai-engineering/#lifecycle">Follow the six stages ↗</a></p>
       </div>
       <div class="work-body">
         <div>
           <h3>How the system works</h3>
-          <p>I give the agent making the change a defined scope and ask a separate agent to challenge the patch and tests. I connected source code, Azure DevOps, pipelines, database checks and browser tests through structured tools and the Model Context Protocol (MCP).</p>
+          <p>The system retains project knowledge across sessions, coordinates parallel investigations and assigns an independent reviewer to challenge each change. I connected source code, Azure DevOps, pipelines, database checks and browser tests through structured tools and the Model Context Protocol (MCP).</p>
           <p>I agree acceptance criteria with business owners and run reviews with users. QA owns test sign-off. I own production release and recovery decisions. After deployment I check that the <a href="blog/printed-ticket/">running build matches the one we approved</a>.</p>
         </div>
         <article class="case" aria-labelledby="case-title">
           <p class="small">Logistics <span class="sep">/</span> Proactive integration checks</p>
-          <h3 id="case-title">Did the booking reach the next system?</h3>
+          <h3 id="case-title">What did the service checks miss?</h3>
           <ol>
-            <li><strong>Observation</strong><span>A healthy service can still fail to deliver a transaction. I look for gaps before a customer reports them.</span></li>
-            <li><strong>Finding</strong><span>I traced a break in the flow from the incoming message to the stored record and identified what needed to change.</span></li>
-            <li><strong>Decision</strong><span>After the team released the fix, I checked that new records arrived and kept other message types under separate review. <a href="ai-engineering/#integration">Try a fictional example ↗</a></span></li>
+            <li><strong>Observation</strong><span>The intelligence examined 13 integration paths across bookings, schedules and equipment tracking.</span></li>
+            <li><strong>Finding</strong><span>It exposed rejected requests, incomplete schedules and missing tracking updates by following records from sender to destination.</span></li>
+            <li><strong>Decision</strong><span>I led the response with partner teams and verified that fresh bookings reached the right voyages. <a href="ai-engineering/#integration">Try a fictional example ↗</a></span></li>
           </ol>
         </article>
       </div>
@@ -334,7 +334,7 @@
   </section>
 </main>
 <footer class="wrap">
-  <strong>Harbans Singh Grewal</strong><a href="Harbans-Grewal-CV.pdf?v=20261215-062a1522">Download CV · PDF</a><a href="https://github.com/SimplyHarbans">GitHub <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a href="engineering/#main">Back to top ↑</a>
+  <strong>Harbans Singh Grewal</strong><a href="Harbans-Grewal-CV.pdf?v=20261215-46141ed5">Download CV · PDF</a><a href="https://github.com/SimplyHarbans">GitHub <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a href="engineering/#main">Back to top ↑</a>
 </footer>
 </body>
 </html>

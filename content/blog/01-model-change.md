@@ -10,7 +10,7 @@ The chat history can tell me what the musician agreed to. It can’t tell me whe
 
 ## Where I put the memory
 
-When I started working on K.O.S., I kept coming back to what the project should remember when the people and models change. I use the word “pilot” for a role that a model can fill. Someone can investigate the failure, someone can implement a change and someone else can challenge it. The project has to retain the decisions they depend on.
+When I designed Software Delivery Intelligence, I wanted a project to retain its decisions as people and models changed. I use the word “pilot” for a role that a model can fill. Someone can investigate the failure, someone can implement a change and someone else can challenge it. The project has to retain the decisions they depend on.
 
 In the studio example I want three things to survive.
 

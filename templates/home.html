@@ -4,7 +4,7 @@
    <p class="discipline">Senior forward deployed engineering <span>Oslo, Norway · 12+ years in software</span></p>
    <h1 id="name">Harbans Singh <br>Grewal</h1>
    <p class="position">Technical Lead &amp; Solutions Architect</p>
-   <p class="hero-lead">I work with customers and lead engineering teams. I architected and built Software Delivery Intelligence to coordinate AI agents across code and tests. I caught an integration failure before customers reported it and verified the fix after release.</p>
+   <p class="hero-lead">I architected and built Software Delivery Intelligence. Its AI agents found and resolved multiple integration failures while every service health check was green. I lead the work from customer discovery through production release and recovery.</p>
    <p class="mission"><a href="#overview" aria-label="One-minute overview">1-min overview</a><a href="#demos">Demos &amp; code</a><a href="#stack">Tech stack</a></p>
    <div class="actions">
     <a class="button" href="cv/">Read my CV</a>
@@ -19,15 +19,15 @@
   </div>
   <div class="selected-case" id="investigation">
    <h2><a href="ai-engineering/">Software Delivery Intelligence <span aria-hidden="true">↗</span></a></h2>
-   <p>Fictional studio · Six bookings, six receipts. Why is one musician missing from the calendar?</p>
-   <div class="snapshot" role="group" aria-label="Fictional studio investigation">
-    <span><b>6</b> confirmed</span><span><b>6</b> receipts</span><span><b>5</b> matched</span>
+   <p>Across 13 integration paths, the system checked what customers could actually do. It caught rejected bookings, gaps in schedules and missing tracking updates.</p>
+   <div class="snapshot" role="group" aria-label="Regional forecast backend benchmark on Test data">
+    <span>Forecast on Test data</span><span><b>~2 min → 2.9 s</b></span><span><b>69,888</b> values unchanged</span>
    </div>
    <div class="decision-links">
-    <a href="ai-engineering/#integration">Find the gap <span aria-hidden="true">↗</span></a>
-    <a href="ai-engineering/?delivery=missing&amp;replays=2#room-hours">Check the total</a>
+    <a href="ai-engineering/#fieldwork">Read the case <span aria-hidden="true">↗</span></a>
+    <a href="ai-engineering/#route-review">Try the review</a>
     <a href="ai-engineering/#architecture">Architecture</a>
-    <a href="ai-engineering/#walkthrough">Release test</a>
+    <a href="ai-engineering/#integration">Find the gap <span aria-hidden="true">↗</span></a>
    </div>
   </div>
  </div>
@@ -37,7 +37,7 @@
 <section id="demos" class="wrap" aria-labelledby="demos-title">
  <p class="eyebrow">Forward deployed engineering · Implementations</p>
  <h2 id="demos-title">Three decisions you can test</h2>
- <p class="demo-intro">I built these projects with fictional data. Try a decision, change a constraint and check the result against the code.</p>
+ <p class="demo-intro">I built these applications with fictional data. Change a decision, inspect the result and check the implementation.</p>
  <div class="demo-grid">
   <article class="trial" id="studio" aria-labelledby="studio-title">
    <p class="eyebrow" id="studio-title">01 &nbsp; / &nbsp; Timbre Studio</p>
@@ -47,7 +47,7 @@
     <div><span>Register</span><i></i><b>330 kr</b></div>
     <div><span>Invoice</span><i></i><b>330 kr</b></div>
    </div>
-   <p>A reservation went through, but the confirmation never arrived. Retry the booking, then check the invoice against the agreed price.</p>
+   <p>Recover a booking after the reply goes missing. Check that a retry creates no duplicate, then reconcile a 210 kr difference against the accepted offer.</p>
    <a class="button" href="workspace/#/demo">Run Timbre Studio <span aria-hidden="true">↗</span></a>
    <div class="trial-links"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/workspace/billing.mjs" aria-label="Studio code">Code</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/workspace/billing.test.mjs" aria-label="Studio tests">Tests</a><a href="studio-ai/">AI traces</a><a href="timbre/">Design</a></div>
   </article>
@@ -55,7 +55,7 @@
    <p class="eyebrow" id="port-title">02 &nbsp; / &nbsp; Cargo Planner</p>
    <h3>Which of six shipments can sail?</h3>
    <div class="sample harbour-view"><b>NS-204</b><span>Oslo → Gothenburg → Aarhus</span></div>
-   <p>Four shipments use 48 spaces. Prioritise machinery and the totals stay the same, but five assignments change. See who loses space.</p>
+   <p>Giving machinery priority changes five assignments while the totals stay the same. I checked the optimiser against all 729 possible assignments per scenario.</p>
    <a class="button" href="port-call/">Run Cargo Planner <span aria-hidden="true">↗</span></a>
    <div class="trial-links"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/port-call/dispatch.mjs" aria-label="Cargo Planner code">Code</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/dispatch.test.mjs" aria-label="Cargo Planner tests">Tests</a><a href="port-call/?goal=orders&amp;priority=B2#manifest">Prioritise machinery</a><a href="blog/cargo-priority/">Trade-offs</a></div>
   </article>
@@ -67,7 +67,7 @@
     <div>Ledger <b>NOK 12,480</b></div>
     <div>Differences <b>+300 &nbsp; −300</b></div>
    </div>
-   <p>Two errors cancel each other out. Find both, request corrections and verify the new records independently before closing the batch.</p>
+   <p>Find the two errors that cancel each other out. Correct them, then use the independent Python checker to verify each reference in the exported decision.</p>
    <a class="button" href="banking/">Run Clearing Desk <span aria-hidden="true">↗</span></a>
    <div class="trial-links"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/banking/engine.mjs" aria-label="Clearing Desk code">Code</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/banking.test.mjs" aria-label="Clearing Desk tests">Tests</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/banking/verify.py">Python check</a></div>
   </article>
@@ -99,7 +99,7 @@
   </article>
   <article>
    <h3>AI engineering &amp; orchestration</h3>
-   <p>I built Software Delivery Intelligence to connect customer decisions, code, tests and the running application. One AI agent investigates, another implements and a separate reviewer challenges the result. People approve releases.</p>
+   <p>I designed Software Delivery Intelligence to retain product knowledge across sessions, coordinate parallel engineering work and enforce release decisions. When two query failures escaped review, we added a check that caught both changes on replay.</p>
    <p>Generative AI, multi-agent AI orchestration, MCP, persistent context, code graphs, retrieval and evaluation. Studio uses Spring AI, Ollama and Qwen.</p>
    <a href="ai-engineering/#architecture">Agent architecture ↗</a>
    <a href="studio-ai/">Spring AI traces ↗</a>

@@ -7,7 +7,7 @@ const section = html.split('id="projects"')[1].split('</section>')[0];
 const labels = Array.from(section.matchAll(/<small>([^<]+)<\/small>/g), m=>m[1]);
 
 test('every technology opens at least one relevant example', () => {
-  assert.equal(labels.length,17);
+  assert.equal(labels.length,18);
   for(const option of options) assert.ok(labels.some(label=>matches(label,option)),option);
   for(const label of labels) assert.ok(options.slice(1).some(option=>matches(label,option)),label);
   assert.ok(!matches('JavaScript','Java'));
