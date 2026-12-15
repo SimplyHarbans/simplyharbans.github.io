@@ -1,0 +1,209 @@
+/* A quiet stage for the steel. Keep the archive and other stories untouched. */
+#sound {
+  --brass: #f5cf91;
+  --mist: #bed3cc;
+  --rule: #d4dfc938;
+  color: #fff9ec;
+  background: radial-gradient(ellipse 52% 86% at 74% 43%, #25483f, transparent 85%),
+              linear-gradient(120deg, #0c2426, #0b1d21);
+  border: 0;
+  padding-block: clamp(42px, 5vw, 78px);
+}
+#sound .story { gap: 6% }
+#sound .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  color: var(--brass);
+  font: 500 .75rem/1.5 var(--mono);
+  letter-spacing: .12em;
+}
+#sound .eyebrow::before {
+  content: '';
+  width: 2.6em;
+  height: 1px;
+  background: currentColor;
+}
+#sound h2 {
+  margin-top: 20px;
+  font-size: clamp(3.5rem, 5.6vw, 5.25rem);
+  line-height: .98;
+}
+#sound h2 em { display: block; font-style: italic; color: var(--brass) }
+#sound .arc-invitation { color: #dae6de; max-width: 46ch; margin-top: 18px }
+#sound button { touch-action: manipulation }
+#sound :focus-visible { outline-color: #fff1c7; outline-offset: 3px }
+#sound .arc-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+#sound #journey, #sound #arc-pause, #sound #toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .72em;
+  margin: 0;
+  min-height: 46px;
+  padding: 10px 19px;
+  font: 600 .9rem/1.4 var(--sans);
+  border-radius: 40px;
+  background: transparent;
+  color: inherit;
+  border: 1px solid #c9dcd58c;
+}
+#sound #journey, #sound #journey[aria-pressed=true] {
+  color: #0b2626;
+  background: var(--brass);
+  border-color: transparent;
+  min-width: 11em;
+}
+#sound #journey:hover { background: #ffe4b8 }
+#sound #arc-pause { min-width: 8em }
+#sound #arc-pause:disabled { opacity: .55; cursor: default }
+#sound #arc-pause:enabled:hover, #sound #toggle:hover { background: #ffffff14 }
+#sound :is(#journey,#arc-pause,#toggle)::before, #sound [data-chapter]::after {
+  content: '';
+  width: .76em;
+  height: .86em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  flex: none;
+}
+#sound :is(#journey,#toggle)[aria-pressed=true]::before { clip-path: none; height: .76em }
+#sound #arc-pause:not(.resume)::before {
+  clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%);
+}
+#sound .arc-clock {
+  font: .88rem/1.5 var(--mono);
+  color: var(--mist);
+  margin-left: auto;
+  white-space: nowrap;
+}
+#sound #arc-elapsed { color: var(--brass) }
+#sound .arc-track { margin: 15px 0; position: relative; height: 52px }
+#sound .arc-track svg { width: 100%; height: 100%; stroke: #82a49a; stroke-width: 1.6 }
+#sound .arc-track use { stroke: var(--brass); clip-path: inset(0 calc(100% - var(--played)) 0 0) }
+#sound #arc-seek {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  appearance: none;
+  background: transparent;
+}
+#sound #arc-seek:disabled { visibility: hidden }
+#sound #arc-seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 3px;
+  height: 46px;
+  background: #fff2c8;
+  box-shadow: 0 0 6px #061b19;
+}
+#sound #arc-seek::-moz-range-thumb {
+  width: 3px;
+  height: 46px;
+  background: #fff2c8;
+  border: 0;
+}
+#sound #movement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0 }
+#sound .arc-chapters { border-top: 1px solid var(--rule) }
+#sound .arc-chapters > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+#sound .arc-chapters button { background: none; border: 0; padding: 0; min-height: 46px }
+#sound [data-chapter] {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: .9em;
+  text-align: left;
+  font: 400 1.3rem/1.2 Georgia, serif;
+}
+#sound [data-chapter] span {
+  width: 1.6em;
+  flex: none;
+  font: .78em Georgia, serif;
+  color: var(--brass);
+}
+#sound [data-chapter]::after { font-size: .53em; margin-left: .2em; color: var(--mist) }
+#sound [data-chapter]:is(:hover,[aria-current=true]), #sound [data-chapter][aria-current=true]::after { color: var(--brass) }
+#sound [data-tuning] { font: 500 .85rem var(--sans); color: var(--mist); white-space: nowrap }
+#sound [data-tuning]::before { content: ''; display: inline-block; width: .48em; height: .48em; margin: 0 .55em .12em 0; border-radius: 50%; border: 1px solid currentColor }
+#sound [data-tuning][aria-pressed=true]::before { background: currentColor }
+#sound [data-tuning]:is(:hover,[aria-pressed=true]) { color: var(--brass) }
+#sound #phrase { color: var(--mist); font: .85rem/1.55 var(--mono); white-space: pre-wrap }
+#sound #audio-error { color: #ffbfad }
+#sound .art { max-width: 530px }
+#sound .plate {
+  border-color: #f2c17c63;
+  background: repeating-conic-gradient(#f2c17c8c 0 .25deg, transparent .25deg 5deg);
+  mask: radial-gradient(circle, transparent 67.5%, black 67.8%);
+}
+#sound .plate::after { display: none }
+#sound .instrument::after {
+  content: '';
+  position: absolute;
+  inset: 5.5%;
+  border: 1px solid #f2c17c55;
+  border-radius: 50%;
+  pointer-events: none;
+}
+#sound #pan { box-shadow: 0 16px 48px #00100dc9, 0 0 60px #eac39124 }
+#sound .pad { min-width: 44px }
+#sound .pad span {
+  font-size: .77rem;
+  padding: 3px 6px;
+  color: #fff6db;
+  background: #102726cc;
+  opacity: 1;
+}
+#sound .pad:is(:hover,:focus-visible,.ringing) span { background: var(--brass); color: #142f30 }
+#sound .art figcaption { margin-top: 20px; gap: 10px 20px }
+#sound #tone { color: var(--mist) }
+
+@media (max-width: 1000px) {
+  #sound .arc-controls { gap: 8px }
+  #sound #journey, #sound #arc-pause { min-width: 0; padding: 9px 14px }
+  #sound .arc-clock { font-size: .8rem }
+  #sound [data-chapter] { font-size: 1.12rem; gap: .55em }
+}
+@media (max-width: 800px) {
+  #sound { background: radial-gradient(ellipse at 50% 75%, #25483f, transparent 58%), #0c2426 }
+  #sound .story { max-width: 560px; gap: 18px }
+  #sound .art { max-width: 420px }
+  #sound h2 { font-size: clamp(2.8rem, 13.8vw, 4.4rem) }
+  #sound .arc-invitation { font-size: .96rem }
+  #sound .arc-controls { margin-top: 20px }
+  #sound .arc-track { margin: 8px 0 }
+  #sound .art figcaption { margin-top: 12px }
+  #sound #toggle, #sound #tone { font-size: .83rem }
+}
+@media (max-width: 435px) {
+  #sound .eyebrow { font-size: .67rem; letter-spacing: .08em }
+  #sound #journey, #sound #arc-pause { font-size: .8rem; padding: 8px 11px; gap: .5em }
+  #sound .arc-clock { font-size: .76rem; word-spacing: -.24em }
+  #sound [data-chapter] { font-size: 1.03rem; gap: .38em }
+  #sound [data-chapter] span { width: 1.25em }
+  #sound [data-tuning] { font-size: .75rem }
+  #sound .arc-chapters > div { gap: 7px }
+  #sound .pad span { font-size: .69rem; padding: 3px 5px }
+}
+@media (max-width: 365px) {
+  #sound #journey, #sound #arc-pause { padding-inline: 8px; font-size: .76rem }
+  #sound .arc-controls { gap: 5px }
+  #sound #toggle { padding-inline: 12px }
+  #sound .art figcaption { gap: 8px }
+  #sound .arc-clock { font-size: .72rem }
+  #sound [data-chapter] { font-size: .99rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sound .pad.ringing::before { animation: none }
+}

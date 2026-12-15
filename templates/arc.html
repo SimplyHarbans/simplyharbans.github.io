@@ -1,0 +1,40 @@
+<section class="proof-band" id="sound" aria-labelledby="arc-title">
+ <div class="wrap story">
+  <div class="arc-score">
+   <p class="eyebrow">Original handpan music <span>·</span> A440</p>
+   <h2 id="arc-title">The Arc of <em>Remembering.</em></h2>
+   <p class="arc-invitation">I like to let the first low D ring until I can barely hear it. When it comes back, play it with me.</p>
+
+   <div class="arc-controls">
+    <button type="button" id="journey" class="button" aria-pressed="false">Play the full arc</button>
+    <button type="button" id="arc-pause" disabled>Pause</button>
+    <span class="arc-clock" role="timer"><span id="arc-elapsed">0:00</span> / <span id="arc-total"></span></span>
+   </div>
+   <div class="arc-track">
+    <svg viewBox="0 0 600 52" preserveAspectRatio="none" aria-hidden="true">
+     <path id="arc-trace"></path>
+     <use href="#arc-trace"></use>
+    </svg>
+    <input type="range" id="arc-seek" aria-label="Seek in the music" min="0" max="1" step="0.1" value="0" disabled>
+   </div>
+   <p id="movement" role="status"></p>
+   <div class="arc-chapters" role="group" aria-label="Play a movement or choose a tuning">
+    <div>
+     <button type="button" data-chapter="kurd"><span aria-hidden="true">I</span> Returning to the body</button>
+     <button type="button" data-tuning="kurd" aria-pressed="true">D Kurd</button>
+    </div>
+    <div>
+     <button type="button" data-chapter="celtic"><span aria-hidden="true">II</span> A pulse under the skin</button>
+     <button type="button" data-tuning="celtic" aria-pressed="false">B Celtic minor</button>
+    </div>
+    <div>
+     <button type="button" data-chapter="major"><span aria-hidden="true">III</span> The light returns</button>
+     <button type="button" data-tuning="major" aria-pressed="false">D major</button>
+    </div>
+   </div>
+   <p id="phrase"></p>
+   <span id="audio-error" role="status"></span>
+  </div>
+  {{SOUND}}
+ </div>
+</section>
