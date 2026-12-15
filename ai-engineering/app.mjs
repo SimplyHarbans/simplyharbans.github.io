@@ -3,39 +3,49 @@ import {small, large} from '../desk/inference.mjs';
 // An explanation of the documented architecture. These controls do not run agents.
 export const architecture = {
   context: {
-    number:'01 / CONTEXT & RETRIEVAL', title:'Separate meaning from work in progress',
-    question:'Which source owns a fact—and what must survive the next session?',
-    choice:'Canonical owners hold domain knowledge, decisions and open questions. An operational worklog holds append-only checkpoints and task state. Generated summaries are derived views. A code graph helps locate dependencies and marks stale indexes.',
-    purpose:'A startup contract reads the relevant owners and current checkpoint. A summary can be rebuilt without becoming a competing source of truth.',
-    review:'The task’s source context, unresolved business decisions and current evidence. Continuity still needs verification when a session or provider changes.'
+    number:'01 / CONTEXT & RETRIEVAL', title:"Which rule did the customer approve?",
+    question:"A draft says equipment is available as soon as it returns. The approved rule requires inspection. Which one should the agent use?",
+    choice:"I keep approved business rules separate from work in progress. An agent resumes from the latest task checkpoint and checks the original sources. A code graph identifies affected services.",
+    purpose:"A recent draft can outrank the agreed rule in a search. Choosing it would let a planner promise equipment that still needs inspection.",
+    review:"I check the source, revision and unresolved questions. If two approved rules conflict, the planner must settle the decision.",
+    href:"?source=conflict&logic=version#walkthrough",
+    link:"Try conflicting approvals"
   },
   agents: {
-    number:'02 / SCOPED COLLABORATION', title:'Give every agent a bounded job',
-    question:'What should the delegate change, what must it preserve, and what should it return?',
-    choice:'Typed delegation packets carry locked decisions, permitted reads, write scope, stop conditions and an expected return. Coordinator, builder and independent reviewer have separate responsibilities.',
-    purpose:'A worker starting without the conversation receives the task contract. Checkpoints and evidence come back to the coordinator for reconciliation.',
-    review:'Check the returned candidate, findings and unanswered questions against the declared scope and evidence contract. An independent reviewer can challenge assumptions in the builder’s work.'
+    number:'02 / SCOPED COLLABORATION', title:"Who checks the proposed fix?",
+    question:"A builder changed the forecast and wrote a passing test. Who decided what that test should expect?",
+    choice:"I give the builder the approved rule, the files it can change and the conditions for stopping. A separate reviewer checks the patch and derives the expected result from the business rule.",
+    purpose:"If the builder misunderstands the rule, the code and the test can agree on the same wrong answer.",
+    review:"I ask the reviewer for a case that would have failed before the change. I check the result and any concerns the reviewer leaves open.",
+    href:"?tool=self&logic=version#walkthrough",
+    link:"Try a builder approving its own patch"
   },
   tools: {
-    number:'03 / ENTERPRISE TOOLS', title:'Work across the delivery environment',
-    question:'Which system can establish the fact or perform the step this task needs?',
-    choice:'Structured tools and MCP connect repositories, Azure DevOps, pipelines, database evidence and browser checks. Deterministic policy checks evaluate supported tool actions using the resolved operation and target, with a fail-closed default.',
-    purpose:'An agent can gather evidence within its task scope. Protected changes require human authorization, and scoped access constrains investigation on enterprise systems.',
-    review:'The actual operation, its authority and the receiving system’s read-back. When an upload service rewrites a document, structured content comparison can verify what the recipient sees.'
+    number:'03 / ENTERPRISE TOOLS', title:"What may the agent change?",
+    question:"An agent can read a failed build. Should it be able to change the running service?",
+    choice:"I connected repositories, Azure DevOps, SQL and browser tests through the Model Context Protocol (MCP). The workflow checks each requested operation and its target against the task permissions.",
+    purpose:"An investigation can follow a record across systems while the builder has permission to change only the relevant code. Protected operations require human approval.",
+    review:"I check which tool ran, what it touched and what the receiving system saved. A successful request alone cannot prove a booking arrived.",
+    href:"?tool=write&logic=version#walkthrough",
+    link:"Try a production write"
   },
   verification: {
-    number:'04 / CANDIDATE VERIFICATION', title:'Test the change being considered',
-    question:'Does the evidence establish the effect of this specific candidate?',
-    choice:'A candidate is staged as a unified diff against a recorded preimage, replayed in a fresh directory and checked against SHA-256 hashes of the resulting files. Independent review examines the candidate and its premises.',
-    purpose:'Hash verification establishes which bytes would land. Regression, database and browser checks establish bounded facts about their behaviour; review challenges what the tests missed.',
-    review:'The reviewed patch and its starting state, the integrity checks and the evidence for its behavior. Record unresolved checks for the release decision.'
+    number:'04 / CANDIDATE VERIFICATION', title:"Which change passed review?",
+    question:"The team approves a fix. Another edit lands before deployment. Do the test results still apply?",
+    choice:"I record the original files, apply the proposed patch in a clean directory and check the resulting SHA-256 hashes. A separate reviewer examines the change and the tests.",
+    purpose:"The hashes identify the reviewed files. A regression test, database query and browser check tell me whether that version fixed the customer’s problem.",
+    review:"I compare the proposed build with the reviewed version. If they differ, I require fresh review and evidence for the new build.",
+    href:"?release=patch&logic=version#walkthrough",
+    link:"Change the build after review"
   },
   release: {
-    number:'05 / RELEASE JUDGMENT', title:'Keep acceptance accountable',
-    question:'Should this candidate advance, and what happens if recovery is needed?',
-    choice:'The release workflow binds a human decision to a specific candidate. Execution rechecks the bound facts, and read-back checks what the runtime or receiving system actually observed.',
-    purpose:'Approval applies to the reviewed artifact and its recovery assumptions. Changed bytes or changed release facts require a fresh decision.',
-    review:'Candidate identity, current holds, release evidence and recovery constraints. Could the previous version still read data written by the new one?'
+    number:'05 / RELEASE JUDGMENT', title:"Should the rollout continue?",
+    question:"The approved build is running. One planner sees an incorrect forecast. Is it safe to expand the rollout?",
+    choice:"I tie approval to a specific build and recovery plan. I compare the running version against that build and check the result in the receiving system.",
+    purpose:"A deployment can succeed while a planner still sees the wrong count. Switching back can also make new records unreadable if the schema changed.",
+    review:"I check the affected records, the result on screen and whether the previous version can read the new data. Those facts guide the decision to pause, roll back or fix forward.",
+    href:"?release=drift&logic=version#walkthrough",
+    link:"Introduce one wrong forecast"
   }
 };
 
@@ -100,6 +110,9 @@ export function mount(root=document){
   root.querySelectorAll('[data-stage]').forEach(button=>button.addEventListener('click',()=>{
     const stage=architecture[button.dataset.stage];if(!stage)return;
     root.querySelectorAll('[data-stage]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    const example = root.getElementById('stage-example');
+    example.href = stage.href;
+    example.textContent = stage.link + ' ↗';
     for(const key of ['number','title','question','choice','purpose','review'])root.getElementById('stage-'+key).textContent=stage[key];
   }));
   root.querySelectorAll('[data-sequence]').forEach(button=>button.addEventListener('click',()=>{

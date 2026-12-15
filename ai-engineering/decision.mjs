@@ -1,6 +1,6 @@
 // One synthetic tenant, a complete window and a monotonic sequence per unit.
 // Incomplete windows are a reconciliation problem, never an implicit release.
-import {reference,changes,assessRelease} from './release.mjs';
+import {reference,changes,assessRelease} from './release.mjs?v=2';
 
 export const choices = {
   source: ['approved','stale','conflict'],

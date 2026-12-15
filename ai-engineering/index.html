@@ -17,10 +17,10 @@
   <link rel="stylesheet" href="../assets/branding/brand.css?v=7">
   <link rel="stylesheet" href="../profile.css?v=17">
   <link rel="stylesheet" href="styles.css?v=12">
-  <script type="module" src="investigate.mjs?v=2"></script>
-  <script type="module" src="app.mjs?v=4"></script>
-  <link rel="stylesheet" href="walk.css?v=2">
-  <script type="module" src="walk.mjs?v=4"></script>
+  <script type="module" src="investigate.mjs?v=3"></script>
+  <script type="module" src="app.mjs?v=5"></script>
+  <link rel="stylesheet" href="walk.css?v=3">
+  <script type="module" src="walk.mjs?v=5"></script>
 </head>
 <body class="ai-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -54,22 +54,22 @@
       <p class="eyebrow">Enterprise delivery · Agentic AI</p>
       <div class="ai-intro-grid">
         <div><h1 id="ai-title">Software Delivery<br><em>Intelligence</em></h1>
-          <p class="ai-lead">I built a system that helps my team find problems before customers report them. AI agents follow a transaction across services, propose a fix and challenge it independently. I check whether the customer’s work actually went through.</p>
-          <div class="actions"><a class="button" href="#integration">Find a missing booking ↓</a><a href="#walkthrough">Test a release decision ↓</a></div>
+          <p class="ai-lead">I caught missing records between two services before a customer raised a ticket. After the team released the fix, I verified that new records arrived. I built Software Delivery Intelligence to help engineers trace failures, test corrections and check what customers actually see.</p>
+          <div class="actions"><a class="button" href="#integration">Find a missing booking ↓</a><a href="?delivery=missing&amp;replays=2#room-hours">Trace a reporting error ↓</a><a href="#walkthrough">Test a release decision ↓</a></div>
         </div>
         <div class="ai-ownership">
           <div class="author-lockup"><img src="../assets/branding/harbans-grewal.jpg" width="62" height="62" alt=""><div><strong>Harbans Singh Grewal</strong><p class="eyebrow">Technical Lead &amp; Solutions Architect</p></div></div>
           <h2>What I own</h2>
-          <p>I work with planners to define the rules, design the system and lead releases and recovery. I’ve used the agent workflow from pull request through test deployment. QA signs off testing. People authorise releases. The public exercises use fictional data.</p>
-          <a href="../work/wallenius-wilhelmsen/">See the project behind this example ↗</a>
+          <p>I define planning rules with customers and lead architecture, releases and recovery. I built a workflow in which separate AI agents investigate, implement and review changes. I used it through test deployment. QA signs off testing and people authorise releases.</p>
+          <a href="../work/wallenius-wilhelmsen/">Read the customer project ↗</a>
         </div>
       </div>
       <nav class="ai-sections" aria-label="AI engineering evidence"><a href="#lifecycle"><span>01</span> Delivery cycle</a><a href="#architecture"><span>02</span> Agent architecture</a><a href="#release-check"><span>03</span> Try a release decision</a><a href="#delivery-case"><span>04</span> Transaction example</a><a href="#evaluation"><span>05</span> Model evaluation</a></nav>
     </section>
     <section class="wrap investigation" id="integration" aria-labelledby="investigation-title">
       <p class="eyebrow">Integration investigation · Fictional studio</p>
-      <h2 id="investigation-title">Six confirmations. Who is missing from the calendar?</h2>
-      <p class="walk-lead">The booking service and calendar both respond. Six musicians booked different rehearsal times across two rooms. Compare each booking with its receipts and calendar entry.</p>
+      <h2 id="investigation-title">Six confirmations. Which booking is missing?</h2>
+      <p class="walk-lead">The booking service and calendar both respond. Six musicians booked an hour each at different times across two rooms. Compare each booking with its receipts and calendar entry.</p>
       <div class="investigate-grid" id="investigate" hidden>
         <div class="inspect-data">
           <label for="delivery-scenario">What happened between the two systems?</label>
@@ -77,6 +77,8 @@
             <option value="missing">Six receipts, one booking missing</option>
             <option value="late">A booking is still in transit</option>
             <option value="conflict">The calendar shows the wrong room</option>
+            <option value="partial">The calendar extract stops early</option>
+            <option value="swapped">Two bookings have swapped rooms</option>
             <option value="clean">All six bookings arrived</option>
           </select>
           <table aria-label="Studio bookings compared with the calendar">
@@ -96,9 +98,44 @@
             <button id="retry-booking" type="button">Approve and resend S6</button>
             <button id="reset-check" type="button">Start over</button>
           </div>
-          <p class="walk-note">Each run uses local sample data. No booking leaves this browser.</p>
+          <p class="walk-note">This simulation runs in your browser. It uses fictional records.</p>
+          <a class="inspect-jump" href="#room-hours">Check the report for these bookings ↓</a>
         </div>
       </div>
+      <article class="hours" id="room-hours" aria-labelledby="hours-title">
+        <p class="eyebrow">Reporting error · Same six bookings</p>
+        <h3 id="hours-title">How many hours did the studio sell?</h3>
+        <p>The studio sold six one-hour sessions. Its report counts every receipt as another hour. Compare that figure with the calendar, then check which bookings actually match.</p>
+        <div id="report-live" hidden>
+          <div class="hours-grid">
+            <div>
+              <table aria-label="Hours by room and source">
+                <thead><tr><th scope="col">Room</th><th scope="col">Sold</th><th scope="col">Report</th><th scope="col">Calendar</th></tr></thead>
+                <tbody id="hour-rows"></tbody>
+                <tfoot id="hour-total"></tfoot>
+              </table>
+              <p class="walk-note">Highlighted figures differ from the hours sold.</p>
+            </div>
+            <div role="status" aria-atomic="true">
+              <h4 id="report-verdict"></h4>
+              <p id="report-reason"></p>
+              <p id="report-rule"></p>
+            </div>
+          </div>
+          <div class="walk-links">
+            <a href="#integration">Review the bookings ↑</a>
+            <a href="?delivery=missing&amp;replays=2#room-hours">After two deliveries</a>
+            <a href="?delivery=swapped#room-hours">When every total matches</a>
+            <a id="report-link" href="#room-hours">Link to this result</a>
+          </div>
+        </div>
+        <details>
+          <summary>How I checked the calculation in SQL</summary>
+          <p>I count each booking once. I check its version and room against every receipt and require exactly one matching calendar entry. I also look for entries with no booking. Counting receipts and entries separately keeps a retry from multiplying the hours in a join.</p>
+          <p>The browser calculates these figures in JavaScript. A separate SQLite query runs in the test suite against the same records. Both must agree with the expected hours for each room.</p>
+          <div class="walk-links"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/ai-engineering/report.sql">SQL query ↗</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/report-hours.test.mjs">Run the cross-check ↗</a><a href="../banking/">Find offsetting errors in Clearing Desk</a></div>
+        </details>
+      </article>
       <noscript>The calendar acknowledged S5 twice and never received S6. Matching each booking to its room exposes the gap. The links below lead to the working code and tests.</noscript>
       <div class="walk-links">
         <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/ai-engineering/integration.mjs">Matching and recovery code ↗</a>
@@ -142,15 +179,15 @@
     </section>
     <section class="wrap delivery-cycle" id="lifecycle" aria-labelledby="cycle-title">
       <p class="eyebrow">Software Delivery Intelligence · End to end</p>
-      <h2 id="cycle-title">What travels with a change?</h2>
-      <p class="cycle-copy">A developer needs the reason behind a requirement. A reviewer needs the exact change. A release owner needs to know what actually reached the environment. I built SDI to carry that information through the handoffs.</p>
+      <h2 id="cycle-title">From a planning rule to a running service</h2>
+      <p class="cycle-copy">I built Software Delivery Intelligence (SDI) so the team can trace what the planner agreed, which code changed and what the running service now does.</p>
       <ol>
         <li><small>01 / Product</small><h3>Agree the rule</h3><p>I work through forecasting workbooks with planners. We identify when equipment counts as available and turn the decision into a data contract and acceptance criteria.</p><b>Business rule · Azure DevOps story</b></li>
-        <li><small>02 / Investigation</small><h3>Recover context</h3><p>Persistent project knowledge, task checkpoints and a code graph let an agent reconstruct the work. I check stale sources and open questions before assigning a change.</p><b>Decisions · Dependencies · Open issues</b></li>
-        <li><small>03 / Implementation</small><h3>Delegate a change</h3><p>The coordinator scopes a builder’s task. Structured tools and MCP connect repositories, work items and pipelines. I define the allowed changes and when to stop.</p><b>Scoped task · Patch · Test results</b></li>
-        <li><small>04 / Assurance</small><h3>Challenge the patch</h3><p>An independent reviewer checks the assumptions. A clean replay verifies file hashes. Regression tests, SQL comparisons and browser checks test the behaviour.</p><b>Reproducible candidate · Review findings</b></li>
-        <li><small>05 / Release</small><h3>Authorise one build</h3><p>I set the standard for protected reviews, build validation and promotion. Human approval applies to a specific candidate and recovery plan. A changed patch needs a fresh decision.</p><b>Approved artefact · Recovery decision</b></li>
-        <li><small>06 / Operations</small><h3>Check what landed</h3><p>Runtime read-back checks the receiving system against the approved candidate. I reconcile the result with the delivery record and carry unresolved work into the next checkpoint.</p><b>Observed version · Next action</b></li>
+        <li><small>02 / Investigation</small><h3>Recover context</h3><p>The agent finds the approved rule, the last investigation and the code that depends on it. I check whether the sources are current.</p><b>Decisions · Dependencies · Open issues</b></li>
+        <li><small>03 / Implementation</small><h3>Delegate a change</h3><p>I specify which files the builder can change, the failing case to reproduce and when it must ask for help. The coordinator assigns the task.</p><b>Task · Patch · Test results</b></li>
+        <li><small>04 / Assurance</small><h3>Challenge the patch</h3><p>An independent reviewer checks the assumptions. I apply the patch to a clean copy and compare file hashes. Regression tests, SQL comparisons and browser checks test the behaviour.</p><b>Reproducible candidate · Review findings</b></li>
+        <li><small>05 / Release</small><h3>Authorise one build</h3><p>I check the reviewed build and recovery plan before approval. If someone changes the patch, the team reviews the new build.</p><b>Approved artefact · Recovery decision</b></li>
+        <li><small>06 / Operations</small><h3>Check what landed</h3><p>I compare the running build with the approved version and check the result in the receiving system. I record which cases still need verification.</p><b>Observed version · Next action</b></li>
       </ol>
       <p class="ai-architecture-note">The planning example draws on my work across several changes. Each stage shows a different part of the delivery process. I have used the workflow from pull request through test deployment. Client source, production records and internal tools remain private.</p>
     </section>
@@ -159,25 +196,26 @@
       <div class="wrap">
         <div class="ai-heading">
           <div><p class="eyebrow">The architecture</p><h2 id="architecture-title">Put delivery rules<br>outside the model</h2></div>
-          <p>Enterprise context is spread across code, work items, SQL and conversations. SDI retains what the next session needs, controls how tools can be used, and ties review evidence to a specific candidate.</p>
+          <p>These are five decisions I made when building the agent workflow. Each links to a fictional release where you can test what happens if that check fails.</p>
         </div>
         <div class="ai-explorer">
           <div class="ai-stage-buttons" role="group" aria-label="Explore architecture decisions">
-            <button type="button" data-stage="context" aria-pressed="true" aria-controls="architecture-detail"><span>01</span><strong>Context &amp; retrieval</strong><small>Recover the project, then the task</small></button>
+            <button type="button" data-stage="context" aria-pressed="true" aria-controls="architecture-detail"><span>01</span><strong>Context &amp; retrieval</strong><small>Choose the approved rule</small></button>
             <button type="button" data-stage="agents" aria-pressed="false" aria-controls="architecture-detail"><span>02</span><strong>Scoped collaboration</strong><small>Coordinator, builder, reviewer</small></button>
-            <button type="button" data-stage="tools" aria-pressed="false" aria-controls="architecture-detail"><span>03</span><strong>Enterprise tools</strong><small>Reach the systems where work happens</small></button>
-            <button type="button" data-stage="verification" aria-pressed="false" aria-controls="architecture-detail"><span>04</span><strong>Candidate verification</strong><small>Check the actual proposed change</small></button>
-            <button type="button" data-stage="release" aria-pressed="false" aria-controls="architecture-detail"><span>05</span><strong>Release judgment</strong><small>Human decision, observed result</small></button>
+            <button type="button" data-stage="tools" aria-pressed="false" aria-controls="architecture-detail"><span>03</span><strong>Enterprise tools</strong><small>Limit what a tool can change</small></button>
+            <button type="button" data-stage="verification" aria-pressed="false" aria-controls="architecture-detail"><span>04</span><strong>Candidate verification</strong><small>Identify the reviewed build</small></button>
+            <button type="button" data-stage="release" aria-pressed="false" aria-controls="architecture-detail"><span>05</span><strong>Release judgment</strong><small>Check the result after release</small></button>
           </div>
           <article class="ai-stage-detail" id="architecture-detail" aria-live="polite" aria-atomic="true">
             <p class="ai-detail-number" id="stage-number">01 / CONTEXT &amp; RETRIEVAL</p>
-            <h3 id="stage-title">Separate meaning from work in progress</h3>
-            <p class="ai-stage-question" id="stage-question">Which source owns a fact—and what must survive the next session?</p>
+            <h3 id="stage-title">Which rule did the customer approve?</h3>
+            <p class="ai-stage-question" id="stage-question">A draft says equipment is available as soon as it returns. The approved rule requires inspection. Which one should the agent use?</p>
             <dl>
-              <div><dt>Design choice</dt><dd id="stage-choice">Canonical owners hold domain knowledge, decisions and open questions. An operational worklog holds append-only checkpoints and task state. Generated summaries are derived views. A code graph helps locate dependencies and marks stale indexes.</dd></div>
-              <div><dt>Engineering purpose</dt><dd id="stage-purpose">A startup contract reads the relevant owners and current checkpoint. A summary can be rebuilt without becoming a competing source of truth.</dd></div>
-              <div><dt>What I review</dt><dd id="stage-review">The task’s source context, unresolved business decisions and current evidence. Continuity still needs verification when a session or provider changes.</dd></div>
+              <div><dt>Design choice</dt><dd id="stage-choice">I keep approved business rules separate from work in progress. An agent resumes from the latest task checkpoint and checks the original sources. A code graph identifies affected services.</dd></div>
+              <div><dt>Engineering purpose</dt><dd id="stage-purpose">A recent draft can outrank the agreed rule in a search. Choosing it would let a planner promise equipment that still needs inspection.</dd></div>
+              <div><dt>What I review</dt><dd id="stage-review">I check the source, revision and unresolved questions. If two approved rules conflict, the planner must settle the decision.</dd></div>
             </dl>
+            <a class="inspect-jump" id="stage-example" href="?source=conflict&amp;logic=version#walkthrough">Try conflicting approvals ↗</a>
           </article>
         </div>
         <p class="ai-architecture-note">I designed the coordinator, builder and reviewer roles to work across sessions. The project record carries the decisions forward when a model or agent changes.</p>
@@ -245,14 +283,14 @@
       <div class="wrap">
         <div class="ai-heading">
           <div><p class="eyebrow">Timbre · Earlier model comparison</p><h2 id="evaluation-title">Would I put this model<br>in the operator’s workflow?</h2></div>
-          <p>I evaluated two local models through Spring AI on the same English and Norwegian requests. The useful question was which requests produced a correct, reviewable draft—and what happened to the rest.</p>
+          <p>I evaluated two local models through Spring AI on the same English and Norwegian requests. I measured which requests produced a correct draft and which still required manual entry.</p>
         </div>
         <div class="ai-eval-summary">
           <div><p class="ai-eval-label">Qwen2.5 0.5B + application checks</p><p class="ai-score">2<span>/ 6</span></p><p>Clear requests produced correct drafts.</p><p class="ai-withheld">5 / 5 unsuitable requests withheld</p></div>
           <div><p class="ai-eval-label">Qwen2.5 1.5B + application checks</p><p class="ai-score">5<span>/ 6</span></p><p>Clear requests produced correct drafts.</p><p class="ai-withheld">5 / 5 unsuitable requests withheld</p></div>
           <div class="ai-eval-decision"><p class="eyebrow">My decision</p><h3>Retain rules and staff review</h3><p>I retained rules as the default. The larger model is the better candidate for a supervised trial, but both models missed a clear Norwegian request. Evaluate fresh messages before expanding its role.</p></div>
         </div>
-        <p class="ai-scope">A later <a href="../studio-ai/">two-pass evaluation</a> added five probes to these 11 requests. With a revised reviewer prompt, it matched 6 of 8 clear requests and withheld all 8 unsuitable ones. Compare the saved traces or run a private instance with live inference.</p>
+        <p class="ai-scope">A later <a href="../studio-ai/">two-pass evaluation</a> added five probes to these 11 requests. With a revised reviewer prompt, it matched 6 of 8 clear requests and withheld all 8 unsuitable ones. I tuned the prompt on these cases. The results measure regressions on familiar requests.</p>
         <p class="ai-scope">The comparison below uses 11 authored messages, six clear and five unsuitable. It includes application checks and a scripted review and export. Measuring accuracy or time saved in practice would require fresh messages and staff observations.</p>
 
         <div class="ai-recorded-view" id="recorded-view">
@@ -274,7 +312,7 @@
           </div>
         </div>
         <p class="ai-small"><a id="follow-recording" href="../studio-ai/?case=original-02#traces">Follow this request through the later two-pass evaluation ↗</a> · <a href="../blog/review-time/">What does review cost?</a></p>
-        <p class="ai-small ai-runtime-note">Spring AI 2.1.0 · Spring Boot 4.2.0 · Ollama 0.9.6 · CPU · Q4_K_M · temperature 0. Timings are single observations of the authenticated endpoint after a short warm-up; they are not a performance benchmark.</p>
+        <p class="ai-small ai-runtime-note">Spring AI 2.1.0 · Spring Boot 4.2.0 · Ollama 0.9.6 · CPU · Q4_K_M · temperature 0. Each time comes from a single request to the authenticated endpoint after a short warm-up.</p>
 
         <div class="ai-eval-changes">
           <div><p class="eyebrow">What testing changed</p><h3>Ground the fields in the message</h3><p>Early outputs sometimes invented supporting quotations. The service checks proposed values against phrases found in the original message. Cancellation and policy questions also need intent checks even when they contain a group size and time.</p></div>

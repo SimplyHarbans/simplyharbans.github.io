@@ -10,7 +10,7 @@
       "client": "Wallenius Wilhelmsen",
       "role": "Technical Lead & Solutions Architect · Equipment Management System",
       "context": "My formal title at Cognizant Norge is Senior Software Engineer. I lead technical delivery and solution architecture on the Equipment Management System (EMS).",
-      "lead": "I lead the team building software that helps planners decide what equipment they can promise a customer. I also built a way to find integration and reporting errors before a customer raises a ticket.",
+      "lead": "I lead the team building equipment planning software for logistics planners. I caught a gap between two systems before a customer raised a ticket. In a separate investigation, I found why a planning report overstated the total and led the correction.",
       "stack": [
         "Java 17",
         "Spring Boot 3",
@@ -29,15 +29,16 @@
         {
           "heading": "Catching failures before customers report them",
           "paragraphs": [
-            "Two systems can both look healthy while records go missing between them. I check what the first system sent against what the second actually saved.",
-            "That comparison helped me catch an integration failure before a customer reported it. I traced the missing records across services and identified the correction. After the team released it, I verified that new records arrived. I kept the investigation open for other message types until we could check them independently.",
-            "In a separate investigation, a planning report showed a plausible but inflated total. I traced it to records counted more than once, led the correction and verified the new total on the screen planners use."
+            "I compared the records one service sent with what the receiving system saved. Both services could respond normally even when a record went missing. The comparison exposed a failure before a customer reported it.",
+            "I traced the missing records across services and identified the correction. After the team released the fix, I verified that fresh records arrived. That proved the fix for one message type. I kept the others open until we could check them separately.",
+            "A different problem surfaced in a planning report. The total looked plausible, but some records contributed more than once. I traced the double counting, led the correction and checked the new total on the screen planners use.",
+            "Two fictional studio exercises show how I approach these problems. [Find a missing booking](../../ai-engineering/#integration), then [check why six booked hours appear as eight](../../ai-engineering/?delivery=missing&replays=2#room-hours)."
           ]
         },
         {
           "heading": "How I built Software Delivery Intelligence",
           "paragraphs": [
-            "I wanted the team to keep what we learn during an investigation. I designed and built [Software Delivery Intelligence](../../ai-engineering/) so an engineer can pick up a change with the business rule, the relevant code and the evidence behind the last decision.",
+            "I designed and built [Software Delivery Intelligence](../../ai-engineering/#architecture) so the next engineer can see what the customer agreed, which code implements that decision and what the last test actually proved.",
             "A coordinator assigns a specific change to a builder. A separate AI reviewer challenges the assumptions and checks the tests. I connected the source repositories, Azure DevOps, database queries and browser tests through the Model Context Protocol (MCP). A map of code dependencies helps identify what else a change might affect.",
             "I used this workflow from pull request through test deployment. A change after review needs fresh approval. I compare the approved build with the version actually running. QA signs off the tests and people decide whether to release."
           ]
@@ -54,13 +55,13 @@
           "heading": "Deciding when a release is safe",
           "paragraphs": [
             "I own the technical release and recovery decisions. I check whether an older version can still read the data a new version writes. If it cannot, rolling back the code alone can leave the team with an application that cannot use its own records.",
-            "In one release, a database test stopped the first version before it went further. Independent review also found a problem in the checking tool itself. We corrected the check before the production release and verified which version was running afterwards."
+            "In one release, a database test stopped the first build. Independent review then exposed a flaw in the tool we used to check it. We corrected the tool before releasing to production and verified the running version afterwards."
           ]
         },
         {
           "heading": "Turning a planning rule into working software",
           "paragraphs": [
-            "I use workbooks and demonstrations with planners to settle two questions. When does equipment become available? When does a customer enquiry become a firm booking? We agree what the planner should see when a maintenance decision or schedule changes.",
+            "I work through forecasts with planners using their workbooks and live demonstrations. We agree when equipment becomes available, when an enquiry becomes a firm booking and what a maintenance hold should change on screen.",
             "I lead the Java, Angular and Azure design, including security reviews. With engineers and QA, I turn the rules into field definitions and acceptance tests. I also prioritise the backlog, manage dependencies in Azure DevOps and lead planning and reviews as part of my Product Owner and Scrum Master responsibilities.",
             "My formal title at Cognizant Norge is Senior Software Engineer. On the Equipment Management System I lead technical delivery and solution architecture."
           ]
@@ -117,14 +118,14 @@
           "heading": "Finding the bottleneck after a database migration",
           "paragraphs": [
             "I led the move from MySQL on Amazon EC2 to Aurora Serverless v2. I introduced Terraform for repeatable infrastructure and replaced static AWS credentials with IAM roles.",
-            "When queries ran slowly, I checked what the database was waiting for, examined the query plans and tuned the HikariCP connection pool. For one expensive lookup, adding an index addressed the problem without adding a read replica."
+            "When a lookup ran slowly, I examined database waits and query plans. An index fixed the expensive lookup without adding a read replica. I also tuned the HikariCP connection pool."
           ]
         },
         {
-          "heading": "Following a booking from release to runtime",
+          "heading": "Giving engineers a way to trace a failed booking",
           "paragraphs": [
             "I built reusable Jenkins pipelines that combined SonarQube code checks, Flyway database changes and AWS CodeDeploy releases. Playwright exercised customer journeys. I wrote the release instructions and mentored engineers and QA staff on how to use them.",
-            "I migrated monitoring from ELK 7 to Elastic 8 and connected OpenTelemetry traces to the logs. Engineers could follow a test booking across services and go straight to the log entries for that request."
+            "I migrated monitoring from ELK 7 to Elastic 8 and connected OpenTelemetry traces to the logs. Starting with a failed test booking, engineers could follow the request across services and open the relevant log entries."
           ]
         }
       ],
@@ -152,10 +153,10 @@
       ],
       "sections": [
         {
-          "heading": "Could the receiving application use the data?",
+          "heading": "Designing the feed around the receiving application",
           "paragraphs": [
-            "A successful transfer only tells me that the data arrived. I started with the application that had to use it. I worked back from the records and formats it expected to decide what to collect and which transformations the new pipeline needed.",
-            "I designed the Azure Data Factory pipeline and led implementation and production testing against those requirements."
+            "I started with the records and formats the receiving application expected. Working backwards, I identified which data to collect and how to transform it.",
+            "I designed the Azure Data Factory pipeline, led implementation and tested the output against those requirements in production."
           ]
         },
         {
@@ -180,7 +181,7 @@
       "client": "JPMorgan Chase",
       "role": "Senior Full-Stack Engineer · Account management and reference data",
       "context": "I worked directly for JPMorgan Chase as a Senior Software Engineer in Corporate and Investment Banking from August 2017 to January 2019.",
-      "lead": "I redesigned how teams set up banking products, rebuilt a slow processing service and coordinated an infrastructure migration across six teams. Each change solved a different problem for the people running the bank’s systems.",
+      "lead": "I made settlement rules configurable so teams could introduce a product in two weeks. I also rebuilt a batch service and secured approval for a six-team infrastructure migration.",
       "stack": [
         "Java 8",
         "Spring Boot 2",
@@ -267,7 +268,7 @@
         {
           "heading": "TUI UK · One order service for several websites",
           "paragraphs": [
-            "I built Java and Spring services for holiday orders on a new booking platform. I connected the storefront to the customer relationship management system through REST APIs so the websites could use the same order services."
+            "I built Java and Spring services for holiday bookings across several websites. I connected the storefront to the customer relationship management system through REST APIs so each site could use the same order services."
           ]
         }
       ],

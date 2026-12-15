@@ -1,8 +1,8 @@
 # Harbans Singh Grewal
 
-Technical Lead & Solutions Architect · Oslo, Norway
+Technical Lead & Solutions Architect · Forward Deployed Engineering · Oslo, Norway
 
-I’ve spent 12+ years building enterprise software. I work directly with customers and lead engineering teams from the first design decision through release and recovery.
+I work with customers to decide what their software must do. I lead the team that designs, builds and runs it. In 12+ years I’ve delivered systems for logistics, aviation, insurance and banking.
 
 Available for short client visits and business trips. No relocation.
 
@@ -14,7 +14,9 @@ I designed and built **[Software Delivery Intelligence](https://simplyharbans.gi
 
 [Investigate six studio bookings](https://simplyharbans.github.io/ai-engineering/#integration) · [Matching and recovery code](ai-engineering/integration.mjs) · [Tests](integration.test.mjs) · [Why totals mislead](https://simplyharbans.github.io/blog/receipt-gap/)
 
-The studio is an independent exercise. Six receipts cover only five bookings. Compare the missing room with a delayed message and a room conflict. Approve a targeted retry and deliver the same command twice.
+The fictional studio has six bookings and six receipts. Only five bookings reached the calendar. [Retry the missing one twice](https://simplyharbans.github.io/ai-engineering/?delivery=missing&replays=2#room-hours) and the calendar is correct, but the report now claims eight hours sold. [Swap two rooms](https://simplyharbans.github.io/ai-engineering/?delivery=swapped#room-hours) and every total agrees while two musicians still have the wrong room.
+
+[SQL reconciliation](ai-engineering/report.sql) · [Compare SQLite with the browser calculation](report-hours.test.mjs) · [Test the five agent design decisions](https://simplyharbans.github.io/ai-engineering/#architecture)
 
 ## Three live demos
 
@@ -79,11 +81,11 @@ In this synthetic example you can change which sources the agent trusts, what to
 
 [Component index](https://simplyharbans.github.io/#projects) · [Browser and contract checks](https://github.com/SimplyHarbans/simplyharbans.github.io/actions/workflows/portfolio.yml)
 
-## AI engineering
+## Model evaluation and transaction ordering
 
 [Explore the agent architecture](https://simplyharbans.github.io/ai-engineering/#architecture) to see how I preserve project decisions, scope tasks, restrict tool access and verify a change before human approval. In a [fictional Java and SQL example](https://simplyharbans.github.io/ai-engineering/#delivery-case), a musician changes a recording credit. Trace why the old name can still reach the export.
 
-The [first model evaluation](https://simplyharbans.github.io/ai-engineering/#evaluation) compares two Qwen configurations on eleven English and Norwegian requests. Both missed the same clear Norwegian request. On an [expanded set of 16 cases](https://simplyharbans.github.io/studio-ai/) using the same eleven requests plus five more, the service with a second review pass matched six of eight clear requests and withheld all eight unsuitable ones. I used these examples to tune the prompt. They measure regressions on familiar inputs. I kept rules as the default and required staff review.
+The [first model evaluation](https://simplyharbans.github.io/ai-engineering/#evaluation) compares two Qwen configurations on eleven English and Norwegian requests. Both missed the same clear Norwegian request. On an [expanded set of 16 cases](https://simplyharbans.github.io/studio-ai/) using the same eleven requests plus five more, revising the second review prompt raised correct drafts from four to six out of eight clear requests. Both working runs withheld all eight unsuitable requests. I used these examples to tune the prompt. They measure regressions on familiar inputs. I kept rules as the default and required staff review.
 
 <a id="port-call"></a>
 

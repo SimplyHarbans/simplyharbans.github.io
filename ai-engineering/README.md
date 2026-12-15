@@ -2,7 +2,22 @@
 
 [Investigate the studio calendar](https://simplyharbans.github.io/ai-engineering/#integration) · [Matching and replay](integration.mjs) · [Integration tests](../integration.test.mjs)
 
-Six receipts from six bookings can still mean a missing room. The exercise reconciles each booking with both its delivery acknowledgements and the calendar itself. An operator can replay a missing booking after the waiting period. A room conflict requires a person to resolve it. The controls run deterministic examples with fictional records. They make no live model calls.
+Six receipts can cover just five of six bookings. The exercise reconciles each booking with both its delivery acknowledgements and the calendar itself. An operator can replay a missing booking after the waiting period. A room conflict requires a person to resolve it. The controls run deterministic examples with fictional records. They make no live model calls.
+
+## Did recovering a booking fix the report?
+
+[Compare the room totals](https://simplyharbans.github.io/ai-engineering/#room-hours) · [Read the SQL](report.sql) · [Run the SQLite comparison](../report-hours.test.mjs)
+
+The six rehearsals each last one hour. The faulty report counts acknowledgements. The replacement counts one hour per booking only after checking the room and version against a complete snapshot.
+
+| Situation | Receipt hours | Calendar hours | Decision |
+| --- | ---: | ---: | --- |
+| S5 counted twice, S6 missing | 6 | 5 | Check the missing booking and its age. |
+| [After two deliveries of S6](https://simplyharbans.github.io/ai-engineering/?delivery=missing&replays=2#room-hours) | 8 | 6 | Publish six verified hours. |
+| [S5 and S6 swap rooms](https://simplyharbans.github.io/ai-engineering/?delivery=swapped#room-hours) | 6 | 6 | Hold despite matching totals in both rooms. |
+| [Incomplete extract](https://simplyharbans.github.io/ai-engineering/?delivery=partial#integration) | 5 | 5 | Refresh the extract before any retry. |
+
+The URL reconstructs a fictional snapshot. The browser runs JavaScript. The Node tests load the same inputs into in-memory SQLite, execute a separate query and compare both implementations against fixed expectations. The test covers one studio, one day, one-hour slots and a unique source ID per booking. A live service would also need a trustworthy completeness signal, durable operation records and transactional writes.
 
 ## Can a planner promise the second unit?
 
@@ -15,7 +30,7 @@ A clearance for B arrives after a newer maintenance hold. The naive projection p
 From the root of this repository, with Node 24, run the tests. In the browser select **Download trace** and pass the saved JSON file to the replay command.
 
 ```sh
-node --test integration.test.mjs decision.test.mjs sdi.test.mjs
+node --test integration.test.mjs report-hours.test.mjs decision.test.mjs sdi.test.mjs
 node ai-engineering/replay.mjs ~/Downloads/forecast-trace.json
 ```
 

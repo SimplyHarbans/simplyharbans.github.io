@@ -68,3 +68,23 @@
  .inspect-data table,.inspect-data select {font-size:.85rem}
  .inspect-data th,.inspect-data td {padding:9px 3px}
 }
+
+.inspect-jump {display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:#184d91;font-weight:580}
+.hours {margin:32px 0 14px;padding:clamp(15px,3vw,36px);border:1px solid var(--line);background:white;border-radius:16px;scroll-margin-top:20px}
+.hours h3 {margin:8px 0 12px;font-size:clamp(1.45rem,3vw,2rem);line-height:1.18;letter-spacing:-.04em}
+.hours p:not(.eyebrow) {color:var(--copy);max-width:72ch;line-height:1.55}
+.hours-grid {display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(16px,4vw,52px);margin:24px 0 12px;align-items:start}
+.hours-grid table {font-variant-numeric:tabular-nums;font-size:1rem;border-collapse:collapse;width:100%;text-align:right}
+.hours-grid th,.hours-grid td {padding:10px 6px;border-bottom:1px solid var(--line)}
+.hours-grid th:first-child {text-align:left}
+.hours-grid thead th {font-size:.89em;color:#375168;font-weight:570}
+.hours-grid tfoot {font-weight:650}
+.hours-grid .discrepancy {color:#803908;background:#fff1d9;font-weight:650}
+.hours-grid h4 {font-size:1.24rem;color:#803908;font-weight:640;letter-spacing:-.02em}
+[data-verified=true] .hours-grid h4 {color:#07645e}
+.hours .hours-grid p {margin:9px 0 0}
+.hours details {border-top:1px solid var(--line);margin-top:14px}
+.hours summary {font-weight:550;cursor:pointer;min-height:44px;padding:15px 0 4px}
+.hours details p {margin:12px 0}
+@media(max-width:800px){.hours-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){.hours-grid th,.hours-grid td{padding:9px 3px}.hours-grid table{font-size:.89rem}}

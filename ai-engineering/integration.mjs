@@ -19,9 +19,9 @@ function group(records) {
   return groups;
 }
 
-export function reconcile({bookings, receipts, calendar, graceMinutes = 5}) {
+export function reconcile({bookings, receipts, calendar, graceMinutes = 5, complete = true}) {
   const source = group(bookings), acks = group(receipts), entries = group(calendar);
-  if (!source.size || source.size !== bookings.length || !minutes(graceMinutes) ||
+  if (typeof complete !== 'boolean' || !source.size || source.size !== bookings.length || !minutes(graceMinutes) ||
       bookings.some(b => !minutes(b.ageMinutes))) throw new Error('Invalid booking batch');
 
   const ids = new Set([...source.keys(), ...acks.keys(), ...entries.keys()]);
@@ -34,7 +34,8 @@ export function reconcile({bookings, receipts, calendar, graceMinutes = 5}) {
 
     // Even a matching receipt cannot excuse a second entry or a conflicting receipt.
     let state = 'conflict';
-    if (booking && !replies.length && !targets.length)
+    if (!complete) state = 'unknown';
+    else if (booking && !replies.length && !targets.length)
       state = booking.ageMinutes < graceMinutes ? 'waiting' : 'missing';
     else if (booking && targets.length === 1 && same(booking, targets[0]) &&
              replies.length && replies.every(r => same(booking, r) && (r.ok === undefined || r.ok === true)))
@@ -47,10 +48,10 @@ export function reconcile({bookings, receipts, calendar, graceMinutes = 5}) {
     };
   });
   const count = state => rows.filter(r => r.state === state).length;
-  const status = count('conflict') ? 'review' : count('missing') ? 'hold' : count('waiting') ? 'wait' : 'clear';
+  const status = !complete ? 'incomplete' : count('conflict') ? 'review' : count('missing') ? 'hold' : count('waiting') ? 'wait' : 'clear';
   return {
     expected:bookings.length, receipts:receipts.length, matched:count('matched'), duplicates,
-    entries:calendar.length, status, graceMinutes, rows
+    entries:calendar.length, status, graceMinutes, complete, rows
   };
 }
 
@@ -62,7 +63,9 @@ export function replay(batch, approval) {
   if (approval?.approved !== true || !booking || approval.room !== booking.room)
     throw new Error('Approval required for this exact booking');
   const row = check.rows.find(r => r.id === booking.id);
-  const retry = row.state === 'matched' && batch.retryKey === approval.key;
+  // A second recovery must not erase the first command's identity.
+  const prior = batch.recoveries ?? [];
+  const retry = row.state === 'matched' && prior.some(r => same(booking, r));
   if (check.status === 'review' || (row.state !== 'missing' && !retry))
     throw new Error('Unsafe replay');
 
@@ -71,7 +74,7 @@ export function replay(batch, approval) {
   const existing = batch.calendar.find(entry => keyOf(entry) === approval.key);
   return {
     ...batch,
-    retryKey:approval.key,
+    recoveries:retry ? prior : [...prior, {...receipt}],
     calendar:existing ? batch.calendar : [...batch.calendar, {...receipt}],
     receipts:[...batch.receipts, receipt]
   };
@@ -79,24 +82,39 @@ export function replay(batch, approval) {
 
 // A positive count represents the operator approving S6 and submitting that
 // command once or twice. Each run reconstructs the same isolated local fixture.
-export function investigate(scenario = 'missing', replays = 0) {
-  if (!['missing', 'late', 'conflict', 'clean'].includes(scenario)) throw new Error('Unknown scenario');
+export function studioBatch(scenario = 'missing', replays = 0) {
+  if (!['missing', 'late', 'conflict', 'swapped', 'partial', 'clean'].includes(scenario)) throw new Error('Unknown scenario');
   if (![0, 1, 2].includes(replays) || (replays && scenario !== 'missing')) throw new Error('Invalid replay count');
 
   const bookings = ['Birch', 'Cedar', 'Birch', 'Cedar', 'Birch', 'Cedar'].map((room, i) => ({
     id:'S' + (i + 1), room, version:1, ageMinutes:i === 5 && scenario === 'late' ? 2 : 12
   }));
-  const calendar = bookings.slice(0, scenario === 'late' || scenario === 'missing' ? 5 : 6)
+  const calendar = bookings.slice(0, ['late','missing','partial'].includes(scenario) ? 5 : 6)
     .map(({id, room, version}) => ({id, room, version}));
   if (scenario === 'conflict') calendar[5].room = 'Birch';
+  if (scenario === 'swapped') [calendar[4].room, calendar[5].room] = [calendar[5].room, calendar[4].room];
   const receipts = calendar.map(entry => ({...entry}));
   if (scenario === 'missing') receipts.push({...receipts[4]});
 
-  let batch = {bookings, receipts, calendar};
+  let batch = {bookings, receipts, calendar, complete:scenario !== 'partial'};
   const target = bookings[5];
   const key = scenario === 'missing' ? keyOf(target) : null;
   for (let i = 0; i < replays; i++)
     batch = replay(batch, {approved:true, key, room:target.room});
 
-  return {...reconcile(batch), scenario, replays, key};
+  return batch;
+}
+
+// Every booking in this fixture lasts an hour. The report counts the room
+// requested, each acknowledgement and the actual calendar entry separately.
+export function investigate(scenario = 'missing', replays = 0) {
+  const batch = studioBatch(scenario, replays);
+  const check = reconcile(batch);
+  const key = scenario === 'missing' ? keyOf(batch.bookings[5]) : null;
+  const rooms = [...new Set(batch.bookings.map(row => row.room))].map(room => {
+    const hours = records => records.filter(row => row.room === room).length;
+    return {room, booked:hours(batch.bookings), reported:hours(batch.receipts),
+      calendar:hours(batch.calendar), verified:check.status === 'clear' ? hours(batch.bookings) : null};
+  });
+  return {...check, scenario, replays, key, rooms};
 }

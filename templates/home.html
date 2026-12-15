@@ -4,8 +4,8 @@
    <p class="discipline">Senior forward deployed engineering <span>Oslo, Norway · 12+ years in software</span></p>
    <h1 id="name">Harbans Singh <br>Grewal</h1>
    <p class="position">Technical Lead &amp; Solutions Architect</p>
-   <p class="hero-lead">I lead engineering teams and work directly with customers. I architected and built Software Delivery Intelligence to help us catch integration failures before users report them. AI agents trace faults and test fixes. I verify the result after release.</p>
-   <p class="mission"><a href="#overview" aria-label="One-minute overview">1-min overview</a><a href="#demos">Code &amp; tests</a><a href="#stack">Tech stack</a></p>
+   <p class="hero-lead">I lead engineering teams and work directly with customers. I architected and built Software Delivery Intelligence to coordinate AI agents across code, tests and releases. I caught missing records between services before customers reported the failure.</p>
+   <p class="mission"><a href="#overview" aria-label="One-minute overview">1-min overview</a><a href="#demos">Demos &amp; code</a><a href="#stack">Tech stack</a></p>
    <div class="actions">
     <a class="button" href="cv/">Read my CV</a>
     <a class="button secondary" href="workspace/#/demo">Try Studio</a>
@@ -19,12 +19,13 @@
   </div>
   <div class="selected-case" id="investigation">
    <h2><a href="ai-engineering/">Software Delivery Intelligence <span aria-hidden="true">↗</span></a></h2>
-   <p>Studio example · All services are online. Did every booking reach the calendar?</p>
+   <p>Fictional studio · Six bookings, six receipts. Why is one musician missing from the calendar?</p>
    <div class="snapshot" role="group" aria-label="Fictional studio investigation">
     <span><b>6</b> confirmed</span><span><b>6</b> receipts</span><span><b>5</b> matched</span>
    </div>
    <div class="decision-links">
     <a href="ai-engineering/#integration">Find the gap <span aria-hidden="true">↗</span></a>
+    <a href="ai-engineering/?delivery=missing&amp;replays=2#room-hours">Trace a wrong total</a>
     <a href="ai-engineering/#architecture">Architecture</a>
     <a href="ai-engineering/#walkthrough">Release test</a>
    </div>
@@ -46,7 +47,7 @@
     <div><span>Register</span><i></i><b>330 kr</b></div>
     <div><span>Invoice</span><i></i><b>330 kr</b></div>
    </div>
-   <p>The booking desk lost the confirmation. Recover the reservation once, then catch a billing error that two matching records would hide.</p>
+   <p>A reservation went through, but the confirmation never arrived. Retry the booking, then check the invoice against the agreed price.</p>
    <a class="button" href="workspace/#/demo">Run Timbre Studio <span aria-hidden="true">↗</span></a>
    <div class="trial-links"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/workspace/billing.mjs" aria-label="Studio code">Code</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/workspace/billing.test.mjs" aria-label="Studio tests">Tests</a><a href="studio-ai/">AI traces</a><a href="timbre/">Design</a></div>
   </article>
@@ -54,9 +55,9 @@
    <p class="eyebrow" id="port-title">02 &nbsp; / &nbsp; Cargo Planner</p>
    <h3>Which of six shipments can sail?</h3>
    <div class="sample harbour-view"><b>NS-204</b><span>Oslo → Gothenburg → Aarhus</span></div>
-   <p>Three shipments fill all 50 spaces. Four use 48. Change the priority or withdraw a permit and see which shipments have to wait.</p>
+   <p>Four shipments use 48 spaces. Prioritise machinery and the totals stay the same, but five assignments change. See who loses space.</p>
    <a class="button" href="port-call/">Run Cargo Planner <span aria-hidden="true">↗</span></a>
-   <div class="trial-links"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/port-call/dispatch.mjs" aria-label="Cargo Planner code">Code</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/dispatch.test.mjs" aria-label="Cargo Planner tests">Tests</a><a href="blog/cargo-priority/">Trade-offs</a></div>
+   <div class="trial-links"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/port-call/dispatch.mjs" aria-label="Cargo Planner code">Code</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/dispatch.test.mjs" aria-label="Cargo Planner tests">Tests</a><a href="port-call/?goal=orders&amp;priority=B2#manifest">Prioritise machinery</a><a href="blog/cargo-priority/">Trade-offs</a></div>
   </article>
   <article class="trial clearing" id="banking" aria-labelledby="banking-title">
    <p class="eyebrow" id="banking-title">03 &nbsp; / &nbsp; Clearing Desk</p>
@@ -111,7 +112,7 @@
   </article>
   <article>
    <h3>Web applications</h3>
-   <p>I built two microfrontends for Studio so booking and finance staff can compare the same reservation in React and Angular.</p>
+   <p>I built forecasting workflows in Angular and delivered React products on AWS. My Studio microfrontends show booking and finance staff the same reservation in React and Angular.</p>
    <p>TypeScript, JavaScript, Angular 2 and 17, React.js, Redux, HTML, CSS, JSP, WebSocket and STOMP.</p>
    <a href="studio-workspace/">Compare both interfaces ↗</a>
    <a href="work/freelance-products/">React products ↗</a>
@@ -125,10 +126,10 @@
   </article>
   <article>
    <h3>Databases &amp; performance</h3>
-   <p>I moved a MySQL workload to Aurora Serverless v2. I used query plans and database wait times to decide where an index would help.</p>
+   <p>After migrating MySQL to Aurora Serverless v2, I traced a slow lookup to its query plan. An index solved the problem without a read replica.</p>
    <p>SQL, SQL Server, Azure SQL, Oracle, PostgreSQL, MongoDB, Redis, Hibernate, JPA, JDBC, HikariCP and Flyway.</p>
    <a href="work/wideroe-norwegian/#section-2">Database migration ↗</a>
-   <a href="ai-engineering/#delivery-case">Try a data check ↗</a>
+   <a href="ai-engineering/#room-hours">Check a report against SQL ↗</a>
   </article>
   <article>
    <h3>Cloud &amp; platform engineering</h3>
@@ -151,8 +152,8 @@
  <div class="wrap story">
   <div><p class="eyebrow">AI evaluation</p>
    <h2>Where would you let the model act?</h2>
-   <p>I ran two Qwen models on eleven English and Norwegian enquiries through Spring AI. The larger model drafted five of six clear requests. Both missed the same Norwegian message.</p>
-   <p>I added five examples and a second review pass. The revised service matched six of eight clear requests and withheld all eight unsuitable ones. I tuned the prompt on these examples, so I still need to test it on fresh messages.</p>
+   <p>I tested two Qwen models through Spring AI on 11 English and Norwegian enquiries. Both missed a clear Norwegian request. I kept staff approval mandatory.</p>
+   <p>I then added five examples and a second review pass. Revising the reviewer prompt raised correct drafts from four to six out of eight clear requests. Both runs withheld all eight unsuitable requests. I used this set for tuning. Performance on new requests is still unknown.</p>
    <a class="button" href="ai-engineering/#evaluation">Inspect model outputs ↗</a>
   </div>
   <div class="routes">

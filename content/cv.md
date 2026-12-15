@@ -11,7 +11,7 @@ Based in Oslo, Norway. Available for short client visits and business trips. No 
 
 I work directly with customers to define what a product must do, lead the engineering team and take responsibility for production releases and recovery. My 12+ years in enterprise software span logistics, aviation, insurance and banking.
 
-I designed and built **[Software Delivery Intelligence](../ai-engineering/)**. It coordinates AI agents that trace a business rule to the code, implement a change and review it. I used it from pull request through deployment to a test environment, where I checked the running version against the approved build.
+I designed and built **[Software Delivery Intelligence](../ai-engineering/)** to coordinate investigation, implementation and independent review by AI agents. I used the workflow from pull request through test deployment and checked the running version against the approved build.
 
 **Architecture and leadership** · Enterprise and solution architecture, cloud-native platforms, modular monoliths, microservices, distributed teams, mentoring and release management.
 **Applied AI** · Multi-agent orchestration, Model Context Protocol (MCP), code retrieval, model evaluation, Spring AI and runtime verification.
@@ -28,7 +28,7 @@ My formal title is Senior Software Engineer. My client roles include Technical L
 
 **Technical Lead & Solutions Architect · Product Owner and Scrum Master responsibilities**
 
-I lead delivery of software that helps planners decide when they can promise equipment to a customer. I also investigate integration failures and incorrect planning totals before customers report them.
+I lead delivery of software that helps planners decide when they can promise equipment to a customer. I caught missing records between services before a customer raised a ticket. In a separate investigation, I traced an inflated planning total to double counting and led the correction.
 
 Java 17 · Spring Boot 3 · Angular 17 · Azure Container Apps · Azure SQL · Key Vault · Azure DevOps
 
@@ -48,7 +48,7 @@ Java 17 · Spring Boot 3 · Angular 17 · Azure Container Apps · Azure SQL · K
 - **Reliable planning figures.** I led a correction to a report that counted records more than once. I checked the underlying data and verified the new total on the live planning screen.
 - **Database consistency.** I led the investigation into a schedule update that left an old value in place. Sending the pending Java update to SQL Server before the next operation corrected the result. I verified it with a repeatable test and direct database checks.
 
-[Investigate a fictional integration failure](../ai-engineering/#integration) · [Follow the delivery workflow](../ai-engineering/#lifecycle) · [Explore a fictional Java and SQL example](../ai-engineering/#delivery-case)
+[Investigate a fictional integration failure](../ai-engineering/#integration) · [Trace double counting in a sample report](../ai-engineering/?delivery=missing&replays=2#room-hours) · [Follow the delivery workflow](../ai-engineering/#lifecycle) · [Explore a fictional Java and SQL example](../ai-engineering/#delivery-case)
 
 ### [Widerøe / Norwegian](../work/wideroe-norwegian/)
 
@@ -95,7 +95,8 @@ With Norwegian’s team, I migrated Widerøe users to Norwegian’s sign-in plat
 
 These public projects use fictional data.
 
-- **[Timbre Studio](../timbre/).** Built an authenticated Java 21 booking service with Spring Security, Spring AI, local inference and a second review pass. On [16 test messages](../studio-ai/), the service drafted 6 of 8 clear requests correctly and withheld all 8 unsuitable requests. Two Norwegian requests still needed manual entry.
+- **[Timbre Studio](../timbre/).** Built an authenticated Java 21 booking service with Spring Security, Spring AI, local inference and a second review pass. On [16 examples used for tuning](../studio-ai/), revising the reviewer prompt improved correct drafts from 4/8 to 6/8. Both working runs withheld all 8 unsuitable requests. Two Norwegian requests still needed manual entry.
+- **[Integration and reporting checks](../ai-engineering/#integration).** Built a simulator that distinguishes a lost booking from late delivery and incomplete data. Cross-checked the browser report with [an independent SQLite query](https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/ai-engineering/report.sql).
 - **[Delivery decision simulator](../ai-engineering/#walkthrough).** Modelled how conflicting rules, late events and an incorrect forecast affect a release decision. [Review the code](https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/ai-engineering) and [tests](https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/decision.test.mjs).
 - **[Cargo Planner](../port-call/) and [AI experiments](../lab/).** Built a cargo optimiser that shows which shipments a priority change displaces. Checked its plans against all 729 possible assignments per scenario. Tested answer reuse, document retrieval and model judgments against explicit rules.
 - **[Clearing Desk](../banking/).** Built a banking reconciliation app that catches offsetting errors even when statement and ledger totals match. An independent Python checker verifies the downloaded decision against individual entries.

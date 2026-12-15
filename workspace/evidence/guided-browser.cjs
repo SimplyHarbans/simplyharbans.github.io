@@ -191,7 +191,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
     assert.ok(tech.split('·').map(word=>word.trim()).includes('Java'));
   }
   await sourceList.getByRole('button',{name:'All',exact:true}).click();
-  assert.equal(await rows.count(),16);
+  assert.equal(await rows.count(),17);
   await noOverflow(page,width);
   await page.goto(root);
   await page.evaluate(() => document.fonts.ready);
@@ -286,13 +286,32 @@ async function guidedJourney(page, site, result, errors, evidence) {
   assert.equal(await page.locator('#booking-check tr').count(),6);
   await noOverflow(page,width);
   await page.locator('#integration').screenshot({path:join(evidence,'investigation-'+width+'.jpg'),quality:90});
+  const reportHours = () => page.locator('#hour-total td').allTextContents();
+  assert.deepEqual(await reportHours(),['6','6','5']);
+  assert.equal(await page.locator('#report-verdict').innerText(),'Hold the report');
   await retry.click();
+  assert.deepEqual(await reportHours(),['6','7','6']);
   assert.match(await stats.textContent(),/6 of 6 matched · 7 receipts · 6 entries/);
   await retry.click();
   assert.match(await stats.textContent(),/6 of 6 matched · 8 receipts · 6 entries/);
   assert.equal(await page.locator('#integration-verdict').textContent(),'All six bookings verified');
   assert.ok(await retry.isHidden());
-  for(const [name,status] of [['late','wait'],['conflict','review'],['clean','clear']]){
+  assert.deepEqual(await reportHours(),['6','8','6']);
+  const example = await page.locator('#report-link').getAttribute('href');
+  assert.equal(example,root+'ai-engineering/?delivery=missing&replays=2#room-hours');
+  await page.goto(example);
+  await page.locator('#report-live').waitFor();
+  assert.equal(await page.locator('#report-verdict').innerText(),'Verified · 6 hours');
+  await page.locator('#room-hours summary').click();
+  await page.locator('#room-hours').screenshot({path:join(evidence,'report-'+width+'.jpg'),quality:90});
+  await noOverflow(page,width);
+  await page.getByRole('link',{name:'When every total matches',exact:true}).click();
+  await page.waitForURL(root+'ai-engineering/?delivery=swapped#room-hours');
+  await page.locator('#report-live').waitFor();
+  assert.deepEqual(await reportHours(),['6','6','6']);
+  assert.equal(await page.locator('#booking-check [data-state=conflict]').count(),2);
+  assert.equal(await page.locator('#report-verdict').innerText(),'Hold the report');
+  for(const [name,status] of [['partial','incomplete'],['late','wait'],['conflict','review'],['clean','clear']]){
     await page.selectOption('#delivery-scenario',name);
     assert.equal(await audit.getAttribute('data-status'),status);
     assert.ok(await retry.isHidden());
@@ -306,6 +325,12 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await page.getByRole('heading',{level:1,name:'Software Delivery Intelligence',exact:true}).waitFor();
   await page.screenshot({path:join(evidence,'sdi-'+width+'.jpg'),quality:87});
   assert.equal(await page.locator('#lifecycle li').count(),6);
+  for (const [name,param] of [['context','source=conflict'],['agents','tool=self'],['tools','tool=write'],['verification','release=patch'],['release','release=drift']]) {
+    await page.locator('[data-stage="'+name+'"]').click();
+    assert.ok((await page.locator('#stage-example').getAttribute('href')).includes(param));
+  }
+  await page.locator('#architecture').screenshot({path:join(evidence,'agents-'+width+'.jpg'),quality:90});
+  await noOverflow(page,width);
   const verdict=page.locator('#verdict');
   await page.locator('#checks li').first().waitFor();
   assert.equal(await verdict.innerText(),'Hold release');

@@ -11,7 +11,7 @@ export function assessRelease(input){
   const checks=[
     ['Regression',input.regression===true,'Reproduce the failure and prove the correction against the same case.'],
     ['Independent review',input.independentReview===true,'Obtain an independent review of the proposed change.'],
-    ['Candidate identity',Boolean(input.proposed)&&input.reviewed===input.proposed,'The patch changed after review. Rebuild and review the new candidate before using its evidence.'],
+    ['Candidate identity',typeof input.proposed==='string' && input.proposed.trim().length>0 && input.proposed===input.proposed.trim() && input.reviewed===input.proposed,'The patch changed after review. Rebuild and review the new candidate before using its evidence.'],
     ['Recovery plan',input.recovery==='forward'||(input.recovery==='rollback'&&input.schemaCompatible===true),'The previous build cannot read this schema. Prepare and verify a forward fix before release.'],
     ['Human approval',input.approved===true,'A person with release authority must approve this exact candidate.'],
     ['Runtime read-back',input.observed===input.proposed,'The target reports another version. Investigate the rollout before telling the team it is complete.']
