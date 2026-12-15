@@ -31,11 +31,11 @@ function render() {
     review: ['Check the room with staff',
       'S6 booked ' + target.expected + '. The calendar shows ' + target.actual + '. All six bookings have receipts.',
       'A retry could overwrite a valid room change. Confirm the latest agreement before changing anything.'],
-    clear: attempts ? ['All six rooms verified',
+    clear: attempts ? ['All six bookings verified',
       attempts === 1 ? 'S6 now has one entry in Cedar. The other bookings stayed in place.' :
         'A second delivery produced another receipt, but S6 still has just one calendar entry.',
       'The calendar recognises the same booking and version (' + result.key + ') on every retry.'] :
-      ['All six rooms verified', 'Each confirmation has one receipt and one matching calendar entry.', 'No recovery is needed.']
+      ['All six bookings verified', 'Each confirmation has one receipt and one matching calendar entry.', 'No recovery is needed.']
   }[status];
   get('match-count').textContent = matched + ' of ' + expected + ' matched · ' + receipts + ' receipts · ' + entries + ' entries';
   get('integration-verdict').textContent = copy[0];
@@ -54,7 +54,7 @@ scenario.addEventListener('change', restart);
 get('reset-check').addEventListener('click', () => {
   scenario.value = 'missing';
   restart();
-  scenario.focus({preventScroll:true});
+  scenario.focus();
 });
 resend.addEventListener('click', () => {
   if (attempts >= 2 || scenario.value !== 'missing') return;

@@ -290,6 +290,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
   assert.match(await stats.textContent(),/6 of 6 matched · 7 receipts · 6 entries/);
   await retry.click();
   assert.match(await stats.textContent(),/6 of 6 matched · 8 receipts · 6 entries/);
+  assert.equal(await page.locator('#integration-verdict').textContent(),'All six bookings verified');
   assert.ok(await retry.isHidden());
   for(const [name,status] of [['late','wait'],['conflict','review'],['clean','clear']]){
     await page.selectOption('#delivery-scenario',name);
@@ -299,6 +300,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
   }
   await page.locator('#reset-check').click();
   assert.equal(await audit.getAttribute('data-status'),'hold');
+  assert.ok(await page.locator('#delivery-scenario').evaluate(el => document.activeElement === el));
   assert.ok(await retry.isVisible());
   await page.goto(root+'ai-engineering/');
   await page.getByRole('heading',{level:1,name:'Software Delivery Intelligence',exact:true}).waitFor();

@@ -2,13 +2,13 @@
 Integration reliability
 A studio calendar acknowledges every message it receives. One musician still has nowhere to rehearse.
 
-A coordinator books six rehearsals. The booking service responds. The calendar responds. The delivery log shows six successful acknowledgements. The obvious thing to do is close the laptop.
+A coordinator books six rehearsals at different times across two rooms. The booking service responds. The calendar responds. The delivery log shows six successful acknowledgements. The obvious thing to do is close the laptop.
 
 I’d look up the rooms first.
 
 ## A count can hide two different problems
 
-In [this studio exercise](../../ai-engineering/#integration), the calendar acknowledged S5 twice and has no entry for S6. One extra receipt cancels one missing receipt in the total. The person who booked Cedar still has no room.
+In [this studio exercise](../../ai-engineering/#integration), the calendar acknowledged S5 twice and has no entry for S6. One extra receipt cancels one missing receipt in the total. The musician with booking S6 expects Cedar, but the calendar has no record of that rehearsal.
 
 There are three questions here. What did the coordinator confirm? Which messages did the calendar acknowledge? What would a musician see if they checked the calendar now?
 
@@ -20,7 +20,7 @@ Switch to the delayed booking. Only two minutes have passed. The studio allows f
 
 Now switch to the room conflict. The calendar has Birch and the booking says Cedar. Perhaps someone moved the session after speaking to the musician. Resending the original request could erase a valid change. I’d ask the coordinator which room the musician accepted.
 
-In the original case, twelve minutes have passed and there is no entry. I can ask for approval to send just S6 again. I use the same booking ID and version so that a second delivery leaves one calendar entry. Try the retry twice. The receipt count grows to eight and the calendar has six rooms reserved.
+In the original case, twelve minutes have passed and there is no entry. I can ask for approval to send just S6 again. I use the same booking ID and version so that a second delivery leaves one calendar entry. Send the same request twice. The receipt count grows to eight while the calendar holds exactly six bookings.
 
 ## What I would monitor
 
