@@ -1,28 +1,27 @@
-import {lessons,latency,replayPath} from './paths.mjs';
+import {examples,readings,replayPath} from './paths.mjs?v=2';
 import {walkthroughs} from './walkthroughs.mjs?v=2';
 import {topics} from './topics.mjs';
 const $=id=>document.getElementById(id);
 const areas=[...new Set(topics.map(r=>r.area))];
 areas.forEach(a=>$('area').add(new Option(a,a)));
 let practice=false;
-const example={
- 'port-call/#planner':['BE01','BE06','BE12','BE13','BE14','AG14','AG15','AG17','SD17','SE13','EV17'],
- 'lab/?limit=100#cache':['SD03','RG02'],
- 'lab/#cache':['SD13','SD19','SD20','SE08','EV19'],
- 'lab/#retrieval':['RG07','RG16','SE02','SE06','EV20','EV06'],
- 'lab/#release':['DP14','DP15','EV12','EV13','EV01','EV11','AG16','SE18'],
- 'lab/#judge':['EV03','EV04','EV05','EV02']
+const pathSteps=[...document.querySelectorAll('.route a[href^="#"]')];
+const related={
+ BE:['timbre/#architecture','Studio architecture'],
+ AG:['ai-engineering/#architecture','Agent responsibilities'],
+ LM:['ai-engineering/#evaluation','Compare two models'],
+ RG:['lab/#retrieval','Test retrieval'],
+ SD:['studio-ai/#traces','Explore inference traces'],
+ DP:['studio-ai/#launch','Run a private model'],
+ SE:['ai-engineering/#architecture','Tool permissions'],
+ EV:['ai-engineering/#evaluation','Compare two models']
 };
-const readings={
- ...Object.fromEntries([...Object.values(lessons),latency].map(([id,,slug,title])=>[id,[slug,title]])),
- EV15:['review-time','How does review affect the queue?'],
- AG07:['first-note','What survives a new recording?'],
- AG12:['model-change','What survives a model change?'],
- AG17:['invisible-booking','Should I book again?'],
- SE02:['retrieval','Which policy applies?'],
- SD02:['ready-but-unavailable','Why did all 16 requests time out?']
-};
-const related={BE:'work/wideroe-norwegian/',AG:'ai-engineering/#architecture',LM:'ai-engineering/#evaluation',RG:'lab/#retrieval',SD:'lab/#cache',DP:'work/wideroe-norwegian/',SE:'ai-engineering/#architecture',EV:'ai-engineering/#evaluation'};
+function anchor(href,text){
+ const link=document.createElement('a');
+ link.href=href;
+ link.textContent=text;
+ return link;
+}
 function entry(r){
  const d=document.createElement('details');d.id=r.id;
  const title=document.createElement('summary'),number=document.createElement('span');number.textContent=r.id;
@@ -33,33 +32,27 @@ function entry(r){
  const reveal=document.createElement('button');reveal.textContent='Reveal concept';reveal.hidden=!practice;
  reveal.onclick=()=>{answer.hidden=false;reveal.hidden=true;answer.tabIndex=-1;answer.focus()};
  const label=document.createElement('strong');label.textContent=r.area;
- const reading=readings[r.id];
- const link=document.createElement('a'),ex=Object.keys(example).find(k=>example[k].includes(r.id));
- link.href='../'+(ex||related[r.id.slice(0,2)]);
- link.textContent=ex?'Try the related exercise ↗':'Related case ↗';
- const direct=document.createElement('a');direct.href='#'+r.id;direct.textContent='Link to '+r.id;
  info.append(label,prompt,reveal,answer);
- if(ex||!reading)info.append(link);
- if(reading){
-   const article=document.createElement('a');
-   article.href='../blog/'+reading[0]+'/';
-   article.textContent=reading[1]+' ↗';
-   info.append(article);
+ const links=document.createElement('div');
+ links.className='topic-links';
+ const reading=readings[r.id],replay=replayPath(r.id);
+ const example=examples[r.id]||(!reading&&!replay&&related[r.id.slice(0,2)]);
+ if(example)links.append(anchor('../'+example[0],example[1]+' ↗'));
+ if(reading)links.append(anchor('../blog/'+reading[0]+'/',reading[1]+' ↗'));
+ if(replay)links.append(anchor(replay,'Replay the forecast ↗'));
+ links.append(anchor('#'+r.id,'Link to '+r.id),anchor('#query','Back to search ↑'));
+ const step=pathSteps.findIndex(link=>link.hash==='#'+r.id);
+ if(step!==-1){
+   const next=pathSteps[step+1];
+   links.append(next?anchor(next.hash,next.textContent+' →'):anchor('../lab/#release','Review the trial release ↗'));
  }
- const path=replayPath(r.id);
- if(path){
-   const replay=document.createElement('a');
-   replay.href=path;
-   replay.textContent='Replay the forecast ↗';
-   info.append(replay);
- }
- info.append(direct);
+ info.append(links);
  d.append(info);
  return d;
 }
 function draw(){
  const q=$('query').value.trim().toLowerCase();
- const rows=topics.filter(r=>(!$('area').value||$('area').value===r.area)&&Object.values(r).join(' ').toLowerCase().includes(q));
+ const rows=topics.filter(r=>(!$('area').value||$('area').value===r.area)&&[...Object.values(r),walkthroughs[r.id]].join(' ').toLowerCase().includes(q));
  // Keep each open question in place when switching practice mode or narrowing results.
  const open=new Set([...$('topics').querySelectorAll('details[open]')].map(d=>d.id));
  $('topics').replaceChildren(...rows.map(r=>{
@@ -79,12 +72,13 @@ function route(){
  show($(id));
 }
 // A repeated link to the current hash produces no hashchange event.
-document.querySelector('.route').addEventListener('click',event=>{
+$('main').addEventListener('click',event=>{
  const link=event.target.closest('a');
- if(link&&link.hash&&link.href===location.href&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();route()}
+ if(!link||link.href!==location.href||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ if(topics.some(topic=>link.hash==='#'+topic.id)){event.preventDefault();route()}
 });
 $('query').oninput=$('area').onchange=draw;
-$('clear').onclick=()=>{history.replaceState(null,'',location.pathname);reset()};
+$('clear').onclick=()=>{history.replaceState(history.state,'',location.pathname+location.search);reset()};
 $('practice').onclick=()=>{practice=!practice;$('practice').setAttribute('aria-pressed',String(practice));draw()};
 $('random').onclick=()=>{
  const nodes=$('topics').children;
@@ -94,7 +88,7 @@ $('random').onclick=()=>{
    item.querySelector('button').hidden=false;
    item.querySelector('.answer').hidden=true;
  }
- history.replaceState(null,'','#'+item.id);
+ history.replaceState(history.state,'','#'+item.id);
  show(item);
 };
 draw();window.addEventListener('hashchange',route);route();

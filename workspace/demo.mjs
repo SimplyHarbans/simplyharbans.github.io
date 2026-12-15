@@ -29,3 +29,17 @@ export function demoCue(record, pending) {
     CANCELLED:[null,'Request closed','This rehearsal ended without a booking. You can start another fictional request.'],
   })[record.status];
 }
+
+// Only unsubmitted guest edits belong to this tab. Persisted case records
+// and booking recovery references remain shared across tabs.
+export function guestEdits(name, edits) {
+  const key = 'timbre.workspace.edits.v1.' + name;
+  try {
+    if (edits === null) sessionStorage.removeItem(key);
+    else if (edits !== undefined) sessionStorage.setItem(key, JSON.stringify(edits));
+    else return JSON.parse(sessionStorage.getItem(key));
+  } catch {
+    // Private browsing can make session storage unavailable.
+  }
+  return null;
+}

@@ -1,15 +1,15 @@
 <section class="intro" aria-labelledby="name">
  <div class="wrap stage">
   <div class="hero-copy">
-   <p class="discipline">Forward deployed engineering <span>Oslo, Norway</span></p>
+   <p class="discipline">Senior forward deployed engineering <span>Oslo, Norway · 12+ years in software</span></p>
    <h1 id="name">Harbans Singh <br>Grewal</h1>
    <p class="position">Technical Lead &amp; Solutions Architect</p>
-   <p class="hero-lead">I work directly with customers and lead engineering teams through release. I architected and built Software Delivery Intelligence, a system that uses AI agents to turn business rules into tested software.</p>
-   <p class="mission"><a href="#overview">One-minute overview <span aria-hidden="true">↓</span></a><a href="#stack">Tech stack <span aria-hidden="true">↓</span></a></p>
+   <p class="hero-lead">I lead customer projects and find integration failures before users report them. I architected and built Software Delivery Intelligence, where AI agents trace faults and test fixes. I verify the result after release.</p>
+   <p class="mission"><a href="#overview" aria-label="One-minute overview">1-min overview</a><a href="#demos">Code &amp; tests</a><a href="#stack">Tech stack</a></p>
    <div class="actions">
     <a class="button" href="cv/">Read my CV</a>
     <a class="button secondary" href="workspace/#/demo">Try Studio</a>
-    <a class="button secondary" href="port-call/">Try Port Call</a>
+    <a class="button secondary" href="port-call/">Try Logistics</a>
     <a class="button secondary" href="banking/">Try Banking</a>
    </div>
   </div>
@@ -17,12 +17,16 @@
    <img class="portrait" src="assets/branding/harbans-grewal.jpg" width="397" height="397" fetchpriority="high" alt="Harbans Singh Grewal">
    <a href="#sound" class="studio-link">Hear The Arc of Remembering ↓</a>
   </div>
-  <div class="selected-case">
+  <div class="selected-case" id="investigation">
    <h2><a href="ai-engineering/">Software Delivery Intelligence <span aria-hidden="true">↗</span></a></h2>
-   <p>When can a planner promise returned equipment to another customer? Test the rule in a fictional case.</p>
+   <p>Studio example · All services are online. Did every booking reach the calendar?</p>
+   <div class="snapshot" role="group" aria-label="Fictional studio investigation">
+    <span><b>6</b> confirmed</span><span><b>6</b> receipts</span><span><b>5</b> matched</span>
+   </div>
    <div class="decision-links">
-    <a href="ai-engineering/#walkthrough">Try the decision <span aria-hidden="true">↗</span></a>
-    <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/ai-engineering">Code &amp; tests <span aria-hidden="true">↗</span></a>
+    <a href="ai-engineering/#integration">Find the gap <span aria-hidden="true">↗</span></a>
+    <a href="ai-engineering/#architecture">Architecture</a>
+    <a href="ai-engineering/#walkthrough">Release test</a>
    </div>
   </div>
  </div>
@@ -30,10 +34,11 @@
 
 {{OVERVIEW}}
 <section id="demos" class="wrap" aria-labelledby="demos-title">
- <p class="eyebrow">Hands-on engineering</p>
+ <p class="eyebrow">Forward deployed engineering · Implementations</p>
  <h2 id="demos-title">Three decisions you can test</h2>
+ <p class="demo-intro">I built these projects with fictional data. Try a decision, change a constraint and check the result against the code.</p>
  <div class="demo-grid">
-  <article class="trial" aria-labelledby="studio-title">
+  <article class="trial" id="studio" aria-labelledby="studio-title">
    <p class="eyebrow" id="studio-title">01 &nbsp; / &nbsp; Timbre Studio</p>
    <h3>Which price did the musician accept?</h3>
    <div class="sample studio-bars">
@@ -41,36 +46,37 @@
     <div><span>Register</span><i></i><b>330 kr</b></div>
     <div><span>Invoice</span><i></i><b>330 kr</b></div>
    </div>
-   <p>Compare two recorded AI responses of a Norwegian booking request. Recover a lost confirmation and check the invoice against the agreed price.</p>
-   <a class="button" href="workspace/#/demo">Run Studio <span aria-hidden="true">↗</span></a>
-   <div class="trial-links"><a href="studio-ai/">Spring AI console</a><a href="timbre/">System design</a></div>
+   <p>The booking desk lost the confirmation. Recover the reservation once, then catch a billing error that two matching records would hide.</p>
+   <a class="button" href="workspace/#/demo">Run Timbre Studio <span aria-hidden="true">↗</span></a>
+   <div class="trial-links"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/workspace/billing.mjs" aria-label="Studio code">Code</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/workspace/billing.test.mjs" aria-label="Studio tests">Tests</a><a href="studio-ai/">AI traces</a><a href="timbre/">Design</a></div>
   </article>
-  <article class="trial ship" aria-labelledby="port-title">
-   <p class="eyebrow" id="port-title">02 &nbsp; / &nbsp; Port Call</p>
+  <article class="trial ship" id="logistics" aria-labelledby="port-title">
+   <p class="eyebrow" id="port-title">02 &nbsp; / &nbsp; Cargo Planner</p>
    <h3>Which of six shipments can sail?</h3>
    <div class="sample harbour-view"><b>NS-204</b><span>Oslo → Gothenburg → Aarhus</span></div>
-   <p>Compare two cargo plans. Withdraw a loading permit to see who loses a place, then retry a booking without counting it twice.</p>
-   <a class="button" href="port-call/">Run Port Call <span aria-hidden="true">↗</span></a>
-   <div class="trial-links"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/port-call/dispatch.mjs">Planning code</a></div>
+   <p>Three shipments fill all 50 spaces. Four use 48. Change the priority or withdraw a permit and see which shipments have to wait.</p>
+   <a class="button" href="port-call/">Run Cargo Planner <span aria-hidden="true">↗</span></a>
+   <div class="trial-links"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/port-call/dispatch.mjs" aria-label="Cargo Planner code">Code</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/dispatch.test.mjs" aria-label="Cargo Planner tests">Tests</a><a href="blog/cargo-priority/">Trade-offs</a></div>
   </article>
-  <article class="trial clearing" aria-labelledby="banking-title">
+  <article class="trial clearing" id="banking" aria-labelledby="banking-title">
    <p class="eyebrow" id="banking-title">03 &nbsp; / &nbsp; Clearing Desk</p>
-   <h3>Can you clear a batch if the totals match?</h3>
+   <h3>Can you close the books if the totals match?</h3>
    <div class="sample ledger">
     <div>Statement <b>NOK 12,480</b></div>
     <div>Ledger <b>NOK 12,480</b></div>
     <div>Differences <b>+300 &nbsp; −300</b></div>
    </div>
-   <p>Two NOK 300 errors cancel each other out in this fictional batch. Find them, try the correction and verify the decision with Python.</p>
+   <p>Two errors cancel each other out. Find both, request corrections and verify the new records independently before closing the batch.</p>
    <a class="button" href="banking/">Run Clearing Desk <span aria-hidden="true">↗</span></a>
-   <div class="trial-links"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/banking">Source and Python checker</a></div>
+   <div class="trial-links"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/banking/engine.mjs" aria-label="Clearing Desk code">Code</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/banking.test.mjs" aria-label="Clearing Desk tests">Tests</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/banking/verify.py">Python check</a></div>
   </article>
  </div>
+ <div class="demo-next"><a href="ai-engineering/#integration">Investigate a missing booking ↗</a><a href="#projects">Browse code by technology ↓</a><a href="#work">Client projects ↓</a></div>
 </section>
 <section id="work" class="wrap section experience-section">
  <div class="section-heading">
   <div><p class="eyebrow">Enterprise delivery</p><h2>Key projects</h2></div>
-  <p>I joined Cognizant Norge in 2021. I now lead a team building software for shipping planners. I also take on Product Owner and Scrum Master responsibilities.</p>
+  <p>I work directly with customers, design the solution and stay responsible through release and recovery. At Cognizant Norge since 2021, I also take on Product Owner and Scrum Master responsibilities.</p>
  </div>
  <div class="work-list">{{CAREER_ROWS}}</div>
  <div class="more-work">
@@ -86,13 +92,13 @@
  <div class="tech-grid">
   <article>
    <h3>Solution architecture &amp; technical leadership</h3>
-   <p>I manage distributed teams and mentor engineers. With shipping planners, I define when an enquiry becomes a confirmed booking. I set priorities, review changes and decide when to release or roll back.</p>
+   <p>I manage distributed teams, mentor engineers and work with planners to define when an enquiry becomes a firm booking. I set priorities, challenge the test results and decide when to release or roll back.</p>
    <p>Modular monoliths, microservices, distributed systems and cloud-native platforms.</p>
    <a href="#work">Leadership across four projects ↗</a>
   </article>
   <article>
    <h3>AI engineering &amp; orchestration</h3>
-   <p>I built Software Delivery Intelligence so agents writing and reviewing code can trace each change to a customer decision. My team retains release authority.</p>
+   <p>I built Software Delivery Intelligence to connect customer decisions, code, tests and the running application. One AI agent investigates, another implements and a separate reviewer challenges the result. People approve releases.</p>
    <p>Generative AI, multi-agent AI orchestration, MCP, persistent context, code graphs, retrieval and evaluation. Studio uses Spring AI, Ollama and Qwen.</p>
    <a href="ai-engineering/#architecture">Agent architecture ↗</a>
    <a href="studio-ai/">Spring AI traces ↗</a>
@@ -165,10 +171,10 @@
  <div class="section-heading"><div><p class="eyebrow">Source code &amp; verification</p><h2>Follow a booking through the stack</h2></div>
  <p>The public demos run in your browser. Run the authenticated Spring service in a private Codespace or locally, compare the React and Angular views, then check an exported case with an independent Python program.</p></div>
  <div class="source-path"><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake"><small>01 / Java · Spring Security · AI</small>Review the request ↗</a><a href="studio-workspace/"><small>02 / React · Angular</small>Compare the records ↗</a><a href="https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review"><small>03 / Python</small>Verify the receipt ↗</a></div>
- <details class="component-disclosure catalog" id="projects"><summary><span>Browse source code by technology</span><span class="disclosure-count">11 components · Java, Kotlin, Python, React, Angular and SQL</span></summary><div class="component-body"><p class="component-intro">Explore the booking workflow and independent studies of scheduling, concurrency and verification. <a href="https://github.com/SimplyHarbans">GitHub profile and writing ↗</a></p><div class="filter" aria-label="Filter implementation by technology" role="group"></div><p class="count" role="status">11 engineering components</p><ul class="repo-grid">{{CATALOG_ROWS}}</ul><p class="fine"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/actions/workflows/portfolio.yml">View automated checks ↗</a> · <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/workspace/evidence/acceptance">Reproduce a failed invoice check ↗</a> · <a href="engineering/">Earlier engineering studies</a> retain the policy retrieval, routing-cost and verification experiments. Continue to the <a href="workspace/">studio workspace</a>.</p></div></details>
+ <details class="component-disclosure catalog" id="projects"><summary><span>Browse source code by technology</span><span class="disclosure-count">{{CATALOG_COUNT}} components · Java, Kotlin, Python, React, Angular and SQL</span></summary><div class="component-body"><p class="component-intro">Inspect the integration checks, release rules, logistics optimiser, banking controls and studio services. <a href="https://github.com/SimplyHarbans">GitHub profile and writing ↗</a></p><div class="filter" aria-label="Filter implementation by technology" role="group"></div><p class="count" role="status">{{CATALOG_COUNT}} engineering components</p><ul class="repo-grid">{{CATALOG_ROWS}}</ul><p class="fine"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/actions/workflows/portfolio.yml">View automated checks ↗</a> · <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/workspace/evidence/acceptance">Reproduce a failed invoice check ↗</a> · <a href="engineering/">Earlier engineering studies</a> retain the policy retrieval, routing-cost and verification experiments. Continue to the <a href="workspace/">studio workspace</a>.</p></div></details>
 </section>
 
-<section class="wrap section writing"><div class="section-heading"><div><p class="eyebrow">Engineering blog</p><h2>Field notes</h2></div><p>How do you know an agent remembered the right decision? I use small experiments to test what can go wrong between a request and a release.</p></div>{{ARTICLES}}</section>
+<section class="wrap section writing"><div class="section-heading"><div><p class="eyebrow">Engineering blog</p><h2>Field notes</h2></div><p>What can a delivery receipt hide? Which customer has to wait? I write about decisions I can put to the test.</p></div>{{ARTICLES}}</section>
 {{ARC}}
 <section class="wrap contact section">
  <p class="eyebrow">Work with me</p>

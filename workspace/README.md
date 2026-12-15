@@ -1,6 +1,8 @@
 # Timbre studio workspace
 
-A coordinator-facing workflow for a fictional rehearsal studio: a request queue, room offers, recorded musician approval, reservations, recoverable confirmation, invoice review and final sign-off. A request can be reopened from the queue after reload. Several requests and actual overlapping dates and times are supported.
+A coordinator-facing workflow for a fictional rehearsal studio: a request queue, room offers, recorded musician approval, reservations, recoverable confirmation, invoice review and final sign-off. A request can be reopened from the queue after reload. Several requests and overlapping dates and times are supported.
+
+[Run the guided booking](https://simplyharbans.github.io/workspace/#/demo) · [Guest rules](adapter.mjs) · [Browser test](evidence/guided-browser.cjs) · [Check a sample export](evidence/acceptance/README.md)
 
 ## Two runtimes, one rehearsal workflow
 
@@ -20,6 +22,8 @@ A coordinator-facing workflow for a fictional rehearsal studio: a request queue,
 The normal flow is primary. Deliberate conflicts, a lost booking reply and wrong finance prices are secondary controls. A changed room invalidates the previous approval. Sign-off is allowed only when the studio register and invoice both match the accepted agreement. Before the first comparison, “Fill with the agreed amount” fills the form without saving or signing off; the coordinator must still compare. A correction mutation is available only for an invoice already on hold, in both runtimes.
 
 The UI preserves a booking operation reference before sending the request. A network error, deliberate lost reply, or malformed successful reply presents recovery instead of encouraging a fresh reservation. A definitive rejection clears that pending reference. The server remains authoritative in staff mode.
+
+Guest request drafts and unsubmitted billing edits use session storage in the current tab when available. Restored requests require a fresh review. Billing edits are tied to a single case revision and cannot authorize sign-off. The saved case remains unchanged until comparison. A newer revision supersedes earlier drafts.
 
 ## React and Angular handoff
 
@@ -79,7 +83,7 @@ From the repository root with Node 24 and standard Chromium system libraries:
 npm ci --ignore-scripts && npm exec --offline -- playwright install chromium --only-shell && npm run test:guided
 ```
 
-The check starts its own loopback server on an available port. Chromium uses a fresh browser context for each viewport, blocks non-local requests, and closes along with the server after the run. It uses Tab and Enter with reduced motion at 320 × 740, 390 × 844 and 1440 × 1000. The first screen must contain the enterprise AI statement, full SDI heading, Studio, Port Call and CV links, with no horizontal overflow and buttons at least 48 px high.
+The check starts its own loopback server on an available port. Chromium uses a fresh browser context for each viewport, blocks non-local requests, and closes along with the server after the run. It uses Tab and Enter with reduced motion at 320 × 740, 390 × 844 and 1440 × 1000. The first screen must contain the enterprise AI statement, full SDI heading, Studio, Logistics and CV links, with no horizontal overflow and buttons at least 48 px high.
 
 The suite checks the fictional request and NOK 540 Cedar offer, the pending case across reload, history, schedule and search, then recovery or same-attempt retry. It compares the full booking, approval, revision and events before and after recovery. It exercises the NOK 330 billing hold, correction, closure, Back, a stale edit from another tab, and restart without changing the prior closed case or an unrelated request.
 
@@ -98,4 +102,4 @@ python3 scripts/verify_exports.py ../timbre-acceptance/workspace-review/check_wo
 
 Run from the portfolio root. The script checks the verifier digest before invoking it. It requires PASS for each downloaded case and HOLD after changing all three billing amounts to NOK 330. These are synthetic consistency tests. A successful result says nothing about real consent or payment.
 
-The optional model intake replays the eleven recorded pairs from desk/inference.mjs. Only a grounded draft with supporting phrases and matching exported fields can be accepted. The operator supplies the rehearsal date and duration. There is no inference service on GitHub Pages.
+The optional model intake replays the eleven recorded pairs from [the recorded runs](../desk/inference.mjs). Only a grounded draft with supporting phrases and matching exported fields can be accepted. The guest adapter checks the example, model, original text and proposed fields before it records model provenance. The coordinator supplies the rehearsal date and duration. There is no inference service on GitHub Pages.

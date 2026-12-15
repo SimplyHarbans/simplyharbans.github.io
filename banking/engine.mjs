@@ -2,6 +2,7 @@
 // but use one row per source event for comparisons and totals.
 const token = /^[A-Z0-9-]{1,32}$/;
 const currencies = new Set(['NOK', 'EUR', 'USD']);
+const fields = new Set(['id', 'ref', 'currency', 'minor']);
 
 function source(rows, side) {
   if (!Array.isArray(rows) || rows.length > 200 || (!rows.length && side === 'statement')) {
@@ -10,8 +11,8 @@ function source(rows, side) {
   const unique = new Map();
   const deliveries = [];
   for (const row of rows) {
-    if (!row || typeof row !== 'object' || Array.isArray(row) ||
-        Object.keys(row).sort().join(',') !== 'currency,id,minor,ref') {
+    const keys = row && typeof row === 'object' && !Array.isArray(row) ? Object.keys(row) : [];
+    if (keys.length !== fields.size || !keys.every(key => fields.has(key))) {
       throw new TypeError('Invalid ' + side + ' fields');
     }
     const {id, ref, currency, minor} = row;
@@ -68,13 +69,17 @@ export function reconcile(statement, ledger) {
   return inspect(statement, ledger).evidence;
 }
 
-// A null difference means there is no single comparable currency.
+// Count each event once even when a caller passes raw deliveries from an export.
+// A side of a single reference can be empty.
 export function totals(rows) {
   const result = {};
-  for (const {currency, minor} of rows) result[currency] = (result[currency] ?? 0) + minor;
+  for (const {currency, minor} of source(rows, 'input').entries) {
+    result[currency] = (result[currency] ?? 0) + minor;
+  }
   return result;
 }
 
+// A null difference means there is no single comparable currency.
 export function difference({statement, ledger}) {
   const a = totals(statement);
   const b = totals(ledger);
@@ -93,7 +98,7 @@ export const scenarios = Object.freeze({
 });
 
 function fixture(name, corrected = false) {
-  if (!Object.hasOwn(scenarios, name)) throw new RangeError('Unknown scenario');
+  if (typeof name !== 'string' || !Object.hasOwn(scenarios, name)) throw new RangeError('Unknown scenario');
   const statement = [265000, 140000, 520000, 323000].map((minor, i) => ({
     id: 'S-' + (1041 + i), ref: 'RF-' + (1041 + i), currency: 'NOK', minor
   }));

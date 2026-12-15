@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six receipts for six bookings. Whose room is missing? · Harbans Singh Grewal</title>
+<meta name="description" content="A studio calendar acknowledges every message it receives. One musician still has nowhere to rehearse."><meta name="theme-color" content="#f8faf8">
+<link rel="canonical" href="https://simplyharbans.github.io/blog/receipt-gap/"><meta property="og:title" content="Six receipts for six bookings. Whose room is missing? · Harbans Singh Grewal">
+<meta property="og:image" content="https://simplyharbans.github.io/assets/branding/harbans-grewal.jpg"><meta property="og:image:alt" content="Harbans Singh Grewal">
+<meta property="og:description" content="A studio calendar acknowledges every message it receives. One musician still has nowhere to rehearse."><meta property="og:type" content="article"><meta property="og:url" content="https://simplyharbans.github.io/blog/receipt-gap/">
+<link rel="icon" href="../../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../../profile.css?v=17"><link rel="stylesheet" href="../../assets/branding/brand.css?v=7">
+<script type="module" src="../../profile.mjs?v=3"></script><link rel="stylesheet" href="../notes.css?v=1">
+</head><body class="field-article"><a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap bar">
+<div class="masthead">
+ <a class="brand" href="../../"><img class="brand-mark" src="../../assets/branding/mandala.png?v=royal1" width="128" height="128" alt=""><span>Harbans Grewal</span></a>
+ <a class="arc-link" href="../../#sound" aria-label="The Arc of Remembering" title="The Arc of Remembering · Music">
+  <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+   <path d="M1 9v2 M5 6v8 M9 2v16 M13 7v6 M17 4v12 M21 7v6 M25 9v2"/>
+  </svg>The Arc
+ </a>
+</div>
+<nav aria-label="Main">
+ <div class="site-links">
+  <a href="../../ai-engineering/" aria-label="AI engineering">AI</a>
+  <a href="../../#work">Work</a>
+  <a href="../../blog/" aria-current="true">Blog</a>
+  <a href="../../field-guide/" aria-label="Guide to engineering">Guide</a>
+  <a href="../../cv/">CV</a>
+ </div>
+ <div class="demo-links">
+  <a href="../../#demos" aria-label="Demos overview">Demos</a>
+  <a href="../../workspace/#/demo" aria-label="Studio demo">Studio</a>
+  <a href="../../port-call/" aria-label="Logistics demo · Cargo Planner">Logistics</a>
+  <a href="../../banking/" aria-label="Banking demo · Clearing Desk">Banking</a>
+ </div>
+</nav>
+<a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
+<main id="main"><article class="wrap essay"><a href="../#experiments">← Engineering experiments</a>
+<h1>Six receipts for six bookings. Whose room is missing?</h1><p class="byline">Harbans Singh Grewal · Integration reliability · 3 min read</p>
+<p>A coordinator books six rehearsals. The booking service responds. The calendar responds. The delivery log shows six successful acknowledgements. The obvious thing to do is close the laptop.</p>
+<p>I’d look up the rooms first.</p>
+<h2>A count can hide two different problems</h2>
+<p>In <a href="../../ai-engineering/#integration">this studio exercise</a>, the calendar acknowledged S5 twice and has no entry for S6. One extra receipt cancels one missing receipt in the total. The person who booked Cedar still has no room.</p>
+<p>There are three questions here. What did the coordinator confirm? Which messages did the calendar acknowledge? What would a musician see if they checked the calendar now?</p>
+<p>I keep the three sets of records separate. Then I line them up by booking ID and compare the version and the room. If I start with the receipts alone, S6 never enters the investigation. If I start with the booking list alone, I can miss an extra calendar entry nobody requested. The <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/ai-engineering/integration.mjs">matcher</a> includes IDs from all three.</p>
+<h2>When a retry makes things worse</h2>
+<p>Switch to the delayed booking. Only two minutes have passed. The studio allows five minutes for a message to arrive. I wait.</p>
+<p>Now switch to the room conflict. The calendar has Birch and the booking says Cedar. Perhaps someone moved the session after speaking to the musician. Resending the original request could erase a valid change. I’d ask the coordinator which room the musician accepted.</p>
+<p>In the original case, twelve minutes have passed and there is no entry. I can ask for approval to send just S6 again. I use the same booking ID and version so that a second delivery leaves one calendar entry. Try the retry twice. The receipt count grows to eight and the calendar has six rooms reserved.</p>
+<h2>What I would monitor</h2>
+<p>I’d track the age of the oldest overdue confirmation with no matching calendar entry, alongside the number of conflicting rooms. Those signals call for different actions. An overdue booking needs a delivery investigation. A conflicting room needs someone who can confirm the agreement.</p>
+<p>The example assumes a complete view of one studio’s records and an agreed waiting period. In a live integration I’d first establish how far each source has caught up. An incomplete calendar extract can make a successful booking look missing.</p>
+<p><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/integration.test.mjs">Inspect the tests</a> or <a href="../../workspace/#/demo">recover an interrupted reservation</a> and check what happens when the booking went through but the reply never arrived.</p>
+<a class="next" href="../cargo-priority/">Read next · Would you leave two spaces empty to serve another customer? →</a>
+<a href="../">All 15 field notes</a></article></main>
+<footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Short client visits and business trips · No relocation</span></div>
+<div class="footer-links"><a href="../../Harbans-Grewal-CV.pdf?v=20261215-1b0643ac">CV PDF</a><a href="https://github.com/SimplyHarbans">GitHub</a><a href="../../ai-engineering/#walkthrough">Delivery simulator</a><a href="../../#projects">Source code</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>
+</body></html>

@@ -35,8 +35,10 @@
 .learning .topics summary span{display:inline-block;min-width:68px;color:var(--muted);font: .88rem var(--mono)}
 .learning main .topics summary{padding:16px 0;font-size:1.1rem}
 .learning main .topics details[open]{border-top:1px solid var(--gold)}
-.learning .topics details div{max-width:780px;padding:4px 0 12px}
-.learning .topics a{display:inline-block;margin:10px 22px 0 0}
+.learning .topics details>div{max-width:780px;padding:4px 0 12px}
+.learning .topic-links{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px}
+.learning .topic-links a{display:flex;align-items:center;min-height:44px;max-width:100%}
+.learning .topics summary{overflow-wrap:anywhere}
 .learning .choice{display:grid;gap:10px}
 .learning .choice button{text-align:left}
 .learning :target{scroll-margin-top:14px}

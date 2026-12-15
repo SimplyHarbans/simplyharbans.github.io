@@ -124,7 +124,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
   const headline=page.getByRole('heading',{level:1,name:author,exact:true});
   assert.equal(await headline.textContent(),author);
   assert.equal((await headline.innerText()).replace(/\s+/g,' '),author);
-  const demoLink=page.getByRole('link',{name:'Try Port Call',exact:true});
+  const demoLink=page.getByRole('link',{name:'Try Logistics',exact:true});
   assert.equal(await demoLink.count(),1);
   const bankingLink = page.locator('.hero-copy').getByRole('link', { name: 'Try Banking', exact: true });
   const arcLink = page.locator('header.site-head a.arc-link[href="#sound"]');
@@ -177,6 +177,9 @@ async function guidedJourney(page, site, result, errors, evidence) {
   for(const id of ['work','stack']){
     await page.locator('#'+id).screenshot({path:join(evidence,id+'-'+width+'.jpg'),quality:88});
   }
+  await page.locator('.mission a[href="#demos"]').click();
+  await page.waitForURL(root+'#demos');
+  assert.equal(await page.locator('.trial-links a[href*="/blob/main/"]').count(),7);
   await page.locator('#demos').screenshot({path:join(evidence,'demos-'+width+'.jpg'),quality:88});
   await page.locator('#stack a[href="#projects"]').click();
   const sourceList=page.locator('#projects[open]');
@@ -188,7 +191,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
     assert.ok(tech.split('·').map(word=>word.trim()).includes('Java'));
   }
   await sourceList.getByRole('button',{name:'All',exact:true}).click();
-  assert.equal(await rows.count(),11);
+  assert.equal(await rows.count(),16);
   await noOverflow(page,width);
   await page.goto(root);
   await page.evaluate(() => document.fonts.ready);
@@ -271,6 +274,32 @@ async function guidedJourney(page, site, result, errors, evidence) {
   assert.equal(pdf.status(),200);
   assert.equal(require('node:crypto').createHash('sha256').update(await pdf.body()).digest('hex'),'1b0643ac7ed4905ccb1bfe6c3343e537e1a166f1955335555249bdff5bd6e1f3');
   await noOverflow(page,width);
+  result.phase = 'integration investigation';
+  await page.goto(root);
+  await page.getByRole('link',{name:'Find the gap',exact:true}).click();
+  await page.waitForURL(root+'ai-engineering/#integration');
+  const audit=page.locator('#investigate');
+  await audit.waitFor();
+  const stats=page.locator('#match-count');
+  const retry=page.locator('#retry-booking');
+  assert.match(await stats.innerText(),/5 of 6 matched · 6 receipts · 5 entries/);
+  assert.equal(await page.locator('#booking-check tr').count(),6);
+  await noOverflow(page,width);
+  await page.locator('#integration').screenshot({path:join(evidence,'investigation-'+width+'.jpg'),quality:90});
+  await retry.click();
+  assert.match(await stats.innerText(),/6 of 6 matched · 7 receipts · 6 entries/);
+  await retry.click();
+  assert.match(await stats.innerText(),/6 of 6 matched · 8 receipts · 6 entries/);
+  assert.ok(await retry.isHidden());
+  for(const [name,status] of [['late','wait'],['conflict','review'],['clean','clear']]){
+    await page.selectOption('#delivery-scenario',name);
+    assert.equal(await audit.getAttribute('data-status'),status);
+    assert.ok(await retry.isHidden());
+    await noOverflow(page,width);
+  }
+  await page.locator('#reset-check').click();
+  assert.equal(await audit.getAttribute('data-status'),'hold');
+  assert.ok(await retry.isVisible());
   await page.goto(root+'ai-engineering/');
   await page.getByRole('heading',{level:1,name:'Software Delivery Intelligence',exact:true}).waitFor();
   await page.screenshot({path:join(evidence,'sdi-'+width+'.jpg'),quality:87});
@@ -293,6 +322,8 @@ async function guidedJourney(page, site, result, errors, evidence) {
   const replay=execFileSync(process.execPath,['ai-engineering/replay.mjs',tracePath],{cwd:repoRoot});
   assert.match(replay.toString(),/Replay matched · Pause rollout/);
   const permalink=await page.locator('#permalink').getAttribute('href');
+  assert.equal(new URL(page.url()).searchParams.get('release'),'drift');
+  assert.equal(new URL(page.url()).searchParams.get('logic'),'version');
   await page.goto(root+'field-guide/#DP14');
   await page.locator('#DP14[open] a[href*="walkthrough"]').click();
   await page.locator('#checks li').first().waitFor();
@@ -344,9 +375,14 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await page.goto(root);
   await page.evaluate(()=>document.fonts.ready);
   result.phase = 'planning, recovery and AI experiments';
-  await press(page,'link','Try Port Call');
+  await press(page,'link','Try Logistics');
   await page.waitForURL(root+'port-call/');
   await page.locator('#alternative').waitFor();
+  assert.equal(await page.locator('h1').innerText(),'Cargo Planner');
+  await page.selectOption('#priority','D4');
+  assert.match(await page.locator('#impact').innerText(),/Machinery/);
+  await page.selectOption('#priority','F6');
+  assert.match(await page.locator('#impact').innerText(),/Glass/);
   await noOverflow(page,width);
   await page.screenshot({path:join(evidence,'port-'+width+'.jpg'),quality:86});
   assert.match(await page.locator('#decision').innerText(), /No loading in Oslo/);

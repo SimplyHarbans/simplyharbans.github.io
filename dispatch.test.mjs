@@ -15,16 +15,28 @@ for (const incident of ['clear','withdraw','conflict','late']) {
       if(sum(1)>(incident==='withdraw'?0:20)||sum(2)>({late:18,conflict:0}[incident]??30))continue;
       feasible.set(ports.join(),{orders:ports.filter(p=>p>0).length,volume:sum(1)+sum(2)});
     }
-    const {plan,first,loadable}=dispatch(incident,goal);
+    const {plan,first,loadable,waitlist}=dispatch(incident,goal);
     assert.deepEqual(loadable,[0,incident==='withdraw'?0:20,{late:18,conflict:0}[incident]??30]);
     for(const candidate of [plan,first]){
       const {assignment,...metrics}=candidate;
       assert.deepEqual(feasible.get(assignment.join()),metrics);
     }
-    for(const opt of feasible.values()){
-      assert.ok(plan[goal]>=opt[goal]);
-      if(plan[goal]===opt[goal])assert.ok(plan.volume+plan.orders>=opt.volume+opt.orders);
-    }
+    // Enumerate the best feasible assignment independently, using shipment
+    // then port order (wait last) only after both business goals tie.
+    const other = goal === 'volume' ? 'orders' : 'volume';
+    const ranked = [...feasible].map(([ports, metrics]) => ({
+      assignment: ports.split(',').map(Number), ...metrics
+    })).sort((a, b) => {
+      const score = b[goal] - a[goal] || b[other] - a[other];
+      if (score) return score;
+      const i = a.assignment.findIndex((port, k) => port !== b.assignment[k]);
+      const rank = p => p < 0 ? 3 : p;
+      return i < 0 ? 0 : rank(a.assignment[i]) - rank(b.assignment[i]);
+    });
+    assert.deepEqual(plan, ranked[0]);
+    const alternatives = ['A1','B2','C3','D4','E5','F6'].flatMap((id, i) =>
+      plan.assignment[i] < 0 ? [{ id, alternative: ranked.find(a => a.assignment[i] > 0) ?? null }] : []);
+    assert.deepEqual(waitlist, alternatives);
   });
 }
 test('a recorded model can only propose supported fields, never approve',()=>{

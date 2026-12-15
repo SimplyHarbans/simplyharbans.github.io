@@ -1,5 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {mkdtempSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {ClearingDesk, difference, reconcile, scenarios, totals} from './banking/engine.mjs';
 
 const row = (id, ref = 'R-1', minor = 100, currency = 'NOK') => ({id, ref, currency, minor});
@@ -54,6 +59,16 @@ test('IDs are local to each side. Retries count once while distinct IDs count tw
   assert.equal(duplicate.lines[0].code, 'DUPLICATE');
 });
 
+test('raw receipts produce the same totals as the desk without counting retries twice', () => {
+  const retry = new ClearingDesk('replay').snapshot;
+  assert.equal(difference(retry.evidence), 0);
+  assert.deepEqual(totals(retry.evidence.ledger), {NOK: 1248000});
+  const duplicate = new ClearingDesk('duplicate').snapshot;
+  assert.equal(difference(duplicate.evidence), -265000);
+  assert.deepEqual(totals([a, a, b]), {NOK: 200});
+  assert.throws(() => totals([a, {...a, minor: 1}]), /Conflicting/);
+});
+
 test('conflicting delivery IDs on either side reject the whole snapshot', () => {
   for (const update of [{minor: 101}, {ref: 'R2'}, {currency: 'USD'}]) {
     const conflict = [a, {...a, ...update}];
@@ -91,6 +106,8 @@ test('empty ledger, maximum lengths, IDs and amount bounds', () => {
 
 test('malformed fields fail closed before comparison or export', () => {
   const bad = [null, [], {}, {...a, extra: ''}, {id: 'A', ref: 'R1', minor: 1}];
+  // A single comma-containing key must never stand in for inherited fields.
+  bad.push(Object.assign(Object.create(a), {'currency,id,minor,ref': 1}));
   for (const key of ['id', 'ref']) {
     for (const value of ['', 'A'.repeat(33), 'lower', 'A_B', 'A\n', 'Å', 'A B', 2, null]) {
       bad.push({...a, [key]: value});
@@ -187,9 +204,42 @@ test('a restart or change discards pending requests and uncommitted approvals', 
   desk.start('replay');
   assert.equal(desk.canClose, false);
   assert.throws(() => desk.close());
-  assert.throws(() => desk.start('unknown'));
+  for (const invalid of ['unknown', ['offset'], {toString: () => 'currency'}]) {
+    assert.throws(() => desk.start(invalid), RangeError);
+  }
   assert.equal(desk.scenario, 'replay');
   assert.ok(desk.audit.length > 1);
   desk.audit.pop();
   assert.equal(desk.audit.at(-1).scenario, 'replay');
+});
+
+test('the independent Python CLI checks every JS receipt and rejects stale findings', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'clearing-desk-'));
+  t.after(() => rmSync(dir, {recursive: true, force: true}));
+  const path = join(dir, 'receipt.json');
+  const verifier = fileURLToPath(new URL('./banking/verify.py', import.meta.url));
+  function check(evidence) {
+    writeFileSync(path, JSON.stringify(evidence));
+    return spawnSync('python3', ['-B', verifier, path], {encoding: 'utf8', timeout: 5000});
+  }
+
+  for (const scenario of Object.keys(scenarios)) {
+    const desk = new ClearingDesk(scenario);
+    for (const line of desk.snapshot.exceptions) desk.request(line.ref);
+    if (desk.canReceive) desk.receive();
+    for (const {evidence} of desk.audit) {
+      if (!evidence) continue;
+      const result = check(evidence);
+      assert.equal(result.status, 0, scenario + ' ' + (result.error ?? result.stderr));
+      assert.equal(result.stdout.trim(), 'OK: ' + evidence.decision);
+    }
+
+    // Change one unique ledger entry in the READY receipt. The JS findings
+    // and decision are unchanged, so a checker trusting either would pass.
+    const changed = structuredClone(desk.snapshot.evidence);
+    changed.ledger[1].minor++;
+    const rejected = check(changed);
+    assert.equal(rejected.status, 1, scenario);
+    assert.match(rejected.stderr, /findings disagree/);
+  }
 });

@@ -20,3 +20,11 @@ export function rehearsal(index, model) {
     message:result.text, people, start, stepFree, durationMinutes:120, replay:{index,model:result.model}};
 }
 export const messages = small.map(item => item.text);
+
+export function matchesReplay(request) {
+  const {index, model} = request.replay;
+  if (!Number.isInteger(index) || index < 0 || index >= messages.length) return false;
+  const result = compare(index).find(row => row.model === model);
+  return Boolean(result?.draft) && request.message === result.text &&
+    ['people', 'start', 'stepFree'].every(key => request[key] === result.draft[key]);
+}

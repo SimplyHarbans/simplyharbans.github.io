@@ -47,17 +47,25 @@ async function load() {
     return response.json();
   }));
   const pick = by('fixture');
-  const params = new URLSearchParams(location.search);
   const latest = 'live-evaluation';
   const outcomes = {correct:'Draft',withheld:'Withheld',missed:'Missed',unavailable:'Unavailable'};
-  let selected = runs.some(b=>b.dataset.run===params.get('run')) ? params.get('run') : latest;
+  let selected;
 
-  function choose(id, run=selected) {
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    const run = params.get('run');
+    choose(params.get('case'),runs.some(b=>b.dataset.run===run) ? run : latest,false);
+  }
+
+  function choose(id, run=selected, updateLocation=true) {
     selected = run;
     pick.value = Object.hasOwn(fixtures,id) ? id : pick.options[0].value;
     const url = new URL(location.href);
-    url.search = new URLSearchParams({case:pick.value,run});
+    url.searchParams.set('case',pick.value);
+    url.searchParams.set('run',run);
     url.hash='traces';
+    // The address bar and the receipt must identify the same case after a switch.
+    if (updateLocation) history.replaceState(history.state,'',url);
     by('trace-link').href = url.href;
     runs.forEach((button,i)=>{
       const row = reports[i].results.find(r=>r.case===pick.value);
@@ -71,7 +79,8 @@ async function load() {
       }
     });
   }
-  choose(params.get('case'));
+  restore();
+  window.addEventListener('popstate',restore);
   pick.disabled=false;
   pick.onchange = () => choose(pick.value);
   for (const button of runs) {

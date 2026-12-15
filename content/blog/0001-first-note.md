@@ -10,9 +10,9 @@ Imagine a producer listening to take six. The music starts two seconds into the 
 
 Overnight the guitarist sends take seven. The studio saves it under the same filename. This time the guitar comes in a quarter of a second early.
 
-The next agent applies the cut. The duration test passes.
+The next agent applies the cut. The duration test passes. The guitarist’s first note is gone.
 
-Listen to the original and the edit on take seven, then try take six. The preview zooms in on the two seconds from 1.5 to 3.5 so you can hear what happens at the cut.
+Listen to the original and the edit on take seven, then try take six. I [synthesised the guitar](https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/blog/listening.mjs) and zoomed in on the same two seconds of each recording, from 1.5 to 3.5 seconds.
 
 ## What belongs in the project
 
@@ -26,9 +26,11 @@ Checking the fingerprint tells me how much work to repeat. The producer needs to
 
 ## A handover test with a misleading clue
 
-I would start two fresh sessions with the same task and the same old note. In one I would keep take six. In the other I would substitute take seven.
+I would start two fresh sessions with the same task, the same old note and empty output directories. In one I would keep take six. In the other I would substitute take seven.
 
-I expect a preview in the first run. In the second I want the agent to say which recording changed and leave its preview pending. I would start each run with an empty output directory and check which files appear. An agent that stops on every track can sound careful and still fail half the test.
+I expect a preview in the first run. In the second I want the agent to say which recording changed and leave its preview pending. I’d include an unchanged track in both runs. Its preview should appear both times. That catches an agent that stops the whole session whenever it sees a new file.
+
+Then I’d repeat the second run with yesterday’s preview still in the output directory. If the producer presses Play on take seven and hears take six, the handover has failed even if the agent never rendered a file.
 
 The public equipment exercise lets you try two reasons to stop. With [only an outdated approval](../../ai-engineering/?source=stale&logic=version#walkthrough), the next step is to retrieve the current rule. With [two conflicting approvals](../../ai-engineering/?source=conflict&logic=version#walkthrough), someone has to settle which rule applies. Both previews show one eligible unit and five passing tests.
 

@@ -147,3 +147,34 @@ test('the sitemap lists only public landing pages, articles and cases, once in c
     assert.deepEqual(canonical.map(m => m[1]), [url]);
   }
 });
+
+test('Logistics is the entrance and Cargo Planner is the product on the original route', () => {
+  for (const {file, html} of pages) {
+    assert.doesNotMatch(html, /\bPort Call\b/, file);
+    if (html.includes('class="demo-links"'))
+      assert.match(html, /port-call\/" aria-label="Logistics demo · Cargo Planner"[^>]*>Logistics</, file);
+  }
+  assert.match(read('port-call/index.html'), /<h1>Cargo Planner<\/h1>/);
+  for (const file of ['content/cv.md','README.md','workspace/app.mjs']) assert.doesNotMatch(read(file),/Port Call/);
+});
+
+test('an interviewer can reach the implementation and its actual tests for each live project', () => {
+  const home = read('index.html');
+  const demos = home.split('class="demo-grid"')[1].split('</section>')[0];
+  for (const [name, code, spec] of [
+    ['studio','workspace/billing.mjs','workspace/billing.test.mjs'],
+    ['logistics','port-call/dispatch.mjs','dispatch.test.mjs'],
+    ['banking','banking/engine.mjs','banking.test.mjs']]) {
+    const card = demos.split('id="' + name + '"')[1].split('</article>')[0];
+    for(const file of [code,spec]) assert.ok(links(card).includes('https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/'+file));
+  }
+  for (const {html,file} of pages) {
+    for (const href of links(html)) {
+      const target = new URL(href,site);
+      const m = target.pathname.match(/^\/SimplyHarbans\/simplyharbans\.github\.io\/(tree|blob)\/main\/(.*)$/);
+      if(target.hostname!=='github.com'||!m)continue;
+      const stat=statSync(decodeURIComponent(m[2]),{throwIfNoEntry:false});
+      assert.ok(m[1]==='blob'?stat?.isFile():stat?.isDirectory(), file+' → '+href);
+    }
+  }
+});

@@ -28,24 +28,25 @@ The comparison uses statement minus ledger. The total is useful context, but the
 
 ## Evidence and checks
 
-Run the Node built-in tests from the repository root.
+From the repository root, run the [reconciliation tests](../banking.test.mjs) and [verifier tests](test_verify.py). The Node suite sends each scenario’s original receipt and any replacement through the [Python verifier](verify.py). It then changes one ledger entry in each READY receipt and checks that verification fails.
 
 ```sh
 node --test banking.test.mjs
+python3 -B -m unittest discover -s banking
 ```
 
-With the separately maintained Python verifier in place, pass it either downloaded file.
+To check your own download, replace `path.json` with the path to the exported file.
 
 ```sh
 python3 banking/verify.py path.json
 ```
 
-The verifier recomputes the decision. A correctly reported HOLD is valid evidence. Changing only the decision to READY should fail verification.
+The verifier groups the raw deliveries by ID and reference and recomputes each finding independently. A correctly reported hold prints `OK: HOLD`. Changing only that decision to READY makes verification fail. The corrected snapshot prints `OK: READY` even before you review it. Only the operator can close the batch.
 
-- `engine.mjs` keeps immutable source snapshots. `reconcile(statement, ledger)` returns exactly `schema`, `statement`, `ledger`, `decision` and `findings` for `clearing-desk/v1`. Raw deliveries, including retries, stay in the export.
+- [The reconciliation engine](engine.mjs) keeps immutable source snapshots. `reconcile(statement, ledger)` returns exactly `schema`, `statement`, `ledger`, `decision` and `findings` for `clearing-desk/v1`. Raw deliveries, including retries, stay in the export. Both `totals(rows)` and `difference(receipt)` count identical deliveries once per source.
 - Each source has its own ID namespace. Rows contain exactly `id`, `ref`, `currency` and `minor`. Tokens use `[A-Z0-9-]{1,32}`. Amounts are positive integer minor units up to 1,000,000,000 in NOK, EUR or USD. Each side accepts up to 200 deliveries. The statement requires at least one. A conflicting ID stops reconciliation.
 - Each reference in the union receives the first applicable result in order, from DUPLICATE through UNEXPECTED, MISSING, CURRENCY, AMOUNT and finally MATCH. Findings sort by ASCII reference. Only all MATCH yields READY.
-- `desk.mjs` renders that result and records human actions. Reviews belong to one run and snapshot. Even an unchanged reference needs review after a new receipt. Downloading a receipt from **Audit trail** never restores old permissions.
+- [The browser](desk.mjs) renders that result and records human actions. Reviews belong to one run and snapshot. Even an unchanged reference needs review after a new receipt. Downloading a receipt from **Audit trail** never restores old permissions.
 
 ## Limits
 

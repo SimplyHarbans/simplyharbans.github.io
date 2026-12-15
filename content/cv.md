@@ -5,7 +5,7 @@
 Target role · Senior Forward Deployed Engineer · Enterprise AI and integration
 
 Based in Oslo, Norway. Available for short client visits and business trips. No relocation.
-[harbans_grewal@hotmail.com](mailto:harbans_grewal@hotmail.com) · [LinkedIn](https://www.linkedin.com/in/harbans-singh-grewal-19081991/) · [Portfolio](https://simplyharbans.github.io/) · [AI case study](https://simplyharbans.github.io/ai-engineering/) · [Studio](https://simplyharbans.github.io/workspace/#/demo) · [Port Call](https://simplyharbans.github.io/port-call/)
+[harbans_grewal@hotmail.com](mailto:harbans_grewal@hotmail.com) · [LinkedIn](https://www.linkedin.com/in/harbans-singh-grewal-19081991/) · [Portfolio](https://simplyharbans.github.io/) · [AI case study](https://simplyharbans.github.io/ai-engineering/) · [Studio](https://simplyharbans.github.io/workspace/#/demo) · [Logistics](https://simplyharbans.github.io/port-call/) · [Banking](https://simplyharbans.github.io/banking/)
 
 ## Profile
 
@@ -28,7 +28,7 @@ My formal title is Senior Software Engineer. My client roles include Technical L
 
 **Technical Lead & Solutions Architect · Product Owner and Scrum Master responsibilities**
 
-I lead delivery of software that helps planners decide when they can promise equipment to a customer. The system covers availability, maintenance, bookings and voyage schedules.
+I lead delivery of software that helps planners decide when they can promise equipment to a customer. I also investigate integration failures and incorrect planning totals before customers report them.
 
 Java 17 · Spring Boot 3 · Angular 17 · Azure Container Apps · Azure SQL · Key Vault · Azure DevOps
 
@@ -44,9 +44,11 @@ Java 17 · Spring Boot 3 · Angular 17 · Azure Container Apps · Azure SQL · K
 - **Agent design.** I built a coordinator that assigns work to separate builder and reviewer agents. A code graph, recorded decisions and task checkpoints help each agent pick up a change across sessions.
 - **Enterprise integration.** I connected repositories, Azure DevOps work items, pipelines, database checks and browser tests through structured tools and MCP.
 - **Release checks.** I tied human approval to a specific build. The system replays the proposed change against the original source and checks file hashes. QA owns test sign-off. My team retains release authority.
-- **A merged fix.** I directed an investigation across Java and SQL Server. I reviewed a regression test that failed before the fix and passed afterwards. I compared database results and submitted the pull request, which the team merged.
+- **Proactive integration checks.** I found a break in a data flow before a customer reported it. I traced the failure across services and checked that new records arrived after the team released the correction.
+- **Reliable planning figures.** I led a correction to a report that counted records more than once. I checked the underlying data and verified the new total on the live planning screen.
+- **Database consistency.** I led the investigation into a schedule update that left an old value in place. Sending the pending Java update to SQL Server before the next operation corrected the result. I verified it with a repeatable test and direct database checks.
 
-[Follow the delivery workflow](../ai-engineering/#lifecycle) · [Explore a fictional Java and SQL example](../ai-engineering/#delivery-case)
+[Investigate a fictional integration failure](../ai-engineering/#integration) · [Follow the delivery workflow](../ai-engineering/#lifecycle) · [Explore a fictional Java and SQL example](../ai-engineering/#delivery-case)
 
 ### [Widerøe / Norwegian](../work/wideroe-norwegian/)
 
@@ -58,7 +60,7 @@ With Norwegian’s team, I migrated Widerøe users to Norwegian’s sign-in plat
 - **Cloud and security.** Led the move from MySQL on EC2 to Aurora Serverless v2, introduced Terraform and replaced static AWS credentials with IAM roles.
 - **Release engineering.** Designed reusable Jenkins pipelines with CodeDeploy, SonarQube and Flyway. Used Playwright to test customer journeys.
 - **Monitoring and performance.** Migrated ELK 7 to Elastic 8 and linked OpenTelemetry traces to logs so engineers could follow a test request across services. Tuned database connection pools, build times and service startup.
-- **Team leadership.** Built a Kotlin tool, wrote release instructions, set review standards and mentored developers, QA and DevOps engineers.
+- **Team leadership.** Set review standards, wrote release instructions and mentored developers, QA and DevOps engineers. My hands-on work included Kotlin tooling and performance tuning.
 
 ### [Storebrand / SPP Technology](../work/storebrand-spp/)
 
@@ -95,7 +97,7 @@ These public projects use fictional data.
 
 - **[Timbre Studio](../timbre/).** Built an authenticated Java 21 booking service with Spring Security, Spring AI, local inference and a second review pass. On [16 test messages](../studio-ai/), the service drafted 6 of 8 clear requests correctly and withheld all 8 unsuitable requests. Two Norwegian requests still needed manual entry.
 - **[Delivery decision simulator](../ai-engineering/#walkthrough).** Modelled how conflicting rules, late events and an incorrect forecast affect a release decision. [Review the code](https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/ai-engineering) and [tests](https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/decision.test.mjs).
-- **[Port Call](../port-call/) and [AI experiments](../lab/).** Built a cargo optimiser and a booking workflow with permission checks and safe retries. Tested answer reuse, document retrieval and model judgments against explicit rules.
+- **[Cargo Planner](../port-call/) and [AI experiments](../lab/).** Built a cargo optimiser that shows which shipments a priority change displaces. Checked its plans against all 729 possible assignments per scenario. Tested answer reuse, document retrieval and model judgments against explicit rules.
 - **[Clearing Desk](../banking/).** Built a banking reconciliation app that catches offsetting errors even when statement and ledger totals match. An independent Python checker verifies the downloaded decision against individual entries.
 
 ## Employment history

@@ -5,8 +5,8 @@
 <link rel="canonical" href="https://simplyharbans.github.io/lab/"><meta property="og:title" content="AI experiments · Harbans Singh Grewal">
 <meta property="og:image" content="https://simplyharbans.github.io/assets/branding/harbans-grewal.jpg"><meta property="og:image:alt" content="Harbans Singh Grewal">
 <meta property="og:description" content="Explore answer reuse, retrieval controls and evaluation bias in a synthetic shipping exercise."><meta property="og:type" content="website"><meta property="og:url" content="https://simplyharbans.github.io/lab/">
-<link rel="icon" href="../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../profile.css?v=16"><link rel="stylesheet" href="../assets/branding/brand.css?v=7">
-<script type="module" src="../profile.mjs?v=3"></script><link rel="stylesheet" href="../learning.css?v=2"><script type="module" src="./app.mjs?v=3"></script>
+<link rel="icon" href="../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../profile.css?v=17"><link rel="stylesheet" href="../assets/branding/brand.css?v=7">
+<script type="module" src="../profile.mjs?v=3"></script><link rel="stylesheet" href="../learning.css?v=3"><script type="module" src="./app.mjs?v=4"></script>
 </head><body class="learning"><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap bar">
 <div class="masthead">
@@ -28,15 +28,15 @@
  <div class="demo-links">
   <a href="../#demos" aria-label="Demos overview">Demos</a>
   <a href="../workspace/#/demo" aria-label="Studio demo">Studio</a>
-  <a href="../port-call/" aria-label="Port Call demo">Port Call</a>
+  <a href="../port-call/" aria-label="Logistics demo · Cargo Planner">Logistics</a>
   <a href="../banking/" aria-label="Banking demo · Clearing Desk">Banking</a>
  </div>
 </nav>
 <a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
-<main id="main"><p class="eyebrow">Port call / Applied AI</p>
+<main id="main"><p class="eyebrow">Logistics / Applied AI</p>
 <h1>One decision,<br><em>three experiments</em></h1>
-<p>A planner asks whether cargo can be loaded. A similar question, a confident memo or even a model’s verdict can lead you astray. Try the fictional voyage below. The cache and search run in your browser. The judge replays saved verdicts or applies a rule. No live model receives your choices.</p>
-<nav class="route" aria-label="Experiments"><a href="#cache">01 / Answer reuse</a><a href="#retrieval">02 / Retrieval</a><a href="#judge">03 / Judge bias</a><a href="#release">04 / Release review</a><a href="../port-call/">Try Port Call ↗</a></nav>
+<p>Can a planner load cargo at North? Test a cached answer, a misleading memo and a biased judge. This fictional voyage runs in your browser with recorded verdicts and fixed rules.</p>
+<nav class="route" aria-label="Experiments"><a href="#cache">01 / Answer reuse</a><a href="#retrieval">02 / Retrieval</a><a href="#judge">03 / Judge bias</a><a href="#release">04 / Release review</a><a href="../port-call/#dispatch">Try Cargo Planner ↗</a></nav>
 <section id="cache">
 <p class="eyebrow">01 / Semantic cache</p><h2>Same question, different permission</h2>
 <div class="split"><div>
@@ -79,13 +79,17 @@
 <label><input type="checkbox" id="authority" checked>Require current permits instead of trusting the top search result</label>
 <nav class="route" aria-label="Review settings"><a href="#cache">Adjust reuse ↑</a><a href="#retrieval">Inspect permits ↑</a><a href="#judge">Change judge ↑</a></nav>
 <p class="subtle">In a real rollout, I’d first compare decisions without sending writes, then let one planning team try the change. A single unauthorised load would stop that trial. This exercise only simulates the review.</p>
-<a href="../field-guide/#DP14">Study canary releases ↗</a></div>
+<a href="../field-guide/#DP14">Study canary releases ↗</a> · <a href="../ai-engineering/?release=drift&amp;logic=version#walkthrough">Replay a failed canary ↗</a></div>
 <div class="box"><div id="gate" aria-live="polite"></div>
 <div class="cluster"><button id="review" disabled>Approve trial</button><button id="export">Download evidence</button></div>
 <p id="receipt" role="status"></p></div></div>
 </section>
 <noscript>Enable JavaScript for the experiments or <a href="../blog/retrieval/">read the worked example</a>.</noscript>
-<nav class="route" aria-label="Continue"><a href="../ai-engineering/#delivery-case">Fictional studio transaction ↗</a><a href="../field-guide/">Engineering field guide ↗</a><a href="../">Portfolio ↗</a></nav>
+<nav class="route" aria-label="Continue">
+<a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/lab/model.mjs">Experiment code ↗</a>
+<a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/learning.test.mjs">Regression tests ↗</a>
+<a href="../field-guide/">Engineering field guide ↗</a>
+</nav>
 </main>
 <footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Short client visits and business trips · No relocation</span></div>
 <div class="footer-links"><a href="../Harbans-Grewal-CV.pdf?v=20261215-1b0643ac">CV PDF</a><a href="https://github.com/SimplyHarbans">GitHub</a><a href="../ai-engineering/#walkthrough">Delivery simulator</a><a href="../#projects">Source code</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">LinkedIn</a><a href="mailto:harbans_grewal@hotmail.com">Email</a></div></footer>

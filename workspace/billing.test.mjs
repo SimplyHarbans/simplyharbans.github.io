@@ -27,3 +27,13 @@ test('each held amount shows its direction relative to the agreement', () => {
     {label:'Studio register', deltaOre:-21000}, {label:'Invoice', deltaOre:2000}
   ]);
 });
+
+test('only decimal amounts in whole øre can satisfy a comparison', () => {
+  const saved = {registerOre:54000, invoiceOre:54000};
+  for (const value of ['540.0000000001', '540.000', '54e1', '0x21c', undefined]) {
+    const fields = {register:'540', invoice:value};
+    assert.equal(readBilling(fields).invoiceOre, null);
+    assert.equal(needsComparison(saved, fields), true);
+  }
+  assert.deepEqual(readBilling({register:'.05', invoice:'7.5'}), {registerOre:5, invoiceOre:750});
+});

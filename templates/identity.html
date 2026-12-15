@@ -1,11 +1,11 @@
-<section class="case-section identity-check" id="identity-check">
+<section class="case-section identity-check" id="identity-check" aria-labelledby="identity-title">
  <p class="eyebrow">Independent exercise · Synthetic identities</p>
- <h2>Three users. Three rows. Can the batch advance?</h2>
- <p>I would start with a one-to-one rule for this cohort. Each eligible account needs one destination, and each destination must belong to one account. Change the batch to test the rule.</p>
+ <h2 id="identity-title">Three users. Three rows. Can the batch advance?</h2>
+ <p>Each customer needs one account after migration. Compare two users sharing an ID with one mapping arriving twice. Only one of those cases should stop the batch.</p>
  <label for="batch">Mapping scenario</label>
  <select id="batch"><option value="collision">Two users share an identity</option><option value="replay">A mapping arrives twice</option><option value="missing">One user is missing</option><option value="split">One user has two identities</option><option value="clean">All users map uniquely</option></select>
- <table aria-label="Account reconciliation"><thead><tr><th>User</th><th>Target ID</th><th>Decision</th></tr></thead><tbody id="matches"></tbody></table>
- <div role="status"><strong id="migration-result"></strong><p id="migration-reason"></p></div>
- <p>Matching IDs alone cannot establish that a customer can sign in and see the right profile. Those checks come next. This example uses fictional accounts and a simplified one-to-one rule.</p>
+ <table aria-label="Account reconciliation"><thead><tr><th scope="col">User</th><th scope="col">Target ID</th><th scope="col">Decision</th></tr></thead><tbody id="matches"></tbody></table>
+ <div role="status" aria-atomic="true"><strong id="migration-result"></strong><p id="migration-reason"></p></div>
+ <p>Even a unique mapping can swap two customers. I would sign in with test accounts and check a known profile setting for each. <a href="../../blog/counts-match/">Try the same check with a drummer and a bass player</a>.</p>
  <p><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/identity.mjs">Mapping code ↗</a> · <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/identity.test.mjs">Tests ↗</a></p>
 </section>

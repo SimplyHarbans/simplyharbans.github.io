@@ -1,5 +1,5 @@
 import {lessons,latency} from '../field-guide/paths.mjs';
-import {choices,defaults,simulate} from './decision.mjs';
+import {choices,defaults,simulate} from './decision.mjs?v=2';
 const get=id=>document.getElementById(id);
 const form=get('inputs');
 const params=new URLSearchParams(location.search);
@@ -14,7 +14,7 @@ function node(tag,text){
   return el;
 }
 function show(units){return units===null?'Unknown':units.join(' + ')||'None'}
-function update(){
+function update(changeUrl=true){
   report=simulate(Object.fromEntries(new FormData(form)));
   get('sequence').replaceChildren(...['A','B'].map(id=>{
     const row=document.createElement('div');
@@ -52,9 +52,16 @@ function update(){
   url.search=new URLSearchParams(report.config);
   url.hash='walkthrough';
   get('permalink').href=url.href;
+  if(changeUrl){
+    // Copying the address after editing must reproduce the visible verdict.
+    const current = new URL(location.href);
+    for (const [key,value] of Object.entries(report.config)) current.searchParams.set(key,value);
+    current.hash = 'walkthrough';
+    history.replaceState(history.state,'',current);
+  }
   get('fix').disabled=report.config.logic==='version';
 }
-form.addEventListener('change',update);
+form.addEventListener('change',()=>update());
 get('fix').addEventListener('click',()=>{form.elements.logic.value='version';update()});
 get('reset').addEventListener('click',()=>{fill(defaults);update()});
 get('export').addEventListener('click',()=>{
@@ -64,4 +71,4 @@ get('export').addEventListener('click',()=>{
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 });
-update();
+update(false);

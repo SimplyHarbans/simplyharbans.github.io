@@ -1,11 +1,11 @@
-import { initial, transition } from './planner.mjs?v=2';
+import { initial, transition } from './planner.mjs?v=3';
 
 const open = new Promise((resolve, reject) => {
   const request = indexedDB.open('port-call.planner.v1', 1);
   request.onupgradeneeded = () => request.result.createObjectStore('voyages');
   request.onsuccess = () => resolve(request.result);
   request.onerror = () => reject(request.error);
-  request.onblocked = () => reject(new Error('Close other Port call tabs and reload.'));
+  request.onblocked = () => reject(new Error('Close other Cargo Planner tabs and reload.'));
 });
 
 export async function transact(expected, action) {

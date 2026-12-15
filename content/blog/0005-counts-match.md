@@ -22,6 +22,8 @@ The pianist has to wait too. For three members I’d accept that delay. If I let
 
 Suppose the register confirms that A owns 1, B owns 2 and C owns 3. Choose **All users map uniquely**, then **A mapping arrives twice**. The fourth row repeats B’s link to 2. Counting that pair once gives the same three matches. Both runs are ready for sign-in tests.
 
-I still have a way to get this wrong. Give A account 2 and B account 1. The numbers stay unique and the check passes again.
+Three musicians and three accounts give me nine possible links. Each can be present or absent. I [tested all 512 combinations](https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/identity.test.mjs). Six pass the one-to-one check. Only one of those six agrees with the register.
+
+Give A account 2 and B account 1. The numbers stay unique and the check passes again.
 
 That’s where I’d bring back the metronome. I’d save the two tempos before the move, then sign in separately as A and B in the new app. If the drummer hears 96, I’d check whose profile opened, even if every row says **Matched**.

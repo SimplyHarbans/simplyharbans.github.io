@@ -1,6 +1,6 @@
 # The draft took a minute. Why did the queue get longer?
 AI evaluation · Human review
-A small experiment in counting the work that lands on a reviewer’s desk.
+In my music school example the staff save forty minutes of work and eight families get their notices late. How can both be true?
 
 If I had an hour with the person who approves a change, I’d spend the first few minutes watching what they open after they read the draft.
 
@@ -14,7 +14,7 @@ The teacher has saved a hundred minutes. The coordinator has picked up sixty. To
 
 With all twenty plans ready at the start of that hour, the old process clears the lot. The new one gets twelve out the door. Eight families are still waiting.
 
-Those are invented timings. They help me decide what to measure when I’m sitting with a team. I want the time spent doing the work, the time it spent waiting and the number of correct decisions that reached people before the deadline.
+I made up these timings to find a target for a trial. With sixty minutes for twenty plans, the coordinator has three minutes per plan. At four minutes, five families still have to wait. Even instant drafting wouldn’t help once the whole pile is on the desk.
 
 ## Change what the reviewer receives
 

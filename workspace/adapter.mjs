@@ -49,17 +49,17 @@ function validate(input) {
 }
 function create(db,input) {
   validate(input);
+  input={...input,title:input.title.trim(),musician:input.musician.trim(),message:input.message.trim()};
   const existing=db.cases.find(c=>c.requestId===input.requestId);
   if(existing){
     const fields=['title','musician','message','date','start','durationMinutes','people','stepFree'];
-    failure(fields.some(f=>existing[f]!==input[f]),'This save belongs to an earlier request. Open that request before creating another.',409,'request_reused');
+    failure(fields.some(f=>existing[f]!==input[f])||existing.source!==(input.replay?'spring-ai':'manual'),'This save belongs to an earlier request. Open that request before creating another.',409,'request_reused');
     return view(db,existing);
   }
   failure(db.cases.length>=100,'This guest desk holds up to 100 requests. Export the cases you need before starting a fresh demonstration.');
   const createdAt=now();
-  const c={id:uuid(),requestId:input.requestId||uuid(),revision:1,status:'REQUESTED',title:input.title.trim(),musician:input.musician.trim(),message:input.message.trim(),date:input.date,start:input.start,durationMinutes:input.durationMinutes,people:input.people,stepFree:input.stepFree,source:'manual',createdAt,updatedAt:createdAt,quote:null,approval:null,booking:null,billing:null,events:[]};
-  if (input.replay && ['0.5B','1.5B'].includes(input.replay.model) &&
-      Number.isInteger(input.replay.index) && input.replay.index>=0 && input.replay.index<11) {
+  const c={id:uuid(),requestId:input.requestId||uuid(),revision:1,status:'REQUESTED',title:input.title,musician:input.musician,message:input.message,date:input.date,start:input.start,durationMinutes:input.durationMinutes,people:input.people,stepFree:input.stepFree,source:'manual',createdAt,updatedAt:createdAt,quote:null,approval:null,booking:null,billing:null,events:[]};
+  if (input.replay) {
     c.source='spring-ai';
     event(c,'request_created','Guest coordinator accepted recorded Spring AI output. Qwen2.5 '+input.replay.model+', example '+(input.replay.index+1)+'. Date and duration supplied separately.');
   } else {
@@ -75,7 +75,16 @@ class GuestAdapter {
   async session(){return {staff:'Guest coordinator',modelEnabled:false,mode:'guest'};}
   async workspace(){const db=load();return {cases:db.cases.map(c=>view(db,c)),metrics:calculate(db),rooms:catalog,mode:'guest',started:db.started,currency:'NOK'};}
   async getCase(id){const db=load();const c=db.cases.find(c=>c.id===id);failure(!c,'That rehearsal could not be found. Return to your request list.',404,'not_found');return view(db,c);}
-  async createCase(input){return transaction(db=>create(db,input));}
+  async createCase(input){
+    // Only the recorded, grounded fields can carry model provenance. Date and
+    // duration remain coordinator inputs, independently checked by validate().
+    const request=copy(input);
+    if(request.replay){
+      const {matchesReplay}=await import('./intake-replay.mjs?v=2');
+      failure(!matchesReplay(request),'This request does not match a recorded model draft. Review the original enquiry.',400,'invalid_replay');
+    }
+    return transaction(db=>create(db,request));
+  }
   async startGuest(samples){
     return transaction(db=>{
       if(db.started)return;
@@ -127,7 +136,16 @@ class GuestAdapter {
       }else if(type==='correct'){
         failure(!c.booking,'There is no booking to reconcile.',409,'booking_required');failure(c.status!=='BILLING_HOLD','Compare the billing records before applying a correction.',409,'no_billing_hold');c.billing.registerOre=c.billing.invoiceOre=c.billing.approvedOre=c.booking.amountOre;c.billing.deltaOre=0;c.billing.decision='matched';c.status='READY';event(c,'billing_corrected','Corrected both synthetic billing records to the approved price.');
       }else if(type==='close'){
-        failure(c.status!=='READY'||c.billing?.decision!=='matched','The booking, register and invoice must agree before sign-off.',409,'invoice_hold');c.status='CLOSED';event(c,'case_closed','Coordinator signed off the matching booking and invoice.');
+        // Recheck the saved agreement at sign-off. A cached decision alone
+        // cannot authorize a changed invoice or an obsolete approval.
+        const {booking,quote,approval,billing}=c;
+        const approved=quote?.amountOre;
+        failure(c.status!=='READY'||billing?.decision!=='matched'||!Number.isSafeInteger(approved)||
+          !quote.id||approval?.quoteId!==quote.id||booking?.quoteId!==quote.id||
+          booking.roomId!==quote.roomId||booking.amountOre!==approved||billing.approvedOre!==approved||
+          billing.registerOre!==approved||billing.invoiceOre!==approved||billing.deltaOre!==0,
+          'The booking, register and invoice must agree before sign-off.',409,'invoice_hold');
+        c.status='CLOSED';event(c,'case_closed','Coordinator signed off the matching booking and invoice.');
       }else if(type==='cancel'){
         failure(!!c.booking,'A booked rehearsal needs a separate cancellation process.',409,'booked');failure(typeof input.reason!=='string'||input.reason.trim().length<3,'Give a short reason for closing the request.');c.status='CANCELLED';c.approval=null;event(c,'request_cancelled',input.reason.trim());
       }else if(type==='simulate-conflict'){

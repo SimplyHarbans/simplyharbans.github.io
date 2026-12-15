@@ -2,9 +2,9 @@
 Operating Spring AI
 A slow studio booking request exposed a packaging mistake in my CPU inference container.
 
-The first request was easy. Four musicians wanted a room at ten with step-free access. Twenty-five seconds later the coordinator had a blank form to fill in by hand.
+The first message in my test asked for a room for four musicians at ten with step-free access. Twenty-five seconds later I had no draft. A coordinator would have to enter every field by hand.
 
-That fallback was useful. It also made it possible to miss a complete outage. Spring Boot was serving pages, the staff login worked and Ollama had loaded the model. Even the cancellation example produced the outcome a casual observer would expect. No booking appeared.
+That fallback was useful. It also made it possible to miss a complete outage. Spring Boot was serving pages, the staff login worked and Ollama had loaded the model. Even the cancellation example produced the outcome a casual observer would expect. No draft appeared.
 
 ## A refusal needs evidence
 
@@ -30,9 +30,9 @@ The [first working run](../../studio-ai/first-review.json) returned four correct
 
 I changed only the review prompt. I made it explicit that a short note or a polite question can be a booking request. The [next run](../../studio-ai/live-evaluation.json) recovered two cases. Compare the [Norwegian room request](../../studio-ai/?case=probe-02&run=first-review#traces) across the two reviews. The first reading and evidence check pass both times. The reviewer’s decision changes.
 
-Both runs made 23 model calls and withheld all eight unsuitable requests. The slowest draft took 16.55 seconds on the second runner, up from 15.32 seconds on the first.
+Both runs made 23 model calls and withheld all eight unsuitable requests. With six correct drafts, I averaged 3.83 calls per correct draft, down from 5.75. The slowest request took 16.55 seconds, up from 15.32 seconds in the first working run.
 
-I would keep manual entry available. Two Norwegian requests still needed it. I would also collect fresh phrasing before making a claim about accuracy. These examples had just helped me write the new prompt.
+I’d keep manual entry available. Two Norwegian requests still needed it. I used the misses in this set to write the new prompt, so I’d ask someone else to write fresh requests before expanding the trial.
 
 ## What I check before handing over the desk
 

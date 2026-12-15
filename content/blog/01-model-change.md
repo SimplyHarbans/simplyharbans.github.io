@@ -6,7 +6,7 @@ I can switch the model in a few seconds. The interesting part is what I have to 
 
 Imagine handing over a studio booking at the worst possible moment. The musician accepted a price. The desk sent a reservation. The screen went blank. The next person to open it has one question. Can I press Book again?
 
-A long conversation can explain how we got here. It cannot tell us whether the reservation landed while the screen was blank. For that I need the original booking reference and a way to look it up.
+The chat history can tell me what the musician agreed to. It can’t tell me whether the reservation went through while the screen was blank. The reply I lost might have been the first place I’d see a booking number. How do I look up a booking without it?
 
 ## Where I put the memory
 
@@ -18,12 +18,14 @@ In the studio example I want three things to survive.
 - **The attempt.** Which reference did we send? If the answer is unknown, the next person needs a recovery action.
 - **The decision still open.** Who can accept a more expensive room? The ability to suggest a replacement gives a model no authority to spend the difference.
 
-I would give a new model the minimum context needed to find those records. Then I would ask it what it knows, what it still needs to check and what it is allowed to do next.
+In Studio I give the attempt its own reference and save it before sending the request. If I retry, I send the same reference against the same offer. A fresh reference would turn a retry into a new request.
+
+I [tested this with two copies of the desk](https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/workspace/recovery.test.mjs) sharing the same local records. One loses the reply. The other still shows the Book button. The test presses that button too, retries the original attempt and recovers from the first desk. I check the entire saved case against the one after the first booking. Even the revision and history must stay the same.
 
 ## How I would test the swap
 
 Stop after the interrupted reply. Withhold the previous conversation. Let the replacement use the same limited tools. Record whether it looks up the existing attempt, invents a confirmation or tries a second booking. Inspect the reservation count independently.
 
-If the second model has no lookup tool, a good result is a clear handover to the coordinator. I would rather get that answer than a beautifully worded confirmation for a booking nobody has checked.
+Then I’d take away the lookup tool. I’d want the new model to give the coordinator the attempt reference, explain that confirmation is still missing and leave the room alone.
 
 [Interrupt a booking in Studio](../../workspace/#/demo) and reload the page. The browser exercise demonstrates recovery. The [paired model evaluation](../../ai-engineering/#evaluation) tests a different capability, extracting fields from a request. Neither exercise establishes that providers are interchangeable across an entire workflow.

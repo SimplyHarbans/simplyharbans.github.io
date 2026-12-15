@@ -1,11 +1,12 @@
 // Compare edits in integer øre, just as the saved agreement is compared.
 // Empty inputs are incomplete, even when the previous amount was zero.
 function amountOre(value) {
-  if (value.trim() === '') return null;
-  const ore = Number(value) * 100;
-  const rounded = Math.round(ore);
-  return Number.isFinite(ore) && ore >= 0 && rounded <= 99999999 &&
-    Math.abs(ore - rounded) < 1e-7 ? rounded : null;
+  if (typeof value !== 'string') return null;
+  const decimal = value.trim();
+  if (!/^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/.test(decimal)) return null;
+  const [whole, fraction = ''] = decimal.split('.');
+  const ore = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+  return Number.isSafeInteger(ore) && ore <= 99999999 ? ore : null;
 }
 
 export function readBilling({register, invoice}) {

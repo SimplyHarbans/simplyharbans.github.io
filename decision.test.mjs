@@ -67,3 +67,24 @@ test('a replay accepts the exported evidence and detects a changed verdict',t=>{
     assert.equal(spawnSync(process.execPath,['ai-engineering/replay.mjs',path]).status,changed?1:0);
   }
 });
+test('a supplied approval cannot override a failed suite or a pending gate',()=>{
+  const failed=simulate(defaults);
+  assert.equal(failed.schema,'forecast.v2');
+  assert.equal(failed.evidence.regression,false);
+  assert.equal(failed.approvalCheck,'Pending');
+  assert.equal(simulate(corrected).approvalCheck,'Pass');
+  assert.equal(simulate({...corrected,release:'approval'}).approvalCheck,'Hold');
+});
+test('existing v1 reports can still be checked without accepting an altered decision',t=>{
+  const dir=mkdtempSync(join(tmpdir(),'old-run-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const file=join(dir,'old.json'), old=simulate(defaults);
+  old.schema='forecast.v1';
+  old.evidence.regression=true;
+  delete old.approvalCheck;
+  for(const changed of [false,true]){
+    if(changed)old.decision='Expand canary';
+    writeFileSync(file,JSON.stringify(old));
+    assert.equal(spawnSync(process.execPath,['ai-engineering/replay.mjs',file]).status,changed?1:0);
+  }
+});

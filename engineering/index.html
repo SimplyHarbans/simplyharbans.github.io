@@ -38,7 +38,7 @@
     <div class="bio">
       <p class="over">Harbans Singh Grewal · Archive</p>
       <h1 id="name">Engineering<br> studies</h1>
-      <p class="intro">Explore my earlier work on booking recovery, invoice checks and routing customer messages. Try the current Timbre Studio demo for the complete booking process.</p>
+      <p class="intro">When does a customer message need a person? <a href="engineering/#routing-cost">Test the cost of a missed handoff</a> or <a href="engineering/#microfrontends">change a recorded invoice by one øre</a>. The current Studio demo follows a booking from request to sign-off.</p>
       <div class="cta"><a class="primary" href="./">Portfolio</a><a href="workspace/#/demo">Try Studio</a><a href="ai-engineering/">AI engineering</a></div>
     </div>
     <figure class="art" aria-label="Interactive steel instrument">
@@ -60,7 +60,7 @@
     <div class="wrap">
       <div class="work-heading customer">
         <div>
-          <p class="over">01 <span class="sep">/</span> Maritime logistics · Cognizant Norge</p>
+          <p class="over">01 <span class="sep">/</span> Logistics · Cognizant Norge</p>
           <h2 id="work-title">Wallenius<br><em>Wilhelmsen</em></h2>
         </div>
         <div>
@@ -69,8 +69,8 @@
         </div>
       </div>
       <div class="work-body judgement">
-        <div><h3>When is equipment available?</h3><p>A planner needs to know which units can be promised. I work with planners and engineers to agree on a definition, then turn the decision into an acceptance test.</p></div>
-        <div><h3>What happens if rollback is unsafe?</h3><p>I assess whether an older version can read the latest data before selecting a recovery plan. I also established standards for build validation, reviews, promotion and release verification.</p></div>
+        <div><h3>When is equipment available?</h3><p>I work with planners to agree when a returned unit can go to the next customer. I turn that rule into a test with engineers and QA. <a href="ai-engineering/#walkthrough">Try a fictional late inspection report</a>.</p></div>
+        <div><h3>What happens if rollback is unsafe?</h3><p>I check whether the previous version can read records the new one has written. If it cannot, restoring the old code could leave users unable to finish their work. <a href="blog/partial-pickup/">See a worked example</a>.</p></div>
       </div>
       <p class="tools">Java 17 · Spring Boot 3 · Angular 17 · Azure Container Apps · Azure SQL · Key Vault · Azure DevOps</p>
       <div class="work-heading intelligence">
@@ -83,16 +83,16 @@
       <div class="work-body">
         <div>
           <h3>How the system works</h3>
-          <p>Agents can resume a task using recorded decisions and a map of code dependencies. I connected repositories, Azure DevOps, pipelines, database checks and browser tests through structured tools and the Model Context Protocol (MCP).</p>
-          <p>QA owns test sign-off. I own production release and recovery decisions. My Product Owner and Scrum Master responsibilities include setting acceptance criteria with business owners, prioritising the backlog and running reviews with users.</p>
+          <p>I give the agent making the change a defined scope and ask a separate agent to challenge the patch and tests. I connected source code, Azure DevOps, pipelines, database checks and browser tests through structured tools and the Model Context Protocol (MCP).</p>
+          <p>I agree acceptance criteria with business owners and run reviews with users. QA owns test sign-off. I own production release and recovery decisions. After deployment I check that the <a href="blog/printed-ticket/">running build matches the one we approved</a>.</p>
         </div>
         <article class="case" aria-labelledby="case-title">
-          <p class="small">Logistics <span class="sep">/</span> A change the team merged</p>
-          <h3 id="case-title">How did I verify the correction?</h3>
+          <p class="small">Logistics <span class="sep">/</span> Proactive integration checks</p>
+          <h3 id="case-title">Did the booking reach the next system?</h3>
           <ol>
-            <li><strong>Observation</strong><span>I asked for a repeatable test that demonstrated the data discrepancy.</span></li>
-            <li><strong>Finding</strong><span>I directed an investigation across Java persistence and SQL and checked the order of operations.</span></li>
-            <li><strong>Decision</strong><span>I reviewed a regression test that failed before the fix and passed afterwards, checked the database comparison and raised the pull request. The team merged it.</span></li>
+            <li><strong>Observation</strong><span>A healthy service can still fail to deliver a transaction. I look for gaps before a customer reports them.</span></li>
+            <li><strong>Finding</strong><span>I traced a break in the flow from the incoming message to the stored record and identified what needed to change.</span></li>
+            <li><strong>Decision</strong><span>After the team released the fix, I checked that new records arrived and kept other message types under separate review. <a href="ai-engineering/#integration">Try a fictional example ↗</a></span></li>
           </ol>
         </article>
       </div>
@@ -114,7 +114,7 @@
       </div>
       <div>
         <p>With Norwegian’s team, I migrated Widerøe users to Norwegian’s sign-in platform using SAP Customer Data Cloud. I led the upgrade from Java 8 to 21 and Spring Boot 2 to 3 across booking, payment and customer profile services.</p>
-        <p>I led the move from MySQL on EC2 to Aurora Serverless v2, introduced Terraform and designed reusable release pipelines. I linked tests to traces and mentored developers, QA and DevOps engineers. <a href="work/wideroe-norwegian/">Read the airline case ↗</a></p>
+        <p>I led the move from MySQL on EC2 to Aurora Serverless v2, introduced Terraform and designed reusable release pipelines. I linked test runs to service logs and mentored developers, QA and DevOps engineers. <a href="work/wideroe-norwegian/#identity-check">Check a fictional account migration ↗</a></p>
         <p class="tools">Java · Kotlin · AWS · Aurora Serverless · IAM · Terraform · Jenkins · CodeDeploy · Flyway · SonarQube · Elastic 8 · OpenTelemetry</p>
       </div>
     </article>
@@ -126,7 +126,7 @@
       </div>
       <div>
         <p>I led the migration of an insurance data integration from IBM Integration Bus and MQ to Azure Data Factory through production testing. Separately, I built a Java relay from IBM MQ to Azure Service Bus and automated certificate management.</p>
-        <p>I wrote a Python tool to migrate Maven packages to GitHub Packages. It resolved dependencies, uploaded independent packages in parallel and retried failed uploads. <a href="work/storebrand-spp/#migration-plan">Try a fictional migration ↗</a></p>
+        <p>I wrote a Python tool to move Maven packages to GitHub Packages. It uploaded independent packages in parallel and retried failed uploads while dependent packages waited. <a href="work/storebrand-spp/#migration-plan">Retry a failed upload ↗</a></p>
         <p class="tools">Java · Python · Azure · Maven · GitHub Actions</p>
       </div>
     </article>
@@ -166,7 +166,7 @@
         <p>B.E. in Computer Science and Engineering, 2013. Professional English and Norwegian A2.</p>
       </div>
     </div>
-    <div class="cta"><a href="work/jpmorgan-chase/" class="primary">Read the banking case</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">Connect on LinkedIn <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div>
+    <div class="cta"><a href="work/jpmorgan-chase/" class="primary">Read the banking case</a><a href="banking/">Try a fictional reconciliation</a><a href="https://www.linkedin.com/in/harbans-singh-grewal-19081991/">Connect on LinkedIn <svg class="external" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div>
   </section>
   <section class="night" id="timbre" aria-labelledby="timbre-title">
   <div class="wrap">
@@ -178,9 +178,9 @@
 <div class="pilot-run field-pilot">
       <div><p class="over">Studio operations <span class="sep">/</span> Synthetic pilot</p>
       <h3>Follow one booking to sign-off</h3>
-      <p>In the guest demo, review an English or Norwegian request, offer a replacement room and recover a lost confirmation. Compare the booking in React and Angular. A separate Python check verifies the exported case. The video shows the signed-in staff app running locally.</p>
-      <p class="pilot-links"><a href="desk/#field">Read the field brief</a> <a href="desk/staff/">Watch the staff recording</a> <a href="desk/#ai">Compare two local models</a> <a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake">Set up the Spring AI app</a></p></div>
-      <a class="primary" href="desk/">Try the guest desk</a>
+      <p>In the current Studio demo, interrupt a confirmation, reload the page and recover the original reservation. Then put the same wrong price in both billing records. <a href="timbre/#evidence">See how I tested the exported case independently</a>.</p>
+      <p class="pilot-links"><a href="desk/">Earlier guest desk</a> <a href="desk/#field">Pilot brief</a> <a href="desk/staff/">Watch the staff recording</a> <a href="desk/#ai">Compare two local models</a> <a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake">Set up the Spring AI app</a></p></div>
+      <a class="primary" href="workspace/#/demo">Try the booking demo</a>
     </div>
 <details class="lab-archive"><summary>Explore the earlier desk, recorded shift and policy exercises</summary>
 <div class="console">
@@ -277,7 +277,7 @@
           </tbody>
         </table>
         <p id="route-result" role="status">Baseline and staff-only routing tie at 16 points.</p>
-        <p class="route-limit">Lower scores cost less under these assumptions. This offline exercise measures neither real costs nor staff capacity.</p>
+        <p class="route-limit">Raise the penalty from five to six. Sending every message to staff now costs fewer points, provided the team can handle the extra work. These are fictional costs.</p>
       </div>
     </section>
     <div class="pilot-run">

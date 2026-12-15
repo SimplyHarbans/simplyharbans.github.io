@@ -91,6 +91,17 @@ function snapshot(state) {
   };
 }
 
+// Validate the whole reviewed request before acknowledging a retry or displaying
+// a receipt. A malformed record must not be written back as a successful booking.
+function verifiedReceipt(state) {
+  const { order, receipt } = state;
+  if (!order?.id || !receipt || JSON.stringify(order) !== JSON.stringify(receipt) ||
+      JSON.stringify({ id: order.id, ...snapshot(state) }) !== JSON.stringify(receipt)) {
+    throw new Error('Receipt does not match this forecast.');
+  }
+  return receipt;
+}
+
 // A client with an old review cannot submit it over a newer plan. Each transition
 // runs after reading the latest record inside the same IndexedDB transaction.
 export function transition(state, expected, action, version) {
@@ -139,8 +150,7 @@ export function transition(state, expected, action, version) {
       return log(action.loseReply ? 'Commit sent. Reply lost. Outcome unknown.' : 'Commit acknowledged. One allocation recorded.');
     }
     case 'retry':
-      if (!['pending', 'done'].includes(state.phase) || !state.receipt ||
-          action.id !== state.receipt.id || JSON.stringify(state.order) !== JSON.stringify(state.receipt)) {
+      if (!['pending', 'done'].includes(state.phase) || action.id !== verifiedReceipt(state).id) {
         throw new Error('No matching operation to retry.');
       }
       next.phase = 'done';
@@ -153,10 +163,7 @@ export function transition(state, expected, action, version) {
 
 // Never present the hidden write as a confirmed count before acknowledgement.
 export function forecast(state) {
-  const acknowledged = state.phase === 'done' ? state.receipt : null;
-  if (acknowledged && JSON.stringify({ id: state.order.id, ...snapshot(state) }) !== JSON.stringify(acknowledged)) {
-    throw new Error('Receipt does not match this forecast.');
-  }
+  const acknowledged = state.phase === 'done' ? verifiedReceipt(state) : null;
   const rows = calls.map(c => ({ ...c, count: c.base + (c.id === acknowledged?.port ? acknowledged.quantity : 0) }));
   return { rows, total: rows.reduce((n, c) => n + c.count, 0), receipt: acknowledged };
 }

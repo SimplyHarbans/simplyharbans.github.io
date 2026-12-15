@@ -10,7 +10,7 @@ SECTIONS = {
     'onsite': ('Working with people and AI', [
         'invisible-booking', 'review-time', 'counts-match', 'one-good-run']),
     'experiments': ('Engineering experiments', [
-        'availability', 'ready-but-unavailable', 'model-change', 'retrieval', 'delivery']),
+        'receipt-gap', 'cargo-priority', 'availability', 'ready-but-unavailable', 'model-change', 'retrieval', 'delivery']),
 }
 
 
@@ -86,6 +86,6 @@ def build_blog(root, shell, write, markdown):
         path = f'blog/{slug}/'
         write(path + 'index.html', shell(title, summary, article, depth=2, path=path,
               cls='field-article', script=script))
-    featured = ['first-note', 'invisible-booking', 'ready-but-unavailable']
+    featured = ['receipt-gap', 'cargo-priority', 'first-note']
     return (listing(featured, 'blog/') +
             f'<a class="text-link" href="blog/">All {len(posts)} engineering articles →</a>')

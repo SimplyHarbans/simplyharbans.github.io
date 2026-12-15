@@ -1,0 +1,27 @@
+# Would you leave two spaces empty to serve another customer?
+Logistics and optimisation
+Two loading plans fit the same ship. Changing one business priority changes which cargo stays behind.
+
+The answer I need from the planner is what we’ve promised. Are we trying to carry as much as we can, or get as many complete shipments as possible onto this sailing?
+
+In [Cargo Planner](../../port-call/#dispatch), six shipments need 74 spaces. Gothenburg can load 20 containers and Aarhus can load 30. A shipment must travel together and some customers have agreed to only one pickup port.
+
+## Moving the paper changes who gets on board
+
+Start with the paper shipment. It needs 12 spaces and can leave from either port. If I put it in Gothenburg, the 20 containers of machinery can’t fit. Machinery has no other pickup option.
+
+Move the paper to Aarhus and add 18 containers of glass there. Machinery now fits in Gothenburg. The ship carries 50 containers across three shipments.
+
+Choose **Most shipments**. Paper and timber share Gothenburg. Glass and ceramics share Aarhus. The new plan serves four shipments with 48 containers. Two spaces stay empty. The machinery waits.
+
+## A planner needs to explain a decision
+
+What if the machinery has to sail? Choose it from the waiting list. The planner can keep four shipments and 48 containers by changing which goods travel. The glass now waits. A dashboard showing only the two totals would hide the consequence of that decision.
+
+I built the comparison to show the displaced shipment. The planner can take that concrete trade-off back to the customer. A loading restriction is a different matter. Close Gothenburg to loading and there is no permitted pickup for the machinery, whatever priority the planner chooses.
+
+## How I checked my optimiser
+
+The [planning code](https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/port-call/dispatch.mjs) works through the shipments and remembers the best remaining plan for each combination of free spaces. A small example gives me a useful independent test. Each shipment can be assigned to Gothenburg, Aarhus or the waiting list. Six shipments give 729 possible assignments before applying the restrictions.
+
+The [test](https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/dispatch.test.mjs) enumerates those assignments and rejects invalid pickups and overfilled ports. It checks the winning score and the alternatives for priority shipments. That tells me whether the optimiser kept the promise I gave it. Only the planner can tell me whether I chose the right promise.

@@ -22,6 +22,8 @@ Take a different path. We release 42 unchanged and a fresh ticket still says A12
 
 I would follow the ticket’s job number to the worker that picked it up. I want a record of the input seat, the fingerprint of the software that ran and the file it produced. If the job carried AA12 and ran on 41, I need to find out why that worker was still taking jobs. If the job already said A12, I would check how the booking became a print request.
 
+What if 42 produced a perfectly legible AA12? I’d compare the file that left the worker with the one the customer downloaded. A link serving yesterday’s PDF would survive another release of the printer.
+
 [Simulate the wrong running build](../../ai-engineering/?logic=version&release=runtime#walkthrough) and select **Download trace**. In the evidence, the reviewed and proposed versions end in 42. The observed version ends in 41. The decision changes to **Verify deployment**. The canary has no result yet.
 
 Anyone can reproduce that trace from the same settings. For the ticket office, I would tie approval to the fingerprint of the tested package and collect the running version independently. The job history would also let me find the other balcony tickets that worker printed and get corrected copies to the people who need them.

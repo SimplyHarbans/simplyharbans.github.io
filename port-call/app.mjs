@@ -1,6 +1,6 @@
-import { calls, voyage, baseline, edition, rules, scenarios, decision, alternative, forecast, bookingReceipt, initial } from './planner.mjs?v=2';
+import { calls, voyage, baseline, edition, rules, scenarios, decision, alternative, forecast, bookingReceipt, initial } from './planner.mjs?v=3';
 import { saveJSON } from './download.mjs';
-import { transact } from './store.mjs?v=2';
+import { transact } from './store.mjs?v=3';
 
 const planner = document.querySelector('#planner');
 const error = document.querySelector('#error');
@@ -124,7 +124,7 @@ function trace(d) {
       <section><h3>Forecast history</h3>
         <ol>${log.map(entry => '<li>' + escape(entry) + '</li>').join('')}</ol>
         ${plan.order ? '<p class="meta">Request ID<br>' + escape(plan.order.id) + '</p>' : ''}
-        <p>Review fixes the port, quantity and notice under one request ID. A retry looks up that ID instead of creating a second allocation.</p><p><a href="../field-guide/#BE12">Study idempotency ↗</a> · <a href="../lab/#release">Review a release ↗</a></p>
+        <p>Review fixes the port, quantity and notice under one request ID. One IndexedDB transaction checks the latest version and saves the allocation. A stale tab cannot overwrite it. A retry with the same ID returns the saved receipt.</p><p><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/port-call/store.mjs">IndexedDB transaction ↗</a> · <a href="../lab/#release">Review a release ↗</a></p>
       </section>
     </div></details>`;
 }

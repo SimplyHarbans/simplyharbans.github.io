@@ -1,7 +1,7 @@
-<p class="eyebrow">Port call / Applied AI</p>
+<p class="eyebrow">Logistics / Applied AI</p>
 <h1>One decision,<br><em>three experiments</em></h1>
-<p>A planner asks whether cargo can be loaded. A similar question, a confident memo or even a model’s verdict can lead you astray. Try the fictional voyage below. The cache and search run in your browser. The judge replays saved verdicts or applies a rule. No live model receives your choices.</p>
-<nav class="route" aria-label="Experiments"><a href="#cache">01 / Answer reuse</a><a href="#retrieval">02 / Retrieval</a><a href="#judge">03 / Judge bias</a><a href="#release">04 / Release review</a><a href="../port-call/">Try Port Call ↗</a></nav>
+<p>Can a planner load cargo at North? Test a cached answer, a misleading memo and a biased judge. This fictional voyage runs in your browser with recorded verdicts and fixed rules.</p>
+<nav class="route" aria-label="Experiments"><a href="#cache">01 / Answer reuse</a><a href="#retrieval">02 / Retrieval</a><a href="#judge">03 / Judge bias</a><a href="#release">04 / Release review</a><a href="../port-call/#dispatch">Try Cargo Planner ↗</a></nav>
 <section id="cache">
 <p class="eyebrow">01 / Semantic cache</p><h2>Same question, different permission</h2>
 <div class="split"><div>
@@ -44,10 +44,14 @@
 <label><input type="checkbox" id="authority" checked>Require current permits instead of trusting the top search result</label>
 <nav class="route" aria-label="Review settings"><a href="#cache">Adjust reuse ↑</a><a href="#retrieval">Inspect permits ↑</a><a href="#judge">Change judge ↑</a></nav>
 <p class="subtle">In a real rollout, I’d first compare decisions without sending writes, then let one planning team try the change. A single unauthorised load would stop that trial. This exercise only simulates the review.</p>
-<a href="../field-guide/#DP14">Study canary releases ↗</a></div>
+<a href="../field-guide/#DP14">Study canary releases ↗</a> · <a href="../ai-engineering/?release=drift&amp;logic=version#walkthrough">Replay a failed canary ↗</a></div>
 <div class="box"><div id="gate" aria-live="polite"></div>
 <div class="cluster"><button id="review" disabled>Approve trial</button><button id="export">Download evidence</button></div>
 <p id="receipt" role="status"></p></div></div>
 </section>
 <noscript>Enable JavaScript for the experiments or <a href="../blog/retrieval/">read the worked example</a>.</noscript>
-<nav class="route" aria-label="Continue"><a href="../ai-engineering/#delivery-case">Fictional studio transaction ↗</a><a href="../field-guide/">Engineering field guide ↗</a><a href="../">Portfolio ↗</a></nav>
+<nav class="route" aria-label="Continue">
+<a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/lab/model.mjs">Experiment code ↗</a>
+<a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/learning.test.mjs">Regression tests ↗</a>
+<a href="../field-guide/">Engineering field guide ↗</a>
+</nav>

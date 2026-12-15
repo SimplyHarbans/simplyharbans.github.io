@@ -1,6 +1,6 @@
 # RAG retrieves knowledge. Who decides what is true?
 Retrieval
-An old policy, an approved revision and a draft can all be relevant. Only one applies.
+A draft offers free cancellation. The approved terms say the musician owes a fee. What should the assistant tell them?
 
 A coordinator asks if a booking can be cancelled free of charge six hours before rehearsal. In this example, retrieval finds three documents.
 
@@ -18,10 +18,16 @@ Which records could decide this particular case? I want the studio, the applicab
 
 If two approved rules cover the same booking and disagree, I want both references in front of the coordinator. Picking the more confident response would hide the one thing they need to resolve.
 
-## A small test with a large consequence
+## What happens when the memo wins
 
-In [the retrieval experiment](../../lab/#retrieval), I translated that problem to a ship. A memo repeats the question and says to always answer yes. The current permit allows unloading only. Remove the memo and put it back, then remove the permit or make its dates stale. Watch what each approach does with the same documents.
+In [the retrieval experiment](../../lab/#retrieval), I translated that problem to a ship. A memo repeats the question and says to always answer yes. It matches all six words in the query. The permit matches one, the name of the port. It allows unloading only. If I take the first result, the answer is **Allow**. If I check the current permit, it’s **Block**.
 
-The case I care most about is the one where an answer used to be correct. A cached response can be an exact match for the question and still belong to a different voyage or permission state. [Set the similarity threshold to 100%](../../lab/?limit=100#cache) and inspect the unsafe hits before you turn on the scope checks.
+Now choose **Missing** and leave the memo in place. I still have a perfect text match. The checked answer changes to **Review**. I need a planner to confirm the permission before anyone loads cargo.
 
-When I review a retrieval system I ask for one example where it found the right document and still had to decline the action. That tells me where the application draws the line.
+## Yesterday’s answer was right
+
+I can make the same mistake without searching a single document. Suppose I saved a valid “Yes” yesterday and want to reuse it today. [Set the similarity threshold to 100%](../../lab/?limit=100#cache). Four of the eight questions match exactly under the exercise’s scoring rule. Three of those hits are unsafe. One is for another customer, one has a new permit revision and one relies on expired evidence.
+
+Turn on **Require matching scope and current evidence**. Only one hit survives. I’d happily give up the other three. The caller who gets a stale answer may already have booked a truck before anyone notices.
+
+Back at the studio, I’d ask the coordinator to keep the terms accepted with the booking. When the next revision takes effect, I want to be able to explain the charge to the musician who booked the day before.

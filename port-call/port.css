@@ -3,7 +3,7 @@
 .harbour{border-bottom:1px solid var(--line);background:url(harbour.svg) no-repeat calc(50% + 250px) center / auto 100%}
 .harbour .wrap{padding-block:42px}
 h1{font-size:clamp(4rem,6.2vw,5.9rem);margin:8px 0 14px;letter-spacing:-.066em}
-.harbour p:last-child{font-size:1.05rem;line-height:1.55;color:var(--copy);letter-spacing:-.012em}
+.harbour .question{max-width:45ch;font-size:1.05rem;line-height:1.55;color:var(--copy);letter-spacing:-.012em}
 button,summary,a{touch-action:manipulation}
 button,summary{min-height:44px}
 button{background:none;border:0;padding:0}
@@ -84,23 +84,23 @@ select,#quantity{width:100%;min-width:0;border:1px solid var(--control);border-r
 #error button{margin-top:14px}
 @media(max-width:1120px){
   .harbour{background-position:calc(50% + 220px) center}
-  .harbour p:last-child{max-width:39ch}
+  .harbour .question{max-width:39ch}
 }
 @media(max-width:900px){
   .harbour{background-position:calc(50% + 185px) bottom;background-size:640px auto}
   .harbour .wrap{padding:30px 0}
-  .harbour p:last-child{max-width:33ch;font-size:1rem}
+  .harbour .question{max-width:33ch;font-size:1rem}
   #changes{grid-template-columns:1fr}
   .explain{grid-template-columns:1fr;gap:26px}
 }
 @media(max-width:760px){
   .board{grid-template-columns:1fr}
   .counts{border:0;border-top:1px solid var(--line);border-radius:0 0 16px 16px}
-  .harbour{background-size:470px auto;background-position:calc(50% + 155px) 0}
+  .harbour{background-size:410px auto;background-position:calc(50% + 170px) top}
+  .harbour h1{font-size:clamp(2.25rem,8vw,3.4rem)}
   .harbour .eyebrow{max-width:22ch}
-  .harbour p:last-child{max-width:50ch}
+  .harbour .question{max-width:45ch}
   .harbour .wrap{padding:24px 0}
-  .harbour p:last-child br{display:none}
   .route strong{font-size:1.05rem}
   .date,.permission{font-size:.81rem}
   .route button:not(:last-child)::after{top:40px}
@@ -110,11 +110,11 @@ select,#quantity{width:100%;min-width:0;border:1px solid var(--control);border-r
   .choices .button{flex:auto}
 }
 @media(max-width:590px){
-  .harbour{background-position:calc(50% + 110px) 0;background-size:400px auto}
-  .harbour h1{font-size:clamp(2.65rem,10.9vw,3.7rem);margin:6px 0 18px}
+  .harbour{background-size:332px auto;background-position:calc(50% + 107px) top}
+  .harbour h1{max-width:6.4ch;margin:6px 0 18px}
   .harbour .eyebrow{font-size:.67rem;max-width:23ch}
   .harbour .wrap{padding:20px 0 16px}
-  .harbour p:last-child{font-size:.94rem;line-height:1.45}
+  .harbour .question{font-size:.94rem;line-height:1.45}
   #planner{padding:8px 0 10px}
   .route{margin:0 0 14px}
   .route button{padding:8px 0;gap:3px}
@@ -134,8 +134,7 @@ select,#quantity{width:100%;min-width:0;border:1px solid var(--control);border-r
   .lab{padding-block:22px}
 }
 @media(max-width:370px){
-  .harbour{background-size:350px auto;background-position:calc(50% + 95px) 0}
-  .harbour h1{font-size:2.28rem;margin-bottom:16px}
+  .harbour{background-position:calc(50% + 80px) top}
   .harbour .eyebrow{font-size:.65rem}
   .sailing h2{font-size:.9rem}
   .decision,.counts{padding:16px}
@@ -154,8 +153,7 @@ select,#quantity{width:100%;min-width:0;border:1px solid var(--control);border-r
 }
 @media(max-width:590px){
   .harbour .wrap{padding:16px 0 12px}
-  .harbour h1{margin-bottom:21px}
-  .harbour p:last-child{max-width:39ch}
+  .harbour .question{max-width:39ch}
   .route strong{letter-spacing:-.025em}
   .route button{padding-bottom:9px}
   .decision h2{margin:7px 0 11px}
@@ -178,11 +176,29 @@ select,#quantity{width:100%;min-width:0;border:1px solid var(--control);border-r
 #manifest table{border-collapse:collapse;width:100%;text-align:left;margin:18px 0}
 #manifest th,#manifest td{border-bottom:1px solid var(--line);padding:10px 4px;font-weight:450}
 #manifest th small{display:block}
-#manifest .explain{display:block;font-size:1rem;color:var(--copy);margin:0}
+#manifest .explain{display:block;padding:0;font-size:1rem;color:var(--copy);margin:0}
 #dispatch .choices{margin:18px 0 12px}
 #reset-plan{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
-#dispatch>a,.harbour a{color:var(--gold);font-size:.94rem}
-.harbour a{display:inline-block;padding-top:9px}
+.related,.jumps{display:flex;flex-wrap:wrap;gap:0 22px}
+.related a,.jumps a{color:var(--gold);font-size:.94rem;display:inline-flex;align-items:center;min-height:44px}
+.jumps{margin-top:8px}
+#result-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.priority{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:6px 24px;align-items:center;margin:22px 0;background:#ebf3f1;border-radius:10px;padding:18px}
+.priority label{font-size:.92rem;font-weight:550}
+.priority output{grid-column:2;grid-row:1/3;color:var(--copy);font-size:.96rem}
+#manifest details p{margin-bottom:10px}
+@media(max-width:760px){
+  .priority{display:block;padding:14px}
+  .priority select{margin:6px 0 10px}
+  .priority output{display:block}
+}
+@media(max-width:590px){
+  .jumps{gap:0 14px}
+  .jumps a{font-size:.86rem}
+}
+@media(max-width:370px){
+  #manifest th,#manifest td{padding-inline:2px}
+}
 @media(max-width:660px){
  #dispatch .inputs,.lanes{grid-template-columns:minmax(0,1fr);gap:12px}
  .scores{gap:8px;font-size:.8rem}
@@ -191,7 +207,7 @@ select,#quantity{width:100%;min-width:0;border:1px solid var(--control);border-r
  .lanes>div{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;font-size:.85rem}
  .lanes small{grid-column:1/-1}
  .bays{margin:0}
- #manifest table,#manifest th small{font-size:clamp(.7rem,3.4vw,.92rem)}
+ #manifest table,#manifest th small{font-size:clamp(.78rem,3.4vw,.92rem)}
 }
 
 .harbour{background-color:#0a1018;color:#f3f8f6;--copy:#e2ebe9;--gold:#a7e2db;--muted:#c3d5d9}

@@ -79,7 +79,8 @@ export function simulate(input){
   if(release==='drift')sample[3].wrong=true;
   const p95=sample.map(x=>x.latencyMs).sort((a,b)=>a-b)[Math.ceil(.95*sample.length)-1];
   const errors=sample.filter(x=>x.wrong).length;
-  const evidence={...reference,...changes[release]};
+  // A supplied build record and a passed forecast test are different facts.
+  const evidence={...reference,...changes[release],regression:suite.every(t=>t.pass)};
   const review=assessRelease(evidence);
   function check(stage,ok,detail,remedy){
     const status=checks.some(x=>x.status==='Hold')?'Pending':ok?'Pass':'Hold';
@@ -98,7 +99,8 @@ export function simulate(input){
   check('Canary',!errors && p95<=250,'20 sample reads, zero false promises and p95 '+p95+' ms.',
     errors?'One false promise in 20 reads. Stop expansion and reconcile the affected unit.':'p95 is '+p95+' ms against 250 ms. Pause expansion and investigate the slow path.');
   const stop=checks.find(x=>x.status==='Hold');
-  return {schema:'forecast.v1',config,stream,rule,grant,units,suite,evidence,checks,
+  return {schema:'forecast.v2',config,stream,rule,grant,units,suite,evidence,checks,
+    approvalCheck:checks.find(x=>x.stage==='Release approval').status,
     canary:checks.at(-1).status==='Pending'?null:{sample,p95,errors},
     decision:stop?.stage==='Canary'?'Pause rollout':stop?.stage==='Deployment identity'?'Verify deployment':stop?'Hold release':'Expand canary',
     next:stop?.detail??'Expand in stages and continue measuring false promises and latency.'};

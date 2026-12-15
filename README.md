@@ -2,11 +2,19 @@
 
 Technical Lead & Solutions Architect · Oslo, Norway
 
-I work with customers to define business rules, lead implementation and own release decisions. My focus is forward deployed engineering for enterprise AI and integration.
+I’ve spent 12+ years building enterprise software. I lead delivery with customers, investigate faults before users raise them and verify fixes against the work people need to complete.
 
 Available for short client visits and business trips. No relocation.
 
 [Portfolio](https://simplyharbans.github.io/) · [One-minute overview](https://simplyharbans.github.io/#overview) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261215-1b0643ac) · [Engineering stack](https://simplyharbans.github.io/#stack) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
+
+## When a service is healthy but the work is missing
+
+I designed and built **[Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/)** to help my team trace problems across services, review the correction and check what actually runs. In one investigation I identified where a flow broke and checked new records after the team released the fix. In another, I traced an inflated total to double counting and verified the corrected result on the live screen.
+
+[Investigate six studio bookings](https://simplyharbans.github.io/ai-engineering/#integration) · [Matching and recovery code](ai-engineering/integration.mjs) · [Tests](integration.test.mjs) · [Why totals mislead](https://simplyharbans.github.io/blog/receipt-gap/)
+
+The studio is an independent exercise. Six receipts cover only five bookings. Compare the missing room with a delayed message and a room conflict. Approve a targeted retry and deliver the same command twice.
 
 ## Three live demos
 
@@ -15,7 +23,7 @@ Each [demo](https://simplyharbans.github.io/#demos) runs in your browser with fi
 | Try it | Your decision |
 | --- | --- |
 | [Timbre Studio](https://simplyharbans.github.io/workspace/#/demo) | The register and invoice both say 330 kr. Should you sign off when the musician agreed to 540 kr? |
-| [Port Call](https://simplyharbans.github.io/port-call/) | Six shipments compete for space. Choose between filling the ship and serving more customers, then withdraw a permit. |
+| [Cargo Planner](https://simplyharbans.github.io/port-call/) | Decide which of six shipments can sail. [Require one shipment](https://simplyharbans.github.io/blog/cargo-priority/) and see which others have to wait. |
 | [Clearing Desk](https://simplyharbans.github.io/banking/) | The statement and ledger both total NOK 12,480. Find two offsetting NOK 300 errors, request corrections and review the replacement. [Check the exported decision in Python](banking/README.md#evidence-and-checks). |
 
 ## Key projects
@@ -75,15 +83,17 @@ In this synthetic example you can change which sources the agent trusts, what to
 
 [Explore the agent architecture](https://simplyharbans.github.io/ai-engineering/#architecture) to see how I preserve project decisions, scope tasks, restrict tool access and verify a change before human approval. In a [fictional Java and SQL example](https://simplyharbans.github.io/ai-engineering/#delivery-case), a musician changes a recording credit. Trace why the old name can still reach the export.
 
-The [first model evaluation](https://simplyharbans.github.io/ai-engineering/#evaluation) compares two Qwen configurations on eleven English and Norwegian requests. Both missed the same clear Norwegian request. In a [separate set of 16 cases](https://simplyharbans.github.io/studio-ai/), the service with a second review pass matched six of eight clear requests and withheld all eight unsuitable ones. These small, authored sets guided my decision to keep rules as the default and require staff review.
+The [first model evaluation](https://simplyharbans.github.io/ai-engineering/#evaluation) compares two Qwen configurations on eleven English and Norwegian requests. Both missed the same clear Norwegian request. On an [expanded set of 16 cases](https://simplyharbans.github.io/studio-ai/) using the same eleven requests plus five more, the service with a second review pass matched six of eight clear requests and withheld all eight unsuitable ones. I used these examples to tune the prompt. They measure regressions on familiar inputs. I kept rules as the default and required staff review.
 
-## Port Call
+<a id="port-call"></a>
 
-The batch planner compares first-fit with a bounded dynamic program. For six indivisible shipments with two eligible loading ports, the exhaustive test checks 729 possible assignments per scenario. The default choice trades four shipments carrying 48 containers for three carrying 50. Neither simulation reserves actual capacity.
+## Cargo Planner
+
+The batch planner compares first-fit with a bounded dynamic program. For six indivisible shipments with two eligible loading ports, the exhaustive test checks 729 possible assignments per scenario. The default choice trades four shipments carrying 48 containers for three carrying 50. Each waitlisted shipment has its own comparison against the best plan that includes it. Neither simulation reserves actual capacity.
 
 The separate single-booking planner starts with 80 scheduled loads. Oslo is discharge-only. Try Gothenburg, review the proposed 12 containers, commit with the lost reply enabled, then retry twice. The single saved allocation brings the total to 92. Inspect the decision trace, reset and try missing or conflicting permissions. The single-voyage exercise uses synthetic data and IndexedDB on this device.
 
-In the [AI lab](https://simplyharbans.github.io/lab/), change the loading permit to see when a cached answer becomes unsafe. Compare a memo with the permit and reverse the order of two answers to test how a recorded model judged them. The [field guide](https://simplyharbans.github.io/field-guide/) offers practice questions across eight engineering areas.
+In the [AI lab](https://simplyharbans.github.io/lab/), change the scope check to see when a cached answer becomes unsafe. Compare a memo with a loading permit and reverse the order of two answers to test how a recorded model judged them. The [field guide](https://simplyharbans.github.io/field-guide/) offers practice questions across eight engineering areas.
 
 ## Timbre Studio
 

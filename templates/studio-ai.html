@@ -1,8 +1,8 @@
 <section class="wrap intro">
   <p class="eyebrow">Timbre Studio &nbsp; / &nbsp; Java 21 · Spring Boot · Spring AI</p>
   <h1>Book it <em>or cancel it?</em></h1>
-  <p>Four musicians. Ten o’clock. Step-free access. The same details can describe two opposite requests. Compare three recorded runs of the same 16 fictional enquiries. This page reads saved traces. Live inference requires a separate private service.</p>
-  <div class="actions"><a class="button" href="#launch">Set up live inference ↓</a><a href="../workspace/#/demo">Try the guest workflow ↗</a><a href="{{repo}}/tree/main/intake">Spring source ↗</a></div>
+  <p>Four musicians. Ten o’clock. Step-free access. Compare a booking and a cancellation across three recorded runs of 16 fictional enquiries. Live inference requires a private service.</p>
+  <div class="actions"><a class="button" href="#traces">Compare recordings ↓</a><a href="#launch">Set up live inference ↓</a><a href="../workspace/#/demo">Try the guest workflow ↗</a><a href="{{repo}}/tree/main/intake">Spring source ↗</a></div>
 </section>
 <section class="wrap inspector" aria-label="Recorded evaluation">
   <div class="strip"><p class="eyebrow">Revised run &nbsp; / &nbsp; {{model}}</p><a href="{{run}}">GitHub Actions · {{date}} ↗</a></div>
@@ -29,9 +29,9 @@
       <noscript>Enable JavaScript to switch traces, or open the receipts below.</noscript>
     </div>
   </div>
-  <p class="note">I used two prompts with the same model. The reviewer reads the message without seeing the proposal. Both passes can still make the same mistake. Staff check the details before saving a case.</p>
+  <p class="note">I used two prompts with the same model. The reviewer reads the message without seeing the proposal. Both passes can still make the same mistake. See <a href="../timbre/#ai">what staff check before saving a case</a>.</p>
   <details open><summary>What changed across the three runs?</summary>
-    <p>In the <a href="../blog/ready-but-unavailable/">timeout investigation</a>, all 16 requests hit the deadline. Select Cancellation, then compare the timeout with the revised review. Both leave the form empty. Only the completed evaluation earns credit for withholding a draft.</p>
+    <p>In the <a href="../blog/ready-but-unavailable/">timeout investigation</a>, all 16 requests hit the deadline. Select Cancellation, then compare the timeout with the revised review. Both leave the form empty. Only the completed evaluation earns credit for withholding a draft. <a href="../field-guide/#SD02">What can a fallback hide?</a></p>
     <p>I changed the reviewer prompt to recognise short notes and polite requests. With the same model and fixtures, the two completed runs went from <strong>{{comparison}}</strong> clear requests matched with {{calls}} calls in each run. Both runs withheld all eight unsuitable requests. Draft p95 went from {{firstP95}} to {{revisedP95}} seconds on separate CPU runners.</p>
     <p>The revised prompt recovered a polite English request and a Norwegian room request. Two Norwegian examples still need manual entry. I used these cases to refine the prompt, so the improvement needs testing on fresh messages.</p>
     <div class="choices"><button disabled data-key="probe-01">English gain</button><button disabled data-key="probe-02">Norwegian gain</button><button disabled data-key="original-04">Reviewer miss</button><button disabled data-key="original-10">Evidence check miss</button></div>
@@ -51,5 +51,5 @@
   <ol><li><strong>Open private port 8080.</strong> The first build downloads the model. Wait for “Studio ready” in the setup log.</li>
     <li><strong>Sign in as coordinator.</strong> Get the instance password in its terminal.<code>bash intake/deploy/studio.sh password</code></li>
     <li><strong>Run the four checks.</strong> Inspect the stage timings. Submit your own enquiry, review the fields and save a request.</li>
-    <li><strong>Interrupt the booking reply.</strong> Recover the saved reservation and reconcile the invoice against the approved price. <a href="../timbre/">Read the design ↗</a></li></ol>
+    <li><strong>Interrupt the booking reply.</strong> Recover the saved reservation and reconcile the invoice against the approved price. <a href="../timbre/#architecture">Read the design ↗</a></li></ol>
 </section>

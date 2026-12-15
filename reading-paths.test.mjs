@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {lessons, latency, replayPath} from './field-guide/paths.mjs';
+import {lessons, latency, replayPath, examples, readings} from './field-guide/paths.mjs';
 import {topics} from './field-guide/topics.mjs';
+import {walkthroughs} from './field-guide/walkthroughs.mjs';
 import {defaults, simulate} from './ai-engineering/decision.mjs';
 import {architecture, recordedCase, evaluationSummary} from './ai-engineering/app.mjs';
 import {explain} from './studio-ai/traces.mjs';
@@ -62,5 +63,40 @@ test('static and interactive titles omit terminal full stops',()=>{
     const html=read(path+'/index.html');
     for(const [,heading] of html.matchAll(/<h[1-4]\b[^>]*>(.*?)<\/h[1-4]>/gs))
       assert.doesNotMatch(heading.replace(/<[^>]+>/g,'').trim(),/\.$/,path);
+  }
+});
+
+test('the four field guide steps have worked answers and open matching exercises',()=>{
+  const nav=read('field-guide/index.html').split('aria-label="Learning path">')[1].split('</nav>')[0];
+  const steps=[...nav.matchAll(/href="#([^"]+)"/g)].map(([,id])=>id);
+  assert.deepEqual(steps,['BE12','SD03','SE02','EV03']);
+  for(const id of steps)assert.ok(walkthroughs[id],id);
+  assert.deepEqual(steps.map(id=>examples[id][0]),[
+    'port-call/#planner','lab/?limit=100#cache','lab/#retrieval','lab/#judge'
+  ]);
+});
+
+test('field guide examples resolve to existing exercises, recordings and articles',()=>{
+  const ids=new Set(topics.map(topic=>topic.id));
+  for(const [id,[path,label]] of Object.entries(examples)){
+    assert.ok(ids.has(id)&&label,id);
+    const url=new URL(path,site);
+    const html=read(url.pathname.slice(1)+'index.html');
+    if(url.hash.startsWith('#/')){
+      assert.equal(url.pathname+url.hash,'/workspace/#/demo');
+    }else if(url.hash){
+      assert.ok(html.includes('id="'+url.hash.slice(1)+'"'),path);
+    }
+    if(url.searchParams.has('case')){
+      const row=report(url.searchParams.get('run')).results.find(r=>r.case===url.searchParams.get('case'));
+      assert.ok(row,path);
+      if(id==='SD02')assert.equal(row.outcome,'unavailable');
+      if(id==='EV18')assert.match(explain(row),/second reading disagreed/);
+      if(id==='LM09')assert.match(explain(row),/source or ambiguity check/);
+    }
+  }
+  for(const [id,[slug,title]] of Object.entries(readings)){
+    assert.ok(ids.has(id)&&title,id);
+    assert.ok(read('blog/'+slug+'/index.html').includes('<article'),slug);
   }
 });

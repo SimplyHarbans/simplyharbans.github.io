@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://simplyharbans.github.io/timbre/"><meta property="og:title" content="Timbre engineering · Harbans Singh Grewal">
 <meta property="og:image" content="https://simplyharbans.github.io/assets/branding/harbans-grewal.jpg"><meta property="og:image:alt" content="Harbans Singh Grewal">
 <meta property="og:description" content="The studio workflow from reviewed request to approved quote, recoverable booking and checked invoice. Inspect the architecture and evidence."><meta property="og:type" content="website"><meta property="og:url" content="https://simplyharbans.github.io/timbre/">
-<link rel="icon" href="../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../profile.css?v=16"><link rel="stylesheet" href="../assets/branding/brand.css?v=7">
+<link rel="icon" href="../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../profile.css?v=17"><link rel="stylesheet" href="../assets/branding/brand.css?v=7">
 <script type="module" src="../profile.mjs?v=3"></script>
 </head><body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap bar">
@@ -28,7 +28,7 @@
  <div class="demo-links">
   <a href="../#demos" aria-label="Demos overview">Demos</a>
   <a href="../workspace/#/demo" aria-label="Studio demo">Studio</a>
-  <a href="../port-call/" aria-label="Port Call demo">Port Call</a>
+  <a href="../port-call/" aria-label="Logistics demo · Cargo Planner">Logistics</a>
   <a href="../banking/" aria-label="Banking demo · Clearing Desk">Banking</a>
  </div>
 </nav>
@@ -37,7 +37,7 @@
  <a class="back" href="../">Portfolio</a>
  <p class="eyebrow">Timbre · Independent product by Harbans Singh Grewal</p>
  <h1>Which price did the <em>musician accept?</em></h1>
- <p class="case-lead">The band agreed to NOK 540 for a rehearsal. The register and invoice both say NOK 330. I built Timbre so a coordinator can recover a lost booking confirmation and catch the NOK 210 shortfall before signing off.</p>
+ <p class="case-lead">Seven musicians need a step-free room for two hours. They accept Cedar at NOK 540. The register and invoice both say NOK 330. I built Timbre so the coordinator can recover a lost confirmation and catch the NOK 210 shortfall before signing off.</p>
  <div class="actions">
   <a class="button" href="../workspace/#/demo">Try the two-minute demo</a>
   <a class="text-link" href="../workspace/#/requests">Open the request queue</a>
@@ -46,7 +46,7 @@
  <div class="product-availability">
   <div>
    <strong>Guest demo</strong>
-   <p>Use the sample request or compare two recorded AI responses. The demo saves fictional cases in this browser. It makes no live model calls, external bookings or payments.</p>
+   <p>Interrupt the confirmation, reload the page and recover the same booking. The demo saves fictional cases in this browser. It makes no live model calls, external bookings or payments.</p>
   </div>
   <div>
    <strong>Private staff workspace</strong>
@@ -70,17 +70,17 @@
  <article>
   <section id="customer" class="case-section">
    <h2>What happens if the room changes?</h2>
-   <p>A room can become unavailable while the band decides. The coordinator must offer a replacement and record fresh approval for the new room and price.</p>
-   <p>That approval ties the reservation to a specific offer. If the confirmation gets lost, the coordinator can recover the original booking. Finance must check both the register and the invoice against the accepted price.</p>
+   <p>In a second example, four musicians need a room. They accept Birch at NOK 330, then another band takes the room. Cedar costs NOK 540 for the same two hours. The coordinator must record fresh approval before booking Cedar.</p>
+   <p>I tied each approval to one offer. If both billing records still show the Birch price, comparing them to each other misses the error. <a href="../decision-study/">See which check catches it</a>.</p>
   </section>
   <section id="ai" class="case-section">
    <h2>What can the model decide?</h2>
    <p>Spring AI and Ollama suggest the group size, start time and access needs. The service checks the supporting phrases against the original message and ties the draft to the staff session. A coordinator reviews the result. The model cannot set a price, accept an offer or book a room.</p>
    <p>I first tested Qwen2.5 on eleven English and Norwegian messages. With application checks, the 1.5B model drafted five of six clear requests and the 0.5B model drafted two. Both withheld all five unsuitable requests and missed the same clear Norwegian message.</p>
-   <p>I added five examples and used a second pass to review drafts. After I revised the prompt, the <a href="../studio-ai/">staff service</a> matched six of eight clear requests and withheld all eight unsuitable ones. Two Norwegian requests still needed manual entry.</p>
+   <p>I added five examples and used the 1.5B model twice, first to draft and then to reread the message without seeing the draft. Revising the review prompt raised the number of correct drafts from four to six out of eight clear requests. Both runs withheld all eight unsuitable requests. <a href="../studio-ai/?case=probe-02&amp;run=first-review#traces">Compare the Norwegian request the revised prompt recovered</a>.</p>
    <div class="evidence-links">
     <a href="../ai-engineering/#evaluation">Compare the original messages and recorded model results</a>
-    <p class="fine">I used these examples to refine the prompt. The results need checking on fresh messages. Rules remain the default and staff review every suggestion.</p>
+    <p class="fine">Two Norwegian requests still needed manual entry. I used these examples to refine the prompt, so I would test fresh messages before expanding use. Staff review every suggestion.</p>
    </div>
   </section>
   <section id="workflow" class="case-section">
@@ -88,34 +88,34 @@
    <ol>
     <li>Check the date, duration, group size and access needs against the message.</li>
     <li>Offer an available room and record the musician’s acceptance of those terms.</li>
-    <li>Reserve the room. In the staff workspace, the server checks the latest version and saves the booking in a transaction.</li>
-    <li>If the reply goes missing, retry the same booking attempt to recover the confirmation.</li>
+    <li>The desk saves a reference before sending the booking. In the staff workspace, the server checks the latest version and saves the booking in a transaction.</li>
+    <li>If the reply goes missing, retry with the saved reference to recover the original reservation.</li>
     <li>Compare the register and invoice with the approved price. Hold any mismatch for review.</li>
     <li>Correct both records if needed, sign off and export the decision history.</li>
    </ol>
-   <p>Use the request queue and schedule to return to unfinished work. In the guest workspace you can simulate a room conflict, an interrupted reply or a billing error.</p>
+   <p>The <a href="../workspace/#/guide">studio guide</a> walks through the four-person room change. Return to the <a href="../workspace/#/requests">request queue</a> to continue an unfinished case in this browser.</p>
    <a class="button" href="../workspace/">Open the guest workspace</a>
   </section>
   <section id="architecture" class="case-section">
    <h2>How the system checks a booking</h2>
    <dl class="responsibility-list">
-    <div><dt>Java · Spring Boot, Security and AI</dt><dd>The staff service authenticates users, checks revisions, reviews drafts and assigns prices and booking IDs. Each staff account has an isolated fictional studio.</dd></div>
+    <div><dt>Java · Spring Boot, Security and AI</dt><dd>The staff service signs users in, checks draft details against the message and assigns prices and booking IDs. The service checks the case version before accepting edits from another tab. Each staff account has its own fictional studio.</dd></div>
     <div><dt>SQL · H2</dt><dd>The Spring service stores cases and their decision history in a database that survives restarts. The guest demo uses browser storage.</dd></div>
     <div><dt>React · JavaScript</dt><dd>The booking panel shows a read-only snapshot of the room, schedule, accepted price and reservation.</dd></div>
-    <div><dt>Angular · TypeScript</dt><dd>The finance panel checks the same snapshot against the agreement. Reopen the panels after a change to see the latest records.</dd></div>
+    <div><dt>Angular · TypeScript</dt><dd>The finance panel checks both amounts against the accepted price. Missing amounts stay unreviewed. Reopen the panels after a correction to see the new figures.</dd></div>
     <div><dt>Python</dt><dd>An independent checker calculates the expected price and verifies an exported case from approval through booking, billing and closure.</dd></div>
     <div><dt>Kotlin</dt><dd>A separate reviewer checks that repeated attempts represent one distinct reservation.</dd></div>
    </dl>
   </section>
   <section id="evidence" class="case-section">
-   <h2>Would both checks catch the wrong price?</h2>
-   <p>For the Cedar booking, the desk holds the invoice until the register and invoice both match the approved NOK 540. The Python checker independently calculates the room rate. It rejects an altered export even if every amount agrees on an incorrect price.</p>
-   <p>Server tests cover HTTP authentication, CSRF protection, staff isolation, competing reservations, retries and process restarts. The export checks establish consistency within fictional records. They cannot establish real consent or payment.</p>
+   <h2>What if all three amounts are wrong?</h2>
+   <p>I tested a <a href="../workspace/evidence/acceptance/cedar.json">recorded browser export</a> with a separate Python checker. Its own price list gives NOK 270 per hour for Cedar. The two-hour booking passes at NOK 540. Change the approved amount, register and invoice in the billing section to NOK 330 and the checker puts the case on hold.</p>
+   <p>Separate server tests cover sign-in, staff isolation, competing reservations, retries and recovery after restart. The export checks can establish consistency within fictional records. They cannot establish real consent or payment.</p>
    <div class="evidence-links">
     <p><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/bd7e4a8b67e4da1a3def1c099ec1634096564944/intake/checks/evidence/2026-12-14-server-workflow">Recorded server and restart checks</a></p>
     <p><a href="https://github.com/SimplyHarbans/timbre-acceptance/tree/3a0ddaf4552f820bcaa41f482f4176347c78068a/workspace-review">Independent acceptance rules and fixtures</a></p>
-    <p><a href="../studio-workspace/">Compare the React and Angular panels</a></p>
-    <p><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/workspace/evidence/acceptance">Verify an exported case in Python</a></p>
+    <p><a href="../studio-workspace/">Compare a recorded shift in React and Angular</a></p>
+    <p><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/workspace/evidence/acceptance">Reproduce the passing export and the NOK 330 hold</a></p>
    </div>
    <p><a href="../ai-engineering/?events=duplicate&amp;logic=version#walkthrough">Compare booking retries with a duplicate equipment event</a></p>
   </section>

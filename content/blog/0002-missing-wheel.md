@@ -18,7 +18,9 @@ Replaying scan 81 tests whether the system can receive the same message twice. S
 
 Now the reviewer needs the patch. I want it to run that example and show me the outgoing message queue. With the proposed change, there is a collection notice waiting to go out.
 
-I would compare the wheel IDs on the intake ticket with the ones marked complete. Then I would add a third scan for the rear wheel and check for exactly one notice. That last step catches a tempting fix. If the code requires exactly two scans and two distinct wheels, the ticket now stays open forever.
+Before accepting a fix, I’d try one more pair. Scan the front wheel and the rear wheel from somebody else’s ticket. Now even a count of distinct wheels gives me two.
+
+I would compare the wheel IDs on the intake ticket with the ones marked complete. Back at the rack after scans 81 and 82, I’d add a third scan for the correct rear wheel and check for exactly one notice. That last step catches a tempting fix. If the code requires exactly two scans and two distinct wheels, the ticket now stays open forever.
 
 ## Who can send the text?
 

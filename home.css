@@ -261,3 +261,25 @@
   .tech-grid { grid-template-columns: 1fr; gap: 14px }
   .tech-grid p { font-size: .96rem }
 }
+
+/* Keep the two reading paths and the worked example together. */
+.discipline span {display:block;margin-top:2px;letter-spacing:.075em}
+.discipline span::before {content:none}
+.mission a {text-underline-offset:.25em}
+.snapshot {display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-top:10px;font-size:.9rem;color:var(--copy)}
+.snapshot b {font-size:1.18em;color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+.snapshot span:last-child,.snapshot span:last-child b {color:#8f460f}
+.demo-intro {max-width:63ch;color:var(--copy);font-size:1.05rem;margin:0 0 28px}
+#demos-title {margin-bottom:12px}
+.demo-next {display:flex;align-items:center;gap:0 24px;flex-wrap:wrap;margin-top:16px}
+.demo-next a {display:inline-flex;min-height:44px;align-items:center;color:var(--gold);font-weight:550;font-size:.93rem}
+@media(max-width:519px){
+ .mission,.decision-links {justify-content:space-between;column-gap:8px}
+ .snapshot {font-size:.83rem;justify-content:space-between;gap:5px}
+}
+@media(max-width:365px){
+ .stage .discipline {font-size:.64rem;letter-spacing:.045em}
+ .stage .mission,.decision-links {font-size:.83rem}
+ .snapshot {font-size:.78rem}
+ .trial-links {gap:0 10px}
+}

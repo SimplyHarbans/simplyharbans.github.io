@@ -1,4 +1,4 @@
-import {ClearingDesk, scenarios, totals, difference} from './engine.mjs';
+import {ClearingDesk, scenarios, totals, difference} from './engine.mjs?v=3';
 
 const $ = id => document.getElementById(id);
 const desk = new ClearingDesk();
@@ -55,7 +55,8 @@ function summary() {
     clean: 'All references match. Confirm each one before closing the batch.'
   };
   $('insight').textContent = closed ? 'Batch closed. All references matched and you confirmed each one.'
-    : desk.revision > 1 ? 'New snapshot received. Review all four references before closing.'
+    : desk.canClose ? 'You confirmed every reference. You can now close the batch.'
+    : desk.revision > 1 ? 'The corrected records match. Review each reference in this new snapshot.'
     : context[desk.scenario];
 }
 
@@ -218,6 +219,12 @@ function step(direction) {
   selected = lines[(lines.indexOf(selected) + direction + lines.length) % lines.length];
   render();
 }
+
+// An action can move focus to a different reference or to Close batch.
+// Require a fresh keystroke for each decision, even when Enter is held down.
+document.addEventListener('keydown', event => {
+  if (event.repeat && event.key === 'Enter' && event.target.matches('button')) event.preventDefault();
+});
 
 $('scenario').value = desk.scenario;
 $('scenario').addEventListener('change', start);

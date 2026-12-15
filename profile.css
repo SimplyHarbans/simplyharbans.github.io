@@ -409,3 +409,10 @@ button{cursor:pointer}
   line-height: 1.5;
   color: var(--ink);
 }
+
+.case-try {display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:var(--gold);font-size:.94rem;font-weight:590}
+@media screen and (max-width:800px) {
+  .case-layout,.cv-layout {display:flex;flex-direction:column;gap:28px}
+  .case-layout aside,.cv-layout aside {order:1;width:100%;margin:0}
+  .case-layout>article,.cv-layout>article {width:100%}
+}

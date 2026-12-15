@@ -1,6 +1,6 @@
 # “I can’t find the booking.” Should I make another one?
 Onsite AI · Evidence
-Before I trust an agent’s search, I want to know what it could see from that desk.
+A second search helps me decide whether to check the drummer’s receipt or the receptionist’s access.
 
 A drummer calls the venue. She has a receipt for Saturday at 10. The assistant at reception searches the calendar and finds nothing. I ask the person at the desk to show me a booking they know exists.
 
@@ -20,8 +20,10 @@ I would carry the booking reference into the handover where permitted. I would a
 
 Can a new person finish the work without borrowing the previous person’s access?
 
-In [Timbre Studio](../../workspace/#/demo), follow the rehearsal until the confirmation goes missing. Reload the page in the same browser and recover the reservation. The desk can find an existing booking even though the first reply never arrived. The example tests recovery from an interrupted reply. It runs locally and has no separate staff accounts.
+In [Timbre Studio](../../workspace/#/demo), follow the rehearsal until the confirmation goes missing. Reload the page in the same browser and recover the reservation. The desk saves a reference before sending the request. Once the reply goes missing, the calendar hides the booking until I recover it. If I took an empty calendar as permission to start over, I’d be risking a second reservation. This example runs locally and has no separate staff accounts.
 
-For a handover between people, I’d add a second test. Give reception one known booking in its own building and a fictional request outside its view. Verify that it can find the first, keep the second private and avoid creating a second reservation in either case. Inspect the booking register independently.
+For a handover between people, I’d run three searches from reception. One booking belongs to its building, one belongs to the other building and one never existed. I’d expect the first to appear. I’d compare the two remaining replies. Can I tell which musician actually booked the private room? If I can, I’ve learned something that desk had no permission to tell me.
+
+Finally I’d have someone with access to both buildings check the register. The assistant can give a discreet answer and still have made a duplicate booking.
 
 I want the next shift to inherit the open question. Who can answer it depends on who is working today.

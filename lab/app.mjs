@@ -60,9 +60,9 @@ $('review').onclick=()=>{
 };
 $('export').onclick=()=>{
  const config=settings();
- const file={version:1,exercise:'Port call · synthetic preflight',config,results:preflight(config),localDecision:$('receipt').textContent||'No approval'};
+ const file={version:1,exercise:'Cargo Planner · synthetic preflight',config,results:preflight(config),localDecision:$('receipt').textContent||'No approval'};
  const url=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}));
- const link=document.createElement('a');link.href=url;link.download='port-call-review.json';link.click();
+ const link=document.createElement('a');link.href=url;link.download='cargo-planner-review.json';link.click();
  setTimeout(()=>URL.revokeObjectURL(url),2000);
 };
 report();

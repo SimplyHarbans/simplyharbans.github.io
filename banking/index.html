@@ -16,8 +16,8 @@
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="../assets/branding/mandala.png?v=royal1">
   <link rel="stylesheet" href="../assets/branding/brand.css?v=7">
-  <link rel="stylesheet" href="./desk.css?v=2">
-  <script type="module" src="./desk.mjs?v=2"></script>
+  <link rel="stylesheet" href="./desk.css?v=3">
+  <script type="module" src="./desk.mjs?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to Clearing Desk</a>
@@ -40,7 +40,7 @@
     <a class="brand" href="../"><img class="brand-mark" alt="" width="40" height="40" src="../assets/branding/mandala.png?v=royal1">Harbans Grewal</a>
     <nav aria-label="Portfolio">
       <a href="../">Portfolio</a><a href="../#demos">Demos</a>
-      <a href="../workspace/#/demo">Studio</a><a href="../port-call/">Port Call</a>
+      <a href="../workspace/#/demo">Studio</a><a href="../port-call/">Logistics</a>
     </nav>
     <a class="source" href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/banking">Source <svg aria-hidden="true"><use href="#external"/></svg></a>
   </header>
@@ -48,7 +48,7 @@
     <div class="intro">
       <div>
         <h1>Clearing Desk</h1>
-        <p>You lead bank operations. Match every reference before closing this simulated batch.</p>
+        <p>Would you sign off? Check each payment in this simulated batch against the ledger.</p>
       </div>
       <div class="chooser">
         <label for="scenario">Scenario</label>
@@ -84,7 +84,7 @@
       </div>
       <div id="verdict">
         <svg aria-hidden="true"><use id="verdict-icon" href="#hold"/></svg>
-        <div><span>Batch decision</span><div class="outcome"><strong id="decision"></strong><span id="count"></span></div></div>
+        <div><span>Match status</span><div class="outcome"><strong id="decision"></strong><span id="count"></span></div></div>
       </div>
     </section>
 
@@ -117,9 +117,9 @@
         <p id="explanation"></p>
         <p id="review-state"></p>
         <div class="next-step">
-          <button class="primary" id="request-correction" hidden>Request correction <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="primary" id="request-correction" aria-describedby="selected-ref explanation" hidden>Request correction <svg aria-hidden="true"><use href="#arrow"/></svg></button>
           <button class="primary" id="receive-snapshot" hidden>Receive new snapshot <svg aria-hidden="true"><use href="#download"/></svg></button>
-          <button class="primary" id="confirm-match" hidden>Confirm match <svg aria-hidden="true"><use href="#check"/></svg></button>
+          <button class="primary" id="confirm-match" aria-describedby="selected-ref explanation" hidden>Confirm match <svg aria-hidden="true"><use href="#check"/></svg></button>
           <button class="primary" id="continue" hidden></button>
           <p class="done" id="finished" hidden></p>
         </div>
@@ -139,11 +139,17 @@
       <ol id="audit-log" aria-label="Session audit trail" hidden></ol>
     </div>
     <p id="progress"></p>
-    <p id="export-note">Export JSON saves the current snapshot and decision. The audit trail and sign-off last until you reload. <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/banking#evidence-and-checks">Verify a snapshot with Python</a></p>
+    <p id="export-note">JSON includes the source records and decision. Your reviews and sign-off stay in this tab until you reload.</p>
+    <nav class="checks" aria-label="Clearing Desk evidence">
+      <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/banking/engine.mjs">Reconciliation rules</a>
+      <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/banking.test.mjs">Tests</a>
+      <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/banking/verify.py">Python verifier</a>
+      <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/banking#evidence-and-checks">Verify an export</a>
+    </nav>
     <div class="sr" id="status" role="status" aria-atomic="true"></div>
     <footer>
       <span>Simulation only · Fictional records · No transfers</span>
-      <span id="direction">Difference = statement − ledger. Select a reference to inspect its records.</span>
+      <span id="direction">Difference = statement − ledger. A dash means a record is missing or the currencies differ.</span>
     </footer>
   </main>
 </body>

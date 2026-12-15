@@ -5,8 +5,8 @@
 <link rel="canonical" href="https://simplyharbans.github.io/studio-ai/"><meta property="og:title" content="Timbre · Inference traces · Harbans Singh Grewal">
 <meta property="og:image" content="https://simplyharbans.github.io/assets/branding/harbans-grewal.jpg"><meta property="og:image:alt" content="Harbans Singh Grewal">
 <meta property="og:description" content="Inspect a Spring AI booking decision, compare English and Norwegian model traces and run a private authenticated studio."><meta property="og:type" content="website"><meta property="og:url" content="https://simplyharbans.github.io/studio-ai/">
-<link rel="icon" href="../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../profile.css?v=16"><link rel="stylesheet" href="../assets/branding/brand.css?v=7">
-<script type="module" src="../profile.mjs?v=3"></script><link rel="stylesheet" href="style.css?v=12"><script type="module" src="traces.mjs?v=2"></script>
+<link rel="icon" href="../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../profile.css?v=17"><link rel="stylesheet" href="../assets/branding/brand.css?v=7">
+<script type="module" src="../profile.mjs?v=3"></script><link rel="stylesheet" href="style.css?v=12"><script type="module" src="traces.mjs?v=3"></script>
 </head><body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap bar">
 <div class="masthead">
@@ -28,7 +28,7 @@
  <div class="demo-links">
   <a href="../#demos" aria-label="Demos overview">Demos</a>
   <a href="../workspace/#/demo" aria-label="Studio demo">Studio</a>
-  <a href="../port-call/" aria-label="Port Call demo">Port Call</a>
+  <a href="../port-call/" aria-label="Logistics demo · Cargo Planner">Logistics</a>
   <a href="../banking/" aria-label="Banking demo · Clearing Desk">Banking</a>
  </div>
 </nav>
@@ -36,8 +36,8 @@
 <main id="main"><section class="wrap intro">
   <p class="eyebrow">Timbre Studio &nbsp; / &nbsp; Java 21 · Spring Boot · Spring AI</p>
   <h1>Book it <em>or cancel it?</em></h1>
-  <p>Four musicians. Ten o’clock. Step-free access. The same details can describe two opposite requests. Compare three recorded runs of the same 16 fictional enquiries. This page reads saved traces. Live inference requires a separate private service.</p>
-  <div class="actions"><a class="button" href="#launch">Set up live inference ↓</a><a href="../workspace/#/demo">Try the guest workflow ↗</a><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake">Spring source ↗</a></div>
+  <p>Four musicians. Ten o’clock. Step-free access. Compare a booking and a cancellation across three recorded runs of 16 fictional enquiries. Live inference requires a private service.</p>
+  <div class="actions"><a class="button" href="#traces">Compare recordings ↓</a><a href="#launch">Set up live inference ↓</a><a href="../workspace/#/demo">Try the guest workflow ↗</a><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake">Spring source ↗</a></div>
 </section>
 <section class="wrap inspector" aria-label="Recorded evaluation">
   <div class="strip"><p class="eyebrow">Revised run &nbsp; / &nbsp; qwen2.5:1.5b</p><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/actions/runs/49389162488">GitHub Actions · 2026-12-14 ↗</a></div>
@@ -64,9 +64,9 @@
       <noscript>Enable JavaScript to switch traces, or open the receipts below.</noscript>
     </div>
   </div>
-  <p class="note">I used two prompts with the same model. The reviewer reads the message without seeing the proposal. Both passes can still make the same mistake. Staff check the details before saving a case.</p>
+  <p class="note">I used two prompts with the same model. The reviewer reads the message without seeing the proposal. Both passes can still make the same mistake. See <a href="../timbre/#ai">what staff check before saving a case</a>.</p>
   <details open><summary>What changed across the three runs?</summary>
-    <p>In the <a href="../blog/ready-but-unavailable/">timeout investigation</a>, all 16 requests hit the deadline. Select Cancellation, then compare the timeout with the revised review. Both leave the form empty. Only the completed evaluation earns credit for withholding a draft.</p>
+    <p>In the <a href="../blog/ready-but-unavailable/">timeout investigation</a>, all 16 requests hit the deadline. Select Cancellation, then compare the timeout with the revised review. Both leave the form empty. Only the completed evaluation earns credit for withholding a draft. <a href="../field-guide/#SD02">What can a fallback hide?</a></p>
     <p>I changed the reviewer prompt to recognise short notes and polite requests. With the same model and fixtures, the two completed runs went from <strong>4/8 to 6/8</strong> clear requests matched with 23 calls in each run. Both runs withheld all eight unsuitable requests. Draft p95 went from 15.32 to 16.55 seconds on separate CPU runners.</p>
     <p>The revised prompt recovered a polite English request and a Norwegian room request. Two Norwegian examples still need manual entry. I used these cases to refine the prompt, so the improvement needs testing on fresh messages.</p>
     <div class="choices"><button disabled data-key="probe-01">English gain</button><button disabled data-key="probe-02">Norwegian gain</button><button disabled data-key="original-04">Reviewer miss</button><button disabled data-key="original-10">Evidence check miss</button></div>
@@ -86,7 +86,7 @@
   <ol><li><strong>Open private port 8080.</strong> The first build downloads the model. Wait for “Studio ready” in the setup log.</li>
     <li><strong>Sign in as coordinator.</strong> Get the instance password in its terminal.<code>bash intake/deploy/studio.sh password</code></li>
     <li><strong>Run the four checks.</strong> Inspect the stage timings. Submit your own enquiry, review the fields and save a request.</li>
-    <li><strong>Interrupt the booking reply.</strong> Recover the saved reservation and reconcile the invoice against the approved price. <a href="../timbre/">Read the design ↗</a></li></ol>
+    <li><strong>Interrupt the booking reply.</strong> Recover the saved reservation and reconcile the invoice against the approved price. <a href="../timbre/#architecture">Read the design ↗</a></li></ol>
 </section>
 </main>
 <footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · Short client visits and business trips · No relocation</span></div>

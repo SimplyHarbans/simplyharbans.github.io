@@ -125,3 +125,29 @@ test('receipt downloads require acknowledgement and preserve the allocation acro
   repeated.receipt.quantity++;
   assert.throws(() => bookingReceipt(repeated));
 });
+
+test('recovery refuses to acknowledge a saved request that no longer matches the reviewed plan', () => {
+  const pending = commit(reviewed(), true);
+  for (const altered of [
+    { ...pending, quantity: 13 },
+    { ...pending, port: 'DKAAR' },
+    { ...pending, settings: { ...pending.settings, SEGOT: { rule: 'load', evidence: 'current' } } },
+    { ...pending, order: { ...pending.order, quantity: 22 } }
+  ]) {
+    assert.throws(() => step(altered, 'retry', { id: pending.order.id }));
+    assert.equal(altered.phase, 'pending');
+    assert.equal(forecast(altered).receipt, null);
+  }
+});
+
+test('a confirmed forecast needs the original review and its matching receipt', () => {
+  const saved = commit(reviewed());
+  for (const altered of [
+    { ...saved, order: null },
+    { ...saved, receipt: null },
+    { ...saved, order: { ...saved.order, quantity: 7 } }
+  ]) {
+    assert.throws(() => forecast(altered), /Receipt does not match/);
+    assert.throws(() => bookingReceipt(altered));
+  }
+});
