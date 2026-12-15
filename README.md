@@ -170,7 +170,17 @@ npm test
 
 The profile build refreshes the shared navigation, including the headers in `ai-engineering/index.html` and `port-call/index.html`. It also inserts the instrument from `templates/arc.html` into `templates/home.html`. The browser suite checks every published page at phone, tablet and desktop widths and follows the main workflows at 320, 390 and 1440 pixels. For screenshots, exported receipts and failure traces, see the [local command and evidence](workspace/README.md#automated-browser-acceptance).
 
-`content/career.json` supplies the detailed engagements. `templates/home.html` and `templates/timbre.html` define the main visitor journey. `content/cv.md` supplies the web CV. The published [two-page CV](Harbans-Grewal-CV.pdf) preserves the supplied layout and adds links to GitHub, the portfolio and the relevant case studies. Its SHA-256 is checked by the portfolio tests. Run `python3 scripts/build-cv.py` with ReportLab and the Inter fonts to rebuild the print draft under `build/`. The print copy has its own two-page layout and concise wording. The [brand asset record](assets/branding/README.md) documents the current mark, printed and web variants, and the original JPEG. The AI case page replays recorded observations from `desk/inference.mjs` without making model calls.
+`content/career.json` supplies the detailed engagements. `templates/home.html` and `templates/timbre.html` define the main visitor journey. `content/cv.md` supplies the web CV. The published [two-page CV](Harbans-Grewal-CV.pdf) preserves the supplied layout and adds links to GitHub, the portfolio and the relevant case studies. Its SHA-256 is checked by the portfolio tests. Run `python3 scripts/build-cv.py` with ReportLab and the Inter fonts to rebuild the print draft under `build/`. The print copy has its own two-page layout. [Page one](cv/evidence/page-1.webp) and [page two](cv/evidence/page-2.webp) preview the PDF. Refresh both after a print change with the following commands from the repository root using Poppler and ImageMagick.
+
+```sh
+mkdir -p build
+pdftoppm -scale-to 1420 -png Harbans-Grewal-CV.pdf build/cv
+for page in 1 2; do
+  convert "build/cv-$page.png" -quality 92 "cv/evidence/page-$page.webp"
+done
+```
+
+The [brand asset record](assets/branding/README.md) documents the current mark, printed and web variants, and the original JPEG. The AI case page replays recorded observations from `desk/inference.mjs` without making model calls.
 
 The legacy invoice checker is generated from [reconcile.ts](https://github.com/SimplyHarbans/timbre-invoice-review/blob/bbfaf6371ae6f5a90f348952c841be46e2863776/reconcile.ts). With Node.js 24, run `node sync-check.mjs ../timbre-invoice-review/reconcile.ts --check` to compare it. Report tests use the recorded pilot export.
 

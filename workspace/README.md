@@ -83,7 +83,7 @@ From the repository root with Node 24 and standard Chromium system libraries:
 npm ci --ignore-scripts && npm exec --offline -- playwright install chromium --only-shell && npm run test:guided
 ```
 
-The check starts its own loopback server on an available port. Chromium uses a fresh browser context for each viewport, blocks non-local requests, and closes along with the server after the run. It uses Tab and Enter with reduced motion at 320 × 740, 390 × 844 and 1440 × 1000. The first screen must contain the enterprise AI statement, full SDI heading, Studio, Logistics, Banking and CV links, with no horizontal overflow and buttons at least 48 px high.
+The check starts its own loopback server on an available port. Chromium uses a fresh browser context for each viewport, blocks non-local requests, and closes along with the server after the run. It uses Tab and Enter with reduced motion at 320 × 740, 390 × 844 and 1440 × 1000. The first screen includes the system Harbans built, the three demo links, the AI case study, CV and GitHub. We check the demo links for a minimum height of 44 px, the three main buttons for 48 px and the page for horizontal overflow.
 
 The suite checks the fictional request and NOK 540 Cedar offer, the pending case across reload, history, schedule and search, then recovery or same-attempt retry. It compares the full booking, approval, revision and events before and after recovery. It exercises the NOK 330 billing hold, correction, closure, Back, a stale edit from another tab, and restart without changing the prior closed case or an unrelated request.
 
@@ -100,6 +100,6 @@ The guided guest journey downloads a fresh full case at each viewport. After one
 python3 scripts/verify_exports.py ../timbre-acceptance/workspace-review/check_workspace.py
 ```
 
-Run from the portfolio root. The script checks the verifier digest before invoking it. It requires PASS for each downloaded case and HOLD after changing all three billing amounts to NOK 330. These are synthetic consistency tests. A successful result says nothing about real consent or payment.
+Run from the portfolio root. The script checks the verifier digest before invoking it. It expects PASS for the original, HOLD when the billing amounts disagree with the quote, HOLD when all the exported prices agree on the wrong amount and INCOMPLETE when a closed booking lacks the final sign-off event. [Compare all four cases](evidence/acceptance/README.md). The checks use fictional records and do not establish real consent or payment.
 
 The optional model intake replays the eleven recorded pairs from [the recorded runs](../desk/inference.mjs). Only a grounded draft with supporting phrases and matching exported fields can be accepted. The guest adapter checks the example, model, original text and proposed fields before it records model provenance. The coordinator supplies the rehearsal date and duration. There is no inference service on GitHub Pages.
