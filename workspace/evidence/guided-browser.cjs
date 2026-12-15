@@ -282,14 +282,14 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await audit.waitFor();
   const stats=page.locator('#match-count');
   const retry=page.locator('#retry-booking');
-  assert.match(await stats.innerText(),/5 of 6 matched · 6 receipts · 5 entries/);
+  assert.match(await stats.textContent(),/5 of 6 matched · 6 receipts · 5 entries/);
   assert.equal(await page.locator('#booking-check tr').count(),6);
   await noOverflow(page,width);
   await page.locator('#integration').screenshot({path:join(evidence,'investigation-'+width+'.jpg'),quality:90});
   await retry.click();
-  assert.match(await stats.innerText(),/6 of 6 matched · 7 receipts · 6 entries/);
+  assert.match(await stats.textContent(),/6 of 6 matched · 7 receipts · 6 entries/);
   await retry.click();
-  assert.match(await stats.innerText(),/6 of 6 matched · 8 receipts · 6 entries/);
+  assert.match(await stats.textContent(),/6 of 6 matched · 8 receipts · 6 entries/);
   assert.ok(await retry.isHidden());
   for(const [name,status] of [['late','wait'],['conflict','review'],['clean','clear']]){
     await page.selectOption('#delivery-scenario',name);
