@@ -153,7 +153,7 @@ def leadership(cv):
         size=10.3, leading=14.2, gap=7, color=INK)
     cv.paragraph(
         "I lead engineering teams from customer discovery through production release and recovery.<br/>"
-        "Based in Oslo, Norway. Available for short client visits and business trips. No relocation.", gap=8)
+        "Based in Oslo, Norway. Available for European client visits and business trips. No relocation.", gap=8)
     cv.section("Cognizant Norge", "Senior Software Engineer  ·  2021 to present")
     cv.project("Wallenius Wilhelmsen", "wallenius-wilhelmsen", "Equipment Management System")
     cv.paragraph(

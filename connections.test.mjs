@@ -96,11 +96,11 @@ test('the engineering stack covers the full professional skill set in context',(
   assert.deepEqual(skills.filter(skill=>!stack.includes(skill)),[]);
 });
 
-test('the hiring pages specify short trips and rule out relocation',()=>{
+test('the hiring pages specify European client visits and rule out relocation',()=>{
   const home=readFileSync('index.html','utf8');
   for(const page of [home.split('id="overview"')[1].split('</section>')[0],readFileSync('cv/index.html','utf8').split('class="cv-layout"')[0],readFileSync('README.md','utf8')]){
     assert.match(page,/Oslo, Norway/);
-    assert.match(page,/short client visits and business trips\. No relocation\./i);
+    assert.match(page,/European client visits and business trips\. No relocation\./i);
   }
   for (const path of ['index.html','cv/index.html','ai-engineering/index.html','blog/index.html','field-guide/index.html']){
     assert.doesNotMatch(readFileSync(path,'utf8'),/available for international delivery|international travel|open to on-site/i);

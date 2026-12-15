@@ -4,7 +4,7 @@
 
 Target role · Senior Forward Deployed Engineer · Enterprise AI and integration
 
-Based in Oslo, Norway. Available for short client visits and business trips. No relocation.
+Based in Oslo, Norway. Available for European client visits and business trips. No relocation.
 [harbans_grewal@hotmail.com](mailto:harbans_grewal@hotmail.com) · [LinkedIn](https://www.linkedin.com/in/harbans-singh-grewal-19081991/) · [Portfolio](https://simplyharbans.github.io/) · [AI case study](https://simplyharbans.github.io/ai-engineering/) · [Studio](https://simplyharbans.github.io/workspace/#/demo) · [Logistics](https://simplyharbans.github.io/port-call/) · [Banking](https://simplyharbans.github.io/banking/)
 
 ## Profile

@@ -273,7 +273,7 @@ async function guidedJourney(page, site, result, errors, evidence) {
   const download=await page.getByRole('link',{name:'Download the two-page CV'}).getAttribute('href');
   const pdf=await page.request.get(new URL(download,page.url()).href);
   assert.equal(pdf.status(),200);
-  assert.equal(require('node:crypto').createHash('sha256').update(await pdf.body()).digest('hex'),'46141ed54a6f7bbaa0328a2b7c1f88c75fe2e1fd242bc72e4200187016ea048a');
+  assert.equal(require('node:crypto').createHash('sha256').update(await pdf.body()).digest('hex'),'3cc771f2af9c63b5a7c480321c2a4ab925885efc324c0679f9411b739a8ed279');
   await noOverflow(page,width);
   result.phase = 'Independent review of shared routes';
   await page.goto(root);
