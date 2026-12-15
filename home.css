@@ -29,8 +29,9 @@
 .position { font-size: clamp(1rem, 1.6vw, 1.32rem); color: var(--gold); letter-spacing: -.025em; font-weight: 500 }
 .stage .hero-lead, .mission { max-width: 54ch; font: 400 1.045rem/1.68 var(--sans); color: #243f4f; margin-top: 18px }
 .mission { margin-top: 8px; color: var(--muted) }
-.stage .actions { gap: 12px; margin-top: 26px }
-.stage .actions .button { min-height: 50px; padding: 12px 19px; font-size: .93rem; text-align: center }
+.mission span { display: block }
+.stage .actions { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin-top: 26px; max-width: 560px }
+.stage .actions .button { min-height: 50px; padding: 10px 4px; font-size: .93rem }
 .demo-note { margin-top: 11px; color: var(--muted); font-size: .805rem }
 .selected-case { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 19px }
 .selected-case a { display: inline-flex; align-items: center; gap: 12px; text-decoration: none }
@@ -78,10 +79,20 @@
 .portfolio-home .contact h2 { max-width: 22ch }
 @media (max-width: 1050px) {
   .discipline { font-size: .69rem }
-  .stage .actions .button { padding: 11px; font-size: .86rem }
+  .stage .actions .button { font-size: .86rem }
   .stage .hero-lead,.mission { font-size: .975rem }
   .stage h1 { font-size: 6.5vw }
   .story { gap: 6% }
+}
+@media (min-width: 801px) and (max-width: 1000px) {
+  .stage .actions { gap: 6px }
+  .stage .actions .button { font-size: .82rem; letter-spacing: -.02em; padding-inline: 2px }
+}
+@media (min-width: 801px) and (max-height: 800px) {
+  .stage { padding-top: 32px }
+  .stage h1 { margin: 16px 0 12px }
+  .stage .actions { margin-top: 18px }
+  .selected-case { margin-top: 16px; padding-top: 12px }
 }
 @media (max-width: 800px) {
   .stage { grid-template-columns: 68% 30%; gap: 0 2%; padding: 34px 0 32px }
@@ -115,18 +126,25 @@
   .discipline span::before { content: none }
   .signature { align-self: center }
   .stage h1 { margin-top: 16px; font-size: 9.5vw }
-  .stage .actions .button { flex: 1 0 100%; min-height: 49px; font-size: .92rem; padding: 10px 6px }
-  .stage .hero-lead,.mission { font-size: .95rem; line-height: 1.5 }
-  .stage .mission { font-size: .88rem; line-height: 1.45; margin-top: 7px }
+  .stage .actions { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px }
+  .stage .actions .button { min-height: 48px; font-size: .92rem }
+  .stage .hero-lead { font-size: .92rem; line-height: 1.5 }
+  .stage .mission { font-size: .85rem; line-height: 1.45; margin-top: 7px }
   .stage .position { margin-top: 14px; line-height: 1.35 }
   .selected-case h2 { font-size: clamp(1rem,4.65vw,1.24rem) }
   .selected-case a { gap: 6px }
   .selected-case p { font-size: .8rem }
-  .demo-note { font-size: .75rem }
+  .demo-note { font-size: .78rem }
 }
 @media (max-width: 365px) {
-  .stage .mission { display: none }
+  .stage .mission { font-size: .8rem; letter-spacing: -.018em }
   .stage .hero-copy h1 { font-size: 9.55vw }
+}
+@media (max-width: 519px) and (max-height: 650px) {
+  .stage { padding-top: 12px }
+  .discipline { margin-bottom: 6px }
+  .stage .hero-lead, .stage .position, .stage .actions { margin-top: 8px }
+  .stage .hero-lead { line-height: 1.4 }
 }
 .story .text-link span,.work-row .text-link span { margin-left: .4em }
 #sound .art { max-width: 450px }
@@ -137,33 +155,55 @@
 .routes a span{color:var(--muted);line-height:1.5}
 .routes a:hover strong{text-decoration:underline}
 .story .button{margin-top:22px}
-@media(max-width:519px){.stage .actions .button{flex:1 0 auto}.stage .mission{display:block}.stage .demo-note{font-size:.78rem}}
-@media(max-width:365px){.stage .demo-note{display:none}}
 
-.stage .actions .button{padding:11px 15px}
-.demo-note a{display:inline-block;padding:5px 0}
-.demo-pair{padding-block:clamp(44px,6vw,88px)}
-.duo-heading h2{margin:16px 0 36px;font-size:clamp(2.15rem,4vw,3.65rem)}
-.twins,.source-path{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.trial{padding:clamp(22px,3vw,44px);background:linear-gradient(145deg,#ffffff,#f9fcfb);border:1px solid #ccdad9;border-radius:17px;display:flex;flex-direction:column;min-width:0}
-.trial h3{margin:18px 0 26px;font:500 clamp(2.05rem,3.25vw,3.4rem)/1.08 var(--sans);letter-spacing:-.052em}
-.trial .actions{margin:0;gap:20px;padding-top:24px}
-.trial p:not(.eyebrow){color:var(--copy);margin:24px 0 auto;line-height:1.65}
-.trial small{color:var(--muted);margin-top:18px}
-.sample{padding:20px;background:#eef5f2;border:1px solid #dbe8e4;border-radius:10px;min-height:148px;font:500 .86rem/1.5 var(--sans);display:grid;align-content:center;gap:12px}
-.studio-bars div{display:grid;grid-template-columns:6em auto 4em;gap:8px;align-items:center}
-.studio-bars b{font-weight:500;text-align:right}
-.studio-bars i{height:8px;border-radius:6px;background:linear-gradient(90deg,#b16c2f 61.11%,#d8e4e3 61.11%)}
-.studio-bars div:first-child i{background:#13766e}
-.harbour-view{color:#fff;background:linear-gradient(0deg,#09131ff5,transparent 80%),url(port-call/harbour.svg) center/cover;align-content:space-between}
-.ship .eyebrow{color:#13766e}
-.harbour-view b{color:#b1ede1;font:500 .94rem var(--mono)}
-.source-path{grid-template-columns:repeat(3,1fr);gap:0;border-block:1px solid var(--line);margin:26px 0}
+.demo-note a { display:inline-block; padding:5px 0 }
+
+/* The same six rows line up the questions, evidence and links across all cases. */
+#demos { padding-block:clamp(44px,6vw,88px) }
+#demos-title { margin:16px 0 32px; font-size:clamp(2.15rem,4vw,3.65rem); letter-spacing:-.046em }
+.demo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,1.6vw,24px) }
+.trial {
+  display:grid; grid-template-rows:subgrid; grid-row:span 6; row-gap:0;
+  min-width:0; padding:clamp(18px,2vw,30px); border:1px solid var(--line); border-radius:16px;
+  background:linear-gradient(145deg,#fff,#f9fcfb); box-shadow:0 10px 28px #16343507;
+}
+.trial .eyebrow { color:#11685e }
+.ship .eyebrow { color:#365775 }
+.clearing .eyebrow { color:var(--copper) }
+.trial h3 { margin:14px 0 22px; font-size:clamp(1.45rem,2.35vw,2.1rem); line-height:1.12; letter-spacing:-.046em }
+.trial p:not(.eyebrow) { margin:20px 0 24px; font-size:.96rem; color:var(--copy) }
+.trial .button { justify-content:space-between; gap:12px; padding-inline:18px }
+.trial .button span { font-size:1.15rem }
+.trial-links { display:flex; gap:0 16px; flex-wrap:wrap; margin-top:6px; font-size:.84rem; font-weight:540; color:#115e5b }
+.trial-links a { display:flex; align-items:center; min-height:40px }
+.sample {
+  display:grid; align-content:center; gap:12px; min-height:148px; padding:clamp(13px,1.4vw,20px);
+  border-radius:10px; background:#edf5f2; font:500 .85rem/1.5 var(--sans); font-variant-numeric:tabular-nums;
+}
+.sample b { font-weight:600 }
+.studio-bars div { display:grid; grid-template-columns:6em 1fr auto; gap:8px; align-items:center }
+.studio-bars i { height:8px; border-radius:6px; background:linear-gradient(90deg,#b16c2f 61.11%,#d8e4e3 61.11%) }
+.studio-bars div:first-child i { background:#13766e }
+.harbour-view {
+  color:white; align-content:space-between;
+  background:linear-gradient(0deg,#09131ff5,transparent 80%),url(port-call/harbour.svg) center/cover #102633;
+}
+.harbour-view b { color:#b1ede1; font:500 .94rem var(--mono) }
+.ledger { background:#faf3e9 }
+.ledger div { display:flex; flex-wrap:wrap; gap:4px; justify-content:space-between }
+.ledger div:last-child { border-top:1px solid #e5d3b8; padding-top:10px; color:var(--copper) }
+@media (max-width: 959px) {
+  .demo-grid { grid-template-columns:1fr; gap:20px }
+  .trial { grid-template-rows:auto; grid-row:auto; padding:clamp(18px,5vw,34px) }
+  .trial h3 { font-size:clamp(1.55rem,6vw,2.1rem) }
+  .trial-links { font-size:.8rem; column-gap:12px }
+  .sample { padding:clamp(12px,4vw,22px) }
+}
+.source-path{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-block:1px solid var(--line);margin:26px 0}
 .source-path a{display:grid;gap:10px;padding:24px 10px 24px 0;text-decoration:none;font-size:1.13rem}
 .source-path small{color:var(--gold)}
 .writing{border-top:1px solid var(--line)}
-@media(max-width:800px){.twins,.source-path{grid-template-columns:1fr}.source-path a+a{border-top:1px solid var(--line)}}
-@media(max-width:519px){.stage .actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.stage .actions .button{font-size:.83rem;line-height:1.25;padding:7px 3px;letter-spacing:-.03em}.stage .hero-lead{font-size:.92rem}.stage .mission{font-size:.85rem}.stage .demo-note{display:block}.trial .actions{gap:14px}.sample{padding:13px;font-size:.8rem}}
+@media(max-width:800px){.source-path{grid-template-columns:1fr}.source-path a+a{border-top:1px solid var(--line)}}
 @media(max-width:800px){.signature .studio-link{display:none}.signature .portrait{width:95%;border-width:2px}}
 
 /* Directional daylight around the portrait. The orbit belongs to the instrument. */
@@ -179,11 +219,6 @@
 .selected-case a{color:#214988}
 .selected-case a:hover{text-decoration:underline}
 .selected-case p{max-width:55ch}
-.trial{box-shadow:0 10px 28px #16343507}
-.ship .eyebrow{color:#365775}
-.harbour-view{background-color:#102633}
-.trial h3,.duo-heading h2{font-weight:560;letter-spacing:-.046em}
-.trial .actions a:not(.button){color:#115e5b;font-weight:520}
 #sound{background:radial-gradient(ellipse at 72% 44%,#e5e9dd,transparent 48%),linear-gradient(125deg,#f8f5ec,#e9f2eb);border-color:#d8dfd5}
 #sound h2{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.044em;font-weight:400}
 #sound .eyebrow{color:#82501c}

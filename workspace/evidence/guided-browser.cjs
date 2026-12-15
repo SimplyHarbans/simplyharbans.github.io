@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
-const { mkdirSync, mkdtempSync, writeFileSync } = require('node:fs');
+const { mkdirSync, mkdtempSync, readFileSync, writeFileSync } = require('node:fs');
 const { join, relative, resolve } = require('node:path');
 const test = require('node:test');
 const { chromium } = require('playwright');
@@ -60,6 +60,59 @@ async function firstScreen(locator, viewport, minimumHeight = 0) {
   return bounds;
 }
 
+async function verifyBankingExport(page, evidence, width, scenario, expected) {
+  const stem = join(evidence, 'banking-' + scenario + '-' + width);
+  const original = stem + '.json';
+  const changed = stem + '-changed.json';
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#export').click(),
+  ]);
+  await download.saveAs(original);
+  const verify = path => execFileSync('python3', ['banking/verify.py', path], {
+    cwd: repoRoot, stdio: 'pipe', timeout: actionTimeoutMs,
+  });
+  verify(original);
+
+  // Keep the downloaded packet intact and change only its decision for the negative test.
+  const decisions = [];
+  const packet = JSON.parse(readFileSync(original, 'utf8'), (key, value) => {
+    if (key !== 'decision') return value;
+    decisions.push(value);
+    return expected === 'HOLD' ? 'READY' : 'HOLD';
+  });
+  assert.deepEqual(decisions, [expected], 'Exported banking decision for ' + scenario);
+  writeFileSync(changed, JSON.stringify(packet) + '\n', { flag: 'wx' });
+  assert.throws(() => verify(changed), error => error.status > 0,
+    'Verifier must reject a changed decision for ' + scenario);
+}
+
+async function checkBanking(page, result, evidence) {
+  const { width } = result.viewport;
+  const scenario = page.locator('#scenario');
+  const decision = page.locator('#decision');
+  await page.evaluate(() => document.fonts.ready);
+  for (const [value, expected] of [
+    ['offset', 'HOLD'], ['replay', 'READY'], ['duplicate', 'HOLD'],
+    ['missing', 'HOLD'], ['currency', 'HOLD'], ['clean', 'READY'],
+  ]) {
+    result.phase = 'banking ' + value;
+    // Check the initial page before any interaction with the scenario selector.
+    if (value !== 'offset') await scenario.selectOption(value);
+    assert.equal(await scenario.inputValue(), value);
+    await decision.waitFor();
+    assert.equal((await decision.innerText()).trim(), expected, result.phase);
+    if (expected === 'HOLD') assert.ok(await page.locator('#close-day').isDisabled(), result.phase);
+    await noOverflow(page, width);
+    if (value === 'offset') {
+      await page.screenshot({ path: join(evidence, 'banking-' + width + '.jpg'), fullPage: true, quality: 88 });
+    }
+    if (value === 'offset' || value === 'clean') {
+      await verifyBankingExport(page, evidence, width, value, expected);
+    }
+  }
+}
+
 async function guidedJourney(page, site, result, errors, evidence) {
   const { viewport, resolution } = result;
   const { width } = viewport;
@@ -73,6 +126,8 @@ async function guidedJourney(page, site, result, errors, evidence) {
   assert.equal((await headline.innerText()).replace(/\s+/g,' '),author);
   const demoLink=page.getByRole('link',{name:'Try Port Call',exact:true});
   assert.equal(await demoLink.count(),1);
+  const bankingLink = page.locator('.hero-copy').getByRole('link', { name: 'Try Banking', exact: true });
+  const arcLink = page.locator('header.site-head a.arc-link[href="#sound"]');
   const lead=page.locator('.hero-copy .hero-lead').first();
   const ownership=(await lead.innerText()).replace(/\s+/g,' ');
   assert.match(ownership,/I architected and built Software Delivery Intelligence/);
@@ -87,10 +142,13 @@ async function guidedJourney(page, site, result, errors, evidence) {
   const cv=page.getByRole('link',{name:'Read my CV',exact:true});
   assert.equal(await cv.getAttribute('href'),'cv/');
   await page.evaluate(() => document.fonts.ready);
+  await noOverflow(page, width);
   result.homeBounds = {
     ownership: await firstScreen(lead, viewport),
     studio: await firstScreen(page.getByRole('link',{name:'Try Studio',exact:true}), viewport, 48),
     demo: await firstScreen(demoLink, viewport, 48),
+    banking: await firstScreen(bankingLink, viewport, 48),
+    arc: await firstScreen(arcLink, viewport),
     cv: await firstScreen(cv, viewport, 48),
     sdiHeading: await firstScreen(page.getByRole('heading', {name:'Software Delivery Intelligence.'}), viewport),
   };
@@ -129,12 +187,28 @@ async function guidedJourney(page, site, result, errors, evidence) {
   assert.ok(imageBox.x>=nameBox.x+nameBox.width-.5);
   assert.equal(await page.locator('.signature button').count(),0);
   await page.screenshot({path:join(evidence,'portfolio-'+width+'.jpg'),quality:88});
+  await arcLink.click();
+  await page.waitForURL(root + '#sound');
   const player=page.locator('#toggle'), journey=page.locator('#journey');
   assert.equal(await player.getAttribute('aria-pressed'),'false');
   await journey.click();
   await page.locator('#toggle[aria-pressed=true]').waitFor();
   assert.equal(await journey.getAttribute('aria-pressed'),'true');
   assert.match(await page.locator('#movement').innerText(),/Returning to the body/);
+  await noOverflow(page, width);
+  await page.locator('#sound').screenshot({ path: join(evidence, 'sound-playing-' + width + '.jpg'), quality: 88 });
+  const pause = page.locator('#arc-pause');
+  const pauseButton = pause.and(page.getByRole('button', { name: /pause/i }));
+  const resumeButton = pause.and(page.getByRole('button', { name: /resume/i }));
+  await pauseButton.click();
+  await resumeButton.waitFor();
+  await noOverflow(page, width);
+  await resumeButton.click();
+  await pauseButton.waitFor();
+  assert.equal(await journey.getAttribute('aria-pressed'), 'true');
+  assert.equal(await player.getAttribute('aria-pressed'), 'true');
+  assert.match(await page.locator('#movement').innerText(), /Returning to the body/);
+  assert.equal(await page.locator('#audio-error').innerText(), '');
   for (const [name,root] of [['B Celtic minor','B2'],['D major','D3'],['D Kurd','D3']]){
     await page.getByRole('button',{name,exact:true}).click();
     assert.equal(await journey.getAttribute('aria-pressed'),'false');
@@ -223,6 +297,11 @@ async function guidedJourney(page, site, result, errors, evidence) {
   await page.locator('#lifecycle').screenshot({path:join(evidence,'delivery-'+width+'.jpg'),quality:88});
   await page.locator('#release-check').screenshot({path:join(evidence,'release-'+width+'.jpg'),quality:88});
   await noOverflow(page,width);
+  result.phase = 'banking navigation';
+  await page.goto(root);
+  await bankingLink.click();
+  await page.waitForURL(root + 'banking/', { waitUntil: 'load' });
+  await checkBanking(page, result, evidence);
   await page.goto(root);
   await page.evaluate(()=>document.fonts.ready);
   result.phase = 'planning, recovery and AI experiments';

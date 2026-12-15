@@ -5,11 +5,12 @@
    <h1 id="name">Harbans Singh <br>Grewal</h1>
    <p class="position">Technical Lead &amp; Solutions Architect</p>
    <p class="hero-lead">I lead teams from the first customer conversation through release. I architected and built Software Delivery Intelligence, a system that uses AI agents to turn business rules into tested software.</p>
-   <p class="mission">Building enterprise software since 2014. <a href="#overview">My work in one minute ↓</a> · <a href="#stack">Explore my stack ↓</a></p>
+   <p class="mission"><span>Building enterprise software since 2014.</span> <a href="#overview">My work in one minute ↓</a> · <a href="#stack">Explore my stack ↓</a></p>
    <div class="actions">
     <a class="button" href="cv/">Read my CV</a>
     <a class="button secondary" href="workspace/#/demo">Try Studio</a>
     <a class="button secondary" href="port-call/">Try Port Call</a>
+    <a class="button secondary" href="banking/">Try Banking</a>
    </div>
    <p class="demo-note"><a href="studio-ai/">Spring AI traces</a>  /  <a href="#projects">Source code</a>  /  <a href="lab/">AI lab</a>  /  <a href="#sound">Sound</a></p>
   </div>
@@ -34,29 +35,42 @@
 
 
 {{OVERVIEW}}
-<section id="demos" class="wrap demo-pair">
- <div class="duo-heading"><p class="eyebrow">Hands-on engineering</p><h2>Two decisions you can test.</h2></div>
- <div class="twins">
- <article class="trial">
-  <p class="eyebrow">01 &nbsp; / &nbsp; Timbre Studio</p>
-  <h3>Two records agree.<br>Both are wrong.</h3>
-  <div class="sample studio-bars" aria-label="Accepted quote 540 kroner, register and invoice 330 kroner each">
-   <div><span>Agreement</span><i></i><b>540 kr</b></div>
-   <div><span>Register</span><i></i><b>330 kr</b></div>
-   <div><span>Invoice</span><i></i><b>330 kr</b></div>
-  </div>
-  <p>Compare two models on a Norwegian booking request. Approve a room, lose the confirmation and recover the booking. Catch the wrong price before sign-off.</p>
-  <div class="actions"><a class="button" href="workspace/#/demo">Run Studio ↗</a><a href="studio-ai/">Spring AI console ↗</a><a href="timbre/">System design</a></div>
-  <small>Guest demo in your browser · Live inference in a private instance</small>
- </article>
- <article class="trial ship">
-  <p class="eyebrow">02 &nbsp; / &nbsp; Port Call</p>
-  <h3>Six shipments.<br>Which ones sail?</h3>
-  <div class="sample harbour-view"><b>NS-204</b><span>Oslo &nbsp; → &nbsp; Gothenburg &nbsp; → &nbsp; Aarhus</span></div>
-  <p>Compare first come, first served with an optimised manifest. Withdraw a loading permit and see who gets displaced. Recover a lost reply without double counting.</p>
-  <div class="actions"><a class="button" href="port-call/">Run Port Call ↗</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/port-call/dispatch.mjs">Planning code</a></div>
-  <small>Local simulation · Synthetic shipments</small>
- </article>
+<section id="demos" class="wrap" aria-labelledby="demos-title">
+ <p class="eyebrow">Hands-on engineering</p>
+ <h2 id="demos-title">Three decisions you can test.</h2>
+ <div class="demo-grid">
+  <article class="trial" aria-labelledby="studio-title">
+   <p class="eyebrow" id="studio-title">01 &nbsp; / &nbsp; Timbre Studio</p>
+   <h3>Two records agree.<br>Both are wrong.</h3>
+   <div class="sample studio-bars">
+    <div><span>Agreement</span><i></i><b>540 kr</b></div>
+    <div><span>Register</span><i></i><b>330 kr</b></div>
+    <div><span>Invoice</span><i></i><b>330 kr</b></div>
+   </div>
+   <p>Compare two AI drafts of a Norwegian booking request. Approve a room, recover a lost confirmation and check the invoice against the price the musician accepted.</p>
+   <a class="button" href="workspace/#/demo">Run Studio <span aria-hidden="true">↗</span></a>
+   <div class="trial-links"><a href="studio-ai/">Spring AI console</a><a href="timbre/">System design</a></div>
+  </article>
+  <article class="trial ship" aria-labelledby="port-title">
+   <p class="eyebrow" id="port-title">02 &nbsp; / &nbsp; Port Call</p>
+   <h3>Six shipments.<br>Which ones sail?</h3>
+   <div class="sample harbour-view"><b>NS-204</b><span>Oslo → Gothenburg → Aarhus</span></div>
+   <p>Fill the ship or serve more customers? Compare two cargo plans, withdraw a loading permit and see who loses a place. Retry a booking without counting it twice.</p>
+   <a class="button" href="port-call/">Run Port Call <span aria-hidden="true">↗</span></a>
+   <div class="trial-links"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/port-call/dispatch.mjs">Planning code</a></div>
+  </article>
+  <article class="trial clearing" aria-labelledby="banking-title">
+   <p class="eyebrow" id="banking-title">03 &nbsp; / &nbsp; Clearing Desk</p>
+   <h3>The totals match.<br>Clear the batch?</h3>
+   <div class="sample ledger">
+    <div>Statement <b>NOK 12,480</b></div>
+    <div>Ledger <b>NOK 12,480</b></div>
+    <div>Differences <b>+300 &nbsp; −300</b></div>
+   </div>
+   <p>In this fictional banking exercise, one entry is NOK 300 too high and another is NOK 300 too low. Investigate the hold, try the corrected batch and download the decision for an independent Python check.</p>
+   <a class="button" href="banking/">Run Clearing Desk <span aria-hidden="true">↗</span></a>
+   <div class="trial-links"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/banking">Source and Python checker</a></div>
+  </article>
  </div>
 </section>
 <section id="work" class="wrap section experience-section">
@@ -115,26 +129,7 @@
 </section>
 
 <section class="wrap section writing"><div class="section-heading"><div><p class="eyebrow">Engineering blog</p><h2>Field notes.</h2></div><p>How do you know an agent remembered the right decision? I use small experiments to test what can go wrong between a request and a release.</p></div>{{ARTICLES}}</section>
-<section class="proof-band" id="sound">
- <div class="wrap story">
-  <div><p class="eyebrow">Music &amp; contemplative practice</p>
-   <h2>The Arc of Remembering.</h2>
-   <p>I begin with a low note and wait. I listen for the moment the sound is almost gone. That space is part of the music.</p>
-   <p>D Kurd brings me back to the body. B Celtic holds a gentle pulse, like a mantra. The Moon in D major opens into joy. Then I leave room for silence.</p>
-   <button type="button" id="journey" class="button" aria-pressed="false">Play the full arc</button>
-   <p id="movement" aria-live="polite">Choose a single movement or listen to all three.</p>
-   <p class="synthesis">Tap the instrument to play along.</p>
-   <div role="group" aria-label="Choose a tuning" class="tunings">
-    <button type="button" data-tuning="kurd" aria-pressed="true">D Kurd</button>
-    <button type="button" data-tuning="celtic" aria-pressed="false">B Celtic minor</button>
-    <button type="button" data-tuning="major" aria-pressed="false">D major</button>
-   </div>
-   <p id="phrase" aria-live="polite">D Kurd · Grounding</p>
-   <p class="synthesis">Original pieces for this browser instrument, synthesised at A440. Headphones bring out the low notes.</p><span id="audio-error" role="status"></span>
-  </div>
-  {{SOUND}}
- </div>
-</section>
+{{ARC}}
 <section class="wrap contact section">
  <p class="eyebrow">Work with me</p>
  <h2>What are your customers trying to do?</h2>
