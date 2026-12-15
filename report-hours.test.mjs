@@ -1,4 +1,6 @@
 import {test} from 'node:test';
+import {architecture} from './ai-engineering/app.mjs';
+import {defaults,simulate} from './ai-engineering/decision.mjs';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
@@ -41,6 +43,10 @@ test('a partial extract cannot authorise a resend or certify a total',()=>{
   assert.equal(reconcile(batch).status,'incomplete');
   assert.throws(()=>replay(batch,{approved:true,key:'S6:v1',room:'Cedar'}));
   assert.throws(()=>reconcile({...batch,complete:'yes'}));
+  const {complete,...unconfirmed}=studioBatch('missing');
+  assert.equal(reconcile(unconfirmed).status,'incomplete');
+  assert.throws(()=>replay(unconfirmed,{approved:true,key:'S6:v1',room:'Cedar'}));
+  assert.ok(query(unconfirmed).every(row=>row.verified===null));
   assert.throws(()=>investigate('partial',1));
   assert.throws(()=>investigate('swapped',1));
 });
@@ -78,8 +84,6 @@ test('placeholder build values cannot establish approval or deployment identity'
     assert.equal(assessRelease({...reference,reviewed:id,proposed:id,observed:id}).outcome,'Hold release');
 });
 
-import {architecture} from './ai-engineering/app.mjs';
-import {defaults,simulate} from './ai-engineering/decision.mjs';
 
 test('each architecture decision opens its own working counterexample',()=>{
   const failAt={context:'Source authority', agents:'Tool scope', tools:'Tool scope',

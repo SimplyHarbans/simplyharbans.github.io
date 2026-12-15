@@ -314,6 +314,10 @@ async function guidedJourney(page, site, result, errors, evidence) {
   for(const [name,status] of [['partial','incomplete'],['late','wait'],['conflict','review'],['clean','clear']]){
     await page.selectOption('#delivery-scenario',name);
     assert.equal(await audit.getAttribute('data-status'),status);
+    if (name==='partial') {
+      assert.match(await stats.textContent(),/Incomplete extract/);
+      assert.equal(await page.locator('#booking-check [data-state=unknown]').count(),6);
+    }
     assert.ok(await retry.isHidden());
     await noOverflow(page,width);
   }

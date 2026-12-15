@@ -4,7 +4,7 @@ import {investigate, reconcile, replay} from './ai-engineering/integration.mjs';
 
 const booking = {id:'A', room:'Cedar', version:3, ageMinutes:5};
 const ack = {id:'A', room:'Cedar', version:3};
-const missing = {bookings:[booking], receipts:[], calendar:[]};
+const missing = {complete:true, bookings:[booking], receipts:[], calendar:[]};
 const clean = {...missing, receipts:[ack], calendar:[ack]};
 const approval = {approved:true, key:'A:v3', room:'Cedar'};
 
@@ -92,13 +92,13 @@ test('order of source, receipts and read-back cannot change a verdict', () => {
   const calendar = [ack,{...ack,id:'B'}];
   for (const extra of [ack,{...ack,version:2}]) {
     const receipts = [...calendar,extra];
-    const want = reconcile({bookings,receipts,calendar});
+    const want = reconcile({bookings,receipts,calendar,complete:true});
     assert.equal(want.status, extra === ack ? 'clear' : 'review');
     assert.equal(want.duplicates, extra === ack ? 1 : 0);
     for (const source of permutations(bookings))
     for (const target of permutations(calendar))
     for (const replies of permutations(receipts))
-      assert.deepEqual(reconcile({bookings:source,calendar:target,receipts:replies}),want);
+      assert.deepEqual(reconcile({bookings:source,calendar:target,receipts:replies,complete:true}),want);
   }
 });
 

@@ -1,4 +1,4 @@
-// One fictional STUDIO calendar and one complete batch of confirmed bookings.
+// One fictional studio calendar. Require explicit coverage before acting.
 // Each receipt acknowledges one delivery. A separate calendar read verifies its effect.
 const keyOf = ({id, version}) => id + ':v' + version;
 const same = (a, b) => a.id === b.id && a.version === b.version && a.room === b.room;
@@ -19,7 +19,7 @@ function group(records) {
   return groups;
 }
 
-export function reconcile({bookings, receipts, calendar, graceMinutes = 5, complete = true}) {
+export function reconcile({bookings, receipts, calendar, graceMinutes = 5, complete = false}) {
   const source = group(bookings), acks = group(receipts), entries = group(calendar);
   if (typeof complete !== 'boolean' || !source.size || source.size !== bookings.length || !minutes(graceMinutes) ||
       bookings.some(b => !minutes(b.ageMinutes))) throw new Error('Invalid booking batch');

@@ -17,7 +17,7 @@ The six rehearsals each last one hour. The faulty report counts acknowledgements
 | [S5 and S6 swap rooms](https://simplyharbans.github.io/ai-engineering/?delivery=swapped#room-hours) | 6 | 6 | Hold despite matching totals in both rooms. |
 | [Incomplete extract](https://simplyharbans.github.io/ai-engineering/?delivery=partial#integration) | 5 | 5 | Refresh the extract before any retry. |
 
-The URL reconstructs a fictional snapshot. The browser runs JavaScript. The Node tests load the same inputs into in-memory SQLite, execute a separate query and compare both implementations against fixed expectations. The test covers one studio, one day, one-hour slots and a unique source ID per booking. A live service would also need a trustworthy completeness signal, durable operation records and transactional writes.
+The URL reconstructs a fictional snapshot. The browser runs JavaScript. The Node tests load the same inputs into in-memory SQLite, execute a separate query and compare both implementations against fixed expectations. The test covers one studio, one day, one-hour slots and a unique source ID per booking. The matcher requires `complete: true` before approving a retry or publishing a report. In a live service I would verify that flag against source checkpoints and store the operation ID in the same transaction as the calendar change.
 
 ## Can a planner promise the second unit?
 

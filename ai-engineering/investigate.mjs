@@ -1,4 +1,4 @@
-import {investigate} from './integration.mjs?v=2';
+import {investigate} from './integration.mjs?v=3';
 
 const get = id => document.getElementById(id);
 const scenario = get('delivery-scenario');
@@ -99,7 +99,9 @@ function render(changed = true) {
       'The calendar recognises the same booking and version (' + result.key + ') on every retry.'] :
       ['All six bookings verified', 'Each confirmation has one receipt and one matching calendar entry.', 'No recovery is needed.']
   }[status];
-  get('match-count').textContent = matched + ' of ' + expected + ' matched · ' + receipts + ' receipts · ' + entries + ' entries';
+  get('match-count').textContent = status === 'incomplete'
+    ? 'Incomplete extract · ' + entries + ' visible entries · ' + expected + ' bookings'
+    : matched + ' of ' + expected + ' matched · ' + receipts + ' receipts · ' + entries + ' entries';
   get('integration-verdict').textContent = copy[0];
   get('integration-why').textContent = copy[1];
   get('integration-next').textContent = copy[2];
