@@ -8,37 +8,39 @@
 <link rel="icon" href="../assets/branding/mandala.png?v=royal1" type="image/png">
 <link rel="stylesheet" href="../assets/branding/brand.css?v=7">
 <link rel="stylesheet" href="../main.css?v=18d44e2988">
-<link rel="stylesheet" href="study.css?v=1b31027684">
+<link rel="stylesheet" href="study.css?v=dc0f7202b7">
+<script type="module" src="cases.mjs"></script>
 </head>
 <body>
 <header class="wrap">
   <a class="home" href="../"><img class="brand-mark" alt="" src="../assets/branding/mandala.png?v=royal1" width="128" height="128"><span>Harbans Grewal</span></a>
-  <a href="../#timbre">← Timbre</a>
+  <a href="../timbre/">← Timbre</a>
 </header>
 <main class="wrap">
   <div class="intro">
     <div><p class="over">Timbre / Release review</p><h1>Would you release <em>this change?</em></h1></div>
-    <p>A band approved Birch at NOK 330. When the room became unavailable, they approved Cedar at NOK 540. Can a matching invoice still charge the wrong price?</p>
+    <p>A band switched from Birch at NOK 330 to Cedar at NOK 540. Would your billing checks catch both a small overcharge and an old price copied into both records?</p>
   </div>
   <fieldset>
-    <legend class="small">Compare three recorded runs · Synthetic data</legend>
-    <input type="radio" id="original" name="case" aria-controls="original-panel"><label for="original">Original</label>
-<input type="radio" id="penny" name="case" aria-controls="penny-panel"><label for="penny">Invoice +1 øre</label>
-<input type="radio" id="stale" name="case" aria-controls="stale-panel" checked><label for="stale">Both at 330</label>
+    <legend class="small">Compare three runs · Fictional prices</legend>
+    <input type="radio" id="original" name="case" value="original" aria-controls="original-panel"><label for="original">Agreed price</label>
+<input type="radio" id="penny" name="case" value="invoice" aria-controls="penny-panel"><label for="penny">Invoice +NOK 0.01</label>
+<input type="radio" id="stale" name="case" value="stale" aria-controls="stale-panel" checked><label for="stale">Old price</label>
 
-  <section id="original-panel" aria-label="Original">
+  <section id="original-panel" aria-label="Agreed price">
     <div class="evidence">
       <div>
         <p class="over">R-101 · Cedar · 10:00 · NOK</p>
         <dl><div><dt>Approved</dt><dd class="">540.00</dd></div><div><dt>Booking</dt><dd class="">540.00</dd></div><div><dt>Invoice</dt><dd class="">540.00</dd></div></dl>
         <div class="result">
           <div><p class="small">TypeScript · Reconciliation</p>
-            <h2>Matched</h2><p>The booking and invoice agree on the customer, currency and amount.</p></div>
+            <h2>Matched</h2><p>The booking and invoice agree on the customer, currency and amount. This check cannot tell which price the band accepted.</p></div>
           <div><p class="small">Python · Acceptance</p>
             <h2>Passed</h2><p>All six checks pass, including the Cedar booking and its invoice.</p></div>
         </div>
       </div>
-      <aside><p class="over">My decision</p><h2>Advance to review</h2><p>Both checks pass for this synthetic case. I would take it to release review with the other scenarios.</p></aside>
+      <aside><p class="over">My decision</p><h2>Advance to review</h2><p>Both records match the NOK 540 approval. I would include this passing case alongside the two failure cases in the release review.</p>
+        <a href="../engineering/?booking=agreed&amp;invoice=agreed#microfrontends">Change these prices →</a></aside>
     </div>
     <details><summary>Inspect both recorded outputs</summary><div class="logs"><div><p>reconcile.ts · exit 0</p><pre tabindex="0">{
   "status": "matched",
@@ -86,19 +88,20 @@
   }
 }</pre></div></div></details>
   </section>
-  <section id="penny-panel" aria-label="Invoice +1 øre">
+  <section id="penny-panel" aria-label="Invoice +NOK 0.01">
     <div class="evidence">
       <div>
         <p class="over">R-101 · Cedar · 10:00 · NOK</p>
         <dl><div><dt>Approved</dt><dd class="">540.00</dd></div><div><dt>Booking</dt><dd class="">540.00</dd></div><div><dt>Invoice</dt><dd class="off">540.01</dd></div></dl>
         <div class="result">
           <div><p class="small">TypeScript · Reconciliation</p>
-            <h2>Review</h2><p>The invoice differs from the booking. The checker flags amount_mismatch.</p></div>
+            <h2>Review</h2><p>The invoice is NOK 540.01. The booking is NOK 540.00. The two amounts disagree.</p></div>
           <div><p class="small">Python · Acceptance</p>
-            <h2>Failed</h2><p>Billing fails. The invoice should match the 54,000 øre booking.</p></div>
+            <h2>Failed</h2><p>The booking is correct. The invoice shows NOK 540.01 instead of the approved NOK 540.00.</p></div>
         </div>
       </div>
-      <aside><p class="over">My decision</p><h2>Hold the invoice</h2><p>The invoice exceeds the booking by one øre. I would correct the export and rerun both checks before billing.</p></aside>
+      <aside><p class="over">My decision</p><h2>Hold the invoice</h2><p>The invoice is NOK 0.01 too high. I would correct the export and rerun both checks before billing.</p>
+        <a href="../engineering/?booking=agreed&amp;invoice=extra#microfrontends">Change these prices →</a></aside>
     </div>
     <details><summary>Inspect both recorded outputs</summary><div class="logs"><div><p>reconcile.ts · exit 1</p><pre tabindex="0">{
   "status": "review",
@@ -154,19 +157,20 @@
   }
 }</pre></div></div></details>
   </section>
-  <section id="stale-panel" aria-label="Both at 330">
+  <section id="stale-panel" aria-label="Old price">
     <div class="evidence">
       <div>
         <p class="over">R-101 · Cedar · 10:00 · NOK</p>
         <dl><div><dt>Approved</dt><dd class="">540.00</dd></div><div><dt>Booking</dt><dd class="off">330.00</dd></div><div><dt>Invoice</dt><dd class="off">330.00</dd></div></dl>
         <div class="result">
           <div><p class="small">TypeScript · Reconciliation</p>
-            <h2>Matched</h2><p>The booking and invoice agree on the customer, currency and amount.</p></div>
+            <h2>Matched</h2><p>The booking and invoice agree on the customer, currency and amount. This check cannot tell which price the band accepted.</p></div>
           <div><p class="small">Python · Acceptance</p>
-            <h2>Failed</h2><p>Booking fails. The fixture expects 54,000 øre for Cedar. Billing and recovery are blocked.</p></div>
+            <h2>Failed</h2><p>Cedar was approved at NOK 540. The booking still says NOK 330, so the billing and recovery checks cannot run.</p></div>
         </div>
       </div>
-      <aside><p class="over">My decision</p><h2>Hold the release</h2><p>The two records agree on Birch’s old price. That would undercharge the band by NOK 210. I would trace how the booking picked up the old price and add this case to the regression suite.</p></aside>
+      <aside><p class="over">My decision</p><h2>Hold the release</h2><p>Both records use Birch’s price. That would undercharge the band by NOK 210. I would trace where the old price was copied and add a regression test.</p>
+        <a href="../engineering/?booking=old&amp;invoice=old#microfrontends">Change these prices →</a></aside>
     </div>
     <details><summary>Inspect both recorded outputs</summary><div class="logs"><div><p>reconcile.ts · exit 0</p><pre tabindex="0">{
   "status": "matched",
@@ -225,11 +229,11 @@
   <div class="method">
     <h2>Reproduce the result</h2>
     <div><p>Each run starts with the same sample. Only the booking or invoice amount changes. The approval history and event log stay intact. The Python check uses the expected prices for this specific scenario.</p>
-    <p>Download and extract <a href="../Timbre.zip?v=aaaf91c202" download>Timbre.zip</a>. Save <a href="record.py" download>record.py</a> beside the extracted Timbre folder. With Python 3.11+ and Node 24, run the command below to generate the comparison. Save <a href="study.css?v=1b31027684" download>study.css</a> alongside it for styling.</p>
+    <p>Download and extract <a href="../Timbre.zip?v=aaaf91c202" download>Timbre.zip</a>. Save <a href="record.py" download>record.py</a> beside the extracted Timbre folder. With Python 3.11+ and Node 24, run the command below to generate the comparison. Keep <a href="study.css?v=dc0f7202b7" download>study.css</a> and <a href="cases.mjs" download>cases.mjs</a> alongside it for the layout and shareable scenarios.</p>
     <code>python3 record.py Timbre</code>
     <p class="versions">Acceptance · 623b252c4656<br>Invoice review · 7308b26bb112</p></div>
   </div>
 </main>
-<footer class="wrap"><a href="../#timbre">Try the booking desk</a><a href="../#work">Enterprise work</a></footer>
+<footer class="wrap"><a href="../workspace/#/demo">Try the booking desk</a><a href="../#work">Enterprise work</a></footer>
 </body>
 </html>

@@ -41,6 +41,11 @@ class InvoicePanel {
     inject(DestroyRef).onDestroy(() => this.bridge?.close());
   }
 
+  amountDifference(invoice: number, booking: number) {
+    const delta = invoice - booking;
+    return `The invoice is ${nok(Math.abs(delta))} ${delta > 0 ? 'above' : 'below'} the booking amount.`;
+  }
+
   selectDirect(id: string, source: HTMLButtonElement) {
     const moveFocus = document.activeElement === source;
     if (!this.select(id)) return;

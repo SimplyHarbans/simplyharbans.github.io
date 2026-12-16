@@ -1,4 +1,4 @@
-// Compare edits in integer øre, just as the saved agreement is compared.
+// Compare edits in integer hundredths of a Norwegian krone, just as the saved agreement is compared.
 // Empty inputs are incomplete, even when the previous amount was zero.
 function amountOre(value) {
   if (typeof value !== 'string') return null;

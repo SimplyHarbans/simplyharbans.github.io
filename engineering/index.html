@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://simplyharbans.github.io/engineering/">
 <meta property="og:url" content="https://simplyharbans.github.io/engineering/">
 <meta property="og:title" content="Engineering studies · Harbans Singh Grewal">
-<meta property="og:description" content="Explore earlier Timbre Studio experiments in booking recovery, invoice checks and classifying customer messages.">
+<meta property="og:description" content="Find a NOK 210 undercharge that two matching records hide, or test when an AI assistant should involve staff.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://simplyharbans.github.io/assets/branding/harbans-grewal.jpg">
 <meta property="og:image:alt" content="Harbans Singh Grewal">
@@ -22,8 +22,9 @@
 <script src="portfolio.js?v=b0827a419b" defer></script>
 <script type="module" src="catalog.mjs?v=bdfe087687"></script>
 <script src="handpan.js?v=11" type="module"></script>
-<script type="module" src="studio.mjs?v=c2ebf322ac"></script>
-<link rel="stylesheet" href="engineering/archive.css?v=12">
+<script type="module" src="studio.mjs?v=27a9de72b2"></script>
+<script type="module" src="engineering/invoice-review.mjs"></script>
+<link rel="stylesheet" href="engineering/archive.css?v=13">
 </head>
 <body>
 <a href="engineering/#main" class="skip">Skip to main content</a>
@@ -38,7 +39,7 @@
     <div class="bio">
       <p class="over">Harbans Singh Grewal · Archive</p>
       <h1 id="name">Engineering<br> studies</h1>
-      <p class="intro">When does a customer message need a person? <a href="engineering/#routing-cost">Test the cost of a missed handoff</a> or <a href="engineering/#microfrontends">change a recorded invoice by one øre</a>. The current Studio demo follows a booking from request to sign-off.</p>
+      <p class="intro">A booking and its invoice agree. The studio would still lose NOK&nbsp;210. <a href="engineering/#microfrontends">Find the billing error</a> or <a href="engineering/#routing-cost">test when an AI assistant should involve staff</a>.</p>
       <div class="cta"><a class="primary" href="./">Portfolio</a><a href="workspace/#/demo">Try Studio</a><a href="ai-engineering/">AI engineering</a></div>
     </div>
     <figure class="art" aria-label="Interactive steel instrument">
@@ -65,7 +66,7 @@
         </div>
         <div>
           <p class="small">Technical Lead &amp; Solutions Architect · Equipment management</p>
-          <p class="lead">I lead design and delivery of the Equipment Management System (EMS). I work with planners on bookings, equipment availability and voyage schedules. <a href="work/wallenius-wilhelmsen/">Read the case ↗</a></p>
+          <p class="lead">I lead architecture and delivery for the Equipment Management System (EMS). I authorised four changes across two production hotfixes. I checked that both voyages survived a schedule update and that planners saw the corrected inventory count. <a href="work/wallenius-wilhelmsen/">Read the case ↗</a></p>
         </div>
       </div>
       <div class="work-body judgement">
@@ -182,7 +183,7 @@
       <p class="pilot-links"><a href="desk/">Earlier guest desk</a> <a href="desk/#field">Pilot brief</a> <a href="desk/staff/">Watch the staff recording</a> <a href="desk/#ai">Compare two local models</a> <a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake">Set up the Spring AI app</a></p></div>
       <a class="primary" href="workspace/#/demo">Try the booking demo</a>
     </div>
-<details class="lab-archive"><summary>Explore the earlier desk, recorded shift and policy exercises</summary>
+<details class="lab-archive"><summary>Try the booking, billing and policy exercises</summary>
 <div class="console">
 <div class="steps" role="group" aria-label="Choose an experiment">
 <button data-section="booking" aria-pressed="true">Desk</button><button data-section="report" aria-pressed="false">Pilot report</button><button data-section="policy" aria-pressed="false">Policy</button><button data-section="language" aria-pressed="false">Language</button>
@@ -216,7 +217,7 @@
 <h3 id="verdict">Checking records…</h3>
 <p id="totals"></p><p class="refs" id="issues"></p></div>
 <label for="fault">Change a copy of the first invoice</label>
-<select id="fault" disabled><option value="">Use original invoices</option><option value="duplicate">Add a duplicate</option><option value="amount">Increase by one øre</option><option value="missing">Remove the invoice</option></select>
+<select id="fault" disabled><option value="">Use original invoices</option><option value="duplicate">Add a duplicate</option><option value="amount">Add NOK 0.01</option><option value="missing">Remove the invoice</option></select>
 <div class="actions"><button id="undo" class="secondary">Restore invoices</button><a href="pilot-report.json" download>Save recorded example</a></div>
 <hr>
 <h4>Inspect your own run</h4>
@@ -246,15 +247,30 @@
 <p class="disclaimer">The desk saves fictional bookings on this device until reset. The pilot report comes from a separate Python service run. Files you open stay in this tab. No real reservations, payments or live AI calls.</p>
 </div>
 </details>
-    <div class="pilot-run" id="microfrontends">
-      <div><p class="over">React 19 + Angular 21 <span class="sep">/</span> Microfrontends</p><h3>Compare a recorded shift</h3>
-      <p>The guest desk can open a read-only copy of your booking in both panels. To try a separate recorded shift, select Cedar in React and check its invoice in Angular. Add one øre to the sample invoice and compare the results.</p></div>
-      <a href="studio-workspace/" class="primary">Open the comparison <span aria-hidden="true">→</span></a>
-    </div>
+    <section id="microfrontends" class="pilot-run invoice-study" aria-labelledby="invoice-title">
+      <div>
+        <p class="over">Invoice review <span class="sep">/</span> Fictional booking R-101</p>
+        <h3 id="invoice-title">Can two matching prices be wrong?</h3>
+        <p>The band switched from Birch at NOK 330 to Cedar at NOK 540. What happens if the booking or the invoice keeps the old price?</p>
+        <p class="review-method">I compare the records with each other and with the band’s last approval. <a href="decision-study/" id="review-evidence">Compare the Python and TypeScript results</a>.</p>
+      </div>
+      <div class="invoice-check" id="invoice-check" hidden>
+        <div class="review-row">Approved price <strong id="quote-value"></strong></div>
+        <div class="review-row"><label for="booking-value">Booking</label><select id="booking-value"></select></div>
+        <div class="review-row"><label for="invoice-value">Invoice</label><select id="invoice-value"></select></div>
+        <div class="review-result" role="status" aria-atomic="true">
+          <strong id="check-verdict"></strong>
+          <span id="check-detail"></span>
+        </div>
+        <button type="button" id="correct-prices">Use approved price for both</button>
+      </div>
+      <noscript>JavaScript is required to edit the sample amounts.</noscript>
+    </section>
     <div class="pilot-run">
-      <div><p class="over">Release review <span class="sep">/</span> Python + TypeScript</p><h3>Which price did the band approve?</h3>
-      <p>Two checks reach different conclusions on the same booking. Compare the three recorded runs and decide whether to release a change that could cost the studio NOK 210.</p></div>
-      <a href="decision-study/" class="primary">Review the evidence <span aria-hidden="true">→</span></a>
+      <div><p class="over">React 19 + Angular 21 <span class="sep">/</span> Microfrontends</p><h3>Trace a booking from React to Angular</h3>
+      <p>Choose Cedar at 10:00, then <strong>Add NOK 0.01</strong> to the invoice. Angular flags NOK&nbsp;540.01 for review while React keeps the original NOK&nbsp;540.00 booking. Select <strong>Restore original</strong> to clear the warning.</p>
+      <p class="review-method">You can also open a read-only copy of your own booking from the <a href="workspace/#/demo">Studio demo</a>.</p></div>
+      <a href="studio-workspace/" class="primary">Open React and Angular <span aria-hidden="true">→</span></a>
     </div>
     <section class="route-cost" id="routing-cost" aria-labelledby="route-title">
       <div>

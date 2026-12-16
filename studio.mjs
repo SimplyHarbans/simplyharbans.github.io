@@ -1,4 +1,5 @@
 import {desk} from './desk.mjs';
+import {nok} from './studio-workspace/source/shared/money.mjs';
 import {readReport,inspect,history} from './report.mjs';
 
 const get=id=>document.getElementById(id);
@@ -97,8 +98,11 @@ function reconcileCopy(){
     put('totals',[r.bookings+' booking'+(r.bookings===1?'':'s'),r.invoices+' invoice'+(r.invoices===1?'':'s'),
       'NOK '+(r.matched_minor/100).toFixed(2)+' matched'].join(' · '));
     const issues=new Set(r.exceptions.flatMap(row=>row.issues.map(issue=>issue.replaceAll('_',' '))));
-    put('issues',issues.size?'Check for '+[...issues].join(', ')+'.':
-      r.matched?'Each booking has one invoice for the same customer, currency and amount.':'No bookings or invoices appear in this export.');
+    const original = active.invoices[0];
+    const change = fault.value==='amount' && original.currency==='NOK'
+      ? 'Invoice copy changed from '+nok(original.amount_minor)+' to '+nok(original.amount_minor+1)+'. ' : '';
+    put('issues',change+(issues.size?'Check for '+[...issues].join(', ')+'.':
+      r.matched?'Each booking has one invoice for the same customer, currency and amount.':'No bookings or invoices appear in this export.'));
   }catch{
     get('billbox').dataset.status='review';put('verdict','Invalid amount');
     put('totals','Restore the original invoices.');put('issues','');

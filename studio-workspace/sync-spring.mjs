@@ -29,6 +29,8 @@ for(const path of files){
   if(path==='index.html'){
    html=html.replace('href="../">Back to portfolio','href="../workspace/">Back to studio workspace')
     .replace('href="../desk/">Return to the desk','href="../workspace/">Return to staff workspace')
+    .replace(/\s*<link\b[^>]*href="\.\.\/assets\/branding\/[^"]+"[^>]*>/g,'')
+    .replace(/<img\b[^>]*src="\.\.\/assets\/branding\/[^"]+"[^>]*>/g,'')
     .replace(/\s*<p class="release-case">[\s\S]*?<\/p>/,'');
   }
   bytes=Buffer.from(html);

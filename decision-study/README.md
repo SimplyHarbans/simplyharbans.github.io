@@ -8,7 +8,7 @@ Run the three scenarios from the repository root with Python 3.11+ and Node 24.
 python3 -B -m unittest discover -s decision-study -v
 ```
 
-The tests verify the SHA-256 digest of [Timbre.zip](../Timbre.zip), extract only the source manifest and the five inputs listed in [record.py](./record.py) to a temporary directory, and verify their Git blob hashes. They run both checkers on the original booking, an invoice one øre too high and two records that still show the original price. The rendered page must match the checked-in HTML exactly. No network access is needed.
+The tests verify the SHA-256 digest of [Timbre.zip](../Timbre.zip), extract only the source manifest and the five inputs listed in [record.py](./record.py) to a temporary directory, and verify their Git blob hashes. They run both checkers on the original booking, an invoice NOK 0.01 too high and two records that still show the original price. The rendered page must match the checked-in HTML exactly. No network access is needed.
 
 To use an existing trusted extraction, pass the directory containing `SOURCES.json`.
 

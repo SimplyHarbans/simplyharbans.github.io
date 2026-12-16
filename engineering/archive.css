@@ -24,3 +24,30 @@ em { font-style:normal }
 
 .hero .archive-tunings button[aria-pressed=false]{color:#132f40}
 .hero .art figcaption{color:#475e69}
+
+/* Keep the editable records and the decision together at phone widths. */
+.invoice-study { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(19rem,.9fr); gap:24px 7% }
+.invoice-study h3 { max-width:23ch; text-wrap:balance }
+.review-method { margin-top:16px }
+.review-method a { color:#b1e6dd }
+.invoice-check { padding:clamp(17px,3vw,32px); background:#1b2b3a; border:1px solid #405563; border-radius:14px; min-width:0 }
+.review-row { display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:16px; line-height:1.4; font-weight:480 }
+.review-row:first-child { padding-bottom:14px; border-bottom:1px solid #485d6a; font-variant-numeric:tabular-nums }
+.review-row + .review-row { margin-top:15px }
+.review-row label { font:inherit; margin:0 }
+.invoice-check select { width:auto; min-height:44px; padding:8px; color:#132f40; background:#f8faf8; font-variant-numeric:tabular-nums }
+.review-result { display:grid; gap:5px; margin-top:18px; padding:15px 0 8px; border-top:1px solid #485d6a; font-size:16px; line-height:1.5; color:#e2ebee }
+.review-result strong { font-size:20px; color:#f5d6b2 }
+[data-state=verified] .review-result strong { color:#ade7d8 }
+.invoice-check button { min-height:44px; padding:6px 0; font-size:15px; color:#b1e6dd; text-decoration:underline; text-underline-offset:5px }
+.invoice-check button:hover { color:white }
+@media(max-width:820px) {
+  .invoice-study { grid-template-columns:minmax(0,1fr); gap:18px }
+  .invoice-study>div:first-child { display:contents }
+  .invoice-study h3,.invoice-study .review-method { margin:0 }
+  .invoice-study .review-method { order:1 }
+}
+@media(max-width:370px) {
+  .invoice-check label,.review-row { font-size:14px }
+  .invoice-check select { padding-inline:4px }
+}

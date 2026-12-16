@@ -28,7 +28,7 @@
       <div role="status" aria-atomic="true" class="state" [class.success]="selected.matched" [class.warn]="!selected.matched">
         <h2 #comparison class="result-heading" tabindex="-1">{{ selected.matched ? 'Matched · ' + nok(selected.booking.amount_minor) : 'Needs review · NOK 0.00 matched' }}</h2>
         <p>{{ selected.matched ? 'Booking ID, customer, currency and amount agree.' :
-          selected.issues.includes('amount_mismatch') ? 'The invoice amount differs from the recorded booking amount.' :
+          selected.invoice && selected.issues.includes('amount_mismatch') ? amountDifference(selected.invoice.amount_minor, selected.booking.amount_minor) :
           'Check the booking and invoice identifiers and their amounts.' }}</p>
       </div>
       <p class="note">{{ selected.booking.room }} · {{ selected.booking.slot }} · {{ selected.booking.request_id }}
@@ -38,16 +38,16 @@
         <section aria-label="Recorded booking">
           <h2>Booking</h2>
           <dl>
+            <div><dt>Amount</dt><dd>{{ nok(selected.booking.amount_minor) }}</dd></div>
             <div><dt>Customer</dt><dd>{{ selected.booking.customer_id }}</dd></div>
-            <div><dt>Recorded amount</dt><dd>{{ nok(selected.booking.amount_minor) }}</dd></div>
           </dl>
         </section>
         <section aria-label="Compared invoice">
           <h2>Invoice</h2>
           @if (selected.invoice; as invoice) {
             <dl>
-              <div><dt>ID · Customer</dt><dd>{{ invoice.invoice_id }} · {{ invoice.customer_id }}</dd></div>
               <div><dt>Amount</dt><dd>{{ nok(invoice.amount_minor) }}</dd></div>
+              <div><dt>ID · Customer</dt><dd>{{ invoice.invoice_id }} · {{ invoice.customer_id }}</dd></div>
             </dl>
           } @else {
             <p class="note">No single invoice to compare.</p>
@@ -57,10 +57,13 @@
       <p class="note">Booking ID <code>{{ selected.booking.booking_id }}</code></p>
       <div class="tools">
         <button type="button" [disabled]="!selected.eligible" [attr.aria-pressed]="simulated()"
-          (click)="simulated.set(true)">Add 1 øre</button>
+          (click)="simulated.set(true)">Add NOK 0.01</button>
         <button type="button" class="outline" (click)="simulated.set(false)">Restore original</button>
       </div>
-      <p class="note">The simulation changes a copy. A match shows agreement in this export. Customer approval requires separate evidence.</p>
+      @if (!staffViewer && simulated() && selected.issues.includes('amount_mismatch')) {
+        <p class="note"><a href="../../decision-study/?case=invoice" target="_top">See why the billing check failed</a></p>
+      }
+      <p class="note">Only the invoice copy changes. A match means the records agree. Check the customer’s approved price separately.</p>
     } @else {
       <p class="prompt" role="status">Choose a booking in React, or use a recorded booking here.</p>
       <div class="choices" role="group" aria-label="Record to reconcile">

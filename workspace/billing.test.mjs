@@ -28,7 +28,7 @@ test('each held amount shows its direction relative to the agreement', () => {
   ]);
 });
 
-test('only decimal amounts in whole øre can satisfy a comparison', () => {
+test('NOK amounts accept at most two decimal places and reject scientific notation', () => {
   const saved = {registerOre:54000, invoiceOre:54000};
   for (const value of ['540.0000000001', '540.000', '54e1', '0x21c', undefined]) {
     const fields = {register:'540', invoice:value};

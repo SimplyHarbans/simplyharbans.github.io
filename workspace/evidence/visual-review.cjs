@@ -16,7 +16,7 @@ const paths = git('ls-files').split('\n')
   .map(p => '/' + p.slice(0, -'index.html'.length));
 paths.push('/404.html');
 const featured = new Set(['/', '/404.html', '/blog/', '/ai-engineering/', '/work/wallenius-wilhelmsen/',
-  '/studio-ai/', '/timbre/', '/workspace/', '/work/storebrand-spp/', '/banking/', '/port-call/', '/cv/']);
+  '/engineering/', '/decision-study/', '/studio-workspace/', '/studio-ai/', '/timbre/', '/workspace/', '/work/storebrand-spp/', '/banking/', '/port-call/', '/cv/']);
 
 test('Published pages render without broken resources or horizontal page overflow', async t => {
   const site = await startLocalSite(root);

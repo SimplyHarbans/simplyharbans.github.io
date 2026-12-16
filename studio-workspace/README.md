@@ -10,17 +10,17 @@ Open a confirmed case in the [studio workspace](../workspace/) to compare its ac
 
 The workspace appends a `#handoff=` URL fragment containing unpadded base64url UTF-8 JSON. The `?desk=1` marker keeps a truncated link from opening the recorded example. Each panel reads and validates the same fragment independently. Invalid snapshots display an error. The shell, React and Angular comparisons are read-only.
 
-### Current workspace contract: version 2
+### Current workspace contract (version 2)
 
-`timbre.handoff.v2` carries exactly ten fields: schema, bookingId, invoiceId, room, date, start, durationMinutes, approvedOre, recordedOre and invoiceOre. It supports Alder, Birch and Cedar; real ISO calendar dates; half-hour starts from 08:00; and 60, 90, 120 or 180 minutes, finishing by 23:00. The expected quote is checked against that room’s hourly rate and the requested duration. Identifiers must be paired, and reviewed amounts must be nonnegative integer øre within the finance limit.
+`timbre.handoff.v2` carries exactly ten fields (`schema`, `bookingId`, `invoiceId`, `room`, `date`, `start`, `durationMinutes`, `approvedOre`, `recordedOre` and `invoiceOre`). It supports Alder, Birch and Cedar on valid ISO calendar dates. Bookings start on the half hour from 08:00, last 60, 90, 120 or 180 minutes and finish by 23:00. The checker verifies the quote against the room’s hourly rate and duration. Identifiers must be paired. Reviewed amounts use nonnegative integers in units of NOK 0.01, up to NOK 999,999.99.
 
 Both finance amounts may instead be null when the case has just been booked. React shows the actual reservation while Angular says “Awaiting finance review”. Missing amounts are never converted to zero or declared matched. A half-complete finance pair is invalid.
 
-Both frameworks display the date, start and duration, including a 09:30/90-minute Alder booking at NOK 180. After comparison, the same booking ID can show matched records or a held price discrepancy. A corrected case needs a fresh snapshot link; old links preserve the older comparison.
+Both frameworks display the date, start and duration, including a 09:30/90-minute Alder booking at NOK 180. After comparison, the same booking ID can show matched records or a held price discrepancy. A corrected case needs a fresh snapshot link. Old links preserve the earlier comparison.
 
-### Previous recordings: version 1
+### Previous recordings (version 1)
 
-`timbre.handoff.v1` remains supported unchanged: eight fields, Birch/Cedar, the original two-hour totals and 10:00/13:00 starts. These recordings did not contain a date. Both panels state that the date is absent in a legacy snapshot rather than inventing one. The standalone recorded-shift selection continues to work without a fragment.
+`timbre.handoff.v1` still supports the original eight fields for two-hour Birch and Cedar bookings at 10:00 or 13:00. Both panels indicate that legacy snapshots omit the date. The standalone recorded-shift selection continues to work without a fragment.
 
 The two-row checker compares the register and invoice. A separate comparison checks the approved amount. The snapshot carries no customer identity. The adapter uses one fixed synthetic customer for both rows, so this case cannot establish customer ownership. A link may persist in local history and can be edited. Use only fictional data. The signed-in desk owns its saved record.
 
@@ -32,7 +32,13 @@ From the repository root, serve the static files.
 python3 -m http.server 8088 --bind 127.0.0.1
 ```
 
-Visit `http://127.0.0.1:8088/studio-workspace/`. Select **Cedar · 10:00** in React. Angular will show request **R-101**, the same booking ID and **NOK 540.00 matched**. Select **Add 1 øre** to compare the recorded NOK 540.00 booking with a copy of the invoice at NOK 540.01. The matched amount becomes NOK 0.00. **Restore original** returns the match. In React, the planning comparison flags Birch at 10:00 as occupied in the recorded report.
+Visit `http://127.0.0.1:8088/studio-workspace/` to try the recorded shift.
+
+1. Select **Cedar · 10:00** in React. Angular shows request **R-101**, the same booking ID and **Matched · NOK 540.00**.
+2. Select **Add NOK 0.01** in Angular. The invoice copy rises to NOK 540.01 while the booking stays at NOK 540.00. Angular displays **Needs review · NOK 0.00 matched**. Repeating the action leaves the copy at NOK 540.01.
+3. Select **Restore original** to match NOK 540.00 again.
+
+The planning comparison in React also flags Birch at 10:00 as occupied in the recorded report.
 
 A match checks agreement within the export. Use [Would you release this change?](../decision-study/) to compare a case where both records match at NOK 330.00 even though the Cedar offer was approved at NOK 540.00.
 
@@ -63,14 +69,16 @@ node --test studio-workspace/source/shared/*.test.mjs
 
 ## Current acceptance evidence
 
-The React 19 build (`npm run build` under `source/react`) and Angular 21 ahead-of-time build (`npm run build` under `source/angular`) both completed on 14 December 2026. Their checked-in assets are the actual independently built framework runtimes.
+The React 19 and Angular 21 builds reproduce the checked-in assets independently. The Angular build adds a short SHA-256 digest to the script URL so that changing the bundle updates the cache key.
 
-`node --test studio-workspace/source/shared/*.test.mjs` passes 13 tests. The v2 additions cover a 90-minute Alder booking, fractional-hour Birch pricing, a three-hour Cedar booking, the latest valid finish, leap-day validity, unreviewed finance, two stale agreeing amounts, malformed dates and times, wrong quote prices, partial finance, duplicate keys and truncated handoffs. Existing v1 and recorded-export tests remain unchanged and passing. These are contract and domain tests; coordinating browser acceptance is recorded separately.
+`node --test studio-workspace/source/shared/*.test.mjs` passes 13 tests. The v2 additions cover a 90-minute Alder booking, fractional-hour Birch pricing, a three-hour Cedar booking, the latest valid finish, leap-day validity, unreviewed finance, two stale agreeing amounts, malformed dates and times, wrong quote prices, partial finance, duplicate keys and truncated handoffs. The suite also covers v1 and the recorded export.
+
+With the repository’s Playwright dependency and Chromium installed, run `node --test studio-workspace/evidence/recorded-browser.cjs` to check the published panels. It tests the recorded invoice change, restoration and read-only desk snapshot.
 
 ## Packaged Spring viewer
 
 Run `node studio-workspace/sync-spring.mjs` from the portfolio repository, or provide a destination directory as its first argument. This copies only the required, independently built runtime assets to the sibling Spring application’s `static/comparison/` folder. `--check` verifies exact content and the deterministic SHA-256 manifest without rewriting files. Framework sources, lockfiles and builds remain canonical here.
 
-The staff copy changes only its runtime marker and return navigation. Its shell and two standalone applications use explicit `index.html` routes and relative assets. The server protects every asset with staff authentication; only the two child-frame routes allow framing by the same origin. Angular’s component heading style is external CSS and no base element is needed, so the application does not require inline-style or inline-script permissions. Opening a comparison does not call the public portfolio or a CDN.
+The staff copy changes the runtime marker and return navigation and omits links to the public release review. Its shell and two standalone applications use explicit `index.html` routes and relative assets. The server protects every asset with staff authentication. Only the two child-frame routes allow framing by the same origin. Angular’s component heading style is external CSS and no base element is needed, so the application does not require inline-style or inline-script permissions. Opening a comparison does not call the public portfolio or a CDN.
 
 The independent browser review completed a new 90-minute Alder case at 13:00. The actual React and Angular builds showed matching booking identifiers, 17 December 2026, 90 minutes and NOK 180 matched. This verifies a case outside the old v1 room/duration restrictions. The operator UI also passed the narrow 320px frame (305px content width with scrollbar) without horizontal overflow; filling finance inputs preserved BOOKED until Compare. No adoption or production usage is inferred from this review.

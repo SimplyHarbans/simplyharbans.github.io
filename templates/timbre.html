@@ -36,7 +36,7 @@
   <section id="customer" class="case-section">
    <h2>What happens if the room changes?</h2>
    <p>In a second example, four musicians need a room. They accept Birch at NOK 330, then another band takes the room. Cedar costs NOK 540 for the same two hours. The coordinator must record fresh approval before booking Cedar.</p>
-   <p>I tied each approval to one offer. If both billing records still show the Birch price, comparing them to each other misses the error. <a href="../decision-study/">See which check catches it</a>.</p>
+   <p>I tied each approval to one offer. If both billing records still show the Birch price, comparing them to each other misses the error. <a href="../engineering/#microfrontends">Change the two amounts independently</a> or <a href="../decision-study/?case=stale">see which check catches the error</a>.</p>
   </section>
   <section id="ai" class="case-section">
    <h2>What can the model decide?</h2>
@@ -79,7 +79,7 @@
    <div class="evidence-links">
     <p><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/bd7e4a8b67e4da1a3def1c099ec1634096564944/intake/checks/evidence/2026-12-14-server-workflow">Recorded server and restart checks</a></p>
     <p><a href="https://github.com/SimplyHarbans/timbre-acceptance/tree/3a0ddaf4552f820bcaa41f482f4176347c78068a/workspace-review">Independent acceptance rules and fixtures</a></p>
-    <p><a href="../studio-workspace/">Compare a recorded shift in React and Angular</a></p>
+    <p><a href="../studio-workspace/">Trace the Cedar booking from React to its invoice in Angular</a></p>
     <p><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/workspace/evidence/acceptance">Reproduce the passing export and the NOK 330 hold</a></p>
    </div>
    <p><a href="../ai-engineering/?events=duplicate&amp;logic=version#walkthrough">Compare booking retries with a duplicate equipment event</a></p>

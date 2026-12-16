@@ -33,7 +33,7 @@ test('both room prices, start times and exact booking IDs survive the link', () 
   }
 });
 
-test('review holds two agreeing stale rows and the one-øre discrepancy', () => {
+test('review holds two agreeing stale rows and a NOK 0.01 discrepancy', () => {
   for (const [recordedOre, invoiceOre, agree, difference] of [
     [33000,33000,true,'NOK 210.00 below quote'],
     [54000,54001,false,'NOK 0.01 above quote'],

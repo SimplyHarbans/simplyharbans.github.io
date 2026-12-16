@@ -14,12 +14,12 @@ REVIEW = "timbre-invoice-review"
 INPUTS = {ACCEPT: ("sample-pilot.json", "check_pilot.py", "src/evaluate.py", "src/batches.py"),
           REVIEW: ("reconcile.ts",)}
 CASES = {
-    "original": ("Original", "Advance to review",
-                 "Both checks pass for this synthetic case. I would take it to release review with the other scenarios."),
-    "penny": ("Invoice +1 øre", "Hold the invoice",
-              "The invoice exceeds the booking by one øre. I would correct the export and rerun both checks before billing."),
-    "stale": ("Both at 330", "Hold the release",
-              "The two records agree on Birch’s old price. That would undercharge the band by NOK 210. I would trace how the booking picked up the old price and add this case to the regression suite.")
+    "original": ("Agreed price", "Advance to review",
+                 "Both records match the NOK 540 approval. I would include this passing case alongside the two failure cases in the release review."),
+    "penny": ("Invoice +NOK 0.01", "Hold the invoice",
+              "The invoice is NOK 0.01 too high. I would correct the export and rerun both checks before billing."),
+    "stale": ("Old price", "Hold the release",
+              "Both records use Birch’s price. That would undercharge the band by NOK 210. I would trace where the old price was copied and add a regression test.")
 }
 
 
@@ -66,19 +66,28 @@ def record(root):
     return commits, rows
 
 
+# Public links identify a price scenario independently of the legacy panel IDs.
+SCENARIOS = {
+    "original": ("original", "agreed", "agreed"),
+    "penny": ("invoice", "agreed", "extra"),
+    "stale": ("stale", "old", "old"),
+}
+
+
 def panel(name, row):
     label, decision, explanation = CASES[name]
+    _, booking, bill = SCENARIOS[name]
     ts, py = [json.loads(row[key]["stdout"]) for key in ("ts", "py")]
     expected = {"original": ("matched", True, None), "penny": ("review", False, "billing"),
                 "stale": ("matched", False, "booking")}
     failure = next((key for key, check in py["checks"].items() if check["status"] == "failed"), None)
     if (ts["status"], py["passed"], failure) != expected[name]:
         raise ValueError("Checker behaviour changed. Review the decision copy.")
-    ts_message = ("The booking and invoice agree on the customer, currency and amount."
-                  if ts["matched"] else "The invoice differs from the booking. The checker flags amount_mismatch.")
+    ts_message = ("The booking and invoice agree on the customer, currency and amount. This check cannot tell which price the band accepted."
+                  if ts["matched"] else "The invoice is NOK 540.01. The booking is NOK 540.00. The two amounts disagree.")
     py_message = {"original": "All six checks pass, including the Cedar booking and its invoice.",
-                  "penny": "Billing fails. The invoice should match the 54,000 øre booking.",
-                  "stale": "Booking fails. The fixture expects 54,000 øre for Cedar. Billing and recovery are blocked."}[name]
+                  "penny": "The booking is correct. The invoice shows NOK 540.01 instead of the approved NOK 540.00.",
+                  "stale": "Cedar was approved at NOK 540. The booking still says NOK 330, so the billing and recovery checks cannot run."}[name]
     amounts = "".join(f'<div><dt>{key}</dt><dd class="{"off" if value != 54000 else ""}">{value / 100:,.2f}</dd></div>'
                       for key, value in zip(("Approved", "Booking", "Invoice"), [54000, *row["amounts"]]))
     logs = "".join(f'<div><p>{file} · exit {row[key]["exit"]}</p><pre tabindex="0">{escape(row[key]["stdout"], quote=False)}</pre></div>'
@@ -96,14 +105,15 @@ def panel(name, row):
             <h2>{"Passed" if py["passed"] else "Failed"}</h2><p>{py_message}</p></div>
         </div>
       </div>
-      <aside><p class="over">My decision</p><h2>{decision}</h2><p>{explanation}</p></aside>
+      <aside><p class="over">My decision</p><h2>{decision}</h2><p>{explanation}</p>
+        <a href="../engineering/?booking={booking}&amp;invoice={bill}#microfrontends">Change these prices →</a></aside>
     </div>
     <details><summary>Inspect both recorded outputs</summary><div class="logs">{logs}</div></details>
   </section>"""
 
 
 def render(commits, rows):
-    choices = "".join(f'<input type="radio" id="{name}" name="case" aria-controls="{name}-panel"'
+    choices = "".join(f'<input type="radio" id="{name}" name="case" value="{SCENARIOS[name][0]}" aria-controls="{name}-panel"'
                       f'{" checked" if name == "stale" else ""}><label for="{name}">{label}</label>\n'
                       for name, (label, *_) in CASES.items())
     panels = "".join(panel(name, rows[name]) for name in CASES)
@@ -117,31 +127,32 @@ def render(commits, rows):
 <link rel="icon" href="../assets/branding/mandala.png?v=royal1" type="image/png">
 <link rel="stylesheet" href="../assets/branding/brand.css?v=7">
 <link rel="stylesheet" href="../main.css?v=18d44e2988">
-<link rel="stylesheet" href="study.css?v=1b31027684">
+<link rel="stylesheet" href="study.css?v=dc0f7202b7">
+<script type="module" src="cases.mjs"></script>
 </head>
 <body>
 <header class="wrap">
   <a class="home" href="../"><img class="brand-mark" alt="" src="../assets/branding/mandala.png?v=royal1" width="128" height="128"><span>Harbans Grewal</span></a>
-  <a href="../#timbre">← Timbre</a>
+  <a href="../timbre/">← Timbre</a>
 </header>
 <main class="wrap">
   <div class="intro">
     <div><p class="over">Timbre / Release review</p><h1>Would you release <em>this change?</em></h1></div>
-    <p>A band approved Birch at NOK 330. When the room became unavailable, they approved Cedar at NOK 540. Can a matching invoice still charge the wrong price?</p>
+    <p>A band switched from Birch at NOK 330 to Cedar at NOK 540. Would your billing checks catch both a small overcharge and an old price copied into both records?</p>
   </div>
   <fieldset>
-    <legend class="small">Compare three recorded runs · Synthetic data</legend>
+    <legend class="small">Compare three runs · Fictional prices</legend>
     {choices}{panels}
   </fieldset>
   <div class="method">
     <h2>Reproduce the result</h2>
     <div><p>Each run starts with the same sample. Only the booking or invoice amount changes. The approval history and event log stay intact. The Python check uses the expected prices for this specific scenario.</p>
-    <p>Download and extract <a href="../Timbre.zip?v=aaaf91c202" download>Timbre.zip</a>. Save <a href="record.py" download>record.py</a> beside the extracted Timbre folder. With Python 3.11+ and Node 24, run the command below to generate the comparison. Save <a href="study.css?v=1b31027684" download>study.css</a> alongside it for styling.</p>
+    <p>Download and extract <a href="../Timbre.zip?v=aaaf91c202" download>Timbre.zip</a>. Save <a href="record.py" download>record.py</a> beside the extracted Timbre folder. With Python 3.11+ and Node 24, run the command below to generate the comparison. Keep <a href="study.css?v=dc0f7202b7" download>study.css</a> and <a href="cases.mjs" download>cases.mjs</a> alongside it for the layout and shareable scenarios.</p>
     <code>python3 record.py Timbre</code>
     <p class="versions">Acceptance · {escape(commits[ACCEPT][:12])}<br>Invoice review · {escape(commits[REVIEW][:12])}</p></div>
   </div>
 </main>
-<footer class="wrap"><a href="../#timbre">Try the booking desk</a><a href="../#work">Enterprise work</a></footer>
+<footer class="wrap"><a href="../workspace/#/demo">Try the booking desk</a><a href="../#work">Enterprise work</a></footer>
 </body>
 </html>
 """

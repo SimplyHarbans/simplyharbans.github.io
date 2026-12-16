@@ -9,6 +9,7 @@ main { flex: 1; }
 .intro { padding-block: clamp(1.8rem, 4vw, 3.2rem) 1.65rem; border-bottom: 2px solid var(--copper); }
 .intro h1 { font-size: clamp(2.5rem, 5.1vw, 4.2rem); }
 .intro p { margin: .48rem 0 0; font-size: clamp(1rem, 2vw, 1.24rem); }
+.intro strong { white-space: nowrap; }
 .intro .release-case { margin-top: .85rem; font-size: 1rem; }
 .workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 2vw, 1.65rem); padding-block: 2rem; }
 .panel { display: flex; flex-direction: column; min-width: 0; background: var(--white); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
@@ -26,4 +27,8 @@ footer { font-size: .9rem; }
   .wrap { width: calc(100% - 2rem); }
   .mast .wrap { min-height: 59px; }
 }
-@media (max-width: 420px) { footer .wrap { flex-wrap: wrap; } }
+@media (max-width: 420px) {
+  .intro h1 { font-size: clamp(2rem, 10vw, 2.5rem); }
+  .panel-links { padding-inline: .9rem; }
+  footer .wrap { flex-wrap: wrap; }
+}

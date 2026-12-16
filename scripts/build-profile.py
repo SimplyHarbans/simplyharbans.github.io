@@ -220,9 +220,44 @@ write("index.html", shell("Forward Deployed Engineering & AI Systems",
            '<link rel="stylesheet" href="overview.css?v=2"><script type="module" src="music.mjs?v=12"></script>'))
 
 cv=(ROOT/"content/cv.md").read_text()
-body=f'''<section class="wrap case-top cv-top"><img width="397" height="397" class="cv-portrait" src="../assets/branding/harbans-grewal.jpg" alt="Harbans Singh Grewal"><p class="eyebrow">Target role · Senior Forward Deployed Engineer</p><h1>Harbans Singh Grewal</h1><p class="case-role">Technical Lead &amp; Solutions Architect</p><p class="case-lead">I architected and built Software Delivery Intelligence. Its AI agents found and resolved multiple integration failures while every service health check was green. I lead client delivery from business requirements and architecture through production releases and recovery.</p><p class="availability">Based in Oslo, Norway. Available for EU/UK client visits and business trips. No relocation.</p><div class="actions"><a class="button" href="../{CV_PDF}">Download the two-page CV</a><a class="text-link" href="../work/wallenius-wilhelmsen/">Read the logistics case</a><a class="text-link" href="#cv-evidence">Code and case studies ↓</a></div></section>
-<div class="wrap cv-layout"><aside id="cv-evidence"><p class="eyebrow">Explore the evidence</p><nav aria-label="CV evidence"><a href="../ai-engineering/#fieldwork">How I improved agent review</a><a href="../ai-engineering/#route-review">Test a shared stop</a><a href="../ai-engineering/#integration">Investigate an integration failure</a><a href="../#demos">Implementations and tests</a><a href="../#stack">Engineering stack by project</a><a href="../ai-engineering/#walkthrough">Test a delivery decision</a><a href="{GITHUB}">GitHub profile and writing</a><a href="../workspace/#/demo">Run Timbre Studio</a><a href="../port-call/">Compare shipments in Cargo Planner</a><a href="../banking/">Reconcile a batch in Clearing Desk</a><a href="../studio-ai/">Spring AI console and traces</a><a href="../lab/">Compare AI decisions</a><a href="../ai-engineering/#architecture">Software Delivery Intelligence architecture</a><a href="../ai-engineering/#delivery-case">Fictional Java and SQL example</a><a href="../ai-engineering/#evaluation">Recorded model evaluation</a><a href="../#work">Full client case studies</a></nav><a href="mailto:harbans_grewal@hotmail.com">Email Harbans</a></aside><article class="cv-content">{markdown(cv[cv.index("## Profile"):])}</article></div>'''
-write("cv/index.html",shell("CV",data["profile"]["summary"],body,depth=1,path="cv/"))
+body=f'''<section class="wrap case-top cv-top">
+<img width="397" height="397" class="cv-portrait" src="../assets/branding/harbans-grewal.jpg" alt="Harbans Singh Grewal">
+<p class="eyebrow">Target role · Senior Forward Deployed Engineer</p>
+<h1>Harbans Singh Grewal</h1>
+<p class="case-role">Technical Lead &amp; Solutions Architect</p>
+<p class="case-lead">I designed and built Software Delivery Intelligence. Its AI agents found and fixed multiple integration failures while every service health check was green. In logistics, I led two production hotfixes. QA signed off on testing. I authorised each change and verified what planners saw.</p>
+<p class="availability">Based in Oslo, Norway. Available for EU/UK client visits and business trips. No relocation.</p>
+<div class="actions"><a class="button" href="../{CV_PDF}">Download the two-page CV</a><a class="text-link" href="../work/wallenius-wilhelmsen/">Logistics case</a><a class="text-link" href="#cv-evidence">Code &amp; demos ↓</a></div>
+</section>
+<div class="wrap cv-layout">
+<aside><details class="case-contents">
+<summary class="eyebrow">Explore the evidence</summary>
+<nav aria-label="CV evidence">
+<a id="cv-evidence" href="../ai-engineering/#fieldwork">How we found rejected bookings</a>
+<a href="../ai-engineering/#route-review">Test a shared stop</a>
+<a href="../ai-engineering/#integration">Investigate an integration failure</a>
+<a href="../#demos">Implementations and tests</a>
+<a href="../#stack">Engineering stack by project</a>
+<a href="../ai-engineering/#walkthrough">Test a delivery decision</a>
+<a href="{GITHUB}">GitHub profile and writing</a>
+<a href="../workspace/#/demo">Run Timbre Studio</a>
+<a href="../port-call/">Compare shipments in Cargo Planner</a>
+<a href="../banking/">Reconcile a batch in Clearing Desk</a>
+<a href="../studio-ai/">Spring AI console and traces</a>
+<a href="../lab/">Compare AI decisions</a>
+<a href="../ai-engineering/#architecture">Software Delivery Intelligence architecture</a>
+<a href="../ai-engineering/#delivery-case">Fictional Java and SQL example</a>
+<a href="../ai-engineering/#evaluation">Recorded model evaluation</a>
+<a href="../#work">Full client case studies</a>
+</nav>
+<a href="mailto:harbans_grewal@hotmail.com">Email Harbans</a>
+</details></aside>
+<article class="cv-content">{markdown(cv[cv.index("## Profile"):])}</article>
+</div>'''
+# A reload may restore the scroll position without revealing the fragment.
+write("cv/index.html",shell("CV",data["profile"]["summary"],body,depth=1,path="cv/",
+    script='<link rel="stylesheet" href="evidence.css?v=1">'
+           '<script type="module">if (location.hash === "#cv-evidence") document.querySelector(".case-contents").open = true</script>'))
 
 body=(ROOT/"templates/timbre.html").read_text()
 write("timbre/index.html",shell("Timbre engineering","The studio workflow from reviewed request to approved quote, recoverable booking and checked invoice. Inspect the architecture and evidence.",body,depth=1,path="timbre/"))

@@ -13,7 +13,7 @@ A coordinator-facing workflow for a fictional rehearsal studio: a request queue,
 | Identity | Staff authentication and Spring Security session | Clearly labelled guest; no simulated login |
 | Storage | Authoritative server cases and decision history | This device’s browser storage |
 | Initial requests | An empty workspace for each staff account | A new fictional request in the guide, or a blank desk or two samples through Requests |
-| Room and price decisions | Server supplied and checked | Local demonstration rules, using integer øre |
+| Room and price decisions | Server supplied and checked | Local rules store NOK amounts as integer hundredths |
 | Booking recovery | Stable operation UUID retained before POST, server replay and recovery | Same visible journey, with local persisted records |
 | AI suggestion | Optional configured Spring AI provider; human review required | Recorded Spring AI replay with explicit draft acceptance and provenance. No live inference |
 | Approval | Coordinator records the named musician’s acceptance | Same explicit meaning |
