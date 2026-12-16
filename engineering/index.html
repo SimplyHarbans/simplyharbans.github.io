@@ -221,7 +221,7 @@
 <div class="actions"><button id="undo" class="secondary">Restore invoices</button><a href="pilot-report.json" download>Save recorded example</a></div>
 <hr>
 <h4>Inspect your own run</h4>
-<p>In the <a href="Timbre.zip?v=aaaf91c202" download>pilot download</a>, open <code>timbre-studio</code> and run</p>
+<p>In the <a href="Timbre.zip?v=fc5d41e16b" download>pilot download</a>, open <code>timbre-studio</code> and run</p>
 <pre>python3 live.py</pre>
 <p>Open the address it prints. Choose a saved shift report or a recovered confirmation. The latter checks a single booking against the register.</p>
 <label for="load">Choose a synthetic shift or recovery report · local only</label>
@@ -298,7 +298,7 @@
     </section>
     <div class="pilot-run">
       <div><p class="over">Local pilot <span class="sep">/</span> Python 3.11+</p><h3>Test recovery after a failed confirmation</h3><p>Unzip the pilot and run <code>python3 live.py</code> inside <code>timbre-studio</code>. Open the printed link. Approve both offers, recover the booking after the calendar stops and try registering the original invoice twice.</p></div>
-      <a href="Timbre.zip?v=aaaf91c202" download class="primary">Download the pilot <span aria-hidden="true">↓</span></a>
+      <a href="Timbre.zip?v=fc5d41e16b" download class="primary">Download the pilot <span aria-hidden="true">↓</span></a>
     </div>
     <div class="evidence">
       <div><h3>Why a retry is safe</h3><p>The Python calendar commits the reservation and its receipt together. If the reply goes missing, the desk can recover the original ID. A separate register checks customer, currency and amount before accepting the invoice.</p>
@@ -316,7 +316,7 @@
   <section class="wrap catalog" id="projects" aria-labelledby="proj-title">
     <p class="over">05 <span class="sep">/</span> Project index</p>
     <h2 id="proj-title">Inside the <em>code</em></h2>
-    <p>Choose a language or framework to see the decision it supports. The <a class="tour-link" href="https://github.com/SimplyHarbans/timbre-studio/blob/main/verify_portfolio.py">cross-project runner</a> exercises eight projects from the <a class="tour-link" href="Timbre.zip?v=aaaf91c202" download>download</a>.</p>
+    <p>Choose a language or framework to see the decision it supports. The <a class="tour-link" href="https://github.com/SimplyHarbans/timbre-studio/blob/main/verify_portfolio.py">cross-project runner</a> exercises eight projects from the <a class="tour-link" href="Timbre.zip?v=fc5d41e16b" download>download</a>.</p>
     <div class="filter" role="group" aria-label="Filter projects by technology" hidden></div>
     <p class="count" role="status" aria-live="polite"></p>
     <div class="group"><h3>One shared booking report</h3><p>Follow one customer decision through the calendar, invoice and register.</p></div>

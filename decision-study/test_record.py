@@ -1,5 +1,5 @@
 """Run with unittest discovery or python3 -B decision-study/test_record.py [unpacked/Timbre]."""
-from hashlib import sha256
+from hashlib import sha1, sha256
 from io import BytesIO
 import json
 from pathlib import Path
@@ -11,7 +11,7 @@ from zipfile import ZipFile
 import record
 
 
-TIMBRE_SHA256 = "aaaf91c202a24ac357734b85aca8de9c011210a23b51f40165e8c1739bbf723b"
+TIMBRE_SHA256 = "fc5d41e16b36c342102f2f4612981e4da2617cdd2449fee10e7ac5e04249347b"
 
 
 def bundled_inputs(directory):
@@ -37,6 +37,20 @@ class Study(unittest.TestCase):
             directory = cls.enterClassContext(TemporaryDirectory(prefix="timbre-study-"))
             cls.root = bundled_inputs(directory)
         cls.commits, cls.rows = record.record(cls.root)
+
+    def test_offline_sources_and_price_control(self):
+        with ZipFile(record.HERE.parent / "Timbre.zip") as archive:
+            projects = json.loads(archive.read("Timbre/SOURCES.json"))
+            expected = {"Timbre/SOURCES.json", "Timbre/Invoice-review.html", "Timbre/START-HERE.md"}
+            for project in projects:
+                for filename, blob_id in project["files"].items():
+                    path = f"Timbre/{project['name']}/{filename}"
+                    data = archive.read(path)
+                    header = f"blob {len(data)}\0".encode("ascii")
+                    self.assertEqual(sha1(header + data).hexdigest(), blob_id, path)
+                    expected.add(path)
+            self.assertCountEqual(archive.namelist(), expected)
+            self.assertIn(b"Add NOK 0.01", archive.read("Timbre/Invoice-review.html"))
 
     def test_inputs(self):
         sample = json.loads((self.root / record.ACCEPT / "sample-pilot.json").read_bytes())

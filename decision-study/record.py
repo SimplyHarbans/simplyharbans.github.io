@@ -147,7 +147,7 @@ def render(commits, rows):
   <div class="method">
     <h2>Reproduce the result</h2>
     <div><p>Each run starts with the same sample. Only the booking or invoice amount changes. The approval history and event log stay intact. The Python check uses the expected prices for this specific scenario.</p>
-    <p>Download and extract <a href="../Timbre.zip?v=aaaf91c202" download>Timbre.zip</a>. Save <a href="record.py" download>record.py</a> beside the extracted Timbre folder. With Python 3.11+ and Node 24, run the command below to generate the comparison. Keep <a href="study.css?v=dc0f7202b7" download>study.css</a> and <a href="cases.mjs" download>cases.mjs</a> alongside it for the layout and shareable scenarios.</p>
+    <p>Download and extract <a href="../Timbre.zip?v=fc5d41e16b" download>Timbre.zip</a>. Save <a href="record.py" download>record.py</a> beside the extracted Timbre folder. With Python 3.11+ and Node 24, run the command below to generate the comparison. Keep <a href="study.css?v=dc0f7202b7" download>study.css</a> and <a href="cases.mjs" download>cases.mjs</a> alongside it for the layout and shareable scenarios.</p>
     <code>python3 record.py Timbre</code>
     <p class="versions">Acceptance · {escape(commits[ACCEPT][:12])}<br>Invoice review · {escape(commits[REVIEW][:12])}</p></div>
   </div>

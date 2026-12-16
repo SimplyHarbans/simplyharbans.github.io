@@ -159,7 +159,7 @@ The [earlier engineering page](https://simplyharbans.github.io/engineering/) pre
 - [Routing comparison](https://simplyharbans.github.io/engineering/#routing-cost): explore the cost of a missed escalation using the recorded 24-message challenge.
 - [Kotlin reviewer](https://github.com/SimplyHarbans/submission-outcomes/tree/main/kotlin-review): distinguish confirmation events from unique reservations.
 
-[Browse implementations by technology](https://simplyharbans.github.io/#projects). [Timbre.zip](https://simplyharbans.github.io/Timbre.zip) retains the earlier Python pilot and selected companion sources identified in SOURCES.json. The [authenticated Spring service](https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake) is distributed separately.
+[Browse implementations by technology](https://simplyharbans.github.io/#projects). To try the NOK 0.01 invoice discrepancy offline, extract [Timbre.zip](https://simplyharbans.github.io/Timbre.zip?v=fc5d41e16b) and open `Invoice-review.html`. The download includes the Python pilot, independent checks for the desk and workspace, and selected source files from eight projects. `SOURCES.json` identifies the exact revisions. The [authenticated Spring service](https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake) is distributed separately.
 
 ## Build and check
 
