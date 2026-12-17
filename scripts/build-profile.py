@@ -201,7 +201,7 @@ case_rows=[]
 for r in eng[:4]:
     title,desc=teasers[r["slug"]]
     case_rows.append(f'''<article class="work-row"><div><p class="eyebrow">{e(contexts[r["slug"]])}</p><h3><a href="work/{r["slug"]}/">{e(r["client"])}</a></h3><p class="work-role">{e(title)}</p></div><div><p>{e(desc)}</p><a class="text-link" href="work/{r["slug"]}/" aria-label="Read the case for {e(r['client'])}">Read the case <span aria-hidden="true">↗</span></a></div></article>''')
-sound='''<figure class="art" aria-label="Interactive steel instrument"><div class="instrument"><div class="plate" aria-hidden="true"></div><div id="pan" role="group" aria-label="Choose a note"><canvas id="steel" aria-hidden="true"></canvas></div></div><figcaption><button type="button" id="toggle" aria-pressed="false"><span id="playtext">Play piece</span></button><span id="tone" aria-live="polite">D Kurd</span></figcaption></figure>'''
+sound='''<figure class="art" aria-label="Interactive steel instrument"><div class="instrument"><div class="plate" aria-hidden="true"></div><div id="pan" role="group" aria-label="Choose a note"><canvas id="steel" aria-hidden="true"></canvas></div></div><figcaption><button type="button" id="toggle" aria-pressed="false"><span id="playtext">Play piece</span></button><span id="tone" aria-live="polite">D Kurd</span><span id="chord"></span></figcaption></figure>'''
 from build_blog import build_blog
 articles=build_blog(ROOT,shell,write,markdown)
 body = ((ROOT/"templates/home.html").read_text()
@@ -216,8 +216,8 @@ body = ((ROOT/"templates/home.html").read_text()
 write("index.html", shell("Forward Deployed Engineering & AI Systems",
     "Harbans Singh Grewal, Technical Lead and Solutions Architect in Oslo. I built Software Delivery Intelligence to detect and fix failures that service health checks miss.",
     body, cls="portfolio-home",
-    script='<link rel="stylesheet" href="home.css?v=21"><link rel="stylesheet" href="arc.css?v=1">'
-           '<link rel="stylesheet" href="overview.css?v=2"><script type="module" src="music.mjs?v=12"></script>'))
+    script='<link rel="stylesheet" href="home.css?v=21"><link rel="stylesheet" href="arc.css?v=2">'
+           '<link rel="stylesheet" href="overview.css?v=2"><script type="module" src="music.mjs?v=13"></script>'))
 
 cv=(ROOT/"content/cv.md").read_text()
 body=f'''<section class="wrap case-top cv-top">

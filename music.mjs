@@ -1,5 +1,5 @@
 import {scale,renderSteel} from './steel.mjs';
-import {pieces,frequency,sequence,renderVoice} from './compositions.mjs?v=12';
+import {pieces,frequency,sequence,renderVoice} from './compositions.mjs?v=13';
 
 const byId=id=>document.getElementById(id);
 const pan=byId('pan'), player=byId('toggle'), journey=byId('journey');
@@ -10,21 +10,41 @@ const arc=sequence();
 const solos=new Map(Object.values(pieces).map(p=>[p,sequence([p])]));
 const minutes=n=>Math.floor(n/60)+':'+String(Math.floor(n)%60).padStart(2,'0');
 let piece=pieces.kurd, engine, track=null, paused=false, position=0;
-let start=0, frame, performanceBus;
+let start=0, frame, performanceBus, previousSession;
 const lights=new Map();
+const prepared=new Map();
+let inView=false, warming=false;
 const pads=scale.map((pitch,index)=>{
   const key=document.createElement('button');
   key.type='button';
   key.className='pad';
   key.style.left=(50+50*pitch.x)+'%';
   key.style.top=(50+50*pitch.y)+'%';
-  key.style.width=100*pitch.radius+'%';
+  key.style.width=key.style.height=100*pitch.radius+'%';
   key.append(document.createElement('span'));
-  // Native click distinguishes an intentional tap from the start of a scroll.
-  key.addEventListener('click',()=>playPad(index));
+  // Each finger gets a strike on contact. A multi-finger gesture may never
+  // generate a click. Keyboard and accessibility activation still use click.
+  if(window.PointerEvent){
+    key.addEventListener('pointerdown',event=>{
+      if(event.button===0)playPad(index,event.pointerType!=='mouse');
+    });
+    key.addEventListener('pointerup',unlockOnRelease);
+    key.addEventListener('click',event=>{
+      if(event.detail===0)playPad(index);
+    });
+  }else{
+    key.addEventListener('touchstart',event=>{
+      event.preventDefault();
+      for(const touch of event.changedTouches){
+        if(key.contains(touch.target))playPad(index,true);
+      }
+    },{passive:false});
+    key.addEventListener('click',()=>playPad(index));
+  }
   pan.append(key);
   return key;
 });
+pan.addEventListener('touchend',unlockOnRelease,{passive:true});
 
 function showState(){
   const playing=!!track;
@@ -43,6 +63,12 @@ function showState(){
   }
   const motif=solos.get(piece).events.slice(0,4).map(e=>piece.notes[e.pad]);
   byId('phrase').textContent=seek?'Play along  ·  '+motif.join('  '):piece.title;
+  const chord=byId('chord');
+  if(chord){
+    const notes=piece===pieces.kurd?[0,1,6]:piece===pieces.celtic?[0,1,5]:[0,2,7];
+    const [root,fifth,third]=notes.map(i=>piece.notes[i]);
+    chord.textContent='Tap '+root+', '+fifth+' and '+third+' together.';
+  }
   pads.forEach((key,i)=>{
     key.setAttribute('aria-label','Play '+piece.notes[i]);
     key.firstChild.textContent=piece.notes[i];
@@ -53,6 +79,7 @@ function showState(){
     button.setAttribute('aria-label','Play '+movement.title);
     button.setAttribute('aria-current',String(playing && movement===piece));
   }
+  warmPads();
 }
 
 // Plot the actual attacks with a short decay, letting the rests show through.
@@ -86,19 +113,48 @@ function updateClock(){
   }
 }
 
+// Older WebKit can play the same graph without stereo positioning.
+function route(audio,from,to,position){
+  if(!audio.createStereoPanner){from.connect(to);return}
+  const stereo=audio.createStereoPanner();
+  stereo.pan.value=position;
+  from.connect(stereo);
+  stereo.connect(to);
+}
 function createEngine(){
   const Audio=window.AudioContext||window.webkitAudioContext;
-  const audio=new Audio({latencyHint:'interactive'});
+  // Ask for media playback only on an explicit interaction with the instrument.
+  try{
+    const session=navigator.audioSession;
+    if(session && session.type!=='playback'){
+      previousSession=session.type;
+      session.type='playback';
+    }
+  }catch{}
+  const audio=new Audio();
+  audio.onstatechange=()=>{
+    if(engine?.audio!==audio || !audio.currentTime)return;
+    if(audio.state!=='interrupted' && audio.state!=='suspended')return;
+    clearTimeout(engine.check);
+    engine.check=null;
+    if(track && !paused){
+      if(pause)pauseTrack();
+      else stop();
+    }else if(engine.taps.size)silence();
+  };
   const bus=audio.createGain(), limiter=audio.createDynamicsCompressor();
   limiter.threshold.value=-9; limiter.knee.value=6; limiter.ratio.value=12;
   limiter.attack.value=.002; limiter.release.value=.16;
   bus.gain.value=.86;
-  bus.connect(limiter).connect(audio.destination);
+  bus.connect(limiter);
+  limiter.connect(audio.destination);
   // Two low-level early reflections, with no feedback loop.
   for(const [delay,level,pan] of [[.043,.105,-.46],[.077,.08,.55]]){
-    const tap=audio.createDelay(), gain=audio.createGain(), stereo=audio.createStereoPanner();
-    tap.delayTime.value=delay; gain.gain.value=level; stereo.pan.value=pan;
-    bus.connect(tap).connect(gain).connect(stereo).connect(limiter);
+    const tap=audio.createDelay(), gain=audio.createGain();
+    tap.delayTime.value=delay; gain.gain.value=level;
+    bus.connect(tap);
+    tap.connect(gain);
+    route(audio,gain,limiter,pan);
   }
   // Short, diffuse stereo tail. Fixed seed keeps the room consistent across visits.
   const room=audio.createConvolver(), wet=audio.createGain();
@@ -114,21 +170,48 @@ function createEngine(){
     }
   }
   room.buffer=ir;wet.gain.value=.185;
-  bus.connect(room).connect(wet).connect(limiter);
+  bus.connect(room);
+  room.connect(wet);
+  wet.connect(limiter);
   const hands=audio.createGain();
   hands.connect(bus);
   return {audio,bus,hands,buffers:new Map(),taps:new Set()};
 }
 
+const voiceKey=(tuning,pad,touch)=>tuning.name+':'+pad+':'+touch;
+
+// Shape one note per idle turn near the instrument. No audio session, device
+// access or sound until the first gesture. A quick first tap still works cold.
+function warmPads(){
+  if(!inView || warming || document.hidden)return;
+  warming=true;
+  function prepare(){
+    warming=false;
+    if(!inView || document.hidden)return;
+    const pad=piece.notes.findIndex((_,i)=>{
+      const key=voiceKey(piece,i,1);
+      return !prepared.has(key) && !engine?.buffers.has(key);
+    });
+    if(pad<0)return;
+    if(engine)voice({piece,pad,velocity:.84});
+    else prepared.set(voiceKey(piece,pad,1),renderVoice(frequency(piece.notes[pad]),piece.decay,24000));
+    warmPads();
+  }
+  if(window.requestIdleCallback)window.requestIdleCallback(prepare,{timeout:120});
+  else setTimeout(prepare,18);
+}
+
 function voice({piece,pad,velocity}){
   const {audio,buffers}=engine;
   const touch=velocity<.5 ? .58 : 1;
-  const key=piece.name+':'+pad+':'+touch;
+  const key=voiceKey(piece,pad,touch);
   if(!buffers.has(key)){
     const rate=Math.min(audio.sampleRate,24000);
-    const pcm=renderVoice(pad<0?0:frequency(piece.notes[pad]),piece.decay,rate,touch);
+    const pcm=(rate===24000 && prepared.get(key)) ||
+      renderVoice(pad<0?0:frequency(piece.notes[pad]),piece.decay,rate,touch);
+    prepared.delete(key);
     const buffer=audio.createBuffer(1,pcm.length,rate);
-    buffer.copyToChannel(pcm,0);
+    buffer.getChannelData(0).set(pcm);
     buffers.set(key,buffer);
   }
   return buffers.get(key);
@@ -143,27 +226,47 @@ function light(index){
 
 function hit(event,bus,when,offset=0,buffer=voice(event)){
   const {audio}=engine;
-  const source=audio.createBufferSource(), gain=audio.createGain(), stereo=audio.createStereoPanner();
+  const source=audio.createBufferSource(), gain=audio.createGain();
   source.buffer=buffer;
   gain.gain.value=event.velocity;
-  stereo.pan.value=event.pad<0 ? .24 : scale[event.pad].x*.68;
-  source.connect(gain).connect(stereo).connect(bus);
+  source.connect(gain);
+  route(audio,gain,bus,event.pad<0 ? .24 : scale[event.pad].x*.68);
   source.start(when,offset);
   return source;
 }
-function enableAudio(){
-  engine??=createEngine();
-  const {audio}=engine;
+function wake(current,contact=false){
+  const {audio}=current;
+  // A blocked resume can stay pending until touchend. Keep the strikes queued
+  // on the frozen audio clock, and never play a second note on release.
+  if(audio.state!=='running'){
+    Promise.resolve(audio.resume()).catch(()=>{});
+    // A held first touch isn't a failed start. Check after the release gesture.
+    if(contact)return;
+  }
+  if(current.check)return;
+  const before=audio.currentTime;
+  current.check=setTimeout(()=>{
+    current.check=null;
+    if(engine===current && audio.currentTime<=before)unavailable();
+  },2000);
+}
+function unlockOnRelease(){
+  if(engine && engine.audio.state!=='running'){
+    try{wake(engine)}catch{unavailable()}
+  }
+}
+function enableAudio(contact=false){
+  if(!engine || engine.audio.state==='closed')engine=createEngine();
   byId('audio-error').textContent='';
-  audio.resume().catch(()=>{if(engine?.audio===audio)unavailable()});
+  wake(engine,contact);
 }
 function unavailable(){
-  stop();
-  byId('audio-error').textContent='Audio unavailable. Check your browser’s sound settings.';
+  leave();
+  byId('audio-error').textContent='Sound didn’t start. Check media volume, then tap a note or Play to retry.';
 }
-function playPad(pad){
+function playPad(pad,contact){
   try{
-    enableAudio();
+    enableAudio(contact);
     const {hands,audio,taps}=engine;
     const source=hit({piece,pad,velocity:.84},hands,audio.currentTime);
     taps.add(source);
@@ -202,7 +305,10 @@ function stop(){
 }
 
 function locate(){
-  piece=track.chapters.findLast(chapter=>chapter.at<=position).piece;
+  for(const chapter of track.chapters){
+    if(chapter.at>position)break;
+    piece=chapter.piece;
+  }
   showState();
   updateClock();
 }
@@ -255,14 +361,17 @@ function begin(run){
 
 player.addEventListener('click',()=>track?stop():begin(solos.get(piece)));
 journey?.addEventListener('click',()=>track===arc?stop():begin(arc));
-pause?.addEventListener('click',()=>{
-  if(!paused){
-    position=Math.max(position,engine.audio.currentTime-start);
-    silence();
-  }
-  paused=!paused;
+function pauseTrack(){
+  position=Math.max(position,engine.audio.currentTime-start);
+  silence();
+  paused=true;
   locate();
-  if(!paused)schedule();
+}
+pause?.addEventListener('click',()=>{
+  if(!paused)return pauseTrack();
+  paused=false;
+  locate();
+  schedule();
 });
 seek?.addEventListener('input',()=>{
   silence();
@@ -286,13 +395,30 @@ for(const option of options)option.addEventListener('click',()=>{
 });
 showState();
 drawScore();
+if(window.IntersectionObserver){
+  const observer=new IntersectionObserver(([entry])=>{
+    inView=entry.isIntersecting;
+    if(inView)warmPads();
+    else prepared.clear();
+  },{rootMargin:'240px'});
+  observer.observe(pan);
+}
 function leave(){
   stop();
-  engine?.audio.close().catch(()=>{});
-  engine=null;
+  prepared.clear();
+  if(engine){
+    clearTimeout(engine.check);
+    engine.audio.onstatechange=null;
+    if(engine.audio.state!=='closed')engine.audio.close().catch(()=>{});
+    engine=null;
+  }
+  if(previousSession!==undefined){
+    try{navigator.audioSession.type=previousSession}catch{}
+    previousSession=undefined;
+  }
 }
 window.addEventListener('pagehide',leave);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()});
+document.addEventListener('visibilitychange',()=>document.hidden?leave():warmPads());
 // A single, finite render keeps the instrument quiet between notes.
 const canvas=document.getElementById('steel');
 const size=Math.min(860, Math.max(360, Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2))));

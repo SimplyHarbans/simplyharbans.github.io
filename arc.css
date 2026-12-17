@@ -157,7 +157,16 @@
   pointer-events: none;
 }
 #sound #pan { box-shadow: 0 16px 48px #00100dc9, 0 0 60px #eac39124 }
-#sound .pad { min-width: 44px }
+#sound .pad {
+  min-width: 44px; min-height: 44px;
+  touch-action: none; -webkit-touch-callout: none;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#sound .pad::before, #sound .pad span { pointer-events: none }
+@supports not (aspect-ratio: 1) {
+  #sound .instrument::before { content: ''; display: block; padding-bottom: 100% }
+}
 #sound .pad span {
   font-size: .77rem;
   padding: 3px 6px;
@@ -165,7 +174,14 @@
   background: #102726cc;
   opacity: 1;
 }
-#sound .pad:is(:hover,:focus-visible,.ringing) span { background: var(--brass); color: #142f30 }
+#sound .pad:is(:focus-visible,.ringing) span { background: var(--brass); color: #142f30 }
+@media (hover: hover) {
+  #sound .pad:hover span { background: var(--brass); color: #142f30 }
+}
+#sound #chord { display: none }
+@media (any-pointer: coarse) {
+  #sound #chord { display: block; text-align: center; width: 100%; font-size: .86rem; color: var(--mist) }
+}
 #sound .art figcaption { margin-top: 20px; gap: 10px 20px }
 #sound #tone { color: var(--mist) }
 

@@ -74,7 +74,7 @@ The [invoice study](https://simplyharbans.github.io/engineering/#microfrontends)
 
 ## Music
 
-[The Arc of Remembering](https://simplyharbans.github.io/#sound) is a piece in three movements for a steel instrument I built for the browser. Choose a movement, listen to the full arc or play along. Sound starts when you play.
+[The Arc of Remembering](https://simplyharbans.github.io/#sound) is a piece in three movements for a steel instrument I built for the browser. On a touchscreen, try D3, A3 and F4 together in D Kurd. Each finger starts a separate voice, so a chord can ring over the music. Sound starts when you play.
 
 ## Software Delivery Intelligence
 
@@ -171,6 +171,8 @@ npm test
 ```
 
 The profile build refreshes the shared navigation, including the headers in `ai-engineering/index.html` and `port-call/index.html`. It also inserts the instrument from `templates/arc.html` into `templates/home.html`. The browser suite checks every published page at phone, tablet and desktop widths and follows the main workflows at 320, 390 and 1440 pixels. For screenshots, exported receipts and failure traces, see the [local command and evidence](workspace/README.md#automated-browser-acceptance).
+
+To check the handpan, run `npm ci`, `npx playwright install chromium webkit` and `HANDPAN_WEBKIT=1 node --test workspace/evidence/handpan-browser.cjs`. Chromium sends simultaneous contacts to the pads. Both engines check repeated strikes, keyboard controls, audio startup and recovery. The [Safari test](workspace/evidence/handpan-safari.cjs) uses Apple's WebDriver on a Mac to check the audio clock and transport controls.
 
 `content/career.json` supplies the detailed engagements. `templates/home.html` and `templates/timbre.html` define the main visitor journey. `content/cv.md` supplies the web CV. The published [two-page CV](Harbans-Grewal-CV.pdf) preserves the supplied layout and adds links to GitHub, the portfolio and the relevant case studies. Its SHA-256 is checked by the portfolio tests. Run `python3 scripts/build-cv.py` with ReportLab and the Inter fonts to rebuild the print draft under `build/`. The print copy has its own two-page layout. [Page one](cv/evidence/page-1.webp) and [page two](cv/evidence/page-2.webp) preview the PDF. Refresh both after a print change with the following commands from the repository root using Poppler and ImageMagick.
 

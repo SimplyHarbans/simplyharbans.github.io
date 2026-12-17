@@ -1,0 +1,47 @@
+name: Handpan browser checks
+on:
+  push:
+    paths:
+      - '.github/workflows/handpan.yml'
+      - 'music.mjs'
+      - 'compositions.mjs'
+      - 'handpan.js'
+      - 'arc.css'
+      - 'steel.mjs'
+      - 'templates/arc.html'
+      - 'workspace/evidence/handpan-*.cjs'
+permissions:
+  contents: read
+jobs:
+  safari:
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Play a note, start, pause, resume and stop in Safari
+        run: |
+          safaridriver --version
+          sudo -n /usr/bin/safaridriver --enable
+          safaridriver -p 4444 &
+          driver=$!
+          trap 'kill "$driver" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -sS http://127.0.0.1:4444/status
+          node --test --test-timeout=90000 workspace/evidence/handpan-safari.cjs
+  touch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm exec --offline -- playwright install --with-deps chromium webkit --only-shell
+      - run: HANDPAN_WEBKIT=1 node --test --test-force-exit workspace/evidence/handpan-browser.cjs
