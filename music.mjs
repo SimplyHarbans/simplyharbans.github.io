@@ -12,6 +12,8 @@ const minutes=n=>Math.floor(n/60)+':'+String(Math.floor(n)%60).padStart(2,'0');
 let piece=pieces.kurd, engine, track=null, paused=false, position=0;
 let start=0, frame, performanceBus, previousSession;
 const lights=new Map();
+const prepared=new Map();
+let inView=false, warming=false;
 const pads=scale.map((pitch,index)=>{
   const key=document.createElement('button');
   key.type='button';
@@ -77,6 +79,7 @@ function showState(){
     button.setAttribute('aria-label','Play '+movement.title);
     button.setAttribute('aria-current',String(playing && movement===piece));
   }
+  warmPads();
 }
 
 // Plot the actual attacks with a short decay, letting the rests show through.
@@ -175,13 +178,38 @@ function createEngine(){
   return {audio,bus,hands,buffers:new Map(),taps:new Set()};
 }
 
+const voiceKey=(tuning,pad,touch)=>tuning.name+':'+pad+':'+touch;
+
+// Shape one note per idle turn near the instrument. No audio session, device
+// access or sound until the first gesture. A quick first tap still works cold.
+function warmPads(){
+  if(!inView || warming || document.hidden)return;
+  warming=true;
+  function prepare(){
+    warming=false;
+    if(!inView || document.hidden)return;
+    const pad=piece.notes.findIndex((_,i)=>{
+      const key=voiceKey(piece,i,1);
+      return !prepared.has(key) && !engine?.buffers.has(key);
+    });
+    if(pad<0)return;
+    if(engine)voice({piece,pad,velocity:.84});
+    else prepared.set(voiceKey(piece,pad,1),renderVoice(frequency(piece.notes[pad]),piece.decay,24000));
+    warmPads();
+  }
+  if(window.requestIdleCallback)window.requestIdleCallback(prepare,{timeout:120});
+  else setTimeout(prepare,18);
+}
+
 function voice({piece,pad,velocity}){
   const {audio,buffers}=engine;
   const touch=velocity<.5 ? .58 : 1;
-  const key=piece.name+':'+pad+':'+touch;
+  const key=voiceKey(piece,pad,touch);
   if(!buffers.has(key)){
     const rate=Math.min(audio.sampleRate,24000);
-    const pcm=renderVoice(pad<0?0:frequency(piece.notes[pad]),piece.decay,rate,touch);
+    const pcm=(rate===24000 && prepared.get(key)) ||
+      renderVoice(pad<0?0:frequency(piece.notes[pad]),piece.decay,rate,touch);
+    prepared.delete(key);
     const buffer=audio.createBuffer(1,pcm.length,rate);
     buffer.getChannelData(0).set(pcm);
     buffers.set(key,buffer);
@@ -367,8 +395,17 @@ for(const option of options)option.addEventListener('click',()=>{
 });
 showState();
 drawScore();
+if(window.IntersectionObserver){
+  const observer=new IntersectionObserver(([entry])=>{
+    inView=entry.isIntersecting;
+    if(inView)warmPads();
+    else prepared.clear();
+  },{rootMargin:'240px'});
+  observer.observe(pan);
+}
 function leave(){
   stop();
+  prepared.clear();
   if(engine){
     clearTimeout(engine.check);
     engine.audio.onstatechange=null;
@@ -381,7 +418,7 @@ function leave(){
   }
 }
 window.addEventListener('pagehide',leave);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()});
+document.addEventListener('visibilitychange',()=>document.hidden?leave():warmPads());
 // A single, finite render keeps the instrument quiet between notes.
 const canvas=document.getElementById('steel');
 const size=Math.min(860, Math.max(360, Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2))));

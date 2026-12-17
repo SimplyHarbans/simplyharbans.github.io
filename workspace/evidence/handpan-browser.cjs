@@ -4,14 +4,13 @@ const test = require('node:test');
 const { chromium, webkit } = require('playwright');
 const { startLocalSite } = require('./local-site.cjs');
 
-// Observe real starts without replacing the audio graph. Ignore a short silent
-// buffer used to unlock mobile audio. Even the shortest scored rim tap is 240 ms.
+// Observe real starts without replacing the audio graph.
 function observeAudio() {
   const start = AudioBufferSourceNode.prototype.start;
   window.strikes = [];
   AudioBufferSourceNode.prototype.start = function (...args) {
     const result = start.apply(this, args);
-    if (this.buffer?.duration > .1) window.strikes.push(this);
+    window.strikes.push(this);
     return result;
   };
 }
@@ -85,6 +84,17 @@ async function play(page, session, notes) {
   assert.equal(await page.locator('#audio-error').textContent(), '');
   await toggle.click();
   assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+  if (notes.length === 2 && new URL(page.url()).hash === '#sound') {
+    for (const tuning of ['kurd','celtic','major']) {
+      await page.locator('[data-tuning="'+tuning+'"]').tap();
+      const fields = await page.locator('#pan .pad').allTextContents();
+      assert.equal(fields.length, 9);
+      const before = await starts(page);
+      await chord(page, session, fields);
+      assert.equal(await starts(page), before + 9);
+      assert.equal(await page.evaluate(i => new Set(window.strikes.slice(i).map(s => s.buffer)).size, before), 9);
+    }
+  }
 }
 
 const browsers = process.env.HANDPAN_WEBKIT === '1' ? [chromium, webkit] : [chromium];
@@ -108,5 +118,70 @@ for (const engine of browsers) {
         await play(page, session, notes);
       });
     }
+  });
+}
+
+// Simulate a browser that denies audio until the first touch ends. The
+// running context, audio nodes and interruption below are real Web Audio.
+function restrictFirstPlay() {
+  Object.defineProperty(navigator,'audioSession',{value:{type:'auto'}});
+  let released = false;
+  window.addEventListener('touchend', () => { released=true; }, {capture:true});
+  const NativeAudio = window.AudioContext;
+  window.AudioContext = class extends NativeAudio {
+    constructor() {
+      super();
+      this.createStereoPanner = undefined;
+      this.suspend();
+      window.contexts.push(this);
+    }
+    resume() {
+      if (!released || window.locked) return new Promise(()=>{});
+      return super.resume();
+    }
+  };
+  window.contexts = [];
+  Array.prototype.at = undefined;
+  Array.prototype.findLast = undefined;
+}
+
+for (const engine of browsers) {
+  test('handpan startup, interruption and retry in ' + engine.name(), async t => {
+    const site = await startLocalSite(resolve(__dirname, '../..'));
+    t.after(() => site.close());
+    const browser = await engine.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage({hasTouch:true,isMobile:true,viewport:{width:390,height:844},reducedMotion:'reduce'});
+    page.setDefaultTimeout(6000);
+    await page.addInitScript(observeAudio);
+    await page.addInitScript(restrictFirstPlay);
+    await page.goto(site.origin + '/#sound');
+    const state = () => page.evaluate(()=>[window.contexts.length,navigator.audioSession.type]);
+    assert.deepEqual(await state(), [0,'auto']);
+    await pad(page,'D3').tap();
+    await page.waitForFunction(()=>window.contexts[0]?.currentTime > .1);
+    assert.deepEqual(await state(), [1,'playback']);
+    assert.equal(await starts(page), 1);
+    await page.locator('#journey').tap();
+    await page.waitForFunction(()=>document.querySelector('#arc-seek').valueAsNumber > .3);
+    await page.evaluate(()=>window.contexts[0].suspend());
+    const resume = page.getByRole('button',{name:'Resume',exact:true});
+    await resume.waitFor();
+    const position = Number(await page.locator('#arc-seek').inputValue());
+    await resume.tap();
+    await page.waitForFunction(from=>document.querySelector('#arc-seek').valueAsNumber > from+.2,position);
+    await page.locator('#journey').tap();
+    await page.evaluate(async()=>{
+      window.locked=true;
+      await window.contexts[0].suspend();
+    });
+    await pad(page,'D3').tap();
+    await page.waitForFunction(()=>document.querySelector('#audio-error').textContent.includes('retry'));
+    assert.deepEqual(await state(), [1,'auto']);
+    await page.evaluate(()=>{window.locked=false;});
+    await pad(page,'A3').tap();
+    await page.waitForFunction(()=>window.contexts[1]?.currentTime > .1);
+    assert.equal(await page.locator('#audio-error').textContent(),'');
+    assert.deepEqual(await state(), [2,'playback']);
   });
 }
