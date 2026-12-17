@@ -82,7 +82,7 @@ export function score(piece) {
     start+=pattern.length*step+piece.breath[bar];
   }
   events.sort((a,b)=>a.at-b.at);
-  return {events,duration:Math.max(start,events.at(-1).at+piece.release)};
+  return {events,duration:Math.max(start,events[events.length-1].at+piece.release)};
 }
 
 // A decaying sine needs only two previous samples. This keeps the entire

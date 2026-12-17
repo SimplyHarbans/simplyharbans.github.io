@@ -7,5 +7,6 @@ function placeInstrument(){
   if(art.parentElement!==container)container.append(art);
 }
 placeInstrument();
-phone.addEventListener('change',placeInstrument);
-import('./music.mjs?v=11');
+if(phone.addEventListener)phone.addEventListener('change',placeInstrument);
+else phone.addListener(placeInstrument);
+import('./music.mjs?v=13');

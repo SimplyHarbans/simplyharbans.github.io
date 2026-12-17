@@ -1,0 +1,85 @@
+const assert = require('node:assert/strict');
+const { resolve } = require('node:path');
+const test = require('node:test');
+const { setTimeout: sleep } = require('node:timers/promises');
+const { startLocalSite } = require('./local-site.cjs');
+
+// Start safaridriver -p 4444 separately on a Mac with Remote Automation enabled.
+async function driver(path, body = {}, method = 'POST') {
+  const response = await fetch('http://127.0.0.1:4444' + path, {
+    method, headers: { 'Content-Type': 'application/json' },
+    body: method === 'POST' ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(30000),
+  });
+  const { value } = await response.json();
+  if (!response.ok) throw Error(path + ' ' + JSON.stringify(value));
+  return value;
+}
+
+function observe() {
+  const events = [];
+  for (const type of ['pointerdown', 'pointerup', 'click']) {
+    document.addEventListener(type, e => events.push([type, e.isTrusted, e.detail]), true);
+  }
+  let audio, starts = 0;
+  const start = AudioBufferSourceNode.prototype.start;
+  AudioBufferSourceNode.prototype.start = function (...args) {
+    const result = start.apply(this, args);
+    audio = this.context;
+    if (this.buffer?.duration > .1) starts++; // Exclude short silent unlocks.
+    return result;
+  };
+  const byId = id => document.getElementById(id);
+  window.readHandpan = () => ({
+    starts, events, state: audio?.state, time: audio?.currentTime, rate: audio?.sampleRate,
+    visibility: document.visibilityState, error: byId('audio-error').textContent,
+    position: byId('arc-seek').valueAsNumber, pause: byId('arc-pause').textContent,
+    playing: byId('journey').getAttribute('aria-pressed') === 'true',
+  });
+  return navigator.userAgent;
+}
+
+test('Safari starts one handpan note and plays the full arc', async t => {
+  const site = await startLocalSite(resolve(__dirname, '../..'));
+  t.after(() => site.close());
+  const session = await driver('/session', { capabilities: { alwaysMatch: { browserName: 'safari' } } });
+  const base = '/session/' + session.sessionId;
+  t.after(() => driver(base, undefined, 'DELETE'));
+  const run = (script, ...args) => driver(base + '/execute/sync', { script, args });
+  const read = () => run('return window.readHandpan()');
+  async function click(selector) {
+    const element = await driver(base + '/element', { using: 'css selector', value: selector });
+    await run("arguments[0].scrollIntoView({block:'center',behavior:'instant'})", element);
+    await driver(base + '/element/' + element['element-6066-11e4-a52e-4f735466cecf'] + '/click');
+  }
+  async function until(label, ready) {
+    const end = Date.now() + 8000;
+    let state;
+    do {
+      await sleep(100);
+      state = await read();
+      if (state.error) break;
+      if (ready(state)) return state;
+    } while (Date.now() < end);
+    assert.fail(label + ' ' + JSON.stringify(state));
+  }
+
+  await driver(base + '/url', { url: site.origin + '/#sound' });
+  t.diagnostic(await run('return (' + observe + ')()'));
+  await click('#pan button[aria-label="Play D3"]');
+  const note = await until('D3', s => s.starts && s.state === 'running' && s.time > .2);
+  t.diagnostic(JSON.stringify(note));
+  assert.ok(note.events.some(([type, trusted]) => trusted && type === 'click'));
+  assert.equal(note.starts, 1);
+
+  await click('#journey');
+  const playing = await until('Play', s => s.playing && s.starts > 1 && s.time > note.time && s.position >= 1);
+  await click('#arc-pause');
+  const paused = await until('Pause', s => s.pause === 'Resume');
+  await sleep(500);
+  assert.equal((await read()).position, paused.position);
+  await click('#arc-pause');
+  await until('Resume', s => s.pause === 'Pause' && s.starts > playing.starts && s.position > paused.position + .3);
+  await click('#journey');
+  await until('Stop', s => !s.playing && s.position === 0);
+});
