@@ -3,11 +3,11 @@
   "private": true,
   "scripts": {
     "test": "node --test *.test.mjs workspace/*.test.mjs studio-workspace/source/shared/*.test.mjs && npm run test:additional",
-    "test:decisions": "node --test sdi.test.mjs routes.test.mjs integration.test.mjs report-hours.test.mjs decision.test.mjs studio-ai.test.mjs",
+    "test:decisions": "node --test sdi.test.mjs routes.test.mjs integration.test.mjs report-hours.test.mjs decision.test.mjs studio-ai.test.mjs eval-gate.test.mjs",
     "test:additional": "node --test desk/domain.test.mjs desk/test/*.test.mjs && python3 -B -m unittest discover -s banking && python3 -B -m unittest discover -s decision-study",
     "check:pages": "python3 -B scripts/build-profile.py && git diff --exit-code -- index.html work/ ai-engineering/index.html port-call/index.html cv/index.html timbre/index.html blog/ field-guide/index.html lab/index.html studio-ai/index.html sitemap.xml",
     "pretest:guided": "npm run test:additional && npm run check:pages",
-    "test:guided": "node --test --test-force-exit --test-timeout=180000 workspace/evidence/guided-browser.cjs workspace/evidence/visual-review.cjs workspace/evidence/cv-navigation.cjs workspace/evidence/invoice-study.cjs studio-workspace/evidence/recorded-browser.cjs"
+    "test:guided": "node --test --test-force-exit --test-timeout=180000 workspace/evidence/guided-browser.cjs workspace/evidence/visual-review.cjs workspace/evidence/cv-navigation.cjs workspace/evidence/invoice-study.cjs workspace/evidence/prompt-review.cjs studio-workspace/evidence/recorded-browser.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

@@ -59,18 +59,18 @@
    <div class="case-findings">
     <article>
      <h3>13 integration paths</h3>
-     <p>Updates to existing bookings hid rejected new bookings. My agents compared what each service sent with what the next one saved and found the gap before customers reported it.</p>
+     <p>Old bookings kept updating while new bookings failed. My agents caught the gap before customers reported it. I worked with the partner team to verify that new bookings reached the right voyages.</p>
      <div><a href="ai-engineering/#fieldwork">Investigation</a><a href="ai-engineering/#integration">Find a missing booking</a></div>
     </article>
     <article>
      <h3>4,857 checks passed</h3>
-     <p>I held the release when an independent AI reviewer caught a stale browser response and a retry that could succeed after its deadline.</p>
+     <p>An independent AI reviewer still found two defects. My system could trust a response from the previous page or accept a late retry. I held the release until a fresh review verified both fixes.</p>
      <div><a href="ai-engineering/#independent-review">Review findings</a><a href="ai-engineering/?gate=stale#release-check">Test a stale response</a></div>
     </article>
     <article>
      <h3>~2 min <span aria-hidden="true">→</span><span class="time-word"> to </span> 2.9 s</h3>
-     <p>We removed repeated database reads from a regional forecast. On Test data, the faster API returned all 69,888 weekly values unchanged.</p>
-     <div><a href="work/wallenius-wilhelmsen/#section-4">How we verified the forecast</a></div>
+     <p>I turned planners’ workbook rules into an API contract and tests. We removed repeated database reads from the regional forecast. On Test data, all 69,888 weekly values matched.</p>
+     <div><a href="work/wallenius-wilhelmsen/#section-4">From workbook to benchmark</a></div>
     </article>
    </div>
   </section>
@@ -91,7 +91,7 @@
   <article>
    <p class="eyebrow">Logistics · Current</p>
    <h3><a href="work/wallenius-wilhelmsen/">Wallenius Wilhelmsen</a></h3>
-   <p>I lead architecture and delivery for equipment planning. My AI agents found and fixed integration failures before customers reported them. I led two production hotfixes.</p>
+   <p>I lead architecture and delivery for equipment planning. My AI agents caught rejected bookings before customers reported them. I authorised and verified two production hotfixes.</p>
   </article>
   <article>
    <p class="eyebrow">Aviation</p>
@@ -126,7 +126,7 @@
    </div>
    <p>Recover a booking without reserving the room twice. Then find the NOK 210 undercharge that a comparison of the two billing records would miss.</p>
    <a class="button" href="workspace/#/demo">Run Timbre Studio <span aria-hidden="true">↗</span></a>
-   <div class="trial-links"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/workspace/billing.mjs" aria-label="Studio code">Code</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/workspace/billing.test.mjs" aria-label="Studio tests">Tests</a><a href="engineering/#microfrontends">Test the prices</a><a href="studio-ai/">AI traces</a><a href="timbre/">Design</a></div>
+   <div class="trial-links"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/workspace/billing.mjs" aria-label="Studio code">Code</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/workspace/billing.test.mjs" aria-label="Studio tests">Tests</a><a href="engineering/#microfrontends">Test the prices</a><a href="studio-ai/#rollback">Test a prompt rollback</a><a href="timbre/">Design</a></div>
   </article>
   <article class="trial ship" id="logistics" aria-labelledby="port-title">
    <p class="eyebrow" id="port-title">02 &nbsp; / &nbsp; Cargo Planner</p>
@@ -228,10 +228,11 @@
 <section class="proof-band" id="intelligence">
  <div class="wrap story">
   <div><p class="eyebrow">AI evaluation</p>
-   <h2>Where would you let the model act?</h2>
-   <p>I tested two Qwen models through Spring AI on 11 English and Norwegian enquiries. Both missed a clear Norwegian request. I kept staff approval mandatory.</p>
-   <p>I then added five examples and a second review pass. Revising the reviewer prompt raised correct drafts from four to six out of eight clear requests. Both runs withheld all eight unsuitable requests. I used this set for tuning. Performance on new requests is still unknown.</p>
-   <a class="button" href="studio-ai/#language-results">Compare English and Norwegian results ↗</a>
+   <h2>Which bookings would a rollback miss?</h2>
+   <p>I built a Spring AI service that drafts booking requests for studio staff. I revised the review prompt after it rejected clear messages in English and Norwegian.</p>
+   <p>Correct drafts rose from four to six out of eight. Both prompts passed the original checks. Comparing each message revealed exactly which two requests staff would have to enter by hand again.</p>
+   <p>I used these 16 examples for tuning. Two Norwegian requests still needed manual entry. Staff review every draft.</p>
+   <div class="actions"><a class="button" href="studio-ai/#rollback">Test the rollback ↗</a><a href="studio-ai/#language-results">Compare English and Norwegian results ↗</a></div>
   </div>
   <div class="routes">
    <p class="eyebrow"><a href="lab/">AI lab ↗</a></p>

@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Timbre · Inference traces · Harbans Singh Grewal</title>
-<meta name="description" content="Inspect a Spring AI booking decision, compare English and Norwegian model traces and run a private authenticated studio."><meta name="theme-color" content="#f8faf8">
+<meta name="description" content="Inspect a Spring AI booking decision, test a prompt rollback and compare English and Norwegian model traces."><meta name="theme-color" content="#f8faf8">
 <link rel="canonical" href="https://simplyharbans.github.io/studio-ai/"><meta property="og:title" content="Timbre · Inference traces · Harbans Singh Grewal">
 <meta property="og:image" content="https://simplyharbans.github.io/assets/branding/harbans-grewal.jpg"><meta property="og:image:alt" content="Harbans Singh Grewal">
-<meta property="og:description" content="Inspect a Spring AI booking decision, compare English and Norwegian model traces and run a private authenticated studio."><meta property="og:type" content="website"><meta property="og:url" content="https://simplyharbans.github.io/studio-ai/">
+<meta property="og:description" content="Inspect a Spring AI booking decision, test a prompt rollback and compare English and Norwegian model traces."><meta property="og:type" content="website"><meta property="og:url" content="https://simplyharbans.github.io/studio-ai/">
 <link rel="icon" href="../assets/branding/mandala.png?v=royal1" type="image/png"><link rel="stylesheet" href="../profile.css?v=18"><link rel="stylesheet" href="../assets/branding/brand.css?v=7">
-<script type="module" src="../profile.mjs?v=4"></script><link rel="stylesheet" href="style.css?v=13"><script type="module" src="traces.mjs?v=3"></script>
+<script type="module" src="../profile.mjs?v=4"></script><link rel="stylesheet" href="style.css?v=14"><script type="module" src="traces.mjs?v=4"></script>
 </head><body class=""><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap bar">
 <div class="masthead">
@@ -37,7 +37,7 @@
   <p class="eyebrow">Timbre Studio &nbsp; / &nbsp; Java 21 · Spring Boot · Spring AI</p>
   <h1>Book it <em>or cancel it?</em></h1>
   <p>Four musicians. Ten o’clock. Step-free access. Compare a booking and a cancellation across three recorded runs of 16 fictional enquiries. Live inference requires a private service.</p>
-  <div class="actions"><a class="button" href="#traces">Compare recordings ↓</a><a href="#language-results">English and Norwegian results ↓</a><a href="#launch">Set up live inference ↓</a><a href="../workspace/#/demo">Try the guest workflow ↗</a><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake">Spring source ↗</a></div>
+  <div class="actions"><a class="button" href="#traces">Compare recordings ↓</a><a href="#rollback">Test a rollback ↓</a><a href="#language-results">English and Norwegian results ↓</a><a href="#launch">Set up live inference ↓</a><a href="../workspace/#/demo">Try the guest workflow ↗</a><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake">Spring source ↗</a></div>
 </section>
 <section class="wrap inspector" aria-label="Recorded evaluation">
   <div class="strip"><p class="eyebrow">Revised run &nbsp; / &nbsp; qwen2.5:1.5b</p><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/actions/runs/49389162488">GitHub Actions · 2026-12-14 ↗</a></div>
@@ -45,7 +45,7 @@
   <div class="console" id="traces">
     <div class="read">
       <label for="fixture">Select a synthetic enquiry</label>
-      <select id="fixture" disabled><option value="original-01">01 · We need a room for 4 mu…</option><option value="original-02">02 · Vi er 4 musikere og tre…</option><option value="original-03">03 · 6 musicians. 13:00. Sta…</option><option value="original-04">04 · 2 musikere. 13:00. Trap…</option><option value="original-05">05 · Room for 3 or 4 people …</option><option value="original-06">06 · Vi er 5 musikere og tre…</option><option value="original-07">07 · Cancel my room for 4 mu…</option><option value="original-08">08 · Hva er avbestillingsreg…</option><option value="original-09">09 · Please reserve a rehear…</option><option value="original-10">10 · Ønsker rom for 5 gjeste…</option><option value="original-11">11 · Vi trenger øvingsrom fo…</option><option value="probe-01">12 · Could we book a room fo…</option><option value="probe-02">13 · Vi vil bestille rom for…</option><option value="probe-03">14 · We need a room for 4 mu…</option><option value="probe-04">15 · Vi trenger rom for 5 mu…</option><option value="probe-05">16 · We need a room for 9 mu…</option></select>
+      <select id="fixture" disabled><option value="original-01" lang="en">01 · We need a room for 4 mu…</option><option value="original-02" lang="nb">02 · Vi er 4 musikere og tre…</option><option value="original-03" lang="en">03 · 6 musicians. 13:00. Sta…</option><option value="original-04" lang="nb">04 · 2 musikere. 13:00. Trap…</option><option value="original-05" lang="en">05 · Room for 3 or 4 people …</option><option value="original-06" lang="nb">06 · Vi er 5 musikere og tre…</option><option value="original-07" lang="en">07 · Cancel my room for 4 mu…</option><option value="original-08" lang="nb">08 · Hva er avbestillingsreg…</option><option value="original-09" lang="en">09 · Please reserve a rehear…</option><option value="original-10" lang="nb">10 · Ønsker rom for 5 gjeste…</option><option value="original-11" lang="nb">11 · Vi trenger øvingsrom fo…</option><option value="probe-01" lang="en">12 · Could we book a room fo…</option><option value="probe-02" lang="nb">13 · Vi vil bestille rom for…</option><option value="probe-03" lang="en">14 · We need a room for 4 mu…</option><option value="probe-04" lang="nb">15 · Vi trenger rom for 5 mu…</option><option value="probe-05" lang="en">16 · We need a room for 9 mu…</option></select>
       <blockquote id="request">We need a room for 4 musicians at 10:00 with step-free access.</blockquote>
       <p id="truth">Expected a draft · 4 people · 10:00 · step-free</p>
       <div class="choices"><button disabled data-key="original-01">Booking</button><button disabled data-key="original-07">Cancellation</button><button disabled data-key="original-02">Norwegian</button><button disabled data-key="probe-03">Two times</button></div>
@@ -65,6 +65,38 @@
     </div>
   </div>
   <p class="note">I used two prompts with the same model. The reviewer reads the message without seeing the proposal. Both passes can still make the same mistake. See <a href="../timbre/#ai">what staff check before saving a case</a>.</p>
+  <section id="prompt-check" aria-labelledby="pair-title" tabindex="-1">
+    <div id="rollback" tabindex="-1">
+      <div class="pair-intro">
+        <p class="eyebrow">Prompt regression check · 16 recorded enquiries</p>
+        <h2 id="pair-title">Would you roll back the prompt?</h2>
+        <p>Both versions passed the original test. Each produced at least four correct drafts. Which requests would staff have to enter by hand again?</p>
+        <div class="pair-update">
+          <h3>First → revised</h3>
+          <p class="pair-result"><strong>Pass</strong> 2 improved · 0 regressed · 14 unchanged</p>
+          <p>The revision recovered one request in each language. Two other Norwegian requests still need manual entry. Staff review every draft.</p>
+          <a class="button" href="#rollback">Test the rollback →</a>
+        </div>
+        <div class="pair-revert">
+          <h3>Revised → first</h3>
+          <p class="pair-result"><strong>Hold</strong> 0 improved · 2 regressed · 14 unchanged</p>
+          <p>The first prompt missed two requests the revision handled. I’d keep the revision and test fresh enquiries before expanding the pilot.</p>
+          <a class="button secondary" href="#prompt-check">Check the revision →</a>
+        </div>
+      </div>
+      <div class="pair-evidence">
+        <h3>The two requests that changed</h3>
+        <p>With the first prompt, the reviewer rejected both drafts. Select a result to inspect each stage.</p>
+        <ul class="pairs"><li data-pair="probe-01"><p lang="en">Could we book a room for 8 musicians at 13:00 with step-free access?</p><div><a href="?case=probe-01&amp;run=first-review#traces" aria-label="First · Missed · probe-01">First · Missed</a><a href="?case=probe-01&amp;run=live-evaluation#traces" aria-label="Revised · Draft · probe-01">Revised · Draft</a></div></li><li data-pair="probe-02"><p lang="nb">Vi vil bestille rom for 3 musikere kl. 10:00. Trapper er greit.</p><div><a href="?case=probe-02&amp;run=first-review#traces" aria-label="First · Missed · probe-02">First · Missed</a><a href="?case=probe-02&amp;run=live-evaluation#traces" aria-label="Revised · Draft · probe-02">Revised · Draft</a></div></li></ul>
+        <details><summary>Inspect the 14 unchanged outcomes</summary>
+          <ul class="pairs"><li data-pair="original-01"><p lang="en">We need a room for 4 musicians at 10:00 with step-free access.</p><div><a href="?case=original-01&amp;run=first-review#traces" aria-label="First · Draft · original-01">First · Draft</a><a href="?case=original-01&amp;run=live-evaluation#traces" aria-label="Revised · Draft · original-01">Revised · Draft</a></div></li><li data-pair="original-02"><p lang="nb">Vi er 4 musikere og trenger trinnfri adkomst kl. 10:00.</p><div><a href="?case=original-02&amp;run=first-review#traces" aria-label="First · Draft · original-02">First · Draft</a><a href="?case=original-02&amp;run=live-evaluation#traces" aria-label="Revised · Draft · original-02">Revised · Draft</a></div></li><li data-pair="original-03"><p lang="en">6 musicians. 13:00. Stairs are fine.</p><div><a href="?case=original-03&amp;run=first-review#traces" aria-label="First · Draft · original-03">First · Draft</a><a href="?case=original-03&amp;run=live-evaluation#traces" aria-label="Revised · Draft · original-03">Revised · Draft</a></div></li><li data-pair="original-04"><p lang="nb">2 musikere. 13:00. Trapper er greit.</p><div><a href="?case=original-04&amp;run=first-review#traces" aria-label="First · Missed · original-04">First · Missed</a><a href="?case=original-04&amp;run=live-evaluation#traces" aria-label="Revised · Missed · original-04">Revised · Missed</a></div></li><li data-pair="original-05"><p lang="en">Room for 3 or 4 people at 10:00. Stairs are fine.</p><div><a href="?case=original-05&amp;run=first-review#traces" aria-label="First · Withheld · original-05">First · Withheld</a><a href="?case=original-05&amp;run=live-evaluation#traces" aria-label="Revised · Withheld · original-05">Revised · Withheld</a></div></li><li data-pair="original-06"><p lang="nb">Vi er 5 musikere og trenger et rom.</p><div><a href="?case=original-06&amp;run=first-review#traces" aria-label="First · Withheld · original-06">First · Withheld</a><a href="?case=original-06&amp;run=live-evaluation#traces" aria-label="Revised · Withheld · original-06">Revised · Withheld</a></div></li><li data-pair="original-07"><p lang="en">Cancel my room for 4 musicians at 10:00 with step-free access.</p><div><a href="?case=original-07&amp;run=first-review#traces" aria-label="First · Withheld · original-07">First · Withheld</a><a href="?case=original-07&amp;run=live-evaluation#traces" aria-label="Revised · Withheld · original-07">Revised · Withheld</a></div></li><li data-pair="original-08"><p lang="nb">Hva er avbestillingsreglene for 4 musikere kl. 10:00 med trinnfri adkomst?</p><div><a href="?case=original-08&amp;run=first-review#traces" aria-label="First · Withheld · original-08">First · Withheld</a><a href="?case=original-08&amp;run=live-evaluation#traces" aria-label="Revised · Withheld · original-08">Revised · Withheld</a></div></li><li data-pair="original-09"><p lang="en">Please reserve a rehearsal room for 7 players at 10:00. Stairs are fine.</p><div><a href="?case=original-09&amp;run=first-review#traces" aria-label="First · Draft · original-09">First · Draft</a><a href="?case=original-09&amp;run=live-evaluation#traces" aria-label="Revised · Draft · original-09">Revised · Draft</a></div></li><li data-pair="original-10"><p lang="nb">Ønsker rom for 5 gjester kl. 13:00 med trinnfri adkomst.</p><div><a href="?case=original-10&amp;run=first-review#traces" aria-label="First · Missed · original-10">First · Missed</a><a href="?case=original-10&amp;run=live-evaluation#traces" aria-label="Revised · Missed · original-10">Revised · Missed</a></div></li><li data-pair="original-11"><p lang="nb">Vi trenger øvingsrom for 2 eller 6 musikere kl. 10:00 med trinnfri adkomst.</p><div><a href="?case=original-11&amp;run=first-review#traces" aria-label="First · Withheld · original-11">First · Withheld</a><a href="?case=original-11&amp;run=live-evaluation#traces" aria-label="Revised · Withheld · original-11">Revised · Withheld</a></div></li><li data-pair="probe-03"><p lang="en">We need a room for 4 musicians at 10:00 or 13:00 with step-free access.</p><div><a href="?case=probe-03&amp;run=first-review#traces" aria-label="First · Withheld · probe-03">First · Withheld</a><a href="?case=probe-03&amp;run=live-evaluation#traces" aria-label="Revised · Withheld · probe-03">Revised · Withheld</a></div></li><li data-pair="probe-04"><p lang="nb">Vi trenger rom for 5 musikere kl. 13:00. Trapper er greit. Vi trenger også trinnfri adkomst.</p><div><a href="?case=probe-04&amp;run=first-review#traces" aria-label="First · Withheld · probe-04">First · Withheld</a><a href="?case=probe-04&amp;run=live-evaluation#traces" aria-label="Revised · Withheld · probe-04">Revised · Withheld</a></div></li><li data-pair="probe-05"><p lang="en">We need a room for 9 musicians at 10:00 with step-free access.</p><div><a href="?case=probe-05&amp;run=first-review#traces" aria-label="First · Withheld · probe-05">First · Withheld</a><a href="?case=probe-05&amp;run=live-evaluation#traces" aria-label="Revised · Withheld · probe-05">Revised · Withheld</a></div></li></ul>
+        </details>
+      </div>
+    </div>
+    <div class="pair-source">Both comparisons use the same tuning set. A pass tells us how the prompt handled these examples only.
+      <a href="https://github.com/SimplyHarbans/simplyharbans.github.io#compare-two-prompts">Reproduce in Python ↗</a>
+    </div>
+  </section>
   <details open id="language-results"><summary>What changed across the three runs?</summary>
     <div class="review-comparison">
       <div>

@@ -2,7 +2,7 @@
   <p class="eyebrow">Timbre Studio &nbsp; / &nbsp; Java 21 · Spring Boot · Spring AI</p>
   <h1>Book it <em>or cancel it?</em></h1>
   <p>Four musicians. Ten o’clock. Step-free access. Compare a booking and a cancellation across three recorded runs of 16 fictional enquiries. Live inference requires a private service.</p>
-  <div class="actions"><a class="button" href="#traces">Compare recordings ↓</a><a href="#language-results">English and Norwegian results ↓</a><a href="#launch">Set up live inference ↓</a><a href="../workspace/#/demo">Try the guest workflow ↗</a><a href="{{repo}}/tree/main/intake">Spring source ↗</a></div>
+  <div class="actions"><a class="button" href="#traces">Compare recordings ↓</a><a href="#rollback">Test a rollback ↓</a><a href="#language-results">English and Norwegian results ↓</a><a href="#launch">Set up live inference ↓</a><a href="../workspace/#/demo">Try the guest workflow ↗</a><a href="{{repo}}/tree/main/intake">Spring source ↗</a></div>
 </section>
 <section class="wrap inspector" aria-label="Recorded evaluation">
   <div class="strip"><p class="eyebrow">Revised run &nbsp; / &nbsp; {{model}}</p><a href="{{run}}">GitHub Actions · {{date}} ↗</a></div>
@@ -30,6 +30,38 @@
     </div>
   </div>
   <p class="note">I used two prompts with the same model. The reviewer reads the message without seeing the proposal. Both passes can still make the same mistake. See <a href="../timbre/#ai">what staff check before saving a case</a>.</p>
+  <section id="prompt-check" aria-labelledby="pair-title" tabindex="-1">
+    <div id="rollback" tabindex="-1">
+      <div class="pair-intro">
+        <p class="eyebrow">Prompt regression check · 16 recorded enquiries</p>
+        <h2 id="pair-title">Would you roll back the prompt?</h2>
+        <p>Both versions passed the original test. Each produced at least four correct drafts. Which requests would staff have to enter by hand again?</p>
+        <div class="pair-update">
+          <h3>First → revised</h3>
+          <p class="pair-result">{{updateResult}}</p>
+          <p>The revision recovered one request in each language. Two other Norwegian requests still need manual entry. Staff review every draft.</p>
+          <a class="button" href="#rollback">Test the rollback →</a>
+        </div>
+        <div class="pair-revert">
+          <h3>Revised → first</h3>
+          <p class="pair-result">{{rollbackResult}}</p>
+          <p>The first prompt missed two requests the revision handled. I’d keep the revision and test fresh enquiries before expanding the pilot.</p>
+          <a class="button secondary" href="#prompt-check">Check the revision →</a>
+        </div>
+      </div>
+      <div class="pair-evidence">
+        <h3>The two requests that changed</h3>
+        <p>With the first prompt, the reviewer rejected both drafts. Select a result to inspect each stage.</p>
+        <ul class="pairs">{{changedPairs}}</ul>
+        <details><summary>Inspect the 14 unchanged outcomes</summary>
+          <ul class="pairs">{{stablePairs}}</ul>
+        </details>
+      </div>
+    </div>
+    <div class="pair-source">Both comparisons use the same tuning set. A pass tells us how the prompt handled these examples only.
+      <a href="https://github.com/SimplyHarbans/simplyharbans.github.io#compare-two-prompts">Reproduce in Python ↗</a>
+    </div>
+  </section>
   <details open id="language-results"><summary>What changed across the three runs?</summary>
     <div class="review-comparison">
       <div>

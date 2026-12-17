@@ -273,7 +273,7 @@ for slug,title,desc in [
         script='<link rel="stylesheet" href="../learning.css?v=3"><script type="module" src="./app.mjs?v=4"></script>'))
 
 from build_studio import studio
-write("studio-ai/index.html",shell("Timbre · Inference traces","Inspect a Spring AI booking decision, compare English and Norwegian model traces and run a private authenticated studio.",studio(ROOT),depth=1,path="studio-ai/",script='<link rel="stylesheet" href="style.css?v=13"><script type="module" src="traces.mjs?v=3"></script>'))
+write("studio-ai/index.html",shell("Timbre · Inference traces","Inspect a Spring AI booking decision, test a prompt rollback and compare English and Norwegian model traces.",studio(ROOT),depth=1,path="studio-ai/",script='<link rel="stylesheet" href="style.css?v=14"><script type="module" src="traces.mjs?v=4"></script>'))
 
 entries = "\n".join(f"  <url><loc>{e(BASE + path)}</loc></url>" for path in sorted(public_pages))
 write("sitemap.xml", f'''<?xml version="1.0" encoding="UTF-8"?>

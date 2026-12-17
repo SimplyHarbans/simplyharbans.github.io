@@ -16,7 +16,7 @@ export function explain(row) {
 function display(row, input) {
   const fields = input.expected;
   by('request').textContent = input.text;
-  by('request').lang = /[øåæ]|^Vi |^Hva |^2 musikere/i.test(input.text) ? 'nb' : 'en';
+  by('request').lang = by('fixture').selectedOptions[0].lang;
   by('truth').textContent = fields ? 'Expected a draft · '+fields.people+' people · '+fields.start+' · '+(fields.stepFree?'step-free':'stairs OK') : 'Expected no new booking draft';
   by('outcome').textContent = labels[row.outcome];
   by('outcome').dataset.status = row.outcome;

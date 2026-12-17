@@ -8,6 +8,12 @@ Available for EU/UK client visits and business trips. No relocation.
 
 [Portfolio](https://simplyharbans.github.io/) · [One-minute overview](https://simplyharbans.github.io/#overview) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261215-e064143a) · [Engineering stack](https://simplyharbans.github.io/#stack) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
 
+**Follow a decision from the business rule to the test**
+
+- **Client delivery** · [How a planner’s workbook became a forecast API](https://simplyharbans.github.io/work/wallenius-wilhelmsen/#section-4) and [why I chose a forward fix for a shared port call](https://simplyharbans.github.io/work/wallenius-wilhelmsen/#section-3).
+- **Applied AI** · [Test a prompt rollback](https://simplyharbans.github.io/studio-ai/#rollback). Both prompts passed the original test. [Run the Python comparison](#compare-two-prompts) to identify two requests the earlier version missed.
+- **Hands-on systems** · [Try three browser demos](#three-live-demos) or [run the engineering checks](#review-the-engineering-in-five-minutes) without an API key.
+
 ## What failed while every service health check was green?
 
 I architected and built **[Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/)** for my work as a Technical Lead. Its AI agents found and resolved multiple integration failures. They examined 13 integration paths and checked what receiving applications actually saved. That exposed rejected bookings, gaps in schedules and missing tracking updates before customers reported them.
@@ -22,9 +28,11 @@ I architected and built **[Software Delivery Intelligence](https://simplyharbans
 
 Start with the [wrong equipment on the right build](https://simplyharbans.github.io/ai-engineering/?gate=wrong#release-check). Both the expected forecast and the actual response show one available unit. Only one identifies the equipment a planner can promise. Switch to [a stale response](https://simplyharbans.github.io/ai-engineering/?gate=stale#release-check) and then to [a verified result](https://simplyharbans.github.io/ai-engineering/?gate=ready#release-check).
 
-Run the same decisions from the repository root with Node.js 24 and Python 3.11 or newer. This focused suite needs no API keys, browser installation or running model.
+Clone the repository and run the decisions with Node.js 24 and Python 3.11 or newer. This focused suite needs no API keys, browser installation or running model.
 
 ```sh
+git clone --depth 1 https://github.com/SimplyHarbans/simplyharbans.github.io.git
+cd simplyharbans.github.io
 npm run test:decisions
 ```
 
@@ -36,6 +44,26 @@ npm run test:decisions
 | What if every billing field agrees on the wrong price? | [Booking and invoice](workspace/billing.mjs) | [Separate tariff and history checks in CI](workspace/evidence/acceptance/README.md) |
 
 [Full CI results](https://github.com/SimplyHarbans/simplyharbans.github.io/actions/workflows/portfolio.yml) · [Build and run locally](#build-and-check)
+
+### Compare two prompts
+
+The Spring AI service drafts booking details for staff. On the 16 fictional enquiries used for tuning, both prompts met the minimum of four correct drafts and withheld every unsuitable request. I added a check that pairs each result with the same enquiry in the previous run. A new success cannot cancel out a lost one.
+
+From the repository root, use Python 3.11+ with the standard library. The first command checks the revision. The second deliberately returns exit code 1 to demonstrate the rollback.
+
+```sh
+python3 scripts/compare_runs.py
+python3 scripts/compare_runs.py --baseline studio-ai/live-evaluation.json --candidate studio-ai/first-review.json
+```
+
+| Recorded comparison | Improved | Regressed | Unchanged | Decision |
+| --- | ---: | ---: | ---: | --- |
+| [First → revised](https://simplyharbans.github.io/studio-ai/#prompt-check) | 2 | 0 | 14 | Pass |
+| [Revised → first](https://simplyharbans.github.io/studio-ai/#rollback) | 0 | 2 | 14 | Hold |
+
+Inspect the [English request](https://simplyharbans.github.io/studio-ai/?case=probe-01&run=first-review#traces) and [Norwegian request](https://simplyharbans.github.io/studio-ai/?case=probe-02&run=first-review#traces). In both cases the first reviewer rejected a valid proposal. Two other Norwegian messages still need manual entry. A pass here covers the tuning set only. Staff must approve each booking.
+
+The [comparator](scripts/compare_runs.py) prints JSON and exits with `0` for a pass, `1` for a hold or `2` for invalid or incompatible evidence. Use `--fixtures` to supply another labelled set. Both full v1 receipts must match its digest and use the same model. The checker validates coverage, stage outcomes, timings and totals. It relies on the original evaluator for field correctness because the receipts omit draft values. [Tests](eval-gate.test.mjs) include a higher score that hides a regression, provider downtime and altered inputs.
 
 ### Try the decisions with fictional data
 

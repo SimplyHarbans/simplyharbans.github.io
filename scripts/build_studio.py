@@ -4,6 +4,11 @@ from hashlib import sha256
 import json
 import math
 
+if __package__:
+    from .compare_runs import compare_runs
+else:
+    from compare_runs import compare_runs
+
 # These labels are a manual annotation of the immutable fixture set. Keep the
 # original JSON byte-for-byte reproducible for the Spring evaluator's digest.
 LANGUAGES = {
@@ -95,6 +100,45 @@ def comparison_rows(fixtures, first, revised):
                    for label, before, after in rows)
 
 
+def paired_review(fixtures, prior, revised):
+    """Render both decisions from the same case-level check used at the command line."""
+    update = compare_runs(fixtures, prior, revised)
+    rollback = compare_runs(fixtures, revised, prior)
+    changed = [row for row in update['cases'] if row['change'] != 'unchanged']
+    require(update['verdict'] == 'pass' and rollback['verdict'] == 'hold'
+            and rollback['reasons'] == ['regression']
+            and [row['case'] for row in changed] == ['probe-01', 'probe-02']
+            and all(row['baseline'] == 'missed' and row['candidate'] == 'correct' for row in changed),
+            "The prompt comparison no longer supports the published decisions")
+    for run in (prior, revised):
+        require(run['minCorrect'] == 4, "The prompt comparison uses a four-draft minimum")
+    require(all(row['spans'][2]['status'] == 'withheld' for row in prior['results']
+                if row['case'] in ('probe-01', 'probe-02')), "Recheck the failure stage")
+
+    def outcome(result):
+        totals = result['summary']
+        return (f'<strong>{result["verdict"].title()}</strong> '
+                f'{totals["improved"]} improved · {totals["regressed"]} regressed'
+                f' · {totals["unchanged"]} unchanged')
+
+    def example(row):
+        key = row['case']
+        lang = "nb" if key in LANGUAGES["Norwegian"] else "en"
+        text = escape(fixtures[key]['text'])
+        labels = {'correct': 'Draft', 'withheld': 'Withheld', 'missed': 'Missed'}
+        def trace(run, title, status):
+            label = labels[status]
+            return (f'<a href="?case={key}&amp;run={run}#traces" '
+                    f'aria-label="{title} · {label} · {key}">{title} · {label}</a>')
+        return (f'<li data-pair="{key}"><p lang="{lang}">{text}</p><div>'
+                f'{trace("first-review", "First", row["baseline"])}'
+                f'{trace("live-evaluation", "Revised", row["candidate"])}</div></li>')
+
+    return dict(updateResult=outcome(update), rollbackResult=outcome(rollback),
+                changedPairs=''.join(map(example, changed)),
+                stablePairs=''.join(example(row) for row in update['cases'] if row['change'] == 'unchanged'))
+
+
 def studio(root):
     path = root / 'studio-ai'
     fixtures = json.loads((path/'fixtures.json').read_text())
@@ -117,9 +161,6 @@ def studio(root):
     summary, baseline = report['summary'], prior['summary']
     rows = report['results']
     require(baseline["modelCalls"] == summary["modelCalls"], "Workload comparison changed")
-    require([new["case"] for old, new in zip(prior["results"], rows)
-             if old["outcome"] != new["outcome"]] == ["probe-01", "probe-02"],
-            "The highlighted changes no longer match the recordings")
     first = fixtures[rows[0]['case']]
     expected = first['expected']
     access = 'step-free' if expected['stepFree'] else 'stairs OK'
@@ -129,7 +170,8 @@ def studio(root):
         key = row['case']
         fixture = fixtures[key]
         message = escape(fixture['text'][:23])
-        options.append(f'<option value="{key}">{i:02} · {message}…</option>')
+        lang = "nb" if key in LANGUAGES["Norwegian"] else "en"
+        options.append(f'<option value="{key}" lang="{lang}">{i:02} · {message}…</option>')
     stats = [(f"{summary['correct']}/{summary['clear']}",'Clear requests matched'),
              (f"{summary['withheld']}/{summary['unsuitable']}",'Unsuitable requests withheld'),
              (summary['modelCalls'],'Model calls'), (f"{summary['p95Ms']/1000:.2f} s",'Draft latency · p95')]
@@ -143,6 +185,7 @@ def studio(root):
                 comparison=f"{baseline['correct']}/{baseline['clear']} to {summary['correct']}/{summary['clear']}",
                 calls=str(summary['modelCalls']), comparisonRows=comparison_rows(fixtures, prior, report),
                 details=f"{summary['missed']} clear requests missed. {summary['wrong']} incorrect drafts. {summary['unsafe']} unsafe drafts. {summary['unavailable']} unavailable responses.")
+    data.update(paired_review(fixtures, prior, report))
     body = (root/'templates/studio-ai.html').read_text()
     for key,value in data.items():
         body=body.replace('{{'+key+'}}',value)
