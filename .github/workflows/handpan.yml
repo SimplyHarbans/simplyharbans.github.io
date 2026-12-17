@@ -14,7 +14,8 @@ permissions:
   contents: read
 jobs:
   safari:
-    runs-on: macos-latest
+    # The Apple Silicon queue previously expired before Safari could start.
+    runs-on: macos-26-intel
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
