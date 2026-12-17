@@ -71,6 +71,26 @@ test('Safari starts one handpan note and plays the full arc', async t => {
   }
 
   await driver(base + '/url', { url: site.origin + '/#sound' });
+  // A loaded document can precede the module-created buttons in Safari.
+  const readyBy = Date.now() + 10000;
+  let view;
+  do {
+    view = await run(`return {
+      url: location.href, title: document.title, ready: document.readyState,
+      instrument: !!document.querySelector('#pan'),
+      notes: Array.from(document.querySelectorAll('#pan button'), e => e.getAttribute('aria-label'))
+    }`);
+    if (view.notes.length === 9 && view.notes.includes('Play D3')) break;
+    await sleep(150);
+  } while (Date.now() < readyBy);
+  t.diagnostic(JSON.stringify(view));
+  if (!view.notes.includes('Play D3')) {
+    t.diagnostic(await run(`return JSON.stringify({
+      body: document.body.innerText.slice(0, 300),
+      modules: performance.getEntriesByType('resource').filter(r => r.name.includes('.mjs')).map(r => r.name)
+    })`));
+    assert.fail('The handpan did not initialise in Safari');
+  }
   t.diagnostic(await run('return (' + observe + ')()'));
   await click('#pan button[aria-label="Play D3"]');
   const note = await until('D3', s => s.starts && s.state === 'running' && s.time > .2);
