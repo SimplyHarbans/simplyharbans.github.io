@@ -14,7 +14,8 @@ permissions:
   contents: read
 jobs:
   safari:
-    runs-on: macos-latest
+    # macOS 26 Intel timed out creating Safari's automation session.
+    runs-on: macos-15-intel
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -30,8 +31,8 @@ jobs:
           safaridriver -p 4444 &
           driver=$!
           trap 'kill "$driver" 2>/dev/null || true' EXIT
-          curl --retry 10 --retry-connrefused --retry-delay 1 -sS http://127.0.0.1:4444/status
-          node --test --test-timeout=90000 workspace/evidence/handpan-safari.cjs
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4444/status
+          node --test --test-timeout=120000 workspace/evidence/handpan-safari.cjs
   touch:
     runs-on: ubuntu-latest
     timeout-minutes: 6
