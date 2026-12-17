@@ -25,16 +25,20 @@ function observe() {
     document.addEventListener(type, e => events.push([type, e.isTrusted, e.detail]), true);
   }
   let audio, starts = 0;
+  const active = new Set();
   const start = AudioBufferSourceNode.prototype.start;
   AudioBufferSourceNode.prototype.start = function (...args) {
     const result = start.apply(this, args);
     audio = this.context;
-    if (this.buffer?.duration > .1) starts++; // Exclude short silent unlocks.
+    starts++;
+    active.add(this);
+    this.addEventListener('ended', () => active.delete(this), { once: true });
     return result;
   };
   const byId = id => document.getElementById(id);
   window.readHandpan = () => ({
     starts, events, state: audio?.state, time: audio?.currentTime, rate: audio?.sampleRate,
+    voices: new Set(Array.from(active, source => source.buffer)).size,
     visibility: document.visibilityState, error: byId('audio-error').textContent,
     position: byId('arc-seek').valueAsNumber, pause: byId('arc-pause').textContent,
     playing: byId('journey').getAttribute('aria-pressed') === 'true',
@@ -42,7 +46,7 @@ function observe() {
   return navigator.userAgent;
 }
 
-test('Safari starts one handpan note and plays the full arc', async t => {
+test('Safari plays a note, a simulated chord and the arc with pause and resume', async t => {
   const site = await startLocalSite(resolve(__dirname, '../..'));
   t.after(() => site.close());
   const session = await driver('/session', { capabilities: {
@@ -84,7 +88,7 @@ test('Safari starts one handpan note and plays the full arc', async t => {
     await sleep(150);
   } while (Date.now() < readyBy);
   t.diagnostic(JSON.stringify(view));
-  if (!view.notes.includes('Play D3')) {
+  if (view.notes.length !== 9 || !view.notes.includes('Play D3')) {
     t.diagnostic(await run(`return JSON.stringify({
       body: document.body.innerText.slice(0, 300),
       modules: performance.getEntriesByType('resource').filter(r => r.name.includes('.mjs')).map(r => r.name)
@@ -98,8 +102,22 @@ test('Safari starts one handpan note and plays the full arc', async t => {
   assert.ok(note.events.some(([type, trusted]) => trusted && type === 'click'));
   assert.equal(note.starts, 1);
 
+  // SafariDriver controls a desktop mouse. After a trusted first click,
+  // exercise simultaneous pointer handling against the real Web Audio graph.
+  await run(`
+    const pads = ['A3','F4'].map(name => document.querySelector('#pan button[aria-label="Play '+name+'"]'));
+    for (const type of ['pointerdown','pointerup']) {
+      pads.forEach((el,i) => el.dispatchEvent(new PointerEvent(type, {
+        bubbles: true, pointerId: i+2, pointerType: 'touch', isPrimary: !i,
+        button: 0, buttons: type === 'pointerdown' ? 1 : 0
+      })));
+    }
+  `);
+  const chord = await until('D3, A3 and F4 overlapping', s => s.starts === 3 && s.voices === 3 && s.time > note.time);
+  t.diagnostic('Distinct active voices with simulated touch input: ' + chord.voices);
+
   await click('#journey');
-  const playing = await until('Play', s => s.playing && s.starts > 1 && s.time > note.time && s.position >= 1);
+  const playing = await until('Play', s => s.playing && s.starts > chord.starts && s.time > chord.time && s.position >= 1);
   await click('#arc-pause');
   const paused = await until('Pause', s => s.pause === 'Resume');
   await sleep(500);
