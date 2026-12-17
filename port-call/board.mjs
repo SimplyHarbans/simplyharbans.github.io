@@ -1,11 +1,13 @@
 import { dispatch, lots } from './dispatch.mjs?v=3';
 import { calls, voyage } from './planner.mjs?v=3';
-import { saveJSON } from './download.mjs';
+import { saveJSON, saveText } from './download.mjs?v=2';
+import { scenarioDocument, changedShipments, changesCSV } from './manifest.mjs?v=1';
 
 const byId = id => document.getElementById(id);
 const place = p => p < 0 ? 'Waitlist' : calls[p].name;
 const summary = result => `<strong>${result.volume}</strong> containers · ${result.orders} of ${lots.length} shipments`;
 const lot = id => lots.find(l => l.id === id);
+const priority = byId('priority');
 
 function explain({ incident, objective }) {
   if (incident === 'withdraw') return 'Gothenburg has lost loading permission. Machinery and timber have no other agreed pickup.';
@@ -18,7 +20,8 @@ function explain({ incident, objective }) {
 
 // Requiring a shipment can force several others to switch ports or wait.
 // Show the best feasible replacement plan without changing the selected plan.
-function consequence({ waitlist, plan, checks }, id) {
+function consequence(doc) {
+  const { waitlist, plan, checks, priority: id } = doc;
   const { alternative } = waitlist.find(entry => entry.id === id);
   const i = lots.findIndex(l => l.id === id);
   if (!alternative) {
@@ -27,27 +30,75 @@ function consequence({ waitlist, plan, checks }, id) {
       : checks[i][p]);
     return 'No agreed pickup can take this shipment. ' + reasons.join('. ') + '. Changing the planning goal cannot clear the hold.';
   }
-  const changes = lots.flatMap((item, j) => {
-    const before = plan.assignment[j], after = alternative.assignment[j];
-    if (before === after || after < 0 || j === i) return [];
-    return [before < 0
-      ? `${item.name} can also load in ${place(after)}.`
-      : `${item.name} moves from ${place(before)} to ${place(after)}.`];
-  });
-  const displaced = lots.filter((_, j) => plan.assignment[j] >= 0 && alternative.assignment[j] < 0);
+  const changes = changedShipments(doc);
+  const additions = changes.filter(row => row.action !== 'Defer' && row.id !== id)
+    .map(row => row.action === 'Load'
+      ? `${row.name} can also load in ${row.to}.`
+      : `${row.name} moves from ${row.from} to ${row.to}.`);
+  const displaced = changes.filter(row => row.action === 'Defer');
   const tied = alternative.volume === plan.volume && alternative.orders === plan.orders;
   const count = alternative.orders === 1 ? 'shipment' : 'shipments';
   return [
     `Load ${id} (${lots[i].name}) in ${place(alternative.assignment[i])}.`,
-    ...changes,
+    ...additions,
     `${displaced.map(l => l.name).join(' and ')} would have to wait.`,
     `This plan carries ${alternative.volume} containers in ${alternative.orders} ${count}.`,
-    ...(tied ? ['Both totals stay the same. Shipment and port order break the tie.'] : [])
+    ...(tied ? ['Both totals stay the same.'] : [])
   ].join(' ');
 }
 
-// A shared link describes only the fictional manifest. Never replay a booking.
-const options = new URLSearchParams(location.search);
+// Compare proposed pickups with the optimised plan, never the first-come plan.
+function handoff(doc) {
+  const rows = changedShipments(doc);
+  if (doc.review.status === 'blocked') {
+    const reason = doc.incident === 'withdraw'
+      ? 'Gothenburg must allow loading again, or the customer must agree to another pickup.'
+      : 'The terminal must resolve the conflicting notices at Aarhus before loading can resume.';
+    return `<h4 class="blocked">No permitted pickup for ${doc.priority}</h4>
+      <p>${reason}</p><p>The original plan stands. The JSON records the hold.</p>`;
+  }
+  const count = action => rows.reduce((sum, row) => sum + (row.action === action ? row.units : 0), 0);
+  const moved = count('Move pickup');
+  const stats = [count('Load') + ' added', count('Defer') + ' deferred'];
+  if (moved) stats.push(moved + ' rerouted');
+  return `<h4>${rows.length} shipments change</h4>
+    <p class="units">Containers · ${stats.join(' · ')}</p>
+    <table aria-label="Changes from the optimised plan if ${doc.priority} must sail">
+      <thead><tr><th scope="col">Shipment</th><th scope="col">Optimised</th><th scope="col">With ${doc.priority}</th></tr></thead>
+      <tbody>${rows.map(row => `<tr>
+        <th scope="row">${row.id} · ${row.name}<small>${row.units} containers</small></th>
+        <td>${row.from}</td><td>${row.to}<small class="${row.action === 'Defer' ? 'blocked' : 'allowed'}">${row.action}</small></td>
+      </tr>`).join('')}</tbody>
+    </table>`;
+}
+
+function showReview(result) {
+  const doc = scenarioDocument(result, priority.value);
+  const filename = [voyage, doc.incident, doc.objective, doc.priority].join('-');
+  const selectedLabel = id => byId(id).selectedOptions[0].textContent;
+  byId('priority-context').textContent = [voyage, selectedLabel('goal'), selectedLabel('incident')].join(' · ');
+  byId('impact').textContent = consequence(doc);
+  byId('handoff').innerHTML = handoff(doc);
+  const selected = doc.waitlist.find(entry => entry.id === doc.priority).alternative;
+  const equivalent = doc.waitlist.filter(({id, alternative}) =>
+    id !== doc.priority && selected && alternative &&
+    alternative.assignment.every((port, i) => port === selected.assignment[i]));
+  const note = byId('same-plan');
+  note.hidden = equivalent.length === 0;
+  if (equivalent.length) {
+    const others = equivalent.map(({id}) => id + ' (' + lot(id).name + ')').join(' or ');
+    note.textContent = `Giving ${others} priority produces the same plan. The downloads record which shipment you chose.`;
+  }
+  byId('export-plan').onclick = () => saveJSON(doc, filename + '.json');
+  const csv = byId('export-changes');
+  csv.hidden = doc.review.status === 'blocked';
+  csv.onclick = csv.hidden ? null : () => saveText(changesCSV(doc), filename + '-changes.csv', 'text/csv;charset=utf-8');
+  // Only share the three manifest inputs. Exclude unrelated URL parameters and booking state.
+  const params = new URLSearchParams({ goal: doc.objective, incident: doc.incident, priority: doc.priority });
+  byId('review-link').href = '?' + params + '#priority-review';
+  byId('priority-review').hidden = false;
+}
+
 function keepScenario() {
   const url = new URL(location.href);
   for (const [id, fallback] of [['goal', 'volume'], ['incident', 'clear'], ['priority', null]]) {
@@ -58,12 +109,11 @@ function keepScenario() {
   if (url.href !== location.href) history.replaceState(history.state, '', url);
 }
 
-function paint() {
+function paint(previous = priority.value) {
   const r = dispatch(byId('incident').value, byId('goal').value);
   const { first, plan, checks, loadable, waitlist } = r;
   const spaces = loadable.reduce((sum, n) => sum + n, 0);
   const expanded = byId('manifest').querySelector('details')?.open;
-  const previous = byId('priority')?.value ?? options.get('priority');
   const rows = lots.map(({ id, name, units }, i) => {
     const a = first.assignment[i], b = plan.assignment[i];
     return `<tr><th scope="row">${id} · ${name}<small>${units} containers</small></th><td>${place(a)}</td><td class="${b < 0 ? 'blocked' : 'allowed'}">${place(b)}${a === b ? '' : ' *'}</td></tr>`;
@@ -82,11 +132,6 @@ function paint() {
     <p class="explain">${explain(r)}</p>
     <table aria-label="Shipment assignments by planning method"><thead><tr><th>Shipment</th><th>First come</th><th>Optimised</th></tr></thead><tbody>${rows}</tbody></table>
     ${change ? `<p class="small">* ${change} assignments differ from first come, first served.</p>` : ''}
-    <div class="priority">
-      <label for="priority">What if this shipment must sail?</label>
-      <select id="priority">${waitlist.map(({ id }) => `<option value="${id}" ${id === previous ? 'selected' : ''}>${id} · ${lot(id).name} (${lot(id).units})</option>`).join('')}</select>
-      <output id="impact" for="priority"></output>
-    </div>
     <details ${expanded ? 'open' : ''}><summary>Inspect the rules and the algorithm</summary>
       <p>First come takes the first eligible port in schedule order. The optimiser also tries waiting. It remembers the best remaining plan for each combination of shipment and free spaces. This run evaluated ${r.states} distinct planning states. Ties use the other goal, then shipment and port order.</p>
       <p>For each waitlisted shipment, the optimiser runs again with waiting disallowed for that shipment. Pickup agreements, port notices and capacity still apply. The comparison leaves the original plan unchanged.</p>
@@ -96,30 +141,41 @@ function paint() {
       <div class="related"><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/port-call/dispatch.mjs">Planning code</a><a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/dispatch.test.mjs">Independent enumeration test</a></div>
     </details>`;
   byId('result-status').textContent = `Optimised plan uses ${plan.volume} of ${spaces} spaces for ${plan.orders} shipments. ${explain(r)}`;
-  const priority = byId('priority');
-  const showImpact = () => { byId('impact').textContent = consequence(r, priority.value); };
-  priority.onchange = () => { showImpact(); keepScenario(); };
-  showImpact();
-  byId('export-plan').onclick = () => {
-    const doc = {
-      schema: 'port-call.what-if.v1', voyage, ports: calls.map(c => c.name), lots, ...r,
-      legend: 'Synthetic scenario only. Port indices are zero-based. -1 means waitlist. Capacity includes unavailable stops. Loadable counts only permitted spaces. Each waitlist alternative requires that shipment to sail. Null means no eligible pickup.'
-    };
-    saveJSON(doc, voyage + '-' + r.incident + '-' + r.objective + '.json');
+  priority.replaceChildren(...waitlist.map(({ id }) => {
+    const item = lot(id);
+    return new Option(`${id} · ${item.name} (${item.units})`, id, false, id === previous);
+  }));
+  const note = byId('selection-note');
+  note.hidden = !previous || previous === priority.value;
+  if (!note.hidden) {
+    note.textContent = lot(previous)
+      ? `${previous} already sails in this plan. Showing ${priority.value} from the waitlist.`
+      : `Unknown priority. Showing ${priority.value} from the waitlist.`;
+  }
+  priority.onchange = () => {
+    note.hidden = true;
+    showReview(r);
+    keepScenario();
   };
+  showReview(r);
 }
 
 byId('reset-plan').onclick = () => {
   byId('goal').value = 'volume';
   byId('incident').value = 'clear';
-  if (byId('priority')) byId('priority').selectedIndex = -1;
-  paint();
+  paint(null);
   keepScenario();
   byId('goal').focus();
 };
+
+const options = new URLSearchParams(location.search);
 for (const id of ['incident', 'goal']) {
   const control = byId(id);
   if ([...control.options].some(item => item.value === options.get(id))) control.value = options.get(id);
   control.onchange = () => { paint(); keepScenario(); };
 }
-paint();
+paint(options.get('priority'));
+if (!byId('selection-note').hidden) keepScenario();
+if (location.hash === '#priority-review') {
+  byId('priority-review').scrollIntoView({ behavior: 'instant' });
+}

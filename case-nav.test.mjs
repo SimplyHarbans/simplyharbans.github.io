@@ -19,3 +19,12 @@ test('each case has a native chapter index before the article with working jump 
     assert.ok(contents.includes('Harbans-Grewal-CV.pdf') && contents.includes('class="stack-text"'), slug);
   }
 });
+
+test('the forecast benchmark and fictional manifest link to the relevant decision in both directions', () => {
+  const benchmark = read('work/wallenius-wilhelmsen/index.html').split('id="section-4"')[1].split('</section>')[0];
+  const planner = read('port-call/index.html');
+  assert.match(benchmark, /69,888/);
+  assert.match(benchmark, /href="\.\.\/\.\.\/port-call\/\?goal=orders&amp;priority=B2#priority-review">separate fictional cargo exercise/);
+  assert.match(planner, /id="priority-review"/);
+  assert.match(planner, /href="\.\.\/work\/wallenius-wilhelmsen\/#section-4">Client case/);
+});

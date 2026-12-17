@@ -1,0 +1,6 @@
+"Simulation","Voyage","Goal","Incident","Priority","Shipment","Cargo","Containers","Optimised","Proposed","Action"
+"Fictional","NS-204","orders","clear","B2","A1","Paper","12","Gothenburg","Aarhus","Move pickup"
+"Fictional","NS-204","orders","clear","B2","B2","Machinery","20","Waitlist","Gothenburg","Load"
+"Fictional","NS-204","orders","clear","B2","C3","Glass","18","Aarhus","Waitlist","Defer"
+"Fictional","NS-204","orders","clear","B2","D4","Timber","8","Gothenburg","Waitlist","Defer"
+"Fictional","NS-204","orders","clear","B2","F6","Textiles","6","Waitlist","Aarhus","Load"

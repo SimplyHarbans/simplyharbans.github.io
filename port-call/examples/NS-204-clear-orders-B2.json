@@ -1,0 +1,195 @@
+{
+  "schema": "port-call.what-if.v2",
+  "voyage": "NS-204",
+  "ports": [
+    "Oslo",
+    "Gothenburg",
+    "Aarhus"
+  ],
+  "lots": [
+    {
+      "id": "A1",
+      "name": "Paper",
+      "units": 12,
+      "ports": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "Machinery",
+      "units": 20,
+      "ports": [
+        1
+      ]
+    },
+    {
+      "id": "C3",
+      "name": "Glass",
+      "units": 18,
+      "ports": [
+        2
+      ]
+    },
+    {
+      "id": "D4",
+      "name": "Timber",
+      "units": 8,
+      "ports": [
+        1
+      ]
+    },
+    {
+      "id": "E5",
+      "name": "Ceramics",
+      "units": 10,
+      "ports": [
+        2
+      ]
+    },
+    {
+      "id": "F6",
+      "name": "Textiles",
+      "units": 6,
+      "ports": [
+        1,
+        2
+      ]
+    }
+  ],
+  "incident": "clear",
+  "objective": "orders",
+  "capacity": [
+    40,
+    20,
+    30
+  ],
+  "loadable": [
+    0,
+    20,
+    30
+  ],
+  "checks": [
+    [
+      "No loading in Oslo",
+      "Eligible",
+      "Eligible"
+    ],
+    [
+      "Outside pickup agreement",
+      "Eligible",
+      "Outside pickup agreement"
+    ],
+    [
+      "Outside pickup agreement",
+      "Outside pickup agreement",
+      "Eligible"
+    ],
+    [
+      "Outside pickup agreement",
+      "Eligible",
+      "Outside pickup agreement"
+    ],
+    [
+      "Outside pickup agreement",
+      "Outside pickup agreement",
+      "Eligible"
+    ],
+    [
+      "Outside pickup agreement",
+      "Eligible",
+      "Eligible"
+    ]
+  ],
+  "first": {
+    "assignment": [
+      1,
+      -1,
+      2,
+      1,
+      2,
+      -1
+    ],
+    "volume": 48,
+    "orders": 4
+  },
+  "plan": {
+    "assignment": [
+      1,
+      -1,
+      2,
+      1,
+      2,
+      -1
+    ],
+    "volume": 48,
+    "orders": 4
+  },
+  "states": 58,
+  "waitlist": [
+    {
+      "id": "B2",
+      "alternative": {
+        "assignment": [
+          2,
+          1,
+          -1,
+          -1,
+          2,
+          2
+        ],
+        "volume": 48,
+        "orders": 4
+      }
+    },
+    {
+      "id": "F6",
+      "alternative": {
+        "assignment": [
+          2,
+          1,
+          -1,
+          -1,
+          2,
+          2
+        ],
+        "volume": 48,
+        "orders": 4
+      }
+    }
+  ],
+  "priority": "B2",
+  "review": {
+    "status": "feasible",
+    "changes": [
+      {
+        "id": "A1",
+        "before": 1,
+        "after": 2
+      },
+      {
+        "id": "B2",
+        "before": -1,
+        "after": 1
+      },
+      {
+        "id": "C3",
+        "before": 2,
+        "after": -1
+      },
+      {
+        "id": "D4",
+        "before": 1,
+        "after": -1
+      },
+      {
+        "id": "F6",
+        "before": -1,
+        "after": 2
+      }
+    ]
+  },
+  "legend": "Synthetic scenario only. Port indices are zero-based. -1 means waitlist. Capacity includes unavailable stops. Loadable counts only permitted spaces. Each waitlist alternative requires that shipment to sail. Null means no eligible pickup."
+}

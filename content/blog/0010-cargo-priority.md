@@ -20,10 +20,18 @@ Choose **Most shipments**. Paper and timber share Gothenburg. Glass and ceramics
 
 The numbers still read **48 containers in four shipments**. Two customers who had space have lost it. Two others can now sail. The paper shipment has a different pickup port. I want the planner to see all five changes before promising space to anyone.
 
-The software can find both plans. The planner knows which commitments the team can change. A loading restriction is a different matter. Close Gothenburg to loading and there is no permitted pickup for the machinery, whatever priority the planner chooses.
+[Compare the five changes](../../port-call/?goal=orders&priority=B2#priority-review). The glass and timber shipments give up 26 spaces. Machinery and textiles take those 26 places. The 12 containers of paper still sail, but the customer has to arrange a different pickup.
+
+The software can find both plans. The planner knows which commitments the team can change. A loading restriction is a different matter. [Close Gothenburg to loading](../../port-call/?goal=orders&incident=withdraw&priority=B2#priority-review) and there is no permitted pickup for the machinery, whatever priority the planner chooses.
 
 ## How I checked my optimiser
 
 The [planning code](https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/port-call/dispatch.mjs) works through the shipments and remembers the best remaining plan for each combination of free spaces. A small example gives me a useful independent test. Each shipment can be assigned to Gothenburg, Aarhus or the waiting list. Six shipments give 729 possible assignments before applying the restrictions.
 
 The [test](https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/dispatch.test.mjs) enumerates those assignments and rejects invalid pickups and overfilled ports. It checks the winning score and the alternatives for priority shipments. That tells me whether the optimiser kept the promise I gave it. Only the planner can tell me whether I chose the right promise.
+
+## Which shipment did we promise to carry?
+
+Try [giving textiles priority](../../port-call/?goal=orders&priority=F6#priority-review) instead. The same cargo sails from the same ports. Even an exact comparison of all six assignments can’t tell me whether the planner asked for machinery or textiles.
+
+I now record the requested shipment with the plan. The [independent Python check](https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/port-call#check-a-downloaded-plan) can compare it with the original request. If I asked for machinery and received the textiles file, it flags the mismatch even when every assignment is valid.

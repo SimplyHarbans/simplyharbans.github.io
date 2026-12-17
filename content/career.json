@@ -70,7 +70,8 @@
           "paragraphs": [
             "I work directly with planners on examples from their workbooks. If we show an enquiry alongside a firm booking, which figure should reduce the stock available next week? I turned those decisions into a data contract for the API, the screen and QA. I planned delivery behind a feature flag so the UI and API teams could integrate the work in stages. The tests include a week crossing into a new year and regional totals built from individual ports.",
             "When we added two figures to the forecast, the regional overview became too slow. The first change still took over a minute. Further investigation showed the database kept rereading the same booking and voyage data for each overdue booking. We changed it to read those sets once.",
-            "**Backend benchmark on Test data.** The regional request fell from about two minutes to 2.9 seconds. We compared 69,888 weekly values with the baseline and found no differences. Both new totals also matched independent database queries. This measurement covers the backend candidate. The larger staging workload and the full browser journey need separate measurement."
+            "**Backend benchmark on Test data.** The regional request fell from about two minutes to 2.9 seconds. We compared 69,888 weekly values with the baseline and found no differences. Both new totals also matched independent database queries. This measurement covers the backend candidate. The larger staging workload and the full browser journey need separate measurement.",
+            "Why compare every value when the totals match? In my [separate fictional cargo exercise](../../port-call/?goal=orders&priority=B2#priority-review), two plans each carry 48 containers in four shipments. Five shipments change and only one keeps its original assignment."
           ]
         },
         {

@@ -17,9 +17,9 @@
   <link rel="icon" href="../assets/branding/mandala.png?v=royal1">
   <link rel="stylesheet" href="../assets/branding/brand.css?v=7">
   <link rel="stylesheet" href="../profile.css?v=18">
-  <link rel="stylesheet" href="./port.css?v=13">
+  <link rel="stylesheet" href="./port.css?v=14">
   <script type="module" src="./app.mjs?v=3"></script>
-  <script type="module" src="./board.mjs?v=4"></script>
+  <script type="module" src="./board.mjs?v=5"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to planner</a>
@@ -52,8 +52,8 @@
     <div class="harbour"><div class="wrap">
       <p class="eyebrow">Logistics · Fictional voyage</p>
       <h1>Cargo Planner</h1>
-      <p class="question">Six shipments need 74 spaces. Only 50 are available. Which should sail, which should wait, and why?</p>
-      <nav class="jumps" aria-label="Cargo Planner"><a href="#dispatch">Compare loads ↓</a><a href="#planner">Recover a booking ↓</a></nav>
+      <p class="question">Six shipments need 74 spaces. The original schedule allows 50. Which should sail, which should wait, and why?</p>
+      <nav class="jumps" aria-label="Cargo Planner"><a href="#dispatch">Compare loads ↓</a><a href="?goal=orders&amp;priority=B2#priority-review">Give machinery priority ↓</a><a href="#planner">Recover a booking ↓</a></nav>
     </div></div>
     <div class="wrap">
       <section id="dispatch">
@@ -64,8 +64,31 @@
         <label for="incident">Port conditions<select id="incident"><option value="clear">As scheduled</option><option value="withdraw">Gothenburg closes to loads</option><option value="conflict">Aarhus notices disagree</option><option value="late">12 Aarhus spaces taken</option></select></label></div>
         <div id="result-status" role="status"></div>
         <div id="manifest"><noscript>Enable JavaScript to compare plans.</noscript></div>
-        <div class="choices"><button class="button secondary" id="export-plan">Download scenario JSON</button><button id="reset-plan">Reset scenario</button></div>
-        <div class="related"><a href="../blog/cargo-priority/">Why leave two spaces empty?</a><a href="../blog/retrieval/">Which notice has authority?</a><a href="../ai-engineering/#walkthrough">Test a planning rule</a></div>
+        <section id="priority-review" aria-labelledby="priority-title" hidden>
+          <div class="priority-head">
+            <p class="eyebrow" id="priority-context"></p>
+            <a href="#dispatch">Change goal or port conditions ↑</a>
+          </div>
+          <div class="priority-layout">
+            <div class="priority">
+              <h3 id="priority-title">Who would have to wait?</h3>
+              <label for="priority">What if this shipment must sail?</label>
+              <select id="priority"></select>
+              <p id="selection-note" role="status" hidden></p>
+              <output id="impact" for="priority incident goal"></output>
+              <p id="same-plan" hidden></p>
+            </div>
+            <div id="handoff"></div>
+          </div>
+          <div class="choices">
+            <button class="button" id="export-plan">Download scenario JSON</button>
+            <button class="button secondary" id="export-changes">Download changes CSV</button>
+            <a id="review-link">Link to this comparison</a>
+            <button id="reset-plan">Reset scenario</button>
+          </div>
+          <p class="review-note">This fictional comparison leaves every booking unchanged. <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/port-call#check-a-downloaded-plan">Verify the JSON in Python ↗</a></p>
+        </section>
+        <div class="related"><a href="../blog/cargo-priority/">Why leave two spaces empty?</a><a href="../work/wallenius-wilhelmsen/#section-4">Client case · Checking 69,888 forecast values</a><a href="../blog/retrieval/">Which notice has authority?</a><a href="../ai-engineering/#walkthrough">Test a planning rule</a></div>
       </section>
       <div class="single"><p class="eyebrow">02 / Single booking · Separate simulation</p>
       <h2>Did the booking go through?</h2><p>Start with 80 containers already booked. Find a port for 12 more. Commit with the lost reply enabled, reload and retry. The forecast should reach 92 exactly once.</p></div>

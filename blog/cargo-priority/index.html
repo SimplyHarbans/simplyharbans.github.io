@@ -34,7 +34,7 @@
 </nav>
 <a class="contact-top" href="mailto:harbans_grewal@hotmail.com">Get in touch</a></div></header>
 <main id="main"><article class="wrap essay"><a href="../#experiments">← Engineering experiments</a>
-<h1>Would you leave two spaces empty to serve another customer?</h1><p class="byline">Harbans Singh Grewal · Logistics and optimisation · 2 min read</p>
+<h1>Would you leave two spaces empty to serve another customer?</h1><p class="byline">Harbans Singh Grewal · Logistics and optimisation · 3 min read</p>
 <p>The answer I need from the planner is what we’ve promised. Are we trying to carry as much as we can, or get as many complete shipments as possible onto this sailing?</p>
 <p>In <a href="../../port-call/#dispatch">Cargo Planner</a>, six shipments need 74 spaces. Gothenburg can load 20 containers and Aarhus can load 30. A shipment must travel together and some customers have agreed to only one pickup port.</p>
 <h2>Moving the paper changes who gets on board</h2>
@@ -44,10 +44,14 @@
 <h2>A planner needs to explain a decision</h2>
 <p><a href="../../port-call/?goal=orders&amp;priority=B2#manifest">Give machinery priority</a>. Machinery fills Gothenburg. Paper moves to Aarhus, where it joins ceramics and textiles. Glass and timber both have to wait.</p>
 <p>The numbers still read <strong>48 containers in four shipments</strong>. Two customers who had space have lost it. Two others can now sail. The paper shipment has a different pickup port. I want the planner to see all five changes before promising space to anyone.</p>
-<p>The software can find both plans. The planner knows which commitments the team can change. A loading restriction is a different matter. Close Gothenburg to loading and there is no permitted pickup for the machinery, whatever priority the planner chooses.</p>
+<p><a href="../../port-call/?goal=orders&amp;priority=B2#priority-review">Compare the five changes</a>. The glass and timber shipments give up 26 spaces. Machinery and textiles take those 26 places. The 12 containers of paper still sail, but the customer has to arrange a different pickup.</p>
+<p>The software can find both plans. The planner knows which commitments the team can change. A loading restriction is a different matter. <a href="../../port-call/?goal=orders&amp;incident=withdraw&amp;priority=B2#priority-review">Close Gothenburg to loading</a> and there is no permitted pickup for the machinery, whatever priority the planner chooses.</p>
 <h2>How I checked my optimiser</h2>
 <p>The <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/port-call/dispatch.mjs">planning code</a> works through the shipments and remembers the best remaining plan for each combination of free spaces. A small example gives me a useful independent test. Each shipment can be assigned to Gothenburg, Aarhus or the waiting list. Six shipments give 729 possible assignments before applying the restrictions.</p>
 <p>The <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/blob/main/dispatch.test.mjs">test</a> enumerates those assignments and rejects invalid pickups and overfilled ports. It checks the winning score and the alternatives for priority shipments. That tells me whether the optimiser kept the promise I gave it. Only the planner can tell me whether I chose the right promise.</p>
+<h2>Which shipment did we promise to carry?</h2>
+<p>Try <a href="../../port-call/?goal=orders&amp;priority=F6#priority-review">giving textiles priority</a> instead. The same cargo sails from the same ports. Even an exact comparison of all six assignments can’t tell me whether the planner asked for machinery or textiles.</p>
+<p>I now record the requested shipment with the plan. The <a href="https://github.com/SimplyHarbans/simplyharbans.github.io/tree/main/port-call#check-a-downloaded-plan">independent Python check</a> can compare it with the original request. If I asked for machinery and received the textiles file, it flags the mismatch even when every assignment is valid.</p>
 <a class="next" href="../availability/">Read next · The unit came back. Can I promise it to a customer? →</a>
 <a href="../">All 15 field notes</a></article></main>
 <footer class="wrap footer"><div><strong>Harbans Singh Grewal</strong><span>Oslo, Norway · EU/UK client visits and business trips · No relocation</span></div>

@@ -84,7 +84,7 @@ Each [demo](https://simplyharbans.github.io/#demos) runs in your browser with fi
 | Try it | Your decision |
 | --- | --- |
 | [Timbre Studio](https://simplyharbans.github.io/workspace/#/demo) | The register and invoice both say NOK 330. [Check both against the NOK 540 agreement](https://simplyharbans.github.io/engineering/#microfrontends). |
-| [Cargo Planner](https://simplyharbans.github.io/port-call/) | Decide which of six shipments can sail. [Require one shipment](https://simplyharbans.github.io/blog/cargo-priority/) and see which others have to wait. |
+| [Cargo Planner](https://simplyharbans.github.io/port-call/) | [Give machinery priority](https://simplyharbans.github.io/port-call/?goal=orders&priority=B2#priority-review). Five assignments change at identical totals. [Check the download in Python](port-call/README.md#check-a-downloaded-plan). |
 | [Clearing Desk](https://simplyharbans.github.io/banking/) | The statement and ledger both total NOK 12,480. Find two offsetting NOK 300 errors, request corrections and review the replacement. [Check the exported decision in Python](banking/README.md#evidence-and-checks). |
 
 The [invoice study](https://simplyharbans.github.io/engineering/#microfrontends) lets you change either price on a copy of the [recorded booking](pilot-report.json). Compare the [NOK 0.01 overcharge](https://simplyharbans.github.io/decision-study/?case=invoice) with [two records at the old price](https://simplyharbans.github.io/decision-study/?case=stale). The first fails reconciliation. The second passes it and still fails the independent price check. [Reproduce the three runs](decision-study/README.md).
@@ -151,6 +151,8 @@ The [first model evaluation](https://simplyharbans.github.io/ai-engineering/#eva
 <a id="port-call"></a>
 
 ## Cargo Planner
+
+[Machinery](https://simplyharbans.github.io/port-call/?goal=orders&priority=B2#priority-review) and [textiles](https://simplyharbans.github.io/port-call/?goal=orders&priority=F6#priority-review) produce the same proposed manifest. Which shipment did the planner promise? I added the requested priority to the [browser export](port-call/examples/NS-204-clear-orders-B2.json). An [independent Python check](port-call/README.md#check-a-downloaded-plan) can flag the wrong request even if every assignment matches. [Compare the five changes](port-call/examples/NS-204-clear-orders-B2-changes.csv) or [read the decision](https://simplyharbans.github.io/blog/cargo-priority/).
 
 The batch planner compares first-fit with a bounded dynamic program. For six indivisible shipments with two eligible loading ports, the exhaustive test checks 729 possible assignments per scenario. The default choice trades four shipments carrying 48 containers for three carrying 50. Each waitlisted shipment has its own comparison against the best plan that includes it. Neither simulation reserves actual capacity.
 
