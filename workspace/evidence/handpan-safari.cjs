@@ -9,7 +9,10 @@ async function driver(path, body = {}, method = 'POST') {
   const response = await fetch('http://127.0.0.1:4444' + path, {
     method, headers: { 'Content-Type': 'application/json' },
     body: method === 'POST' ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout(30000),
+    // Give SafariDriver time to report its own session-start failure.
+    signal: AbortSignal.timeout(path === '/session' ? 60000 : 30000),
+  }).catch(error => {
+    throw new Error(method + ' ' + path + ' failed: ' + error.message, { cause: error });
   });
   const { value } = await response.json();
   if (!response.ok) throw Error(path + ' ' + JSON.stringify(value));
@@ -42,7 +45,10 @@ function observe() {
 test('Safari starts one handpan note and plays the full arc', async t => {
   const site = await startLocalSite(resolve(__dirname, '../..'));
   t.after(() => site.close());
-  const session = await driver('/session', { capabilities: { alwaysMatch: { browserName: 'safari' } } });
+  const session = await driver('/session', { capabilities: {
+    alwaysMatch: { browserName: 'Safari', platformName: 'macOS' }, firstMatch: [{}],
+  } });
+  t.diagnostic('Safari ' + session.capabilities.browserVersion + ' on ' + session.capabilities.platformName);
   const base = '/session/' + session.sessionId;
   t.after(() => driver(base, undefined, 'DELETE'));
   const run = (script, ...args) => driver(base + '/execute/sync', { script, args });

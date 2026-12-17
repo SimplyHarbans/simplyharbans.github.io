@@ -28,11 +28,13 @@ jobs:
         run: |
           safaridriver --version
           sudo -n /usr/bin/safaridriver --enable
+          # Finish the browser's first launch before requesting an automation session.
+          open -a Safari about:blank
           safaridriver -p 4444 &
           driver=$!
           trap 'kill "$driver" 2>/dev/null || true' EXIT
-          curl --retry 10 --retry-connrefused --retry-delay 1 -sS http://127.0.0.1:4444/status
-          node --test --test-timeout=90000 workspace/evidence/handpan-safari.cjs
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4444/status
+          node --test --test-timeout=120000 workspace/evidence/handpan-safari.cjs
   touch:
     runs-on: ubuntu-latest
     timeout-minutes: 6
