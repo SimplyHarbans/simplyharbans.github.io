@@ -14,8 +14,8 @@ permissions:
   contents: read
 jobs:
   safari:
-    # The Apple Silicon queue previously expired before Safari could start.
-    runs-on: macos-26-intel
+    # macOS 26 Intel timed out creating Safari's automation session.
+    runs-on: macos-15-intel
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -28,8 +28,6 @@ jobs:
         run: |
           safaridriver --version
           sudo -n /usr/bin/safaridriver --enable
-          # Finish the browser's first launch before requesting an automation session.
-          open -a Safari about:blank
           safaridriver -p 4444 &
           driver=$!
           trap 'kill "$driver" 2>/dev/null || true' EXIT
