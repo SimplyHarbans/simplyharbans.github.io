@@ -195,9 +195,9 @@ def leadership(cv):
         "from about two minutes to <b>2.9 seconds on Test data</b>. All <b>69,888 weekly values</b> matched the "
         "baseline. Independent SQL queries confirmed both new totals.")
     cv.point(
-        "I led <b>two production hotfixes</b> and authorised four production changes. One fix corrected double counting "
-        "on the planning screen. The other preserved both voyage links at a shared stop. A database test "
-        "stopped the first build before staging. I verified both links on fresh schedule updates after release.")
+        "I led <b>numerous critical production hotfixes</b>, coordinating releases with system owners across regions. "
+        "I verified that new schedule updates preserved both voyages at a shared port call and that a separate fix "
+        "eliminated double counting on the inventory screen.")
     cv.point(
         "I check the running build against the one I authorised. QA owns test "
         "sign-off. A rollback could erase a voyage link, so I chose to <b>fix forward</b>. I also assessed security across "

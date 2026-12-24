@@ -6,7 +6,7 @@ I lead engineering teams from the first customer conversation through release an
 
 Available for EU/UK client visits and business trips. No relocation.
 
-[Portfolio](https://simplyharbans.github.io/) · [One-minute overview](https://simplyharbans.github.io/#overview) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261215-e064143a) · [Engineering stack](https://simplyharbans.github.io/#stack) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
+[Portfolio](https://simplyharbans.github.io/) · [One-minute overview](https://simplyharbans.github.io/#overview) · [Full CV](https://simplyharbans.github.io/cv/) · [Two-page PDF](https://simplyharbans.github.io/Harbans-Grewal-CV.pdf?v=20261224-cb0041e9) · [Engineering stack](https://simplyharbans.github.io/#stack) · [AI engineering](https://simplyharbans.github.io/ai-engineering/) · [AI experiments](https://simplyharbans.github.io/lab/) · [Field guide](https://simplyharbans.github.io/field-guide/)
 
 **Follow a decision from the business rule to the test**
 
@@ -19,7 +19,7 @@ Available for EU/UK client visits and business trips. No relocation.
 I architected and built **[Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/)** for my work as a Technical Lead. Its AI agents found and resolved multiple integration failures. They examined 13 integration paths and checked what receiving applications actually saved. That exposed rejected bookings, gaps in schedules and missing tracking updates before customers reported them.
 
 - **[Independent AI review](https://simplyharbans.github.io/ai-engineering/#independent-review).** After 4,857 checks passed, a reviewer found that the system could still accept a browser response from a previous page or a retry past its deadline. I held the release until fresh reviewers verified both fixes.
-- **Production.** I authorised four changes across two hotfixes. The team preserved two voyages at a shared stop and corrected an inflated inventory count. I checked the results in production.
+- **Production.** I led numerous critical production hotfixes, coordinating releases with system owners across regions. I verified that new schedules preserved both voyages at a shared port call and that a separate fix stopped the system from counting the same equipment twice.
 - **Performance.** A regional forecast request fell from about two minutes to 2.9 seconds on Test data. All 69,888 weekly values matched the baseline. Separate database queries confirmed the two new totals.
 
 [Client case](https://simplyharbans.github.io/work/wallenius-wilhelmsen/) · [Architecture](https://simplyharbans.github.io/ai-engineering/#architecture) · [How a missed defect changed review](https://simplyharbans.github.io/ai-engineering/#fieldwork)

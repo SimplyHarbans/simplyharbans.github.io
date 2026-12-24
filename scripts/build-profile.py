@@ -10,7 +10,7 @@ LINKEDIN = "https://www.linkedin.com/in/harbans-singh-grewal-19081991/"
 GITHUB = "https://github.com/SimplyHarbans"
 BRAND_DIR = "assets/branding/"
 PROFILE_CSS = "profile.css?v=18"
-CV_PDF = "Harbans-Grewal-CV.pdf?v=20261215-" + sha256((ROOT/"Harbans-Grewal-CV.pdf").read_bytes()).hexdigest()[:8]
+CV_PDF = "Harbans-Grewal-CV.pdf?v=20261224-" + sha256((ROOT/"Harbans-Grewal-CV.pdf").read_bytes()).hexdigest()[:8]
 
 # Keep the index scoped to public landing pages and this build’s reviewed writing.
 public_pages = {
@@ -192,7 +192,7 @@ catalog = [
 rows="".join(f'<li data-technologies="{e(tech)}"><a href="{GITHUB}/{url}"><span class="repo-type">{category}</span><h3>{e(name)}</h3><p>{e(desc)}</p><small>{e(tech)}</small></a></li>' for name,url,tech,desc,category in catalog)
 
 teasers={
-"wallenius-wilhelmsen":("Technical Lead & Solutions Architect · EMS","I built Software Delivery Intelligence and led its use across planning, engineering and production. It found failures hidden by healthy services across bookings, tracking and schedules. I led two hotfix releases and verified the results against incoming records and the screen planners use."),
+"wallenius-wilhelmsen":("Technical Lead & Solutions Architect · EMS","I built Software Delivery Intelligence and led its adoption across planning, engineering and production. Its AI agents caught failures in bookings, tracking and schedules that service health checks missed. I led numerous critical production hotfixes, coordinating releases with system owners across regions. I verified the fixes by comparing incoming records with what planners saw."),
 "wideroe-norwegian":("Lead Java Architect · Customer identity and airline platforms","With Norwegian’s team, I migrated Widerøe users to Norwegian’s sign-in platform using SAP Customer Data Cloud. I led the Java 8 to 21 and Spring Boot 2 to 3 upgrades, moved the database to Aurora Serverless v2 and built reusable release pipelines. I traced a slow lookup to its query plan and fixed it with an index, avoiding a read replica."),
 "storebrand-spp":("Backend Java Lead · Integration and developer platforms","I designed an insurance data feed around the receiving application and led its migration from IBM Integration Bus and MQ to Azure Data Factory through production testing. I also built a Java relay from IBM MQ to Azure Service Bus, automated certificate management and wrote a Python tool to migrate Maven packages to GitHub Packages."),
 "jpmorgan-chase":("Senior Full-Stack Engineer · Corporate and Investment Banking","I secured approval and coordinated a migration across six teams with more than 300 developers. Deployment time fell from 45 to 10 minutes. Making product setup configurable cut onboarding from three months to two weeks. On a separate service, parallel processing reduced an eight-hour job to two hours for 10,000 records.")
@@ -225,7 +225,7 @@ body=f'''<section class="wrap case-top cv-top">
 <p class="eyebrow">Target role · Senior Forward Deployed Engineer</p>
 <h1>Harbans Singh Grewal</h1>
 <p class="case-role">Technical Lead &amp; Solutions Architect</p>
-<p class="case-lead">I designed and built Software Delivery Intelligence. Its AI agents found and fixed multiple integration failures while every service health check was green. In logistics, I led two production hotfixes. QA signed off on testing. I authorised each change and verified what planners saw.</p>
+<p class="case-lead">I designed and built Software Delivery Intelligence. Its AI agents found and fixed multiple integration failures while every service health check was green. At Wallenius Wilhelmsen, I led numerous critical production hotfixes, coordinating with system owners across regions. After QA signed off, I authorised releases and verified the results in production.</p>
 <p class="availability">Based in Oslo, Norway. Available for EU/UK client visits and business trips. No relocation.</p>
 <div class="actions"><a class="button" href="../{CV_PDF}">Download the two-page CV</a><a class="text-link" href="../work/wallenius-wilhelmsen/">Logistics case</a><a class="text-link" href="#cv-evidence">Code &amp; demos ↓</a></div>
 </section>
